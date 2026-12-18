@@ -1,7 +1,7 @@
 <!-- @nova: Introduce Project Nova and its canonical orientation documents. -->
 # Project Nova
 
-_Facts regenerated 2026-12-18T16:44:57+00:00 from source (input `a633fa22a4dd`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-18T17:03:50+00:00 from source (input `aafe6a52d4a5`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 Nova is Cole's companion and development partner. Her long-term goal is increasing agency,
 continuity and ownership of her environment. Her broad host/VM access is intentional.
@@ -165,8 +165,8 @@ Last built 2026-11-04 09:57 UTC; as of this generation, 23 source file(s) had be
 
 **AI notes.** Claude, Codex and the other agents leave a note in [AI Notes](AI%20Notes/ReadMeBeforeNoteTaking.md) after each session: what changed, why, and what is still open. Read the rules once, then every note since your own last one. Newest first:
 
+- [2026-12-19_0203_Codex_ArchitectureGuide.md](AI%20Notes/2026-12-19_0203_Codex_ArchitectureGuide.md)
 - [2026-12-19_0140_Codex_SourceBaseline.md](AI%20Notes/2026-12-19_0140_Codex_SourceBaseline.md)
 - [2026-12-15_1817_Codex_MigrationScratchCleanup.md](AI%20Notes/2026-12-15_1817_Codex_MigrationScratchCleanup.md)
 - [2026-12-13_2046_Claude_FreshStartConsolidation.md](AI%20Notes/2026-12-13_2046_Claude_FreshStartConsolidation.md)
 - [2026-12-13_2042_Codex_ConversationalVoiceQuality.md](AI%20Notes/2026-12-13_2042_Codex_ConversationalVoiceQuality.md)
-- [2026-12-13_2039_Codex_VoiceIntegrationPlan.md](AI%20Notes/2026-12-13_2039_Codex_VoiceIntegrationPlan.md)

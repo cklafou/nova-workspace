@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-18T16:44:57+00:00",
-  "input_sha256": "a633fa22a4ddbdb2e36d8235b7943615511122c2a155c41448b6f1df12361715",
+  "generated_at": "2026-12-18T17:03:50+00:00",
+  "input_sha256": "aafe6a52d4a56b6d0ebf1a27a36233d0d65ed732fbbab42f87db2cfd4a73470b",
   "files": [
     {
       "path": "NovaChatOnly.cmd",
@@ -10584,10 +10584,10 @@
     "start_llama_qwen36.cmd": "3297f9b8977d45d037c3043c9bafccd4c8f6a737a5dae5eb7f88dc171c6a2fb0"
   },
   "document_hashes": {
-    "README.md": "71e05f9dbe82e0fbd4388c552c0182eb7552797120e6ff12a94b9178f6deddea",
-    "ARCHITECTURE.md": "ba2d1ca88d02e85901877aea6a1a28a1f546aa37c0c46e3244e25d856cc349cf",
-    "OPERATIONS.md": "d3a3bcee107e373aa967bf18fae6389928cb496c4edce8ccc7444ca43694ad51",
-    "INDEX.md": "c37981f95f20d2823b031a08098cf397c1741a5499d9e5345af0ab92a1fd1d91"
+    "README.md": "bcf38d2f276203604c02a3d58abc4dde881823bf138c8429bc62aed414182287",
+    "ARCHITECTURE.md": "7177e2d7a15afe2c594e733832d54839693e8b8cfe910c53af9dfbd506dafe8b",
+    "OPERATIONS.md": "3a44fb8d9ace2adf331d938f14744875f0031f03812f0f755de01d175f4fcd79",
+    "INDEX.md": "aa8d4559ef3e0163fd42d3c78f05adc925b9e1cc32bb5ecc9c4aad5d29e24b02"
   },
   "review_needed": [],
   "unknown_review_sections": [],
