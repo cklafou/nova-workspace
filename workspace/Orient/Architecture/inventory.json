@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at": "2026-10-06T04:47:40+00:00",
-  "input_sha256": "b977dc121a1176c09fc78b33d9cb0ac2fe6c844aad801940389933528f7e2d41",
+  "generated_at": "2026-12-18T16:40:06+00:00",
+  "input_sha256": "41920ef0e24c908b4597e5e7a7ffa1fa9d28d5c396f04627caaca1dd6c5572b2",
   "files": [
     {
       "path": "NovaChatOnly.cmd",
@@ -16,12 +16,12 @@
     {
       "path": "README.md",
       "owner": "project",
-      "bytes": 1237
+      "bytes": 1827
     },
     {
       "path": "RUN_PLUCK.cmd",
       "owner": "project",
-      "bytes": 1389
+      "bytes": 1452
     },
     {
       "path": "StopNova.cmd",
@@ -31,122 +31,62 @@
     {
       "path": "general_tools/NovaLauncher.py",
       "owner": "detachable tool",
-      "bytes": 10586
+      "bytes": 745
+    },
+    {
+      "path": "general_tools/__init__.py",
+      "owner": "detachable tool",
+      "bytes": 190
+    },
+    {
+      "path": "general_tools/_legacy.py",
+      "owner": "detachable tool",
+      "bytes": 16043
     },
     {
       "path": "general_tools/architecture_map/__init__.py",
       "owner": "detachable tool",
-      "bytes": 121
+      "bytes": 762
     },
     {
       "path": "general_tools/architecture_map/atlas_history.py",
       "owner": "detachable tool",
-      "bytes": 15221
+      "bytes": 809
     },
     {
       "path": "general_tools/architecture_map/build.py",
       "owner": "detachable tool",
-      "bytes": 32685
+      "bytes": 777
     },
     {
       "path": "general_tools/architecture_map/catalog.json",
       "owner": "detachable tool",
-      "bytes": 61973
-    },
-    {
-      "path": "general_tools/architecture_map/experience.js",
-      "owner": "detachable tool",
-      "bytes": 24371
-    },
-    {
-      "path": "general_tools/architecture_map/hooks/pre-commit",
-      "owner": "detachable tool",
-      "bytes": 1324
+      "bytes": 64375
     },
     {
       "path": "general_tools/architecture_map/learning.json",
       "owner": "detachable tool",
-      "bytes": 35346
+      "bytes": 34912
     },
     {
-      "path": "general_tools/architecture_map/notes/away.md",
+      "path": "general_tools/architecture_map/migration_inventory.py",
       "owner": "detachable tool",
-      "bytes": 1422
-    },
-    {
-      "path": "general_tools/architecture_map/notes/controller_layouts.md",
-      "owner": "detachable tool",
-      "bytes": 10992
-    },
-    {
-      "path": "general_tools/architecture_map/notes/conventions.md",
-      "owner": "detachable tool",
-      "bytes": 1398
-    },
-    {
-      "path": "general_tools/architecture_map/notes/lessons.md",
-      "owner": "detachable tool",
-      "bytes": 5530
-    },
-    {
-      "path": "general_tools/architecture_map/notes/model_updates.md",
-      "owner": "detachable tool",
-      "bytes": 9202
-    },
-    {
-      "path": "general_tools/architecture_map/notes/security.md",
-      "owner": "detachable tool",
-      "bytes": 8964
-    },
-    {
-      "path": "general_tools/architecture_map/notes/shelf.md",
-      "owner": "detachable tool",
-      "bytes": 698
-    },
-    {
-      "path": "general_tools/architecture_map/notes/tunables.md",
-      "owner": "detachable tool",
-      "bytes": 5692
+      "bytes": 846
     },
     {
       "path": "general_tools/architecture_map/orient.py",
       "owner": "detachable tool",
-      "bytes": 126119
+      "bytes": 781
     },
     {
       "path": "general_tools/architecture_map/reviews.json",
       "owner": "detachable tool",
-      "bytes": 67809
+      "bytes": 79380
     },
     {
       "path": "general_tools/architecture_map/serve.py",
       "owner": "detachable tool",
-      "bytes": 14729
-    },
-    {
-      "path": "general_tools/architecture_map/test_architecture.py",
-      "owner": "detachable tool",
-      "bytes": 11615
-    },
-    {
-      "path": "general_tools/architecture_map/test_history.py",
-      "owner": "detachable tool",
-      "bytes": 6299
-    },
-    {
-      "path": "general_tools/architecture_map/test_orient.py",
-      "owner": "detachable tool",
-      "bytes": 16809
-    },
-    {
-      "path": "general_tools/architecture_map/test_review_registry.py",
-      "owner": "detachable tool",
-      "bytes": 863
-    },
-    {
-      "path": "general_tools/architecture_map/test_updater_routes.py",
-      "owner": "detachable tool",
-      "bytes": 1096
+      "bytes": 777
     },
     {
       "path": "general_tools/architecture_map/timeline.json",
@@ -154,354 +94,939 @@
       "bytes": 21287
     },
     {
-      "path": "general_tools/architecture_map/viewer.css",
-      "owner": "detachable tool",
-      "bytes": 23506
-    },
-    {
-      "path": "general_tools/architecture_map/viewer.html",
-      "owner": "detachable tool",
-      "bytes": 9962
-    },
-    {
-      "path": "general_tools/architecture_map/viewer.js",
-      "owner": "detachable tool",
-      "bytes": 36583
-    },
-    {
       "path": "general_tools/audit_queue.py",
       "owner": "detachable tool",
-      "bytes": 30697
+      "bytes": 789
     },
     {
       "path": "general_tools/audit_scripts.py",
       "owner": "detachable tool",
-      "bytes": 52719
+      "bytes": 797
     },
     {
       "path": "general_tools/build_manifest.py",
       "owner": "detachable tool",
-      "bytes": 13791
+      "bytes": 745
     },
     {
       "path": "general_tools/calls.py",
       "owner": "detachable tool",
-      "bytes": 10861
+      "bytes": 709
     },
     {
       "path": "general_tools/calls_order.py",
       "owner": "detachable tool",
-      "bytes": 14535
+      "bytes": 733
     },
     {
       "path": "general_tools/cloud_call.py",
       "owner": "detachable tool",
-      "bytes": 13057
+      "bytes": 12780
     },
     {
-      "path": "general_tools/injector.py",
+      "path": "general_tools/faces/__init__.py",
       "owner": "detachable tool",
-      "bytes": 20325
+      "bytes": 81
     },
     {
-      "path": "general_tools/janitor.py",
+      "path": "general_tools/faces/nova_chat/CONTROLLER.md",
       "owner": "detachable tool",
-      "bytes": 7770
+      "bytes": 24848
     },
     {
-      "path": "general_tools/nova_chat/CONTROLLER.md",
+      "path": "general_tools/faces/nova_chat/build_desktop.py",
       "owner": "detachable tool",
-      "bytes": 24836
+      "bytes": 1742
     },
     {
-      "path": "general_tools/nova_chat/build_desktop.py",
+      "path": "general_tools/faces/nova_chat/collaboration.py",
       "owner": "detachable tool",
-      "bytes": 1530
+      "bytes": 14779
     },
     {
-      "path": "general_tools/nova_chat/collaboration.py",
+      "path": "general_tools/faces/nova_chat/context_export.py",
       "owner": "detachable tool",
-      "bytes": 14587
+      "bytes": 5924
     },
     {
-      "path": "general_tools/nova_chat/context_export.py",
+      "path": "general_tools/faces/nova_chat/desktop.py",
       "owner": "detachable tool",
-      "bytes": 5748
+      "bytes": 12398
     },
     {
-      "path": "general_tools/nova_chat/desktop.py",
+      "path": "general_tools/faces/nova_chat/launch.py",
       "owner": "detachable tool",
-      "bytes": 12688
+      "bytes": 5861
     },
     {
-      "path": "general_tools/nova_chat/launch.py",
+      "path": "general_tools/faces/nova_chat/lifecycle.py",
       "owner": "detachable tool",
-      "bytes": 5636
+      "bytes": 8538
     },
     {
-      "path": "general_tools/nova_chat/lifecycle.py",
+      "path": "general_tools/faces/nova_chat/nova_bridge.py",
       "owner": "detachable tool",
-      "bytes": 8160
+      "bytes": 5854
     },
     {
-      "path": "general_tools/nova_chat/nova_bridge.py",
-      "owner": "detachable tool",
-      "bytes": 5740
-    },
-    {
-      "path": "general_tools/nova_chat/nova_lang.py",
+      "path": "general_tools/faces/nova_chat/nova_lang.py",
       "owner": "detachable tool",
       "bytes": 14100
     },
     {
-      "path": "general_tools/nova_chat/orchestrator.py",
+      "path": "general_tools/faces/nova_chat/orchestrator.py",
       "owner": "detachable tool",
-      "bytes": 14268
+      "bytes": 14599
     },
     {
-      "path": "general_tools/nova_chat/response_events.py",
+      "path": "general_tools/faces/nova_chat/response_events.py",
       "owner": "detachable tool",
       "bytes": 6337
     },
     {
-      "path": "general_tools/nova_chat/runtime_host.py",
+      "path": "general_tools/faces/nova_chat/runtime_host.py",
       "owner": "detachable tool",
-      "bytes": 2060
+      "bytes": 2383
     },
     {
-      "path": "general_tools/nova_chat/server.py",
+      "path": "general_tools/faces/nova_chat/server.py",
       "owner": "detachable tool",
-      "bytes": 236452
+      "bytes": 237925
     },
     {
-      "path": "general_tools/nova_chat/server_runner.py",
+      "path": "general_tools/faces/nova_chat/server_runner.py",
       "owner": "detachable tool",
-      "bytes": 652
+      "bytes": 983
     },
     {
-      "path": "general_tools/nova_chat/session_manager.py",
+      "path": "general_tools/faces/nova_chat/session_manager.py",
       "owner": "detachable tool",
-      "bytes": 15964
+      "bytes": 16287
     },
     {
-      "path": "general_tools/nova_chat/static/collaboration.css",
+      "path": "general_tools/faces/nova_chat/static/collaboration.css",
       "owner": "detachable tool",
       "bytes": 7164
     },
     {
-      "path": "general_tools/nova_chat/static/collaboration.js",
+      "path": "general_tools/faces/nova_chat/static/collaboration.js",
       "owner": "detachable tool",
       "bytes": 10862
     },
     {
-      "path": "general_tools/nova_chat/static/control.css",
+      "path": "general_tools/faces/nova_chat/static/control.css",
       "owner": "detachable tool",
       "bytes": 2907
     },
     {
-      "path": "general_tools/nova_chat/static/control.js",
+      "path": "general_tools/faces/nova_chat/static/control.js",
       "owner": "detachable tool",
       "bytes": 7485
     },
     {
-      "path": "general_tools/nova_chat/static/conversation-power.js",
+      "path": "general_tools/faces/nova_chat/static/conversation-power.js",
       "owner": "detachable tool",
       "bytes": 11219
     },
     {
-      "path": "general_tools/nova_chat/static/index.html",
+      "path": "general_tools/faces/nova_chat/static/index.html",
       "owner": "detachable tool",
-      "bytes": 374103
+      "bytes": 374132
     },
     {
-      "path": "general_tools/nova_chat/static/updater.css",
+      "path": "general_tools/faces/nova_chat/static/updater.css",
       "owner": "detachable tool",
       "bytes": 10292
     },
     {
-      "path": "general_tools/nova_chat/static/updater.js",
+      "path": "general_tools/faces/nova_chat/static/updater.js",
       "owner": "detachable tool",
       "bytes": 73145
     },
     {
-      "path": "general_tools/nova_chat/static/voice.css",
+      "path": "general_tools/faces/nova_chat/static/voice.css",
       "owner": "detachable tool",
       "bytes": 6015
     },
     {
-      "path": "general_tools/nova_chat/static/voice.js",
+      "path": "general_tools/faces/nova_chat/static/voice.js",
       "owner": "detachable tool",
       "bytes": 24704
     },
     {
-      "path": "general_tools/nova_chat/static/workspace.css",
+      "path": "general_tools/faces/nova_chat/static/workspace.css",
       "owner": "detachable tool",
       "bytes": 20609
     },
     {
-      "path": "general_tools/nova_chat/static/workspace.js",
+      "path": "general_tools/faces/nova_chat/static/workspace.js",
       "owner": "detachable tool",
       "bytes": 44021
     },
     {
-      "path": "general_tools/nova_chat/tests/test_chat_only.py",
+      "path": "general_tools/faces/nova_chat/tests/fixtures/README.md",
       "owner": "detachable tool",
-      "bytes": 8077
+      "bytes": 1309
     },
     {
-      "path": "general_tools/nova_chat/tests/test_collaboration.py",
+      "path": "general_tools/faces/nova_chat/tests/fixtures/witness_prompt_policy.json",
       "owner": "detachable tool",
-      "bytes": 7861
+      "bytes": 110907
     },
     {
-      "path": "general_tools/nova_chat/tests/test_collaboration_bridge.py",
+      "path": "general_tools/faces/nova_chat/tests/test_chat_only.py",
       "owner": "detachable tool",
-      "bytes": 12829
+      "bytes": 8281
     },
     {
-      "path": "general_tools/nova_chat/tests/test_collaboration_spool.py",
+      "path": "general_tools/faces/nova_chat/tests/test_collaboration.py",
       "owner": "detachable tool",
-      "bytes": 9267
+      "bytes": 8079
     },
     {
-      "path": "general_tools/nova_chat/tests/test_controller_repair.py",
+      "path": "general_tools/faces/nova_chat/tests/test_collaboration_bridge.py",
       "owner": "detachable tool",
-      "bytes": 10803
+      "bytes": 12585
     },
     {
-      "path": "general_tools/nova_chat/tests/test_conversation_frames.cjs",
+      "path": "general_tools/faces/nova_chat/tests/test_collaboration_spool.py",
+      "owner": "detachable tool",
+      "bytes": 9621
+    },
+    {
+      "path": "general_tools/faces/nova_chat/tests/test_controller_repair.py",
+      "owner": "detachable tool",
+      "bytes": 10989
+    },
+    {
+      "path": "general_tools/faces/nova_chat/tests/test_conversation_frames.cjs",
       "owner": "detachable tool",
       "bytes": 2326
     },
     {
-      "path": "general_tools/nova_chat/tests/test_conversation_power.cjs",
+      "path": "general_tools/faces/nova_chat/tests/test_conversation_power.cjs",
       "owner": "detachable tool",
       "bytes": 12836
     },
     {
-      "path": "general_tools/nova_chat/tests/test_conversation_segments.cjs",
+      "path": "general_tools/faces/nova_chat/tests/test_conversation_segments.cjs",
       "owner": "detachable tool",
       "bytes": 4331
     },
     {
-      "path": "general_tools/nova_chat/tests/test_desktop.py",
+      "path": "general_tools/faces/nova_chat/tests/test_desktop.py",
       "owner": "detachable tool",
       "bytes": 12050
     },
     {
-      "path": "general_tools/nova_chat/tests/test_hub_http_body.py",
+      "path": "general_tools/faces/nova_chat/tests/test_hub_http_body.py",
       "owner": "detachable tool",
-      "bytes": 5475
+      "bytes": 5821
     },
     {
-      "path": "general_tools/nova_chat/tests/test_launcher_mode.py",
+      "path": "general_tools/faces/nova_chat/tests/test_launcher_mode.py",
       "owner": "detachable tool",
-      "bytes": 13799
+      "bytes": 14132
     },
     {
-      "path": "general_tools/nova_chat/tests/test_launcher_readiness.py",
+      "path": "general_tools/faces/nova_chat/tests/test_launcher_readiness.py",
       "owner": "detachable tool",
-      "bytes": 2078
+      "bytes": 2294
     },
     {
-      "path": "general_tools/nova_chat/tests/test_layout_save.cjs",
+      "path": "general_tools/faces/nova_chat/tests/test_layout_save.cjs",
       "owner": "detachable tool",
       "bytes": 20853
     },
     {
-      "path": "general_tools/nova_chat/tests/test_lifecycle.py",
+      "path": "general_tools/faces/nova_chat/tests/test_lifecycle.py",
       "owner": "detachable tool",
-      "bytes": 11039
+      "bytes": 11421
     },
     {
-      "path": "general_tools/nova_chat/tests/test_lifecycle_ack.py",
+      "path": "general_tools/faces/nova_chat/tests/test_lifecycle_ack.py",
       "owner": "detachable tool",
-      "bytes": 3028
+      "bytes": 3385
     },
     {
-      "path": "general_tools/nova_chat/tests/test_pipeline_ui.cjs",
+      "path": "general_tools/faces/nova_chat/tests/test_pipeline_ui.cjs",
       "owner": "detachable tool",
       "bytes": 9691
     },
     {
-      "path": "general_tools/nova_chat/tests/test_prompt_cache.py",
+      "path": "general_tools/faces/nova_chat/tests/test_prompt_cache.py",
       "owner": "detachable tool",
-      "bytes": 7477
+      "bytes": 7692
     },
     {
-      "path": "general_tools/nova_chat/tests/test_queue_badge.cjs",
+      "path": "general_tools/faces/nova_chat/tests/test_queue_badge.cjs",
       "owner": "detachable tool",
       "bytes": 1669
     },
     {
-      "path": "general_tools/nova_chat/tests/test_segment_metadata.py",
+      "path": "general_tools/faces/nova_chat/tests/test_segment_metadata.py",
       "owner": "detachable tool",
       "bytes": 3794
     },
     {
-      "path": "general_tools/nova_chat/tests/test_session_pins.py",
+      "path": "general_tools/faces/nova_chat/tests/test_session_pins.py",
       "owner": "detachable tool",
-      "bytes": 8144
+      "bytes": 8164
     },
     {
-      "path": "general_tools/nova_chat/tests/test_source_fingerprint.py",
+      "path": "general_tools/faces/nova_chat/tests/test_source_fingerprint.py",
       "owner": "detachable tool",
-      "bytes": 1456
+      "bytes": 1810
     },
     {
-      "path": "general_tools/nova_chat/tests/test_updater_integration.py",
+      "path": "general_tools/faces/nova_chat/tests/test_updater_integration.py",
       "owner": "detachable tool",
-      "bytes": 9498
+      "bytes": 9667
     },
     {
-      "path": "general_tools/nova_chat/tests/test_updater_ui.cjs",
+      "path": "general_tools/faces/nova_chat/tests/test_updater_ui.cjs",
       "owner": "detachable tool",
       "bytes": 28268
     },
     {
-      "path": "general_tools/nova_chat/tests/test_voice_control.py",
+      "path": "general_tools/faces/nova_chat/tests/test_voice_control.py",
       "owner": "detachable tool",
-      "bytes": 26317
+      "bytes": 26546
     },
     {
-      "path": "general_tools/nova_chat/tests/test_voice_transport.py",
+      "path": "general_tools/faces/nova_chat/tests/test_voice_package_imports.py",
       "owner": "detachable tool",
-      "bytes": 77419
+      "bytes": 2577
     },
     {
-      "path": "general_tools/nova_chat/tests/test_voice_ui.cjs",
+      "path": "general_tools/faces/nova_chat/tests/test_voice_transport.py",
+      "owner": "detachable tool",
+      "bytes": 76712
+    },
+    {
+      "path": "general_tools/faces/nova_chat/tests/test_voice_ui.cjs",
       "owner": "detachable tool",
       "bytes": 23467
     },
     {
-      "path": "general_tools/nova_chat/transcript.py",
+      "path": "general_tools/faces/nova_chat/transcript.py",
       "owner": "detachable tool",
-      "bytes": 9250
+      "bytes": 9214
     },
     {
-      "path": "general_tools/nova_chat/voice_control.py",
+      "path": "general_tools/faces/nova_chat/voice_control.py",
       "owner": "detachable tool",
-      "bytes": 21209
+      "bytes": 21388
     },
     {
-      "path": "general_tools/nova_chat/widget_data.py",
+      "path": "general_tools/faces/nova_chat/widget_data.py",
       "owner": "detachable tool",
       "bytes": 920
     },
     {
+      "path": "general_tools/faces/nova_chat/workspace_context.py",
+      "owner": "detachable tool",
+      "bytes": 246
+    },
+    {
+      "path": "general_tools/faces/nova_collaboration/README.md",
+      "owner": "detachable tool",
+      "bytes": 7299
+    },
+    {
+      "path": "general_tools/faces/nova_collaboration/bridge.py",
+      "owner": "detachable tool",
+      "bytes": 19951
+    },
+    {
+      "path": "general_tools/faces/nova_collaboration/commands/join.md",
+      "owner": "detachable tool",
+      "bytes": 1728
+    },
+    {
+      "path": "general_tools/faces/nova_console/README.md",
+      "owner": "detachable tool",
+      "bytes": 7996
+    },
+    {
+      "path": "general_tools/faces/nova_console/__init__.py",
+      "owner": "detachable tool",
+      "bytes": 371
+    },
+    {
+      "path": "general_tools/faces/nova_console/console_app.py",
+      "owner": "detachable tool",
+      "bytes": 13578
+    },
+    {
+      "path": "general_tools/faces/nova_console/hub.py",
+      "owner": "detachable tool",
+      "bytes": 18557
+    },
+    {
+      "path": "general_tools/faces/nova_console/lifecycle.py",
+      "owner": "detachable tool",
+      "bytes": 6153
+    },
+    {
+      "path": "general_tools/faces/nova_console/plainspeak.py",
+      "owner": "detachable tool",
+      "bytes": 7953
+    },
+    {
+      "path": "general_tools/faces/nova_console/stray_janitor.py",
+      "owner": "detachable tool",
+      "bytes": 5622
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/README.md",
+      "owner": "detachable tool",
+      "bytes": 22145
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/VOICE_CHECK.cmd",
+      "owner": "detachable tool",
+      "bytes": 286
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/__init__.py",
+      "owner": "detachable tool",
+      "bytes": 213
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/body.py",
+      "owner": "detachable tool",
+      "bytes": 3728
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/check_voice_ready.py",
+      "owner": "detachable tool",
+      "bytes": 5035
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/committer.py",
+      "owner": "detachable tool",
+      "bytes": 7661
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/config.py",
+      "owner": "detachable tool",
+      "bytes": 6948
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/control_worker.py",
+      "owner": "detachable tool",
+      "bytes": 21977
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/fetch_models.cmd",
+      "owner": "detachable tool",
+      "bytes": 1542
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/gateway.py",
+      "owner": "detachable tool",
+      "bytes": 11143
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/nova_link.py",
+      "owner": "detachable tool",
+      "bytes": 7502
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/requirements-windows.lock.txt",
+      "owner": "detachable tool",
+      "bytes": 968
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/requirements.txt",
+      "owner": "detachable tool",
+      "bytes": 1239
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/server_patch.md",
+      "owner": "detachable tool",
+      "bytes": 2739
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/setup_windows.py",
+      "owner": "detachable tool",
+      "bytes": 4625
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/speech.py",
+      "owner": "detachable tool",
+      "bytes": 11122
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/stt.py",
+      "owner": "detachable tool",
+      "bytes": 20854
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/test_capture_output_gate.py",
+      "owner": "detachable tool",
+      "bytes": 6987
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/test_committer.py",
+      "owner": "detachable tool",
+      "bytes": 3848
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/test_config_home.py",
+      "owner": "detachable tool",
+      "bytes": 1718
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/test_link_socket.py",
+      "owner": "detachable tool",
+      "bytes": 15117
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/test_native_voice.py",
+      "owner": "detachable tool",
+      "bytes": 10566
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/test_stt_turns.py",
+      "owner": "detachable tool",
+      "bytes": 9336
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/test_voice_flow.py",
+      "owner": "detachable tool",
+      "bytes": 37734
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/test_voice_segments.py",
+      "owner": "detachable tool",
+      "bytes": 11921
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/test_voice_steering.py",
+      "owner": "detachable tool",
+      "bytes": 14922
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/test_whisper_stt.py",
+      "owner": "detachable tool",
+      "bytes": 3825
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/test_worker_readiness.py",
+      "owner": "detachable tool",
+      "bytes": 13392
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/tts.py",
+      "owner": "detachable tool",
+      "bytes": 10861
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/turns.py",
+      "owner": "detachable tool",
+      "bytes": 27508
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/voice_lab/README.md",
+      "owner": "detachable tool",
+      "bytes": 16296
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/voice_lab/audition_reel.py",
+      "owner": "detachable tool",
+      "bytes": 4833
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/voice_lab/auditions50_reel.py",
+      "owner": "detachable tool",
+      "bytes": 11582
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/voice_lab/b_selection.json",
+      "owner": "detachable tool",
+      "bytes": 454
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/voice_lab/build_voice_library.py",
+      "owner": "detachable tool",
+      "bytes": 11576
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/voice_lab/callback_reel.py",
+      "owner": "detachable tool",
+      "bytes": 7330
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/voice_lab/cast_b.py",
+      "owner": "detachable tool",
+      "bytes": 16427
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/voice_lab/cast_callbacks.py",
+      "owner": "detachable tool",
+      "bytes": 10802
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/voice_lab/cast_library.py",
+      "owner": "detachable tool",
+      "bytes": 5348
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/voice_lab/check_auditions.py",
+      "owner": "detachable tool",
+      "bytes": 3121
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/voice_lab/check_callbacks.py",
+      "owner": "detachable tool",
+      "bytes": 3048
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/voice_lab/check_cast.py",
+      "owner": "detachable tool",
+      "bytes": 2934
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/voice_lab/compare_b.py",
+      "owner": "detachable tool",
+      "bytes": 2811
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/voice_lab/generate_auditions.py",
+      "owner": "detachable tool",
+      "bytes": 9060
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/voice_lab/measure_pitch.py",
+      "owner": "detachable tool",
+      "bytes": 2137
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/voice_lab/package_auditions.py",
+      "owner": "detachable tool",
+      "bytes": 11669
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/voice_lab/publish_b.py",
+      "owner": "detachable tool",
+      "bytes": 6818
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/voice_lab/publish_callbacks.py",
+      "owner": "detachable tool",
+      "bytes": 5428
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/voice_lab/review_callbacks.py",
+      "owner": "detachable tool",
+      "bytes": 5996
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/voice_lab/screen_b.py",
+      "owner": "detachable tool",
+      "bytes": 4133
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/voice_lab/voice_library.html",
+      "owner": "detachable tool",
+      "bytes": 19883
+    },
+    {
+      "path": "general_tools/faces/voice_gateway/windows_tts.py",
+      "owner": "detachable tool",
+      "bytes": 6213
+    },
+    {
+      "path": "general_tools/injector.py",
+      "owner": "detachable tool",
+      "bytes": 20241
+    },
+    {
+      "path": "general_tools/janitor.py",
+      "owner": "detachable tool",
+      "bytes": 725
+    },
+    {
+      "path": "general_tools/launch/NovaLauncher.py",
+      "owner": "detachable tool",
+      "bytes": 11023
+    },
+    {
+      "path": "general_tools/launch/__init__.py",
+      "owner": "detachable tool",
+      "bytes": 82
+    },
+    {
+      "path": "general_tools/launch/witness/fetch_witness_model.cmd",
+      "owner": "detachable tool",
+      "bytes": 1716
+    },
+    {
+      "path": "general_tools/launch/witness/start_witness.cmd",
+      "owner": "detachable tool",
+      "bytes": 2151
+    },
+    {
+      "path": "general_tools/maps/__init__.py",
+      "owner": "detachable tool",
+      "bytes": 80
+    },
+    {
+      "path": "general_tools/maps/architecture_map/__init__.py",
+      "owner": "detachable tool",
+      "bytes": 121
+    },
+    {
+      "path": "general_tools/maps/architecture_map/atlas_history.py",
+      "owner": "detachable tool",
+      "bytes": 15264
+    },
+    {
+      "path": "general_tools/maps/architecture_map/build.py",
+      "owner": "detachable tool",
+      "bytes": 33406
+    },
+    {
+      "path": "general_tools/maps/architecture_map/experience.js",
+      "owner": "detachable tool",
+      "bytes": 24471
+    },
+    {
+      "path": "general_tools/maps/architecture_map/hooks/pre-commit",
+      "owner": "detachable tool",
+      "bytes": 1334
+    },
+    {
+      "path": "general_tools/maps/architecture_map/migration_inventory.py",
+      "owner": "detachable tool",
+      "bytes": 14439
+    },
+    {
+      "path": "general_tools/maps/architecture_map/notes/away.md",
+      "owner": "detachable tool",
+      "bytes": 3769
+    },
+    {
+      "path": "general_tools/maps/architecture_map/notes/controller_layouts.md",
+      "owner": "detachable tool",
+      "bytes": 10992
+    },
+    {
+      "path": "general_tools/maps/architecture_map/notes/conventions.md",
+      "owner": "detachable tool",
+      "bytes": 1398
+    },
+    {
+      "path": "general_tools/maps/architecture_map/notes/find_it_fast.md",
+      "owner": "detachable tool",
+      "bytes": 9720
+    },
+    {
+      "path": "general_tools/maps/architecture_map/notes/lessons.md",
+      "owner": "detachable tool",
+      "bytes": 5462
+    },
+    {
+      "path": "general_tools/maps/architecture_map/notes/model_updates.md",
+      "owner": "detachable tool",
+      "bytes": 9248
+    },
+    {
+      "path": "general_tools/maps/architecture_map/notes/security.md",
+      "owner": "detachable tool",
+      "bytes": 9236
+    },
+    {
+      "path": "general_tools/maps/architecture_map/notes/shelf.md",
+      "owner": "detachable tool",
+      "bytes": 753
+    },
+    {
+      "path": "general_tools/maps/architecture_map/notes/tunables.md",
+      "owner": "detachable tool",
+      "bytes": 5998
+    },
+    {
+      "path": "general_tools/maps/architecture_map/organization.py",
+      "owner": "detachable tool",
+      "bytes": 2271
+    },
+    {
+      "path": "general_tools/maps/architecture_map/orient.py",
+      "owner": "detachable tool",
+      "bytes": 98465
+    },
+    {
+      "path": "general_tools/maps/architecture_map/serve.py",
+      "owner": "detachable tool",
+      "bytes": 15334
+    },
+    {
+      "path": "general_tools/maps/architecture_map/test_architecture.py",
+      "owner": "detachable tool",
+      "bytes": 12641
+    },
+    {
+      "path": "general_tools/maps/architecture_map/test_history.py",
+      "owner": "detachable tool",
+      "bytes": 6299
+    },
+    {
+      "path": "general_tools/maps/architecture_map/test_orient.py",
+      "owner": "detachable tool",
+      "bytes": 23025
+    },
+    {
+      "path": "general_tools/maps/architecture_map/test_review_registry.py",
+      "owner": "detachable tool",
+      "bytes": 863
+    },
+    {
+      "path": "general_tools/maps/architecture_map/test_updater_routes.py",
+      "owner": "detachable tool",
+      "bytes": 1095
+    },
+    {
+      "path": "general_tools/maps/architecture_map/viewer.css",
+      "owner": "detachable tool",
+      "bytes": 23506
+    },
+    {
+      "path": "general_tools/maps/architecture_map/viewer.html",
+      "owner": "detachable tool",
+      "bytes": 9962
+    },
+    {
+      "path": "general_tools/maps/architecture_map/viewer.js",
+      "owner": "detachable tool",
+      "bytes": 36583
+    },
+    {
+      "path": "general_tools/maps/build_manifest.py",
+      "owner": "detachable tool",
+      "bytes": 13841
+    },
+    {
+      "path": "general_tools/maps/calls.py",
+      "owner": "detachable tool",
+      "bytes": 11118
+    },
+    {
+      "path": "general_tools/maps/calls_order.py",
+      "owner": "detachable tool",
+      "bytes": 14496
+    },
+    {
+      "path": "general_tools/nova_chat/__init__.py",
+      "owner": "detachable tool",
+      "bytes": 341
+    },
+    {
+      "path": "general_tools/nova_chat/build_desktop.py",
+      "owner": "detachable tool",
+      "bytes": 785
+    },
+    {
+      "path": "general_tools/nova_chat/collaboration.py",
+      "owner": "detachable tool",
+      "bytes": 785
+    },
+    {
+      "path": "general_tools/nova_chat/context_export.py",
+      "owner": "detachable tool",
+      "bytes": 789
+    },
+    {
+      "path": "general_tools/nova_chat/desktop.py",
+      "owner": "detachable tool",
+      "bytes": 761
+    },
+    {
+      "path": "general_tools/nova_chat/launch.py",
+      "owner": "detachable tool",
+      "bytes": 757
+    },
+    {
+      "path": "general_tools/nova_chat/lifecycle.py",
+      "owner": "detachable tool",
+      "bytes": 769
+    },
+    {
+      "path": "general_tools/nova_chat/nova_bridge.py",
+      "owner": "detachable tool",
+      "bytes": 777
+    },
+    {
+      "path": "general_tools/nova_chat/nova_lang.py",
+      "owner": "detachable tool",
+      "bytes": 769
+    },
+    {
+      "path": "general_tools/nova_chat/orchestrator.py",
+      "owner": "detachable tool",
+      "bytes": 781
+    },
+    {
+      "path": "general_tools/nova_chat/response_events.py",
+      "owner": "detachable tool",
+      "bytes": 793
+    },
+    {
+      "path": "general_tools/nova_chat/runtime_host.py",
+      "owner": "detachable tool",
+      "bytes": 781
+    },
+    {
+      "path": "general_tools/nova_chat/server.py",
+      "owner": "detachable tool",
+      "bytes": 757
+    },
+    {
+      "path": "general_tools/nova_chat/server_runner.py",
+      "owner": "detachable tool",
+      "bytes": 785
+    },
+    {
+      "path": "general_tools/nova_chat/session_manager.py",
+      "owner": "detachable tool",
+      "bytes": 793
+    },
+    {
+      "path": "general_tools/nova_chat/transcript.py",
+      "owner": "detachable tool",
+      "bytes": 773
+    },
+    {
+      "path": "general_tools/nova_chat/voice_control.py",
+      "owner": "detachable tool",
+      "bytes": 785
+    },
+    {
+      "path": "general_tools/nova_chat/widget_data.py",
+      "owner": "detachable tool",
+      "bytes": 777
+    },
+    {
       "path": "general_tools/nova_chat/workspace_context.py",
       "owner": "detachable tool",
-      "bytes": 186
+      "bytes": 801
     },
     {
       "path": "general_tools/nova_collaboration/README.md",
       "owner": "detachable tool",
-      "bytes": 7257
+      "bytes": 7299
+    },
+    {
+      "path": "general_tools/nova_collaboration/__init__.py",
+      "owner": "detachable tool",
+      "bytes": 368
     },
     {
       "path": "general_tools/nova_collaboration/bridge.py",
       "owner": "detachable tool",
-      "bytes": 19951
+      "bytes": 793
     },
     {
       "path": "general_tools/nova_collaboration/commands/join.md",
@@ -509,204 +1034,154 @@
       "bytes": 1728
     },
     {
-      "path": "general_tools/nova_console/README.md",
-      "owner": "detachable tool",
-      "bytes": 7996
-    },
-    {
       "path": "general_tools/nova_console/__init__.py",
       "owner": "detachable tool",
-      "bytes": 371
+      "bytes": 750
     },
     {
       "path": "general_tools/nova_console/console_app.py",
       "owner": "detachable tool",
-      "bytes": 13578
+      "bytes": 789
     },
     {
       "path": "general_tools/nova_console/hub.py",
       "owner": "detachable tool",
-      "bytes": 18559
+      "bytes": 757
     },
     {
       "path": "general_tools/nova_console/lifecycle.py",
       "owner": "detachable tool",
-      "bytes": 6153
+      "bytes": 781
     },
     {
       "path": "general_tools/nova_console/plainspeak.py",
       "owner": "detachable tool",
-      "bytes": 7953
+      "bytes": 785
     },
     {
       "path": "general_tools/nova_console/stray_janitor.py",
       "owner": "detachable tool",
-      "bytes": 5622
+      "bytes": 797
     },
     {
       "path": "general_tools/nova_sync/__init__.py",
       "owner": "detachable tool",
-      "bytes": 545
+      "bytes": 742
     },
     {
       "path": "general_tools/nova_sync/backup.py",
       "owner": "detachable tool",
-      "bytes": 7950
+      "bytes": 761
     },
     {
       "path": "general_tools/nova_sync/dir_patch.py",
       "owner": "detachable tool",
-      "bytes": 16655
+      "bytes": 773
     },
     {
       "path": "general_tools/nova_sync/drive.py",
       "owner": "detachable tool",
-      "bytes": 29477
+      "bytes": 757
     },
     {
       "path": "general_tools/nova_sync/drive_copy.py",
       "owner": "detachable tool",
-      "bytes": 6880
-    },
-    {
-      "path": "general_tools/nova_sync/hooks/pre-push",
-      "owner": "detachable tool",
-      "bytes": 1739
-    },
-    {
-      "path": "general_tools/nova_sync/tests/test_collaboration_privacy.py",
-      "owner": "detachable tool",
-      "bytes": 5441
-    },
-    {
-      "path": "general_tools/nova_sync/tests/test_exclusions.py",
-      "owner": "detachable tool",
-      "bytes": 1028
-    },
-    {
-      "path": "general_tools/nova_sync/tests/test_frozen_training.py",
-      "owner": "detachable tool",
-      "bytes": 6091
-    },
-    {
-      "path": "general_tools/nova_sync/tests/test_gemini_index.py",
-      "owner": "detachable tool",
-      "bytes": 3583
-    },
-    {
-      "path": "general_tools/nova_sync/tests/test_updates.py",
-      "owner": "detachable tool",
-      "bytes": 6789
-    },
-    {
-      "path": "general_tools/nova_sync/tests/test_virtualenv_exclusions.py",
-      "owner": "detachable tool",
-      "bytes": 13125
+      "bytes": 777
     },
     {
       "path": "general_tools/nova_sync/watcher.py",
       "owner": "detachable tool",
-      "bytes": 48795
-    },
-    {
-      "path": "general_tools/nova_updater/README.md",
-      "owner": "detachable tool",
-      "bytes": 15025
+      "bytes": 765
     },
     {
       "path": "general_tools/nova_updater/__init__.py",
       "owner": "detachable tool",
-      "bytes": 601
+      "bytes": 754
     },
     {
       "path": "general_tools/nova_updater/__main__.py",
       "owner": "detachable tool",
-      "bytes": 4997
+      "bytes": 781
     },
     {
       "path": "general_tools/nova_updater/api.py",
       "owner": "detachable tool",
-      "bytes": 11812
+      "bytes": 761
     },
     {
       "path": "general_tools/nova_updater/catalog.py",
       "owner": "detachable tool",
-      "bytes": 12224
+      "bytes": 777
     },
     {
       "path": "general_tools/nova_updater/check.py",
       "owner": "detachable tool",
-      "bytes": 8683
+      "bytes": 769
     },
     {
       "path": "general_tools/nova_updater/current.py",
       "owner": "detachable tool",
-      "bytes": 5026
+      "bytes": 777
     },
     {
       "path": "general_tools/nova_updater/gguf.py",
       "owner": "detachable tool",
-      "bytes": 5231
+      "bytes": 765
     },
     {
       "path": "general_tools/nova_updater/install.py",
       "owner": "detachable tool",
-      "bytes": 21098
+      "bytes": 777
     },
     {
       "path": "general_tools/nova_updater/inventory.py",
       "owner": "detachable tool",
-      "bytes": 5626
+      "bytes": 785
     },
     {
       "path": "general_tools/nova_updater/jobs.py",
       "owner": "detachable tool",
-      "bytes": 6785
+      "bytes": 765
     },
     {
       "path": "general_tools/nova_updater/naming.py",
       "owner": "detachable tool",
-      "bytes": 5382
+      "bytes": 773
     },
     {
       "path": "general_tools/nova_updater/net.py",
       "owner": "detachable tool",
-      "bytes": 4651
+      "bytes": 761
     },
     {
       "path": "general_tools/nova_updater/paths.py",
       "owner": "detachable tool",
-      "bytes": 4500
+      "bytes": 769
     },
     {
       "path": "general_tools/nova_updater/plan.py",
       "owner": "detachable tool",
-      "bytes": 17809
+      "bytes": 765
     },
     {
       "path": "general_tools/nova_updater/pod/__init__.py",
       "owner": "detachable tool",
-      "bytes": 167
-    },
-    {
-      "path": "general_tools/nova_updater/pod/run_on_pod.sh",
-      "owner": "detachable tool",
-      "bytes": 6921
+      "bytes": 770
     },
     {
       "path": "general_tools/nova_updater/pod/template_gen.py",
       "owner": "detachable tool",
-      "bytes": 8090
+      "bytes": 813
     },
     {
       "path": "general_tools/nova_updater/pod/train_lora.py",
       "owner": "detachable tool",
-      "bytes": 8134
+      "bytes": 805
     },
     {
       "path": "general_tools/nova_updater/runpod.py",
       "owner": "detachable tool",
-      "bytes": 30542
+      "bytes": 773
     },
     {
       "path": "general_tools/nova_updater/state/runpod_known_hosts",
@@ -721,247 +1196,412 @@
     {
       "path": "general_tools/nova_updater/store.py",
       "owner": "detachable tool",
-      "bytes": 2599
-    },
-    {
-      "path": "general_tools/nova_updater/tests/fixtures/qwen3.6-27b.chat_template.jinja",
-      "owner": "detachable tool",
-      "bytes": 7764
-    },
-    {
-      "path": "general_tools/nova_updater/tests/fixtures/qwen3.8-27b.chat_template.jinja",
-      "owner": "detachable tool",
-      "bytes": 8952
-    },
-    {
-      "path": "general_tools/nova_updater/tests/support.py",
-      "owner": "detachable tool",
-      "bytes": 5702
-    },
-    {
-      "path": "general_tools/nova_updater/tests/test_api.py",
-      "owner": "detachable tool",
-      "bytes": 10202
-    },
-    {
-      "path": "general_tools/nova_updater/tests/test_check_and_naming.py",
-      "owner": "detachable tool",
-      "bytes": 5845
-    },
-    {
-      "path": "general_tools/nova_updater/tests/test_install.py",
-      "owner": "detachable tool",
-      "bytes": 27808
-    },
-    {
-      "path": "general_tools/nova_updater/tests/test_launcher.py",
-      "owner": "detachable tool",
-      "bytes": 4694
-    },
-    {
-      "path": "general_tools/nova_updater/tests/test_pod_compat.py",
-      "owner": "detachable tool",
-      "bytes": 9186
-    },
-    {
-      "path": "general_tools/nova_updater/tests/test_pod_venv.py",
-      "owner": "detachable tool",
-      "bytes": 4743
-    },
-    {
-      "path": "general_tools/nova_updater/tests/test_runpod_cleanup.py",
-      "owner": "detachable tool",
-      "bytes": 12478
-    },
-    {
-      "path": "general_tools/nova_updater/tests/test_runpod_delete_http.py",
-      "owner": "detachable tool",
-      "bytes": 4273
-    },
-    {
-      "path": "general_tools/nova_updater/tests/test_runpod_funding.py",
-      "owner": "detachable tool",
-      "bytes": 10375
-    },
-    {
-      "path": "general_tools/nova_updater/tests/test_runpod_lifecycle.py",
-      "owner": "detachable tool",
-      "bytes": 11717
-    },
-    {
-      "path": "general_tools/nova_updater/tests/test_train.py",
-      "owner": "detachable tool",
-      "bytes": 16259
-    },
-    {
-      "path": "general_tools/nova_updater/tests/test_training_details.py",
-      "owner": "detachable tool",
-      "bytes": 1862
-    },
-    {
-      "path": "general_tools/nova_updater/tests/test_training_files.py",
-      "owner": "detachable tool",
-      "bytes": 8285
+      "bytes": 769
     },
     {
       "path": "general_tools/nova_updater/train.py",
       "owner": "detachable tool",
-      "bytes": 33462
+      "bytes": 769
     },
     {
       "path": "general_tools/restructure.py",
       "owner": "detachable tool",
-      "bytes": 22073
+      "bytes": 789
     },
     {
-      "path": "general_tools/voice_gateway/README.md",
+      "path": "general_tools/upkeep/__init__.py",
       "owner": "detachable tool",
-      "bytes": 22109
+      "bytes": 82
+    },
+    {
+      "path": "general_tools/upkeep/code_health/__init__.py",
+      "owner": "detachable tool",
+      "bytes": 94
+    },
+    {
+      "path": "general_tools/upkeep/code_health/audit_queue.py",
+      "owner": "detachable tool",
+      "bytes": 30895
+    },
+    {
+      "path": "general_tools/upkeep/code_health/audit_scripts.py",
+      "owner": "detachable tool",
+      "bytes": 52059
+    },
+    {
+      "path": "general_tools/upkeep/code_health/restructure.py",
+      "owner": "detachable tool",
+      "bytes": 22058
+    },
+    {
+      "path": "general_tools/upkeep/janitor.py",
+      "owner": "detachable tool",
+      "bytes": 7982
+    },
+    {
+      "path": "general_tools/upkeep/nova_sync/__init__.py",
+      "owner": "detachable tool",
+      "bytes": 923
+    },
+    {
+      "path": "general_tools/upkeep/nova_sync/backup.py",
+      "owner": "detachable tool",
+      "bytes": 8147
+    },
+    {
+      "path": "general_tools/upkeep/nova_sync/dir_patch.py",
+      "owner": "detachable tool",
+      "bytes": 16476
+    },
+    {
+      "path": "general_tools/upkeep/nova_sync/drive.py",
+      "owner": "detachable tool",
+      "bytes": 29690
+    },
+    {
+      "path": "general_tools/upkeep/nova_sync/drive_copy.py",
+      "owner": "detachable tool",
+      "bytes": 7101
+    },
+    {
+      "path": "general_tools/upkeep/nova_sync/hooks/pre-push",
+      "owner": "detachable tool",
+      "bytes": 1739
+    },
+    {
+      "path": "general_tools/upkeep/nova_sync/tests/test_collaboration_privacy.py",
+      "owner": "detachable tool",
+      "bytes": 5552
+    },
+    {
+      "path": "general_tools/upkeep/nova_sync/tests/test_drive_publication.py",
+      "owner": "detachable tool",
+      "bytes": 9347
+    },
+    {
+      "path": "general_tools/upkeep/nova_sync/tests/test_exclusions.py",
+      "owner": "detachable tool",
+      "bytes": 1370
+    },
+    {
+      "path": "general_tools/upkeep/nova_sync/tests/test_frozen_training.py",
+      "owner": "detachable tool",
+      "bytes": 6098
+    },
+    {
+      "path": "general_tools/upkeep/nova_sync/tests/test_gemini_index.py",
+      "owner": "detachable tool",
+      "bytes": 3509
+    },
+    {
+      "path": "general_tools/upkeep/nova_sync/tests/test_updates.py",
+      "owner": "detachable tool",
+      "bytes": 7090
+    },
+    {
+      "path": "general_tools/upkeep/nova_sync/tests/test_virtualenv_exclusions.py",
+      "owner": "detachable tool",
+      "bytes": 13144
+    },
+    {
+      "path": "general_tools/upkeep/nova_sync/watcher.py",
+      "owner": "detachable tool",
+      "bytes": 49630
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/README.md",
+      "owner": "detachable tool",
+      "bytes": 15025
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/__init__.py",
+      "owner": "detachable tool",
+      "bytes": 601
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/__main__.py",
+      "owner": "detachable tool",
+      "bytes": 4997
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/api.py",
+      "owner": "detachable tool",
+      "bytes": 11812
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/catalog.py",
+      "owner": "detachable tool",
+      "bytes": 12224
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/check.py",
+      "owner": "detachable tool",
+      "bytes": 8683
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/current.py",
+      "owner": "detachable tool",
+      "bytes": 5026
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/gguf.py",
+      "owner": "detachable tool",
+      "bytes": 5231
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/install.py",
+      "owner": "detachable tool",
+      "bytes": 21098
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/inventory.py",
+      "owner": "detachable tool",
+      "bytes": 5507
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/jobs.py",
+      "owner": "detachable tool",
+      "bytes": 6785
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/naming.py",
+      "owner": "detachable tool",
+      "bytes": 5382
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/net.py",
+      "owner": "detachable tool",
+      "bytes": 4651
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/paths.py",
+      "owner": "detachable tool",
+      "bytes": 4753
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/plan.py",
+      "owner": "detachable tool",
+      "bytes": 17809
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/pod/__init__.py",
+      "owner": "detachable tool",
+      "bytes": 167
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/pod/run_on_pod.sh",
+      "owner": "detachable tool",
+      "bytes": 6921
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/pod/template_gen.py",
+      "owner": "detachable tool",
+      "bytes": 8090
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/pod/train_lora.py",
+      "owner": "detachable tool",
+      "bytes": 8134
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/runpod.py",
+      "owner": "detachable tool",
+      "bytes": 30542
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/store.py",
+      "owner": "detachable tool",
+      "bytes": 2599
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/tests/fixtures/qwen3.6-27b.chat_template.jinja",
+      "owner": "detachable tool",
+      "bytes": 7764
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/tests/fixtures/qwen3.8-27b.chat_template.jinja",
+      "owner": "detachable tool",
+      "bytes": 8952
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/tests/support.py",
+      "owner": "detachable tool",
+      "bytes": 6085
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/tests/test_api.py",
+      "owner": "detachable tool",
+      "bytes": 10643
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/tests/test_check_and_naming.py",
+      "owner": "detachable tool",
+      "bytes": 6202
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/tests/test_install.py",
+      "owner": "detachable tool",
+      "bytes": 27677
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/tests/test_launcher.py",
+      "owner": "detachable tool",
+      "bytes": 4890
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/tests/test_pod_compat.py",
+      "owner": "detachable tool",
+      "bytes": 9543
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/tests/test_pod_venv.py",
+      "owner": "detachable tool",
+      "bytes": 4743
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/tests/test_runpod_cleanup.py",
+      "owner": "detachable tool",
+      "bytes": 12835
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/tests/test_runpod_delete_http.py",
+      "owner": "detachable tool",
+      "bytes": 4635
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/tests/test_runpod_funding.py",
+      "owner": "detachable tool",
+      "bytes": 10732
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/tests/test_runpod_lifecycle.py",
+      "owner": "detachable tool",
+      "bytes": 12074
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/tests/test_train.py",
+      "owner": "detachable tool",
+      "bytes": 16637
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/tests/test_training_details.py",
+      "owner": "detachable tool",
+      "bytes": 2219
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/tests/test_training_files.py",
+      "owner": "detachable tool",
+      "bytes": 8642
+    },
+    {
+      "path": "general_tools/upkeep/nova_updater/train.py",
+      "owner": "detachable tool",
+      "bytes": 32853
     },
     {
       "path": "general_tools/voice_gateway/VOICE_CHECK.cmd",
       "owner": "detachable tool",
-      "bytes": 277
+      "bytes": 179
     },
     {
       "path": "general_tools/voice_gateway/__init__.py",
       "owner": "detachable tool",
-      "bytes": 213
+      "bytes": 754
     },
     {
       "path": "general_tools/voice_gateway/body.py",
       "owner": "detachable tool",
-      "bytes": 3728
+      "bytes": 765
     },
     {
       "path": "general_tools/voice_gateway/check_voice_ready.py",
       "owner": "detachable tool",
-      "bytes": 4774
+      "bytes": 817
     },
     {
       "path": "general_tools/voice_gateway/committer.py",
       "owner": "detachable tool",
-      "bytes": 7661
+      "bytes": 785
     },
     {
       "path": "general_tools/voice_gateway/config.py",
       "owner": "detachable tool",
-      "bytes": 6701
+      "bytes": 773
     },
     {
       "path": "general_tools/voice_gateway/control_worker.py",
       "owner": "detachable tool",
-      "bytes": 21066
+      "bytes": 805
     },
     {
       "path": "general_tools/voice_gateway/fetch_models.cmd",
       "owner": "detachable tool",
-      "bytes": 1533
+      "bytes": 181
     },
     {
       "path": "general_tools/voice_gateway/gateway.py",
       "owner": "detachable tool",
-      "bytes": 9981
+      "bytes": 777
     },
     {
       "path": "general_tools/voice_gateway/nova_link.py",
       "owner": "detachable tool",
-      "bytes": 7496
-    },
-    {
-      "path": "general_tools/voice_gateway/requirements-windows.lock.txt",
-      "owner": "detachable tool",
-      "bytes": 968
-    },
-    {
-      "path": "general_tools/voice_gateway/requirements.txt",
-      "owner": "detachable tool",
-      "bytes": 1239
-    },
-    {
-      "path": "general_tools/voice_gateway/server_patch.md",
-      "owner": "detachable tool",
-      "bytes": 2727
+      "bytes": 785
     },
     {
       "path": "general_tools/voice_gateway/setup_windows.py",
       "owner": "detachable tool",
-      "bytes": 4370
+      "bytes": 801
     },
     {
       "path": "general_tools/voice_gateway/speech.py",
       "owner": "detachable tool",
-      "bytes": 11122
+      "bytes": 773
     },
     {
       "path": "general_tools/voice_gateway/stt.py",
       "owner": "detachable tool",
-      "bytes": 20854
-    },
-    {
-      "path": "general_tools/voice_gateway/test_capture_output_gate.py",
-      "owner": "detachable tool",
-      "bytes": 6750
-    },
-    {
-      "path": "general_tools/voice_gateway/test_committer.py",
-      "owner": "detachable tool",
-      "bytes": 3588
-    },
-    {
-      "path": "general_tools/voice_gateway/test_link_socket.py",
-      "owner": "detachable tool",
-      "bytes": 14648
-    },
-    {
-      "path": "general_tools/voice_gateway/test_native_voice.py",
-      "owner": "detachable tool",
-      "bytes": 10487
-    },
-    {
-      "path": "general_tools/voice_gateway/test_stt_turns.py",
-      "owner": "detachable tool",
-      "bytes": 9139
-    },
-    {
-      "path": "general_tools/voice_gateway/test_voice_flow.py",
-      "owner": "detachable tool",
-      "bytes": 37821
-    },
-    {
-      "path": "general_tools/voice_gateway/test_voice_segments.py",
-      "owner": "detachable tool",
-      "bytes": 11249
-    },
-    {
-      "path": "general_tools/voice_gateway/test_voice_steering.py",
-      "owner": "detachable tool",
-      "bytes": 14484
-    },
-    {
-      "path": "general_tools/voice_gateway/test_whisper_stt.py",
-      "owner": "detachable tool",
-      "bytes": 3697
-    },
-    {
-      "path": "general_tools/voice_gateway/test_worker_readiness.py",
-      "owner": "detachable tool",
-      "bytes": 13137
+      "bytes": 761
     },
     {
       "path": "general_tools/voice_gateway/tts.py",
       "owner": "detachable tool",
-      "bytes": 10963
+      "bytes": 761
     },
     {
       "path": "general_tools/voice_gateway/turns.py",
       "owner": "detachable tool",
-      "bytes": 27338
+      "bytes": 769
+    },
+    {
+      "path": "general_tools/voice_gateway/voice_lab/__init__.py",
+      "owner": "detachable tool",
+      "bytes": 383
+    },
+    {
+      "path": "general_tools/voice_gateway/voice_lab/check_auditions.py",
+      "owner": "detachable tool",
+      "bytes": 849
+    },
+    {
+      "path": "general_tools/voice_gateway/voice_lab/generate_auditions.py",
+      "owner": "detachable tool",
+      "bytes": 861
+    },
+    {
+      "path": "general_tools/voice_gateway/voice_lab/measure_pitch.py",
+      "owner": "detachable tool",
+      "bytes": 841
+    },
+    {
+      "path": "general_tools/voice_gateway/voice_lab/package_auditions.py",
+      "owner": "detachable tool",
+      "bytes": 857
     },
     {
       "path": "general_tools/voice_gateway/windows_tts.py",
       "owner": "detachable tool",
-      "bytes": 6082
+      "bytes": 793
     },
     {
       "path": "nova_body/KoELS/SCHEMA.md",
@@ -2692,6 +3332,16 @@
       "path": "nova_body/SELF/Avatar/Live2D/preview/front-registration.html",
       "owner": "body",
       "bytes": 10856
+    },
+    {
+      "path": "nova_body/SELF/Avatar/Live2D/preview/frontal-atlas-study/comparison.png",
+      "owner": "body",
+      "bytes": 564002
+    },
+    {
+      "path": "nova_body/SELF/Avatar/Live2D/preview/frontal-atlas-study/validation.json",
+      "owner": "body",
+      "bytes": 641
     },
     {
       "path": "nova_body/SELF/Avatar/Live2D/preview/garment-review-v11.html",
@@ -7044,6 +7694,81 @@
       "bytes": 1042
     },
     {
+      "path": "nova_body/SELF/Avatar/Live2D/showcase/2026-11-04/Nova_Native_Demo.take.mp4",
+      "owner": "body",
+      "bytes": 14255925
+    },
+    {
+      "path": "nova_body/SELF/Avatar/Live2D/showcase/2026-11-04/Nova_VTubeStudio_Animation_Check.mp4",
+      "owner": "body",
+      "bytes": 3519715
+    },
+    {
+      "path": "nova_body/SELF/Avatar/Live2D/showcase/2026-11-04/Nova_VTubeStudio_Animation_Check.webm",
+      "owner": "body",
+      "bytes": 2538381
+    },
+    {
+      "path": "nova_body/SELF/Avatar/Live2D/showcase/2026-11-04/capture-diagnostics/FAILED_GDI_contact.png",
+      "owner": "body",
+      "bytes": 1024871
+    },
+    {
+      "path": "nova_body/SELF/Avatar/Live2D/showcase/2026-11-04/capture-diagnostics/FAILED_GDI_frozen.mp4",
+      "owner": "body",
+      "bytes": 3192352
+    },
+    {
+      "path": "nova_body/SELF/Avatar/Live2D/showcase/2026-11-04/capture-diagnostics/FAILED_odd_height.mp4",
+      "owner": "body",
+      "bytes": 0
+    },
+    {
+      "path": "nova_body/SELF/Avatar/Live2D/showcase/2026-11-04/capture-diagnostics/GPU_capture_check.mp4",
+      "owner": "body",
+      "bytes": 581364
+    },
+    {
+      "path": "nova_body/SELF/Avatar/Live2D/showcase/2026-11-04/capture-diagnostics/GPU_capture_check.png",
+      "owner": "body",
+      "bytes": 1993611
+    },
+    {
+      "path": "nova_body/SELF/Avatar/Live2D/showcase/2026-11-04/capture-diagnostics/README.md",
+      "owner": "body",
+      "bytes": 350
+    },
+    {
+      "path": "nova_body/SELF/Avatar/Live2D/showcase/2026-11-04/capture-timing.json",
+      "owner": "body",
+      "bytes": 44
+    },
+    {
+      "path": "nova_body/SELF/Avatar/Live2D/showcase/2026-11-04/index.html",
+      "owner": "body",
+      "bytes": 3507
+    },
+    {
+      "path": "nova_body/SELF/Avatar/Live2D/showcase/2026-11-04/native-demo-provenance.json",
+      "owner": "body",
+      "bytes": 1450
+    },
+    {
+      "path": "nova_body/SELF/Avatar/Live2D/showcase/2026-11-04/native-review-contact.png",
+      "owner": "body",
+      "bytes": 1539715
+    },
+    {
+      "path": "nova_body/SELF/Avatar/Live2D/showcase/2026-11-04/serve_review.py",
+      "owner": "body",
+      "bytes": 2071
+    },
+    {
+      "path": "nova_body/SELF/Avatar/Live2D/showcase/2026-11-04/view-before-demo.vtube.json",
+      "owner": "body",
+      "bytes": 58530
+    },
+    {
       "path": "nova_body/SELF/Avatar/Live2D/showcase/Nova_FRONT_v12_Preview.webp",
       "owner": "body",
       "bytes": 2863812
@@ -7674,6 +8399,11 @@
       "bytes": 6386
     },
     {
+      "path": "nova_body/SELF/Avatar/Live2D/tooling/rebuild_frontal_atlas.py",
+      "owner": "body",
+      "bytes": 5852
+    },
+    {
       "path": "nova_body/SELF/Avatar/Live2D/tooling/render_eye_review_v16.py",
       "owner": "body",
       "bytes": 4091
@@ -7794,9 +8524,29 @@
       "bytes": 136703
     },
     {
+      "path": "nova_body/SELF/Avatar/Voice Samples/Earlier/Top contenders/H_EasyMischief.recipe.json",
+      "owner": "body",
+      "bytes": 2518
+    },
+    {
+      "path": "nova_body/SELF/Avatar/Voice Samples/Earlier/Top contenders/H_EasyMischief.wav",
+      "owner": "body",
+      "bytes": 973484
+    },
+    {
+      "path": "nova_body/SELF/Avatar/Voice Samples/Listen.html",
+      "owner": "body",
+      "bytes": 789
+    },
+    {
+      "path": "nova_body/SELF/Avatar/Voice Samples/README.md",
+      "owner": "body",
+      "bytes": 382
+    },
+    {
       "path": "nova_body/SELF/core/00_START_HERE.md",
       "owner": "body",
-      "bytes": 790
+      "bytes": 795
     },
     {
       "path": "nova_body/SELF/core/01_identity.md",
@@ -7811,7 +8561,7 @@
     {
       "path": "nova_body/SELF/core/03_body_manifest.md",
       "owner": "body",
-      "bytes": 9515
+      "bytes": 10014
     },
     {
       "path": "nova_body/SELF/core/04_tools_and_voice.md",
@@ -7836,7 +8586,7 @@
     {
       "path": "nova_body/SELF/reference/manifest.json",
       "owner": "body",
-      "bytes": 63018
+      "bytes": 72873
     },
     {
       "path": "nova_body/SELF/reference/ncl_master.md",
@@ -7864,74 +8614,609 @@
       "bytes": 225273
     },
     {
+      "path": "nova_body/nova/__init__.py",
+      "owner": "body",
+      "bytes": 134
+    },
+    {
+      "path": "nova_body/nova/_legacy.py",
+      "owner": "body",
+      "bytes": 7300
+    },
+    {
+      "path": "nova_body/nova/acting/__init__.py",
+      "owner": "body",
+      "bytes": 68
+    },
+    {
+      "path": "nova_body/nova/acting/computer/HANDS.cmd",
+      "owner": "body",
+      "bytes": 542
+    },
+    {
+      "path": "nova_body/nova/acting/computer/PLUCK_CHECK.cmd",
+      "owner": "body",
+      "bytes": 601
+    },
+    {
+      "path": "nova_body/nova/acting/computer/REACH.cmd",
+      "owner": "body",
+      "bytes": 684
+    },
+    {
+      "path": "nova_body/nova/acting/computer/RUN_SETUP.cmd",
+      "owner": "body",
+      "bytes": 516
+    },
+    {
+      "path": "nova_body/nova/acting/computer/SET_VNC_PASSWORD.cmd",
+      "owner": "body",
+      "bytes": 455
+    },
+    {
+      "path": "nova_body/nova/acting/computer/SNAPSHOT.cmd",
+      "owner": "body",
+      "bytes": 649
+    },
+    {
+      "path": "nova_body/nova/acting/computer/TOOLKIT.cmd",
+      "owner": "body",
+      "bytes": 684
+    },
+    {
+      "path": "nova_body/nova/acting/computer/TUNE_UP.cmd",
+      "owner": "body",
+      "bytes": 606
+    },
+    {
+      "path": "nova_body/nova/acting/computer/__init__.py",
+      "owner": "body",
+      "bytes": 1945
+    },
+    {
+      "path": "nova_body/nova/acting/computer/backends.py",
+      "owner": "body",
+      "bytes": 18438
+    },
+    {
+      "path": "nova_body/nova/acting/computer/computer.py",
+      "owner": "body",
+      "bytes": 9211
+    },
+    {
+      "path": "nova_body/nova/acting/computer/first_boot.py",
+      "owner": "body",
+      "bytes": 1501
+    },
+    {
+      "path": "nova_body/nova/acting/computer/hands.py",
+      "owner": "body",
+      "bytes": 21836
+    },
+    {
+      "path": "nova_body/nova/acting/computer/pluck_check.py",
+      "owner": "body",
+      "bytes": 7830
+    },
+    {
+      "path": "nova_body/nova/acting/computer/provision/__init__.py",
+      "owner": "body",
+      "bytes": 71
+    },
+    {
+      "path": "nova_body/nova/acting/computer/provision/setup_guest.sh",
+      "owner": "body",
+      "bytes": 10548
+    },
+    {
+      "path": "nova_body/nova/acting/computer/provision/vnc_password_guest.py",
+      "owner": "body",
+      "bytes": 10920
+    },
+    {
+      "path": "nova_body/nova/acting/computer/reach.py",
+      "owner": "body",
+      "bytes": 6170
+    },
+    {
+      "path": "nova_body/nova/acting/computer/session.py",
+      "owner": "body",
+      "bytes": 1798
+    },
+    {
+      "path": "nova_body/nova/acting/computer/set_vnc_password.py",
+      "owner": "body",
+      "bytes": 6654
+    },
+    {
+      "path": "nova_body/nova/acting/computer/toolkit.py",
+      "owner": "body",
+      "bytes": 11080
+    },
+    {
+      "path": "nova_body/nova/acting/computer/tools.py",
+      "owner": "body",
+      "bytes": 5010
+    },
+    {
+      "path": "nova_body/nova/acting/computer/tune_up.py",
+      "owner": "body",
+      "bytes": 7563
+    },
+    {
+      "path": "nova_body/nova/acting/tool_results.py",
+      "owner": "body",
+      "bytes": 4270
+    },
+    {
+      "path": "nova_body/nova/acting/tool_router.py",
+      "owner": "body",
+      "bytes": 77890
+    },
+    {
+      "path": "nova_body/nova/checking/__init__.py",
+      "owner": "body",
+      "bytes": 70
+    },
+    {
+      "path": "nova_body/nova/checking/audit_protocol.py",
+      "owner": "body",
+      "bytes": 4618
+    },
+    {
+      "path": "nova_body/nova/checking/evaluation/__init__.py",
+      "owner": "body",
+      "bytes": 72
+    },
+    {
+      "path": "nova_body/nova/checking/evaluation/casekit.py",
+      "owner": "body",
+      "bytes": 17671
+    },
+    {
+      "path": "nova_body/nova/checking/evaluation/controls/__init__.py",
+      "owner": "body",
+      "bytes": 70
+    },
+    {
+      "path": "nova_body/nova/checking/evaluation/controls/build_controls_v1.py",
+      "owner": "body",
+      "bytes": 42248
+    },
+    {
+      "path": "nova_body/nova/checking/evaluation/dev/__init__.py",
+      "owner": "body",
+      "bytes": 65
+    },
+    {
+      "path": "nova_body/nova/checking/evaluation/dev/build_dev_v1.py",
+      "owner": "body",
+      "bytes": 29973
+    },
+    {
+      "path": "nova_body/nova/checking/evaluation/extract_golden.py",
+      "owner": "body",
+      "bytes": 8415
+    },
+    {
+      "path": "nova_body/nova/checking/evaluation/replay.py",
+      "owner": "body",
+      "bytes": 27331
+    },
+    {
+      "path": "nova_body/nova/checking/integrity.py",
+      "owner": "body",
+      "bytes": 26248
+    },
+    {
+      "path": "nova_body/nova/checking/verification.py",
+      "owner": "body",
+      "bytes": 3138
+    },
+    {
+      "path": "nova_body/nova/checking/witness.py",
+      "owner": "body",
+      "bytes": 74785
+    },
+    {
+      "path": "nova_body/nova/context/__init__.py",
+      "owner": "body",
+      "bytes": 69
+    },
+    {
+      "path": "nova_body/nova/context/budget.py",
+      "owner": "body",
+      "bytes": 7366
+    },
+    {
+      "path": "nova_body/nova/context/grounding.py",
+      "owner": "body",
+      "bytes": 32380
+    },
+    {
+      "path": "nova_body/nova/context/messages.py",
+      "owner": "body",
+      "bytes": 8852
+    },
+    {
+      "path": "nova_body/nova/context/request_contract.py",
+      "owner": "body",
+      "bytes": 10349
+    },
+    {
+      "path": "nova_body/nova/creating/__init__.py",
+      "owner": "body",
+      "bytes": 70
+    },
+    {
+      "path": "nova_body/nova/creating/curio.py",
+      "owner": "body",
+      "bytes": 13771
+    },
+    {
+      "path": "nova_body/nova/creating/forge/__init__.py",
+      "owner": "body",
+      "bytes": 25635
+    },
+    {
+      "path": "nova_body/nova/creating/imagination/__init__.py",
+      "owner": "body",
+      "bytes": 1374
+    },
+    {
+      "path": "nova_body/nova/creating/imagination/imagination.py",
+      "owner": "body",
+      "bytes": 36033
+    },
+    {
+      "path": "nova_body/nova/creating/imagination/palette.py",
+      "owner": "body",
+      "bytes": 7669
+    },
+    {
+      "path": "nova_body/nova/memory/__init__.py",
+      "owner": "body",
+      "bytes": 68
+    },
+    {
+      "path": "nova_body/nova/memory/embedder.py",
+      "owner": "body",
+      "bytes": 6905
+    },
+    {
+      "path": "nova_body/nova/memory/goals.py",
+      "owner": "body",
+      "bytes": 2369
+    },
+    {
+      "path": "nova_body/nova/memory/journal.py",
+      "owner": "body",
+      "bytes": 6273
+    },
+    {
+      "path": "nova_body/nova/memory/log_reader.py",
+      "owner": "body",
+      "bytes": 6921
+    },
+    {
+      "path": "nova_body/nova/memory/memory_backfill.py",
+      "owner": "body",
+      "bytes": 2936
+    },
+    {
+      "path": "nova_body/nova/memory/memory_indexer.py",
+      "owner": "body",
+      "bytes": 4708
+    },
+    {
+      "path": "nova_body/nova/memory/memory_store.py",
+      "owner": "body",
+      "bytes": 25071
+    },
+    {
+      "path": "nova_body/nova/memory/state.py",
+      "owner": "body",
+      "bytes": 5245
+    },
+    {
+      "path": "nova_body/nova/runtime/__init__.py",
+      "owner": "body",
+      "bytes": 1101
+    },
+    {
+      "path": "nova_body/nova/runtime/__main__.py",
+      "owner": "body",
+      "bytes": 1780
+    },
+    {
+      "path": "nova_body/nova/runtime/conversation.py",
+      "owner": "body",
+      "bytes": 8138
+    },
+    {
+      "path": "nova_body/nova/runtime/conversation_store.py",
+      "owner": "body",
+      "bytes": 11646
+    },
+    {
+      "path": "nova_body/nova/runtime/event_bus.py",
+      "owner": "body",
+      "bytes": 3500
+    },
+    {
+      "path": "nova_body/nova/runtime/logbook/__init__.py",
+      "owner": "body",
+      "bytes": 462
+    },
+    {
+      "path": "nova_body/nova/runtime/logbook/log_retention.py",
+      "owner": "body",
+      "bytes": 10097
+    },
+    {
+      "path": "nova_body/nova/runtime/logbook/log_writer.py",
+      "owner": "body",
+      "bytes": 11404
+    },
+    {
+      "path": "nova_body/nova/runtime/model/__init__.py",
+      "owner": "body",
+      "bytes": 67
+    },
+    {
+      "path": "nova_body/nova/runtime/model/model_calls.py",
+      "owner": "body",
+      "bytes": 7154
+    },
+    {
+      "path": "nova_body/nova/runtime/model/model_guard.py",
+      "owner": "body",
+      "bytes": 3763
+    },
+    {
+      "path": "nova_body/nova/runtime/model/model_server.py",
+      "owner": "body",
+      "bytes": 10201
+    },
+    {
+      "path": "nova_body/nova/runtime/model/provider_diagnostics.py",
+      "owner": "body",
+      "bytes": 7027
+    },
+    {
+      "path": "nova_body/nova/runtime/model/specialist_loader.py",
+      "owner": "body",
+      "bytes": 10531
+    },
+    {
+      "path": "nova_body/nova/runtime/operations.py",
+      "owner": "body",
+      "bytes": 7091
+    },
+    {
+      "path": "nova_body/nova/runtime/recovery.py",
+      "owner": "body",
+      "bytes": 18242
+    },
+    {
+      "path": "nova_body/nova/runtime/runtime.py",
+      "owner": "body",
+      "bytes": 59059
+    },
+    {
+      "path": "nova_body/nova/runtime/status.py",
+      "owner": "body",
+      "bytes": 11044
+    },
+    {
+      "path": "nova_body/nova/runtime/work_owner.py",
+      "owner": "body",
+      "bytes": 18226
+    },
+    {
+      "path": "nova_body/nova/runtime/work_queue.py",
+      "owner": "body",
+      "bytes": 5372
+    },
+    {
+      "path": "nova_body/nova/senses/__init__.py",
+      "owner": "body",
+      "bytes": 964
+    },
+    {
+      "path": "nova_body/nova/senses/clock.py",
+      "owner": "body",
+      "bytes": 2615
+    },
+    {
+      "path": "nova_body/nova/senses/environment.py",
+      "owner": "body",
+      "bytes": 5795
+    },
+    {
+      "path": "nova_body/nova/senses/eyes.py",
+      "owner": "body",
+      "bytes": 21415
+    },
+    {
+      "path": "nova_body/nova/senses/presence.py",
+      "owner": "body",
+      "bytes": 2322
+    },
+    {
+      "path": "nova_body/nova/senses/proprioception.py",
+      "owner": "body",
+      "bytes": 17597
+    },
+    {
+      "path": "nova_body/nova/senses/quiet_part_watcher.py",
+      "owner": "body",
+      "bytes": 5181
+    },
+    {
+      "path": "nova_body/nova/senses/sight.py",
+      "owner": "body",
+      "bytes": 18904
+    },
+    {
+      "path": "nova_body/nova/senses/stretch.py",
+      "owner": "body",
+      "bytes": 4551
+    },
+    {
+      "path": "nova_body/nova/senses/tests/__init__.py",
+      "owner": "body",
+      "bytes": 67
+    },
+    {
+      "path": "nova_body/nova/senses/tests/test_quiet_part_watcher.py",
+      "owner": "body",
+      "bytes": 1233
+    },
+    {
+      "path": "nova_body/nova/senses/touch.py",
+      "owner": "body",
+      "bytes": 5782
+    },
+    {
+      "path": "nova_body/nova/senses/vision.py",
+      "owner": "body",
+      "bytes": 15964
+    },
+    {
+      "path": "nova_body/nova/senses/web.py",
+      "owner": "body",
+      "bytes": 14216
+    },
+    {
+      "path": "nova_body/nova/settings/__init__.py",
+      "owner": "body",
+      "bytes": 70
+    },
+    {
+      "path": "nova_body/nova/settings/config/__init__.py",
+      "owner": "body",
+      "bytes": 5935
+    },
+    {
+      "path": "nova_body/nova/settings/tunables.py",
+      "owner": "body",
+      "bytes": 11362
+    },
+    {
+      "path": "nova_body/nova/thinking/__init__.py",
+      "owner": "body",
+      "bytes": 70
+    },
+    {
+      "path": "nova_body/nova/thinking/discourse.py",
+      "owner": "body",
+      "bytes": 27450
+    },
+    {
+      "path": "nova_body/nova/thinking/drives.py",
+      "owner": "body",
+      "bytes": 12857
+    },
+    {
+      "path": "nova_body/nova/thinking/principals.py",
+      "owner": "body",
+      "bytes": 13913
+    },
+    {
+      "path": "nova_body/nova/thinking/reply_loop.py",
+      "owner": "body",
+      "bytes": 195050
+    },
+    {
+      "path": "nova_body/nova/thinking/specialist_picker.py",
+      "owner": "body",
+      "bytes": 5114
+    },
+    {
+      "path": "nova_body/nova/thinking/task_board.py",
+      "owner": "body",
+      "bytes": 19319
+    },
+    {
+      "path": "nova_body/nova/thinking/task_staging.py",
+      "owner": "body",
+      "bytes": 5937
+    },
+    {
+      "path": "nova_body/nova/thinking/wake_cycle.py",
+      "owner": "body",
+      "bytes": 76983
+    },
+    {
       "path": "nova_body/nova_computer/HANDS.cmd",
       "owner": "body",
-      "bytes": 436
+      "bytes": 182
     },
     {
       "path": "nova_body/nova_computer/PLUCK_CHECK.cmd",
       "owner": "body",
-      "bytes": 478
+      "bytes": 194
     },
     {
       "path": "nova_body/nova_computer/REACH.cmd",
       "owner": "body",
-      "bytes": 578
+      "bytes": 182
     },
     {
       "path": "nova_body/nova_computer/RUN_SETUP.cmd",
       "owner": "body",
-      "bytes": 403
+      "bytes": 190
     },
     {
       "path": "nova_body/nova_computer/SET_VNC_PASSWORD.cmd",
       "owner": "body",
-      "bytes": 349
+      "bytes": 204
     },
     {
       "path": "nova_body/nova_computer/SNAPSHOT.cmd",
       "owner": "body",
-      "bytes": 543
+      "bytes": 188
     },
     {
       "path": "nova_body/nova_computer/TOOLKIT.cmd",
       "owner": "body",
-      "bytes": 578
+      "bytes": 186
     },
     {
       "path": "nova_body/nova_computer/TUNE_UP.cmd",
       "owner": "body",
-      "bytes": 500
+      "bytes": 186
     },
     {
       "path": "nova_body/nova_computer/__init__.py",
       "owner": "body",
-      "bytes": 1668
+      "bytes": 802
     },
     {
       "path": "nova_body/nova_computer/backends.py",
       "owner": "body",
-      "bytes": 18125
+      "bytes": 829
     },
     {
       "path": "nova_body/nova_computer/computer.py",
       "owner": "body",
-      "bytes": 8572
+      "bytes": 829
     },
     {
       "path": "nova_body/nova_computer/first_boot.py",
       "owner": "body",
-      "bytes": 1118
+      "bytes": 837
     },
     {
       "path": "nova_body/nova_computer/hands.py",
       "owner": "body",
-      "bytes": 21529
+      "bytes": 817
     },
     {
       "path": "nova_body/nova_computer/pluck_check.py",
       "owner": "body",
-      "bytes": 7194
+      "bytes": 841
     },
     {
       "path": "nova_body/nova_computer/provision/setup_guest.sh",
@@ -7946,32 +9231,32 @@
     {
       "path": "nova_body/nova_computer/reach.py",
       "owner": "body",
-      "bytes": 5879
+      "bytes": 817
     },
     {
       "path": "nova_body/nova_computer/session.py",
       "owner": "body",
-      "bytes": 1467
+      "bytes": 825
     },
     {
       "path": "nova_body/nova_computer/set_vnc_password.py",
       "owner": "body",
-      "bytes": 6279
+      "bytes": 861
     },
     {
       "path": "nova_body/nova_computer/toolkit.py",
       "owner": "body",
-      "bytes": 10726
+      "bytes": 825
     },
     {
       "path": "nova_body/nova_computer/tools.py",
       "owner": "body",
-      "bytes": 4643
+      "bytes": 817
     },
     {
       "path": "nova_body/nova_computer/tune_up.py",
       "owner": "body",
-      "bytes": 7225
+      "bytes": 825
     },
     {
       "path": "nova_body/nova_config.json",
@@ -7981,97 +9266,97 @@
     {
       "path": "nova_body/nova_config/__init__.py",
       "owner": "body",
-      "bytes": 5595
+      "bytes": 802
     },
     {
       "path": "nova_body/nova_cortex/__init__.py",
       "owner": "body",
-      "bytes": 719
+      "bytes": 806
     },
     {
       "path": "nova_body/nova_cortex/audit_protocol.py",
       "owner": "body",
-      "bytes": 4360
+      "bytes": 808
     },
     {
       "path": "nova_body/nova_cortex/context_budget.py",
       "owner": "body",
-      "bytes": 7065
+      "bytes": 789
     },
     {
       "path": "nova_body/nova_cortex/discourse.py",
       "owner": "body",
-      "bytes": 27035
+      "bytes": 805
     },
     {
       "path": "nova_body/nova_cortex/drives.py",
       "owner": "body",
-      "bytes": 12447
+      "bytes": 793
     },
     {
       "path": "nova_body/nova_cortex/executive.py",
       "owner": "body",
-      "bytes": 76541
+      "bytes": 809
     },
     {
       "path": "nova_body/nova_cortex/integrity.py",
       "owner": "body",
-      "bytes": 25897
+      "bytes": 805
     },
     {
       "path": "nova_body/nova_cortex/loadout.py",
       "owner": "body",
-      "bytes": 4839
+      "bytes": 837
     },
     {
       "path": "nova_body/nova_cortex/nova_status.py",
       "owner": "body",
-      "bytes": 10660
+      "bytes": 789
     },
     {
       "path": "nova_body/nova_cortex/principals.py",
       "owner": "body",
-      "bytes": 13499
+      "bytes": 809
     },
     {
       "path": "nova_body/nova_cortex/request_contract.py",
       "owner": "body",
-      "bytes": 10091
+      "bytes": 812
     },
     {
       "path": "nova_body/nova_cortex/task_workspace.py",
       "owner": "body",
-      "bytes": 5656
+      "bytes": 817
     },
     {
       "path": "nova_body/nova_cortex/tasking.py",
       "owner": "body",
-      "bytes": 18977
+      "bytes": 809
     },
     {
       "path": "nova_body/nova_cortex/tunables.py",
       "owner": "body",
-      "bytes": 11017
+      "bytes": 801
     },
     {
       "path": "nova_body/nova_cortex/verification.py",
       "owner": "body",
-      "bytes": 2809
+      "bytes": 817
     },
     {
       "path": "nova_body/nova_cortex/witness.py",
       "owner": "body",
-      "bytes": 74411
+      "bytes": 780
     },
     {
       "path": "nova_body/nova_cortex/workspace_context.py",
       "owner": "body",
-      "bytes": 32053
+      "bytes": 801
     },
     {
       "path": "nova_body/nova_forge/__init__.py",
       "owner": "body",
-      "bytes": 25195
+      "bytes": 798
     },
     {
       "path": "nova_body/nova_forge/test_claude_case.json",
@@ -8081,82 +9366,82 @@
     {
       "path": "nova_body/nova_imagination/__init__.py",
       "owner": "body",
-      "bytes": 1037
+      "bytes": 822
     },
     {
       "path": "nova_body/nova_imagination/imagination.py",
       "owner": "body",
-      "bytes": 35510
+      "bytes": 861
     },
     {
       "path": "nova_body/nova_imagination/palette.py",
       "owner": "body",
-      "bytes": 7397
+      "bytes": 845
     },
     {
       "path": "nova_body/nova_lancedb/__init__.py",
       "owner": "body",
-      "bytes": 321
+      "bytes": 674
     },
     {
       "path": "nova_body/nova_lancedb/backfill.py",
       "owner": "body",
-      "bytes": 2606
+      "bytes": 821
     },
     {
       "path": "nova_body/nova_lancedb/embedder.py",
       "owner": "body",
-      "bytes": 6643
+      "bytes": 793
     },
     {
       "path": "nova_body/nova_lancedb/hippocampus.py",
       "owner": "body",
-      "bytes": 24574
+      "bytes": 809
     },
     {
       "path": "nova_body/nova_lancedb/indexer.py",
       "owner": "body",
-      "bytes": 4433
+      "bytes": 817
     },
     {
       "path": "nova_body/nova_logs/__init__.py",
       "owner": "body",
-      "bytes": 130
+      "bytes": 802
     },
     {
       "path": "nova_body/nova_logs/logger.py",
       "owner": "body",
-      "bytes": 10884
+      "bytes": 837
     },
     {
       "path": "nova_body/nova_logs/retention.py",
       "owner": "body",
-      "bytes": 9658
+      "bytes": 849
     },
     {
       "path": "nova_body/nova_memory/__init__.py",
       "owner": "body",
-      "bytes": 630
+      "bytes": 717
     },
     {
       "path": "nova_body/nova_memory/goals.py",
       "owner": "body",
-      "bytes": 2049
+      "bytes": 781
     },
     {
       "path": "nova_body/nova_memory/journal.py",
       "owner": "body",
-      "bytes": 5951
+      "bytes": 789
     },
     {
       "path": "nova_body/nova_memory/log_reader.py",
       "owner": "body",
-      "bytes": 6596
+      "bytes": 801
     },
     {
       "path": "nova_body/nova_memory/state.py",
       "owner": "body",
-      "bytes": 4925
+      "bytes": 781
     },
     {
       "path": "nova_body/nova_paths.py",
@@ -8166,152 +9451,152 @@
     {
       "path": "nova_body/nova_play/__init__.py",
       "owner": "body",
-      "bytes": 843
+      "bytes": 930
     },
     {
       "path": "nova_body/nova_play/curio.py",
       "owner": "body",
-      "bytes": 13402
+      "bytes": 789
     },
     {
       "path": "nova_body/nova_runtime/__init__.py",
       "owner": "body",
-      "bytes": 775
+      "bytes": 770
     },
     {
       "path": "nova_body/nova_runtime/__main__.py",
       "owner": "body",
-      "bytes": 1444
+      "bytes": 797
     },
     {
       "path": "nova_body/nova_runtime/conversation.py",
       "owner": "body",
-      "bytes": 7875
+      "bytes": 813
     },
     {
       "path": "nova_body/nova_runtime/conversation_context.py",
       "owner": "body",
-      "bytes": 8589
+      "bytes": 797
     },
     {
       "path": "nova_body/nova_runtime/event_bus.py",
       "owner": "body",
-      "bytes": 3237
+      "bytes": 801
     },
     {
       "path": "nova_body/nova_runtime/koels_equip.py",
       "owner": "body",
-      "bytes": 10244
+      "bytes": 857
     },
     {
       "path": "nova_body/nova_runtime/llama_control.py",
       "owner": "body",
-      "bytes": 9933
+      "bytes": 837
     },
     {
       "path": "nova_body/nova_runtime/model_client.py",
       "owner": "body",
-      "bytes": 6886
+      "bytes": 833
     },
     {
       "path": "nova_body/nova_runtime/model_guard.py",
       "owner": "body",
-      "bytes": 3494
+      "bytes": 833
     },
     {
       "path": "nova_body/nova_runtime/operations.py",
       "owner": "body",
-      "bytes": 6765
+      "bytes": 805
     },
     {
       "path": "nova_body/nova_runtime/recovery.py",
       "owner": "body",
-      "bytes": 17979
+      "bytes": 797
     },
     {
       "path": "nova_body/nova_runtime/runtime.py",
       "owner": "body",
-      "bytes": 58501
+      "bytes": 793
     },
     {
       "path": "nova_body/nova_runtime/transcript_store.py",
       "owner": "body",
-      "bytes": 11381
+      "bytes": 837
     },
     {
       "path": "nova_body/nova_runtime/work_owner.py",
       "owner": "body",
-      "bytes": 17895
+      "bytes": 805
     },
     {
       "path": "nova_body/nova_runtime/work_queue.py",
       "owner": "body",
-      "bytes": 5109
+      "bytes": 805
     },
     {
       "path": "nova_body/nova_senses/__init__.py",
       "owner": "body",
-      "bytes": 701
+      "bytes": 766
     },
     {
       "path": "nova_body/nova_senses/clock.py",
       "owner": "body",
-      "bytes": 2352
+      "bytes": 781
     },
     {
       "path": "nova_body/nova_senses/environment.py",
       "owner": "body",
-      "bytes": 5464
+      "bytes": 805
     },
     {
       "path": "nova_body/nova_senses/eyes.py",
       "owner": "body",
-      "bytes": 21074
+      "bytes": 777
     },
     {
       "path": "nova_body/nova_senses/presence.py",
       "owner": "body",
-      "bytes": 2059
+      "bytes": 793
     },
     {
       "path": "nova_body/nova_senses/proprioception.py",
       "owner": "body",
-      "bytes": 17253
+      "bytes": 817
     },
     {
       "path": "nova_body/nova_senses/quiet_part_watcher.py",
       "owner": "body",
-      "bytes": 4895
+      "bytes": 833
     },
     {
       "path": "nova_body/nova_senses/sight.py",
       "owner": "body",
-      "bytes": 18548
+      "bytes": 781
     },
     {
       "path": "nova_body/nova_senses/stretch.py",
       "owner": "body",
-      "bytes": 4214
+      "bytes": 789
     },
     {
       "path": "nova_body/nova_senses/tests/test_quiet_part_watcher.py",
       "owner": "body",
-      "bytes": 889
+      "bytes": 877
     },
     {
       "path": "nova_body/nova_senses/touch.py",
       "owner": "body",
-      "bytes": 5451
+      "bytes": 781
     },
     {
       "path": "nova_body/nova_senses/vision.py",
       "owner": "body",
-      "bytes": 15525
+      "bytes": 785
     },
     {
       "path": "nova_body/nova_senses/web.py",
       "owner": "body",
-      "bytes": 13860
+      "bytes": 773
     },
     {
       "path": "nova_body/nova_status.json",
@@ -8321,27 +9606,27 @@
     {
       "path": "nova_body/nova_voice/__init__.py",
       "owner": "body",
-      "bytes": 1430
+      "bytes": 1576
     },
     {
       "path": "nova_body/nova_voice/nova.py",
       "owner": "body",
-      "bytes": 194594
+      "bytes": 792
     },
     {
       "path": "nova_body/nova_voice/provider_diagnostics.py",
       "owner": "body",
-      "bytes": 6661
+      "bytes": 869
     },
     {
       "path": "nova_body/nova_voice/tool_result.py",
       "owner": "body",
-      "bytes": 4007
+      "bytes": 809
     },
     {
       "path": "nova_body/nova_voice/tool_router.py",
       "owner": "body",
-      "bytes": 77153
+      "bytes": 805
     },
     {
       "path": "nova_body/nova_witness/README.md",
@@ -8349,9 +9634,14 @@
       "bytes": 4865
     },
     {
+      "path": "nova_body/nova_witness/__init__.py",
+      "owner": "body",
+      "bytes": 129
+    },
+    {
       "path": "nova_body/nova_witness/casekit.py",
       "owner": "body",
-      "bytes": 17253
+      "bytes": 841
     },
     {
       "path": "nova_body/nova_witness/cases/candidates.jsonl",
@@ -8366,7 +9656,7 @@
     {
       "path": "nova_body/nova_witness/controls/build_controls_v1.py",
       "owner": "body",
-      "bytes": 41827
+      "bytes": 917
     },
     {
       "path": "nova_body/nova_witness/controls/controls_v1.jsonl",
@@ -8411,7 +9701,7 @@
     {
       "path": "nova_body/nova_witness/dev/build_dev_v1.py",
       "owner": "body",
-      "bytes": 29629
+      "bytes": 877
     },
     {
       "path": "nova_body/nova_witness/dev/dev_v1.jsonl",
@@ -8476,12 +9766,12 @@
     {
       "path": "nova_body/nova_witness/extract_golden.py",
       "owner": "body",
-      "bytes": 8152
+      "bytes": 869
     },
     {
       "path": "nova_body/nova_witness/fetch_witness_model.cmd",
       "owner": "body",
-      "bytes": 1610
+      "bytes": 202
     },
     {
       "path": "nova_body/nova_witness/golden_seed.jsonl",
@@ -8496,7 +9786,7 @@
     {
       "path": "nova_body/nova_witness/replay.py",
       "owner": "body",
-      "bytes": 26852
+      "bytes": 820
     },
     {
       "path": "nova_body/nova_witness/reports/2026-10-04_1849_controls_v1_readout.md",
@@ -8651,37 +9941,37 @@
     {
       "path": "nova_body/nova_witness/start_witness.cmd",
       "owner": "body",
-      "bytes": 2051
+      "bytes": 190
     },
     {
       "path": "nova_body/tests/recovery_relocation_probe.py",
       "owner": "body",
-      "bytes": 8897
+      "bytes": 8941
     },
     {
       "path": "nova_body/tests/test_audit_protocol.py",
       "owner": "body",
-      "bytes": 5017
+      "bytes": 5060
     },
     {
       "path": "nova_body/tests/test_autonomy_boundaries.py",
       "owner": "body",
-      "bytes": 14505
+      "bytes": 14548
     },
     {
       "path": "nova_body/tests/test_computer_launch.py",
       "owner": "body",
-      "bytes": 13207
+      "bytes": 13282
     },
     {
       "path": "nova_body/tests/test_conversation.py",
       "owner": "body",
-      "bytes": 18204
+      "bytes": 18388
     },
     {
       "path": "nova_body/tests/test_conversation_context.py",
       "owner": "body",
-      "bytes": 4994
+      "bytes": 5056
     },
     {
       "path": "nova_body/tests/test_conversation_pending.py",
@@ -8691,112 +9981,112 @@
     {
       "path": "nova_body/tests/test_conversation_segments.py",
       "owner": "body",
-      "bytes": 11629
+      "bytes": 11705
     },
     {
       "path": "nova_body/tests/test_generation_work_state.py",
       "owner": "body",
-      "bytes": 13591
+      "bytes": 13663
     },
     {
       "path": "nova_body/tests/test_koels_launcher.py",
       "owner": "body",
-      "bytes": 5684
+      "bytes": 5696
     },
     {
       "path": "nova_body/tests/test_lancedb_init.py",
       "owner": "body",
-      "bytes": 6134
+      "bytes": 6221
     },
     {
       "path": "nova_body/tests/test_model_client.py",
       "owner": "body",
-      "bytes": 7434
+      "bytes": 7482
     },
     {
       "path": "nova_body/tests/test_modernization.py",
       "owner": "body",
-      "bytes": 18442
+      "bytes": 18812
     },
     {
       "path": "nova_body/tests/test_mozilla_provision.py",
       "owner": "body",
-      "bytes": 4979
+      "bytes": 4986
     },
     {
       "path": "nova_body/tests/test_provider_diagnostics.py",
       "owner": "body",
-      "bytes": 8265
+      "bytes": 8275
     },
     {
       "path": "nova_body/tests/test_request_contract.py",
       "owner": "body",
-      "bytes": 13413
+      "bytes": 13414
     },
     {
       "path": "nova_body/tests/test_retired_desktop_ping.py",
       "owner": "body",
-      "bytes": 2040
+      "bytes": 2050
     },
     {
       "path": "nova_body/tests/test_review_followup.py",
       "owner": "body",
-      "bytes": 3639
+      "bytes": 3659
     },
     {
       "path": "nova_body/tests/test_staging_location.py",
       "owner": "body",
-      "bytes": 1633
+      "bytes": 1654
     },
     {
       "path": "nova_body/tests/test_task_continuity.py",
       "owner": "body",
-      "bytes": 19322
+      "bytes": 20508
     },
     {
       "path": "nova_body/tests/test_tool_correlation.py",
       "owner": "body",
-      "bytes": 3057
+      "bytes": 3134
     },
     {
       "path": "nova_body/tests/test_voice_cache_mode.py",
       "owner": "body",
-      "bytes": 6495
+      "bytes": 6500
     },
     {
       "path": "nova_body/tests/test_voice_delivery_evidence.py",
       "owner": "body",
-      "bytes": 7245
+      "bytes": 7288
     },
     {
       "path": "nova_body/tests/test_witness_delivery.py",
       "owner": "body",
-      "bytes": 33393
+      "bytes": 33458
     },
     {
       "path": "nova_body/tests/test_witness_evidence.py",
       "owner": "body",
-      "bytes": 3625
+      "bytes": 3666
     },
     {
       "path": "nova_body/tests/test_witness_replay.py",
       "owner": "body",
-      "bytes": 21294
+      "bytes": 21406
     },
     {
       "path": "nova_body/tests/test_work_owner.py",
       "owner": "body",
-      "bytes": 28362
+      "bytes": 28575
     },
     {
       "path": "nova_body/tests/test_work_recovery.py",
       "owner": "body",
-      "bytes": 24011
+      "bytes": 24111
     },
     {
       "path": "nova_start.py",
       "owner": "project",
-      "bytes": 55141
+      "bytes": 54362
     },
     {
       "path": "start_llama_qwen36.cmd",
@@ -8807,268 +10097,497 @@
   "source_hashes": {
     "NovaChatOnly.cmd": "e8878ef307d2def577292f29a32840068df9b3b25cbfe13271eb11014c37e742",
     "NovaStart.cmd": "4a2f2669149dfcfbeae4de8dbe06720bf981aeaae8aceb2dda8f418895c84a09",
-    "RUN_PLUCK.cmd": "c321146784cd5e0e6812c9efc1f452442f6a3ae0f1b154dd5bc1a377bc1810ec",
+    "RUN_PLUCK.cmd": "bf1dedc318173ef193828d91d84ecdbc0a71eb61d1a85e111d5f178cadd6170a",
     "StopNova.cmd": "2cf5d257e8859867ed79525c8d3cf2bb265fec2c3555917606908dc0a8ed7b9a",
-    "general_tools/NovaLauncher.py": "7d5165541de5dcbf8d82d65544fef70a4609f403aadf1400fedd2287eeda0917",
-    "general_tools/architecture_map/__init__.py": "ddf9385b7a92cee2321f4a72b710e291e0223af7db89272bfc17ff8577d84d2a",
-    "general_tools/architecture_map/atlas_history.py": "1508f199a2ae66351c31019f55a2fe139973bd001975835cdfd770d353cd8d26",
-    "general_tools/architecture_map/build.py": "9da0a8b1c768eddb5b9d534df2cb08b9d6276dae794640653ac6476f8d17c3c8",
-    "general_tools/architecture_map/experience.js": "ed3dbaf90ce9743729a82d61ab25e96afc9d8d30c54d739956e986aed039fa46",
-    "general_tools/architecture_map/orient.py": "d8c46e1c896598456936f488663cc047b04a79a63263668bdcf951864ce82f64",
-    "general_tools/architecture_map/serve.py": "3f32546c2c2e64e1ddd9b63fd0c44eaf4e49aad10c5f9855952fe6398f987a98",
-    "general_tools/architecture_map/test_architecture.py": "5165c81edac8e05567dedf65640c5218301ca3d1e332631e893c6b6d2920becc",
-    "general_tools/architecture_map/test_history.py": "f4e5f865909cf21fe863ca92b1b81aa83d1d0e1abb110b5be39297344fc84e2c",
-    "general_tools/architecture_map/test_orient.py": "347c4f775d546b77cfa65ca2d13adf769d6b62f3e250f656dfa52214b3ae710c",
-    "general_tools/architecture_map/test_review_registry.py": "b7654cb0dabb9da4d763d2aba59e8b102adb9ef07797c6a50d3c6c28259b5063",
-    "general_tools/architecture_map/test_updater_routes.py": "c7b3320133d683795a7bdbb6a95309def68a091bcc606605935797eaca7a3382",
-    "general_tools/architecture_map/viewer.css": "a6fef5a459776d76731081a52942026d8146264c028d29cc3f4046074f3227c0",
-    "general_tools/architecture_map/viewer.html": "b478909ef107acb0e546c0e55d51f946059e0fe7bd78b5b88ef00c38a97a76f8",
-    "general_tools/architecture_map/viewer.js": "098741b7f854c8462d8a6d30132612278aa3014cc6973e5f82ee1e488290b315",
-    "general_tools/audit_queue.py": "1fa6b8c070daeabbb324cc010210dc5e8fe638618cfa83dcf9136ed8b2c31e89",
-    "general_tools/audit_scripts.py": "6d6378e6181cf4bfd3bbde2829640d3e215d9b20be4a7891f4eedc1a063f2360",
-    "general_tools/build_manifest.py": "470981df6d4c9a1bdcf158d7f90758377d0ac34539506325fa014edc2dd6ba98",
-    "general_tools/calls.py": "1c3c2c30ffcfbcd2386bdeef5cb7a1dc12ce4a5556c23fd8a437f76059e35316",
-    "general_tools/calls_order.py": "99108644cce315c165d04287f58cb981784f3f2b86610ef1cfc5696b9aa71cbe",
-    "general_tools/cloud_call.py": "01af18ec9c3305e787742b220fb6c4fc51e5d74557aa0f1022c16aa136564f32",
-    "general_tools/injector.py": "058ecbc125c5a528ccfdaf7054d42333e4731feb1e22147d7f2ac1777092b217",
-    "general_tools/janitor.py": "93a98e78fd8f54b2bf9242c36ca9b963abc55cbf3fda92d608a83c414be498aa",
-    "general_tools/nova_chat/build_desktop.py": "cc8b2d065dd3095239e8a0eb3c82dcf5a7816ad9259f7d9f7a86c82e921edb9f",
-    "general_tools/nova_chat/collaboration.py": "6dab435eac7409f450157a2270fd2d29ffd2d463469ad86ef7819eea3ee3b320",
-    "general_tools/nova_chat/context_export.py": "17d0beb6c8027b92958ce9d53079e5aa40f0a5dd4fa8da477b92501911919fe3",
-    "general_tools/nova_chat/desktop.py": "89c67e37bce83b83449a0dde4d9e604e7aa11072cd1f0e439780002fd870f70e",
-    "general_tools/nova_chat/launch.py": "ffc14a91755bf1c5e88b359557227d4fc09a9ea636db233a410ef565d7754dc5",
-    "general_tools/nova_chat/lifecycle.py": "054af48442f2a7a3b1ba271d0acc23ace1b846371801af9280219ec8a587a75e",
-    "general_tools/nova_chat/nova_bridge.py": "ae46fdaf2763aecb0681e3e537750334158f19ec5aac0024305ae53d49822c02",
-    "general_tools/nova_chat/nova_lang.py": "70e896dbe07d6220fdaa3487d76690e93e7db28f2d47c5926936fe2fae8c601d",
-    "general_tools/nova_chat/orchestrator.py": "5d857df8cdd95aa4ee83ef76a33ce7a691c34abe25d732ac1280881267f944ac",
-    "general_tools/nova_chat/response_events.py": "eec8f590aecd71aad250ca99075b367cf10a296f84e84167721e1a285a2ecea5",
-    "general_tools/nova_chat/runtime_host.py": "47e6b35cf8952005fb35ed1e06b0abc71a4382d5a61c56f3a92885399461f7c2",
-    "general_tools/nova_chat/server.py": "84047dcfa211526803e3b66d5d7fa6f1b7bceca65b5acf635c8fbfa742836dbc",
-    "general_tools/nova_chat/server_runner.py": "7b92d5d3cbaac968d89b81ccb805ea5176c43b4ba022767e4f64617515d69ab4",
-    "general_tools/nova_chat/session_manager.py": "5912ebb346dbd85b4212ee1db9045f8dc7654c47c32e5c97cf19b4d51f825c96",
-    "general_tools/nova_chat/static/collaboration.css": "4a8322810a513df7b78f8ab9b780b823e529b06990913f23a99a80564d29e37e",
-    "general_tools/nova_chat/static/collaboration.js": "eff3bba5928caa1e6244466a09bd5a8c79c2e2c332d63cd9e0247c28a7a434a1",
-    "general_tools/nova_chat/static/control.css": "6461799d56dc1b7da4e129e219528faf4615b8e49f05011750f48bf53a7b2ae8",
-    "general_tools/nova_chat/static/control.js": "c315005fa5e6533c529196cc9537f898d2b65f0d87eaf4758c0931f6ee640457",
-    "general_tools/nova_chat/static/conversation-power.js": "d9a55d0ed6d2e6a46b130424b415c1fa5066e855cbdb167ed2ed5420f0a50721",
-    "general_tools/nova_chat/static/index.html": "1dd7c59452819fc4b69c18b8da84d70acb2837cf767a2a74df113ad6e41bda3f",
-    "general_tools/nova_chat/static/updater.css": "486381d3320d9fabda76e6af9dc450ae39b4a606246c0113e3049b3690f8d134",
-    "general_tools/nova_chat/static/updater.js": "ad9794687a76ef86b2c76c5f450b090d6d8ec7d8ae58999bdeb78f2fec8338c6",
-    "general_tools/nova_chat/static/voice.css": "f65c60015023e8692c4f1f83e87a60b14f6fbde8faf6a0464bce388096f2f2cc",
-    "general_tools/nova_chat/static/voice.js": "5f7ed8cd8f45707cd537991ebfa588c64dd20f2430ccaf8587827b2fdab5ed31",
-    "general_tools/nova_chat/static/workspace.css": "d10b63e243f72059267ab0e0f5c16214188a7780b8d3c0bbc7d18e41327d7c1d",
-    "general_tools/nova_chat/static/workspace.js": "020229e13ef63207c6ee2905884e25198b9368c69e54b05ac6a753c3ce1fce44",
-    "general_tools/nova_chat/tests/test_chat_only.py": "ec35c75008a62a083ed3717f820fb06a403ad94b4401eb9167776c5dd778f242",
-    "general_tools/nova_chat/tests/test_collaboration.py": "0c7b7c3037aec40e6cfee81bd2d3b5be6277cc5793d0a9d21aa05aa5f23c06d5",
-    "general_tools/nova_chat/tests/test_collaboration_bridge.py": "6abe5979fcf54e51d0b725b562489d198e912b542e3b34924abce2ded2c4700d",
-    "general_tools/nova_chat/tests/test_collaboration_spool.py": "024efefc6b39ac2b9a5916f9411a90ae66986fd2a478f209913de6c0c55ddd00",
-    "general_tools/nova_chat/tests/test_controller_repair.py": "a748cb388ed1d2b9d6c3814da4e0bd98e1bb62f6fac3feb3fde712b8d20e2b4f",
-    "general_tools/nova_chat/tests/test_desktop.py": "bd154d990e9187feb6b66efff26d45c4cc7ad33e3e46b74e5131223691a4427e",
-    "general_tools/nova_chat/tests/test_hub_http_body.py": "7c313dc779a0381ab3e1c6f3c0e54ccd27db3510046f2cc4bbce974b7f888b91",
-    "general_tools/nova_chat/tests/test_launcher_mode.py": "10507238946e0877b13b422acee01b3b276c3314e7efa6be245d40c0a8ad1394",
-    "general_tools/nova_chat/tests/test_launcher_readiness.py": "29a648eea33fd7036ca02879c4be206b9a9d65fd458870e40ed64777f7956547",
-    "general_tools/nova_chat/tests/test_lifecycle.py": "7245f344133e4050c2ccec932d3545010670668cd80d7a3ded6f25b53e8a6b13",
-    "general_tools/nova_chat/tests/test_lifecycle_ack.py": "29479b8e19f9cdb746e4d4fd6710658e147049583fcf152bf9540f285a2467f0",
-    "general_tools/nova_chat/tests/test_prompt_cache.py": "9f46e8db7f61bdd91a2e386effc4f7d91d1ccd5323565843d2fe88583f6001ef",
-    "general_tools/nova_chat/tests/test_segment_metadata.py": "b7ef4d30c809cee534adfe46a688df1661f412f23d2ee31121c9b13a533ddbf4",
-    "general_tools/nova_chat/tests/test_session_pins.py": "59341db2ab4da426576ac4f7ac8fb5fb5460ea5c3a1bd18a2493741b78feda7e",
-    "general_tools/nova_chat/tests/test_source_fingerprint.py": "9b46aff8cd703e5a0461c02396eac7ec53753bec1749024dbc7db9b4e9b2d6ae",
-    "general_tools/nova_chat/tests/test_updater_integration.py": "cc846de2a44fafa136bfb888dbf53b76a59e37e913b80dd1020f60e1c25183a3",
-    "general_tools/nova_chat/tests/test_voice_control.py": "55d466d2047076f3cb4dd454a9cf500a06359d6f29d4925da40959742ef51463",
-    "general_tools/nova_chat/tests/test_voice_transport.py": "8e943906e46c78e03338a891734f2e95bf9611fd2ac55f2f1a8f83743198dd8b",
-    "general_tools/nova_chat/transcript.py": "3d57f550821eb7ac4c0e7c6809989b40c0297638d3251501c3af991c69ea5afd",
-    "general_tools/nova_chat/voice_control.py": "5b7859ab9770299611f8ddea80e7d9afeb0eab53c4697bea58e9ac97abf4d716",
-    "general_tools/nova_chat/widget_data.py": "5639d661a5f58ed7a0dcbe78f7fa9e838d84a2dd787831d978bfec56d3edc42a",
-    "general_tools/nova_chat/workspace_context.py": "42d6362dbee605be45ddd37d1368ae6b5f8231b0cc624fd7c03fb74d23595cbb",
-    "general_tools/nova_collaboration/bridge.py": "0519ca9b1d58f00bf59778fbb2cd51e83b2c503a1f7a0edcf1a4c1701aed7026",
-    "general_tools/nova_console/__init__.py": "a96547eff3640d77c4372b1736c023c5209db07ebb696b003d470e94d7fd4c70",
-    "general_tools/nova_console/console_app.py": "17b9ae8a01dc3642bcbcfefb1490bf160cffd367c4f1fa7d60788bececf37e8f",
-    "general_tools/nova_console/hub.py": "bb12f8d507fbb4a719405ec0dfeb4689c97edb86b375b6253260444929d3de78",
-    "general_tools/nova_console/lifecycle.py": "df307a86ee13cab1e04272aa9186d1630af1ae9a16526eeec46f35b9c2455a15",
-    "general_tools/nova_console/plainspeak.py": "7b680baa534551b637a16d90d79da2547246b5e7c341a7fbb48b3e2d7d0bab7a",
-    "general_tools/nova_console/stray_janitor.py": "8c668ccd9c15b825eb5f657f20641c7071134fc18d8b765379700987ddfdcc21",
-    "general_tools/nova_sync/__init__.py": "a75eab92253d90257835977233a8ae1cfcc2d4dd61e5d7833473408ae9819e33",
-    "general_tools/nova_sync/backup.py": "a8266089d235c8df7dcb013929a38b6ce18664f3a9a1dae9c9871c9e68bc58cd",
-    "general_tools/nova_sync/dir_patch.py": "4e7c7057242e59bc3929fef955263405ff6476680243ee5de6615bcb94d1ec07",
-    "general_tools/nova_sync/drive.py": "19e55ac19d8ca8f66e051b7bc159823368117dfc86921f38e4a803b1aa708659",
-    "general_tools/nova_sync/drive_copy.py": "a2508532cd3eede4a06ce5a0ece64a62a92f28556ec0036be58d914106e942a5",
-    "general_tools/nova_sync/tests/test_collaboration_privacy.py": "b14f0f93ac2fff4697d08041ce3c60a3e19a651545408e3fda2293a14c8fce07",
-    "general_tools/nova_sync/tests/test_exclusions.py": "45f612c84e6d78cd65bd1e9f6063599970dc9b9435348323456a6bbbf3dc564e",
-    "general_tools/nova_sync/tests/test_frozen_training.py": "a3a8cb887a724d58a6d5cf303f9712fe47061c5823813fc354646785a5f10440",
-    "general_tools/nova_sync/tests/test_gemini_index.py": "555fdecb3bcc281180f7493143169770574d794a44d75492ed757bf8e3ba7f20",
-    "general_tools/nova_sync/tests/test_updates.py": "dac5ef592a2d267385b8db31aa23567908362acca4acf9b1e0042be75edfe57a",
-    "general_tools/nova_sync/tests/test_virtualenv_exclusions.py": "41fe66643b470fda7ba4806fe206d7fafee21f03e9ad3a0ddd075cb420ddde81",
-    "general_tools/nova_sync/watcher.py": "e62eac133c16fada69215b96c0e37e55867f8774e782e6bf376d55d99242c5f6",
-    "general_tools/nova_updater/__init__.py": "ad510d8e7686cd8f3648ce83f4c3cdae3294acb86a993244b82f18b4495952cc",
-    "general_tools/nova_updater/__main__.py": "1ff914c41abc25605afe66c1b0b90e26097207d74437bfda28931cca6e539e5f",
-    "general_tools/nova_updater/api.py": "c60cb72a0aa292e7611cc23b30df1e0d0c6dafb3451967670673add31328482b",
-    "general_tools/nova_updater/catalog.py": "f6cc319137de8d94f9c843b5fb530f16cc3ad2916b450b881e276f3df5dbc9f0",
-    "general_tools/nova_updater/check.py": "6f40f79003537b12cf37bf23e6fd8e43daecb45211b00fefa211b8abca8ba769",
-    "general_tools/nova_updater/current.py": "18687f6eb9e8fa7dceaed7b0e73f74074d78925d53637fd78597a0c10ba3f961",
-    "general_tools/nova_updater/gguf.py": "c4886b716976a79a957aaeadd0998ab6f20742b844f58e5c8a61783efc39c2a2",
-    "general_tools/nova_updater/install.py": "779b977a8dcdce88dd317d9ea1fb58013c79f9b8f666294d1257ee686501a5a8",
-    "general_tools/nova_updater/inventory.py": "595e99d57b411d61d5711475b5d490e56a69fbb686575e2202aba521adaf27e3",
-    "general_tools/nova_updater/jobs.py": "2ea8cc080d2a419eadd36a084b60b36a5c8005c8501f6497d77748e4c12b29ff",
-    "general_tools/nova_updater/naming.py": "a1f3d5edd87fe022459090c8e0309e28f86efdac669ea54a47906a39006918a6",
-    "general_tools/nova_updater/net.py": "d8f9a083866a12e3bd7fe2f9649fc67495ad1da73036e26aa6e1321160b92d48",
-    "general_tools/nova_updater/paths.py": "53fc45648f0d969e0d9df359a9544a4d8da7af6843a3f684c6b357352f2d0cbe",
-    "general_tools/nova_updater/plan.py": "eebd98e4a5149ee9ad2e62a9f11f09b708a070b3622719a25bf7e483421646ff",
-    "general_tools/nova_updater/pod/__init__.py": "af574db2603d95beeeea69945c4f78fbdef70a9e24f7222f2088bb7119a170ab",
-    "general_tools/nova_updater/pod/run_on_pod.sh": "1b67e5494099ea598ae18d699e12a1f77333f942acd2e3a22617a705c686d85c",
-    "general_tools/nova_updater/pod/template_gen.py": "f3bf7f2f825035f5cbf86089642145d9e696d36e6bd72f8b15f7f6f1e4b24786",
-    "general_tools/nova_updater/pod/train_lora.py": "29cab58043ab8800bee5f2dc7af461c8b5d497fcda37d8ed02c60c5c3685e01a",
-    "general_tools/nova_updater/runpod.py": "db90bda0e36b2d21b8727f9d6a59be818c8030850e246c22c685afd611ce4159",
-    "general_tools/nova_updater/store.py": "0f0bf9197ce25fc3f0031a41d8a8470d4228fe3395378996a881e8a55c7570b4",
-    "general_tools/nova_updater/tests/support.py": "188f4edd00d4edb3938f7e96005e4a8526c56cac79dff76f3e3bae03dd928e2b",
-    "general_tools/nova_updater/tests/test_api.py": "1f4edba0c3b2acbdc1bc6fe483ce410eb2da17bd5db513c7503799706129e7c0",
-    "general_tools/nova_updater/tests/test_check_and_naming.py": "7a9ab7c80978a70b458e68dd7f6832023d7e11e7d5fefc6a86c756b341b1c535",
-    "general_tools/nova_updater/tests/test_install.py": "8990da7331b39fa89adba4b0eb532d213006daee0e47f2fda2965d59adad1819",
-    "general_tools/nova_updater/tests/test_launcher.py": "f1a53904eb5d81166264e474a53c043087d64702658394886a65481182b96aed",
-    "general_tools/nova_updater/tests/test_pod_compat.py": "f3f06d41160ad49f703406579955dd7668149d42c5bcaf7587a3477b4b709943",
-    "general_tools/nova_updater/tests/test_pod_venv.py": "48a04bca94b39a14bb602cb7152c9dffa7c0f320beb8a9958995baaf9b4abdd4",
-    "general_tools/nova_updater/tests/test_runpod_cleanup.py": "235a7f7a66720a2bfee6f16cfaa13492a7f83e2dae5bf8f47ce842e53d4379b3",
-    "general_tools/nova_updater/tests/test_runpod_delete_http.py": "5fdcd7961f483051716dcbeec0d12679c34b4b9f0d2e37b864315f7f5531cfc1",
-    "general_tools/nova_updater/tests/test_runpod_funding.py": "61c56e527e3d0f296d55efa47ba7d25f12f4430995f17c96daaeebfd918951d1",
-    "general_tools/nova_updater/tests/test_runpod_lifecycle.py": "c6cc44ffde2fabdc2ec6110f02a2800074842276b0436a079c63c84b8fa4649f",
-    "general_tools/nova_updater/tests/test_train.py": "3644672ea38024b2207c7d06cab8f616b9c501f0c56b5f803c6e90eb096c9085",
-    "general_tools/nova_updater/tests/test_training_details.py": "2eb54e78fb4925da549373f6f20564f3f63e4aa762900a5eeae1af4dc49f6a65",
-    "general_tools/nova_updater/tests/test_training_files.py": "e0f28a7c121b61aace2772123a2ef4d78099e16ff808be5e37c100711f3f736b",
-    "general_tools/nova_updater/train.py": "260df13b20df26b354c324095dfa5d9f6acd1ead981cfd00938ca5a2de2ace50",
-    "general_tools/restructure.py": "20dd869c959b34dae4edd4fa36dd7e692a8c55db8d766c663492a494f36d6dce",
-    "general_tools/voice_gateway/VOICE_CHECK.cmd": "6367409bc4ee96a4c386b287ad6d5a4eb8305afe97bde657df1f2968594729bc",
-    "general_tools/voice_gateway/__init__.py": "7540880d73daa47d329818026f22bb1e82a7aba0f79f5857ae37954d5767e6b6",
-    "general_tools/voice_gateway/body.py": "a42c0b7a7298883e6ab8aa69921510b26adec1bee904a4b05819e161a953d3ab",
-    "general_tools/voice_gateway/check_voice_ready.py": "37a8ffa5f1cc397bb8b208ba6872a0d1b32193efad50a8bfddf090da1ef32650",
-    "general_tools/voice_gateway/committer.py": "9d530dd4a29158924b21f83798ce86b240c3fcc0ab3aedee0f8fd749eb82d365",
-    "general_tools/voice_gateway/config.py": "305deb3cbee42e89bdddfa4a863d3ccfde0ba248bbb19ad4c5914da52c328f3d",
-    "general_tools/voice_gateway/control_worker.py": "55d4605cdc9d62e59bd833532e40c913be4068c27e0bf7948baec8bbd371976a",
-    "general_tools/voice_gateway/fetch_models.cmd": "1df9e31cfbb10453a81ce802c2424f47640dedefcfeefd0347a7c937d3c2cad6",
-    "general_tools/voice_gateway/gateway.py": "b8ca6dd9694792f40d41a180d883b6226ea907406e9e4e8c108437d6c6e1a38c",
-    "general_tools/voice_gateway/nova_link.py": "3a3900bd3387aad91b87c949a4996a570dc1eee94ddd58434964d79d1bb977e4",
-    "general_tools/voice_gateway/setup_windows.py": "04bf230f9cf893eb918ccd1c729ffd17d2e9b2f710d6c2bd5c483752a814b8ac",
-    "general_tools/voice_gateway/speech.py": "799ac8a2167c1a508a1762324dfd8a6ce629ffd75dce9a319b2a7c319f2ebe69",
-    "general_tools/voice_gateway/stt.py": "20226a8d0a7b8ca2a1b3a9d4613ffb47ffc35fac8ccd61aa80a53f8b7178403b",
-    "general_tools/voice_gateway/test_capture_output_gate.py": "fca6366567cbea09f7eb3c4745c294f1877558c965274aebd4f54d8b6dea540d",
-    "general_tools/voice_gateway/test_committer.py": "ec5bfe91a90faddeeec45d266a85b9d3f62c36cb217ad3fa0ad9f24743c63a02",
-    "general_tools/voice_gateway/test_link_socket.py": "ec6508f2616c5ea60260bf4731f95dfe98edb366bb5b0a88ac1dfcc93b86c414",
-    "general_tools/voice_gateway/test_native_voice.py": "8c7955e8e6cc31db2279c755418005f150ca41221a41328e21940f213f9133aa",
-    "general_tools/voice_gateway/test_stt_turns.py": "1c83a56d39232a1c74064ddca4c5b8e90ff86f59b1d406c3fce0d9353e917542",
-    "general_tools/voice_gateway/test_voice_flow.py": "038077d828228127489021af746eddb5ff3bd680504aa0febc7f08407ef1f732",
-    "general_tools/voice_gateway/test_voice_segments.py": "48f5a071080d7f05f5387857529597a39c506b18b7440d8d791519718b9b478d",
-    "general_tools/voice_gateway/test_voice_steering.py": "696b69a40bcab1fe0de09fc2f7358131d71190c7d6091099cae6dc2a40f2a324",
-    "general_tools/voice_gateway/test_whisper_stt.py": "7078769ee15b3acca8996e09d947c8d6775fd8cdce96b579bc837886c18067d4",
-    "general_tools/voice_gateway/test_worker_readiness.py": "8ab083473893147230e047e9c2c54b96675c9e29e1c2cfa7090879c87433e2ff",
-    "general_tools/voice_gateway/tts.py": "82e85de533010b480253e3c5313542897d1b65c5c6c14317e07bdb3a4367d48b",
-    "general_tools/voice_gateway/turns.py": "f3eefee97c1fe87946f5386909be9d28ec5e2ad879673b5bb6b74498f2ac65e7",
-    "general_tools/voice_gateway/windows_tts.py": "62df0946f4b3d64ad4b42d775607d082158e83e046b9254114196a2624375c72",
-    "nova_body/nova_computer/HANDS.cmd": "c33a82d36dd24475e6483aa33639436dd0757c5c1a8224ef638e89ffb4e15697",
-    "nova_body/nova_computer/PLUCK_CHECK.cmd": "5b086764d4c0583a97ce96d917257732df198121f2ee118d63d7ab7a8773ab78",
-    "nova_body/nova_computer/REACH.cmd": "7f57c786e7501f8bfbc7725a9fec3bccda1d22407ef9671cd435f38c9a7bfa46",
-    "nova_body/nova_computer/RUN_SETUP.cmd": "99bc8231408309e197fd7c99e72a50dc910e1ea45670d1bdc8ae4e4b1aaf6fab",
-    "nova_body/nova_computer/SET_VNC_PASSWORD.cmd": "12c2b7b229192223ad06ced58fa7a920eda4e3e8d760783e1bb9657312d5a6a1",
-    "nova_body/nova_computer/SNAPSHOT.cmd": "4acdf8740d11a1e0e28ab5ab0e1c4034cc6449a0b66c5ca68d6164b649b749cc",
-    "nova_body/nova_computer/TOOLKIT.cmd": "36707b705f302565379f5b7cb5d4c5d38e416545f9dd6829728a5d0a59a084b8",
-    "nova_body/nova_computer/TUNE_UP.cmd": "3c82c049051c6207d6a6609108d59be05e24d27c100ea0477bcb7f2c87fa55bf",
-    "nova_body/nova_computer/__init__.py": "619d6b4fd626ee3b80efa2010496e7493fabf3a41c6dfc30041461486bd0b99e",
-    "nova_body/nova_computer/backends.py": "f515c213b817134ec84d733894dc94cb8f697c278c1cabb8cfb9d1eb9204cd7a",
-    "nova_body/nova_computer/computer.py": "2902942fdcd1a75f31f3279f59302692e418318cdfeb3e9b4cbdb93a021aa726",
-    "nova_body/nova_computer/first_boot.py": "914afa4d57bb916fdab4e9618a4ab2f4b81248764b56ed8cdbe62b2b5a5846b1",
-    "nova_body/nova_computer/hands.py": "b0755db2da13e70b653fb5892ce4cd9470b0784e8c76d84632c66663adb9a2de",
-    "nova_body/nova_computer/pluck_check.py": "a548712eb92daae3e432a8f053e74e59a73f79399d4f438922ab492ab4489b35",
+    "general_tools/NovaLauncher.py": "543ee3790c41f3c9cdd61b1fa8b9de71cde4942bf2132f7ae0e137669bbb5582",
+    "general_tools/__init__.py": "96bc0548af6ae9ac9af415ce25d074144b0f1b8cb32fa60c0b7e6c4e4677ea95",
+    "general_tools/_legacy.py": "58dc5a5eecceb98e9d4d3903342c88c4ede72514574f87fad4edc86db42351c5",
+    "general_tools/architecture_map/__init__.py": "297a49cd7071e9fb354fda5b91f53e7f0171a2c58ae89c61940b73c92498e3f0",
+    "general_tools/architecture_map/atlas_history.py": "686e7d234ea61fa663aa14bdfe816dfbc0d04d9ca07c1ebb3d419d4b1e0fb636",
+    "general_tools/architecture_map/build.py": "46ecf72d143a03c1df4f8b28a0947897921b6a991d8f365fa73385882249319c",
+    "general_tools/architecture_map/migration_inventory.py": "df8911dc5f3accb17b27da5556b26da080a11617586db37109a6d5b2ac3d56bf",
+    "general_tools/architecture_map/orient.py": "e96a6d75792ef5f55db3884adb9730715b59b52335e55875f09b8284924c6048",
+    "general_tools/architecture_map/serve.py": "6f1102f19b2a2d90a98d150db4a37213c0e0b38607eb625a7eb416e2b4a8cb34",
+    "general_tools/audit_queue.py": "9847ddd386c14cd519ff31866d410878109df51963991d290b79f8520a45bf0a",
+    "general_tools/audit_scripts.py": "a6d52ecbe1b5c99e5aefebe3722012166ace56675d4e6d0265e8e8b9696b8494",
+    "general_tools/build_manifest.py": "7870be39a58c608d4c6427941d2baeb05c1b817ca74c8aa4def5d5973e82ec45",
+    "general_tools/calls.py": "44a4b350f636bd674245f6d184bf4609be621cbea764277fb4707be22a949d89",
+    "general_tools/calls_order.py": "1f1baa6cc4b1741c4755e40703a47fda365c888a920809045e8b16514d107afc",
+    "general_tools/cloud_call.py": "242fd26121a3a212c0290e1c0550fb5b3bececf1bac414eeac690e88f98c48e1",
+    "general_tools/faces/__init__.py": "3227b1685f630e8b7f21a5f5774466881a360ab97582d9560eaf4b5a7e38f699",
+    "general_tools/faces/nova_chat/build_desktop.py": "e644b8d0afb2336cbd64886d9176ac6d022a9a4890390df8ea1a23d454d4443c",
+    "general_tools/faces/nova_chat/collaboration.py": "0ef1fdbdac1727b881954904e2a9904e8117f78775658dbe8a951e363cf8ebb2",
+    "general_tools/faces/nova_chat/context_export.py": "d94cc9844002ed099d6e5464d221e779ce31e133758aec147ea0391199d6786d",
+    "general_tools/faces/nova_chat/desktop.py": "e7a3fa5ebab9c768f6de6ebecff7a2c6d5dac5dbbe677f7369776de61418fdb2",
+    "general_tools/faces/nova_chat/launch.py": "1700b053579584f75a2216a61d78423b32f5cc2de71bcca4d438bb6403c1b300",
+    "general_tools/faces/nova_chat/lifecycle.py": "49bd6c8131f14ed600ff21a9aa21dce99409cc308a21c55c36850f8a02acefd9",
+    "general_tools/faces/nova_chat/nova_bridge.py": "33cee878e2b6b3da1cc2c8a6a15cc8faae7471477e59578ef7384703edb4093a",
+    "general_tools/faces/nova_chat/nova_lang.py": "70e896dbe07d6220fdaa3487d76690e93e7db28f2d47c5926936fe2fae8c601d",
+    "general_tools/faces/nova_chat/orchestrator.py": "b83e5c84c2837d8cadd6e8ec665ada15138f2c186dc82037a37c124a9b13d2a8",
+    "general_tools/faces/nova_chat/response_events.py": "eec8f590aecd71aad250ca99075b367cf10a296f84e84167721e1a285a2ecea5",
+    "general_tools/faces/nova_chat/runtime_host.py": "e71c58778345940ff494490a6692cc180afe9276582656218072818842c3c975",
+    "general_tools/faces/nova_chat/server.py": "122722d7559f53b5cbb933c275eebe9bd0b300335f2a0a827179da7b94e7b993",
+    "general_tools/faces/nova_chat/server_runner.py": "18d5658c7d4cd79b1b9c0d77418f687b409eb75153c5016f28685136820cd19c",
+    "general_tools/faces/nova_chat/session_manager.py": "62ae7ebd07965a9abd50a898afdf60427329e32a3aab02079e62d669d75e7068",
+    "general_tools/faces/nova_chat/static/collaboration.css": "4a8322810a513df7b78f8ab9b780b823e529b06990913f23a99a80564d29e37e",
+    "general_tools/faces/nova_chat/static/collaboration.js": "eff3bba5928caa1e6244466a09bd5a8c79c2e2c332d63cd9e0247c28a7a434a1",
+    "general_tools/faces/nova_chat/static/control.css": "6461799d56dc1b7da4e129e219528faf4615b8e49f05011750f48bf53a7b2ae8",
+    "general_tools/faces/nova_chat/static/control.js": "c315005fa5e6533c529196cc9537f898d2b65f0d87eaf4758c0931f6ee640457",
+    "general_tools/faces/nova_chat/static/conversation-power.js": "d9a55d0ed6d2e6a46b130424b415c1fa5066e855cbdb167ed2ed5420f0a50721",
+    "general_tools/faces/nova_chat/static/index.html": "2d825a39e513bc3a36f627f4fae54a1d2766c66620dd9b3d18568bc2fa5a0d70",
+    "general_tools/faces/nova_chat/static/updater.css": "486381d3320d9fabda76e6af9dc450ae39b4a606246c0113e3049b3690f8d134",
+    "general_tools/faces/nova_chat/static/updater.js": "ad9794687a76ef86b2c76c5f450b090d6d8ec7d8ae58999bdeb78f2fec8338c6",
+    "general_tools/faces/nova_chat/static/voice.css": "f65c60015023e8692c4f1f83e87a60b14f6fbde8faf6a0464bce388096f2f2cc",
+    "general_tools/faces/nova_chat/static/voice.js": "5f7ed8cd8f45707cd537991ebfa588c64dd20f2430ccaf8587827b2fdab5ed31",
+    "general_tools/faces/nova_chat/static/workspace.css": "d10b63e243f72059267ab0e0f5c16214188a7780b8d3c0bbc7d18e41327d7c1d",
+    "general_tools/faces/nova_chat/static/workspace.js": "020229e13ef63207c6ee2905884e25198b9368c69e54b05ac6a753c3ce1fce44",
+    "general_tools/faces/nova_chat/tests/test_chat_only.py": "e75c6b23b8b3fda3f7b1502161c575cca064bfa0dbdc92f086571db115646c95",
+    "general_tools/faces/nova_chat/tests/test_collaboration.py": "e46881a8eb53829ae25cec05174d07bf1f0ed5b50725ae5ca71d949b8e52e1f3",
+    "general_tools/faces/nova_chat/tests/test_collaboration_bridge.py": "8dae8ba5d9eac2aa8baa38bc6c322ac110bd1b2cbfbc1d6671d3f9ce1b5416bc",
+    "general_tools/faces/nova_chat/tests/test_collaboration_spool.py": "2d6d2faa9e088b64139f19b0e40d3a2c0211b1bb635d04706851dbff7e540d03",
+    "general_tools/faces/nova_chat/tests/test_controller_repair.py": "0f4cf845e58fe10f2176dd72ece2de500c449083f65f514b02e341f541d66507",
+    "general_tools/faces/nova_chat/tests/test_desktop.py": "bd154d990e9187feb6b66efff26d45c4cc7ad33e3e46b74e5131223691a4427e",
+    "general_tools/faces/nova_chat/tests/test_hub_http_body.py": "527f781b4046e7d0d0dab33a83bcc11eb606cc54c34395c6c66a8e0fbcb724d2",
+    "general_tools/faces/nova_chat/tests/test_launcher_mode.py": "131fe29e8c2523be816263867684bd7b55bfb5a7b3a268830b2260e61d113ba4",
+    "general_tools/faces/nova_chat/tests/test_launcher_readiness.py": "6d2f89d88122384f58dfaa65aff33dfdcd05b8d390d4d13bf11a9000e7b65110",
+    "general_tools/faces/nova_chat/tests/test_lifecycle.py": "dd17595d5b33502e4b732b6ffb27f94efd150df96f4dc2e03f0a6a7b9413bafe",
+    "general_tools/faces/nova_chat/tests/test_lifecycle_ack.py": "c21db3b62984968d82a17bfcc1279c4f50b745b6497caec7a0a494a5dc5a77db",
+    "general_tools/faces/nova_chat/tests/test_prompt_cache.py": "7a21fe83a609be80226e7f4d574acdb8ca3f9d39b02c71e84fc55cd9c31020ec",
+    "general_tools/faces/nova_chat/tests/test_segment_metadata.py": "b7ef4d30c809cee534adfe46a688df1661f412f23d2ee31121c9b13a533ddbf4",
+    "general_tools/faces/nova_chat/tests/test_session_pins.py": "51e9f10cb0617ed846a42a74b013e7e7fa087e5ef128437b49def5a2d715d715",
+    "general_tools/faces/nova_chat/tests/test_source_fingerprint.py": "e380f5e3339403d5cf5c23e241e6ce55c0db5cd4c42a622d39e9824f7ea3a968",
+    "general_tools/faces/nova_chat/tests/test_updater_integration.py": "56247debe982da4b8ca5c84b60904819c55cfe86ebd4e4d7d2dd7be9709c1f1b",
+    "general_tools/faces/nova_chat/tests/test_voice_control.py": "e0ce8f3a8a624ddf103ff74e7730ac633d2744d632792cede4f2d6381b853928",
+    "general_tools/faces/nova_chat/tests/test_voice_package_imports.py": "e7aad2fe3f61e09cfe6e13e42dae5d8baef1e1d2ef7d109182dfd057dca562b4",
+    "general_tools/faces/nova_chat/tests/test_voice_transport.py": "0011a9ca5dc595b76b65b34caccc7bd297c01fa80164ff16c71228936793f142",
+    "general_tools/faces/nova_chat/transcript.py": "a0217c748285166a412d5116c1471e6c4b04454d22f9bd879425f12b2c941bcf",
+    "general_tools/faces/nova_chat/voice_control.py": "e44efd3075230b823c780e70fd3077e390a9713c59f89e60918d2d3e6ff47c2a",
+    "general_tools/faces/nova_chat/widget_data.py": "5639d661a5f58ed7a0dcbe78f7fa9e838d84a2dd787831d978bfec56d3edc42a",
+    "general_tools/faces/nova_chat/workspace_context.py": "534ef118bcd1e75f5641ef7b247baad682bd93aa1f4ee2c6c372e9f5fa509a63",
+    "general_tools/faces/nova_collaboration/bridge.py": "0519ca9b1d58f00bf59778fbb2cd51e83b2c503a1f7a0edcf1a4c1701aed7026",
+    "general_tools/faces/nova_console/__init__.py": "a96547eff3640d77c4372b1736c023c5209db07ebb696b003d470e94d7fd4c70",
+    "general_tools/faces/nova_console/console_app.py": "17b9ae8a01dc3642bcbcfefb1490bf160cffd367c4f1fa7d60788bececf37e8f",
+    "general_tools/faces/nova_console/hub.py": "adbeaa3e580258e1a6d6cbe54a0470a2d7ca6f210f3be6458dad94bacdbde946",
+    "general_tools/faces/nova_console/lifecycle.py": "df307a86ee13cab1e04272aa9186d1630af1ae9a16526eeec46f35b9c2455a15",
+    "general_tools/faces/nova_console/plainspeak.py": "7b680baa534551b637a16d90d79da2547246b5e7c341a7fbb48b3e2d7d0bab7a",
+    "general_tools/faces/nova_console/stray_janitor.py": "8c668ccd9c15b825eb5f657f20641c7071134fc18d8b765379700987ddfdcc21",
+    "general_tools/faces/voice_gateway/VOICE_CHECK.cmd": "bcdd959ec07fb81a455beb3719841258e84bf2a385bff66e5551845dabe25234",
+    "general_tools/faces/voice_gateway/__init__.py": "7540880d73daa47d329818026f22bb1e82a7aba0f79f5857ae37954d5767e6b6",
+    "general_tools/faces/voice_gateway/body.py": "a42c0b7a7298883e6ab8aa69921510b26adec1bee904a4b05819e161a953d3ab",
+    "general_tools/faces/voice_gateway/check_voice_ready.py": "fb7a9cb2d3a55e0e1c98a73798471691f253f81185e1a0d365cd57edf6f399cc",
+    "general_tools/faces/voice_gateway/committer.py": "9d530dd4a29158924b21f83798ce86b240c3fcc0ab3aedee0f8fd749eb82d365",
+    "general_tools/faces/voice_gateway/config.py": "d1d856d595d786b86abc3900defde7edaf03819054cd7cab0f12e0aded6cd52b",
+    "general_tools/faces/voice_gateway/control_worker.py": "27a8fa483dfc95b774e68d9d1e2f45cf1bfead74b6af0a4f4b21467747c45b98",
+    "general_tools/faces/voice_gateway/fetch_models.cmd": "6ab2e3a80b430fef5b3426996919ba77f14b0e3e01cd1473a04a84c35a967b4a",
+    "general_tools/faces/voice_gateway/gateway.py": "54791549bc4fa1d3f806d6cd13a2cc969e550faa493e2d015fd598688784dd4a",
+    "general_tools/faces/voice_gateway/nova_link.py": "dca82eb27daefeae071124a5a9eab310ff6fa38cc53e570e3c7a605eeede39bf",
+    "general_tools/faces/voice_gateway/setup_windows.py": "bf3430f9bf5520e6efdf3ce3ca2513438960dd64c2b9786ea9a09253ba970f0c",
+    "general_tools/faces/voice_gateway/speech.py": "799ac8a2167c1a508a1762324dfd8a6ce629ffd75dce9a319b2a7c319f2ebe69",
+    "general_tools/faces/voice_gateway/stt.py": "20226a8d0a7b8ca2a1b3a9d4613ffb47ffc35fac8ccd61aa80a53f8b7178403b",
+    "general_tools/faces/voice_gateway/test_capture_output_gate.py": "40307ae22e60dd6df080b3ec5afaf26681279d1d4c65a8b06b1f2f693079b98c",
+    "general_tools/faces/voice_gateway/test_committer.py": "75aba46c861a2cf9402c22c47ad7e3cc00b6929e78371432eee2deb1e87a2281",
+    "general_tools/faces/voice_gateway/test_config_home.py": "5861f019df491032495fdba1bf166ea7686b61196ad546e76c1d85385a68cc79",
+    "general_tools/faces/voice_gateway/test_link_socket.py": "dd02df98cf3badfe5d9011d0b69c78cd69e2ace426e1458c633127d230b520b5",
+    "general_tools/faces/voice_gateway/test_native_voice.py": "7af27f5af41058fc464ca98902d6e20f059a409b1e7f76c6ae7af94c9e5ee683",
+    "general_tools/faces/voice_gateway/test_stt_turns.py": "22e554b2f5ae77c9545857470472b7a9291e6ae07c7d7af15d4221921ccbce81",
+    "general_tools/faces/voice_gateway/test_voice_flow.py": "e0b393adadfd075a0030c6023ff3c161351d13f91d4c156aea0fcf2b77d46160",
+    "general_tools/faces/voice_gateway/test_voice_segments.py": "4cd3933c7d69d762b02e2771725307d35a58fde33150d3d5236b7c78e12317e1",
+    "general_tools/faces/voice_gateway/test_voice_steering.py": "5229cafdf9a79566b7bf6aa36bdecac2beb77a843f5301f4a50a690a32af92c3",
+    "general_tools/faces/voice_gateway/test_whisper_stt.py": "ef45bdc138df0f5ff7fda8cfa144b73dec089706bdafe65ae9b8e5e42860335f",
+    "general_tools/faces/voice_gateway/test_worker_readiness.py": "0e46ccd443dc493812443c78fe1f7de9b19064b8324628832e80219b0e107962",
+    "general_tools/faces/voice_gateway/tts.py": "b1a988137ed2780397249a9ff3528d9f5fb826617a4e122b3e00e5958cb76208",
+    "general_tools/faces/voice_gateway/turns.py": "787ecaf9e4db129f3cf65596b70731232960ed56228bd4618b08eafe4a1e0ae3",
+    "general_tools/faces/voice_gateway/voice_lab/audition_reel.py": "15523d9f2ab70c5d6dbb8c7a7d3f5b5a737f6e2fb3b6cb9fe07f40d0d8d68ec1",
+    "general_tools/faces/voice_gateway/voice_lab/auditions50_reel.py": "986e1988a833d34879f44889d0fb14b818856482ff5638f41fdb8546486ccf82",
+    "general_tools/faces/voice_gateway/voice_lab/build_voice_library.py": "99f53f7ec737c7742c1d7d4415e278b5107ed0bb2b504e2176a4a51a9ff8b986",
+    "general_tools/faces/voice_gateway/voice_lab/callback_reel.py": "ac977f618013f41e59493672854ea161da81d88256d7edbf5fc6a0c530eaf0b5",
+    "general_tools/faces/voice_gateway/voice_lab/cast_b.py": "f3cea96b42191b31317ae515bd47136e30ac29c05c93a3a2f8a150e190533ad2",
+    "general_tools/faces/voice_gateway/voice_lab/cast_callbacks.py": "d58a5934c7e2bc768642feb2daa4c30e67bd331107725df106d353c851985d56",
+    "general_tools/faces/voice_gateway/voice_lab/cast_library.py": "9f6b96ad11be5d16bb805ae0e969981a7407c1c54e2fdb1377a3a048e48bb0ae",
+    "general_tools/faces/voice_gateway/voice_lab/check_auditions.py": "48f2f03ee5d3703cdaf1a0ce33aa57cdc6b62cec45279f3eb1990952a8dbd9fc",
+    "general_tools/faces/voice_gateway/voice_lab/check_callbacks.py": "ca3469ab5fd2ab4230f6bc1b0ec813c34d00234494b8d297cec657c7a226cd57",
+    "general_tools/faces/voice_gateway/voice_lab/check_cast.py": "0a11687dcbe47ccf4dd57cd11558855cd92e5b368b10784bbd4338b6f8ab1267",
+    "general_tools/faces/voice_gateway/voice_lab/compare_b.py": "4b5c80c7ecc546e1b7558dfccc4cee9cb106233ea7e38afd9a06ce1c78200d15",
+    "general_tools/faces/voice_gateway/voice_lab/generate_auditions.py": "ebedb9cbfe4ea0f947bbedf05992e09f80631696ba85966819b7c790e5870b69",
+    "general_tools/faces/voice_gateway/voice_lab/measure_pitch.py": "6f4110e8451922cd290c069e5253f4c62d4d703f249d87ccbf4bad80cd8da5cd",
+    "general_tools/faces/voice_gateway/voice_lab/package_auditions.py": "c8acabe2c618db40036908ae5b05b6019174fc2198522f8717962c05cdd08679",
+    "general_tools/faces/voice_gateway/voice_lab/publish_b.py": "845475d7290919ea8c5340f38c6908cf8bf5349408ed858016d6222801d02ba3",
+    "general_tools/faces/voice_gateway/voice_lab/publish_callbacks.py": "ea6bdca6d8f6a9fbf8085ad37a7578a09bb62b6f6611f60e5e82f53f874f9933",
+    "general_tools/faces/voice_gateway/voice_lab/review_callbacks.py": "69dc182cfdbebfe83ab68ab0087ce88bba04ecc25ad341ff84adde3e1b26e546",
+    "general_tools/faces/voice_gateway/voice_lab/screen_b.py": "78ad1c9d788aabd4189946267a4fe46f9aa5f47365207f3ab084886d4ea6acb4",
+    "general_tools/faces/voice_gateway/voice_lab/voice_library.html": "291e79e4384d5ea2e912d8d35580dad683c8e77e913f30452f542862c565b38e",
+    "general_tools/faces/voice_gateway/windows_tts.py": "88d4524d6eb5c74fde43e4f0fd6566dc6a7b6ef78d351aa7dd4dd9428b46952f",
+    "general_tools/injector.py": "6db35b5c9c5d920d8497b129b942f3748b3a0f65c31aeb3378d8527fe900b3a5",
+    "general_tools/janitor.py": "229dea4e4694b170d9c782ce04de716997c276f30fd5719aa8a7354feb196358",
+    "general_tools/launch/NovaLauncher.py": "f617d36abcb6a1dc425e0335f92e2b1deb7082141072fef1594b1158e9248f6a",
+    "general_tools/launch/__init__.py": "bd7c2533e4da559efdea280db027b65ba00ab6ed0624867f0ebe7e976be13a21",
+    "general_tools/launch/witness/fetch_witness_model.cmd": "f532fb1ec2ad07e8922a5e9bce2e9e77091a9ac735349b29be88f44e316f3716",
+    "general_tools/launch/witness/start_witness.cmd": "9f6c570dc58cb23fdba8f9e666aac2f39aa0e6abcf1a4ec6a881a11f22cbe128",
+    "general_tools/maps/__init__.py": "20b4a95dc1de32512d92b3e662d057f5ba55c961e434c8ff3f83b28722d410fd",
+    "general_tools/maps/architecture_map/__init__.py": "ddf9385b7a92cee2321f4a72b710e291e0223af7db89272bfc17ff8577d84d2a",
+    "general_tools/maps/architecture_map/atlas_history.py": "25c8e2b263a2215037983fb3a6e35fd4418661b857fc085b844804c47c9d45ca",
+    "general_tools/maps/architecture_map/build.py": "76203db2e9c137d61a327cd12a6f382b4aefebd5949fd4f3708ff26bd8acfd28",
+    "general_tools/maps/architecture_map/experience.js": "c14627f09fdc1b7449bd0447741649c66eec0393084e9a8fd35a146b2141d3a6",
+    "general_tools/maps/architecture_map/migration_inventory.py": "c134ee3af160c855215e9d334fa8c3ad8bfb952bd4e3a4e4198c601528541d9a",
+    "general_tools/maps/architecture_map/organization.py": "bd9733a4e022259882de5a5ff6fc446df1a5b44454aac4e2e6b7b74beeec52b3",
+    "general_tools/maps/architecture_map/orient.py": "0ebff8f3a0ebc5d39ea301561724f14b0c7b01f25d41237875f8c076baf3526c",
+    "general_tools/maps/architecture_map/serve.py": "e127b7f3a8c942a895745b3b82d14d467be2e17421a0304a198c2e868a1f25e4",
+    "general_tools/maps/architecture_map/test_architecture.py": "593c5ed66df703f95ffb526e6b8c11e9d353b642d0b6c4e6f7f72f81bedc8b71",
+    "general_tools/maps/architecture_map/test_history.py": "f4e5f865909cf21fe863ca92b1b81aa83d1d0e1abb110b5be39297344fc84e2c",
+    "general_tools/maps/architecture_map/test_orient.py": "a63ab0a892822890ce62725367124576b26087b9a7e12851275062bf27db7ac7",
+    "general_tools/maps/architecture_map/test_review_registry.py": "b7654cb0dabb9da4d763d2aba59e8b102adb9ef07797c6a50d3c6c28259b5063",
+    "general_tools/maps/architecture_map/test_updater_routes.py": "1efc7362469ae865f339517e7e2a734f14a692ba5eb1374cedeb7f779ffeaddb",
+    "general_tools/maps/architecture_map/viewer.css": "a6fef5a459776d76731081a52942026d8146264c028d29cc3f4046074f3227c0",
+    "general_tools/maps/architecture_map/viewer.html": "b478909ef107acb0e546c0e55d51f946059e0fe7bd78b5b88ef00c38a97a76f8",
+    "general_tools/maps/architecture_map/viewer.js": "098741b7f854c8462d8a6d30132612278aa3014cc6973e5f82ee1e488290b315",
+    "general_tools/maps/build_manifest.py": "c3c795187c64805f5e2e6d282edb712693cf99ad7ec6f38b0edef0b5714faab3",
+    "general_tools/maps/calls.py": "3790f4ca3033a465c8e3a20a9e857c098bacc86f4b80ea5aa30ebf15794ae747",
+    "general_tools/maps/calls_order.py": "be659a3c866c788b99f552fa158596f4a7a0b0ad6c273b8e7cfa0b17a6dc43c3",
+    "general_tools/nova_chat/__init__.py": "839a8b772e6b0bdab4b3cb54a31e7b0264d5357f5b6c69869134959c518ec95b",
+    "general_tools/nova_chat/build_desktop.py": "7bb8df6a219c8b71145d033344bd2aaf5090eecb7b80b3496320332aa5e373cf",
+    "general_tools/nova_chat/collaboration.py": "30ac168c9a6b1ff339a31026970fcb4f6e198253068a3a827c05e7b9f3455497",
+    "general_tools/nova_chat/context_export.py": "a6225a3a279dbac7516e045c0a5b06015b8736ba3c43f7722284ac92c969b4e6",
+    "general_tools/nova_chat/desktop.py": "07acd57427fd1ed1ecb16fc3c68e226a6d542d06fef29b48a74d795af0d2c7c5",
+    "general_tools/nova_chat/launch.py": "82068bb1297155b13be23c1dbbd48005a90eded9f67f3be033148e078a68f78e",
+    "general_tools/nova_chat/lifecycle.py": "437cd13659a83f1b94812bb408446c904d51558a73078d5573c0fac96f03be51",
+    "general_tools/nova_chat/nova_bridge.py": "f5086d5d3c8bc525d69e691459371d472b2371a7e4a1aa8dd277dc828ecf13d1",
+    "general_tools/nova_chat/nova_lang.py": "000279380bbc0601236d4a322200e9502c9faa8cc85f999ed4d9b86f0a286e37",
+    "general_tools/nova_chat/orchestrator.py": "6b3563ac3d79e12718f664512216b1312218ca155b4020de77e7de5bfba2488d",
+    "general_tools/nova_chat/response_events.py": "cac0634c27713780521a8677a7d38aef33b84a5d7c791b119e6b4ef53c87f71d",
+    "general_tools/nova_chat/runtime_host.py": "31d09b9f4c28841880c91d1801af51318eb2871bb0044a1cdb20d1ae4e9edd2f",
+    "general_tools/nova_chat/server.py": "42f0136d9ca946589fbf47bfe49f72927b08905bb6615b376681e1726cc0efea",
+    "general_tools/nova_chat/server_runner.py": "12a2f5c127b71c40927a2d40d7ba7ec5346ef48c58fb540982a909b5a3992b49",
+    "general_tools/nova_chat/session_manager.py": "9137c59116dc5710ab58d96771d37e807ac7b99ffa9f1e8f2ec71f80e28af4d9",
+    "general_tools/nova_chat/transcript.py": "33e58b5082cec3211615b3fc8fa53ece4fbd3d326f4995d38f1178b4d5c9fa24",
+    "general_tools/nova_chat/voice_control.py": "7d23deec3d851e289a819bbed29ae81bf0a14377731e36e5164952ad8661b7aa",
+    "general_tools/nova_chat/widget_data.py": "e34f0fe93f709586f20bead238a9b3dd8c8f035aa25e77fb09fe3828d294f788",
+    "general_tools/nova_chat/workspace_context.py": "a636710746345dd12532f71cbf457621d96232e9bc7f38350f9b0e79bd3cc0df",
+    "general_tools/nova_collaboration/__init__.py": "05272e08dae459e9e9250c9f0341937ca4223689ca0228abeb38e6be586a6285",
+    "general_tools/nova_collaboration/bridge.py": "22843a93560b4750d4d66e1e28e16a06b44a8908b19fedf7a3be6f9d4d4729b2",
+    "general_tools/nova_console/__init__.py": "b48ff132ac13ce9ddd744b12ed1f26c78e6278f86ecead409ba6a5ecd8ae7352",
+    "general_tools/nova_console/console_app.py": "f6dbba6cf8828b275fabffff90d8e9d8801b287bc8354e87911dcdc0c41ffd26",
+    "general_tools/nova_console/hub.py": "7a16c48438b5e83f2990c5dd4f34ee802a2b5f8beee47649f8aa5322f65da170",
+    "general_tools/nova_console/lifecycle.py": "0359dc5e03091027412cd1fb27c1bce04776ce89c6023e35176b4237b796be57",
+    "general_tools/nova_console/plainspeak.py": "b8ae223a60fc10912e9ee115354c5f3c83f7104cf2c7c110f657793d59b3d4bf",
+    "general_tools/nova_console/stray_janitor.py": "be8400fb5941a2ed7db81a3bb68aa013f7f55c62cc95a867f0c50e564fd4429d",
+    "general_tools/nova_sync/__init__.py": "d2ce66ae1afeddc6a18415712a59b85c3ac372b7c8aa18cc4f28b6ed6647d958",
+    "general_tools/nova_sync/backup.py": "17fdeda76699277189527fa0ef07232ffd1d8abd01f398da2d08053195adae5c",
+    "general_tools/nova_sync/dir_patch.py": "34ab154be7f7bce555796398a7d7925d5428a22919f62b34ac7f5ad712cadcd9",
+    "general_tools/nova_sync/drive.py": "a799f1ddc568e9cd3bfbd309817826dbcd1c35122417a823a15c17fd2c9694c5",
+    "general_tools/nova_sync/drive_copy.py": "0091f6ce86cf154f104fa07135302ba2aaf7490d6745c9924c403af5299d9093",
+    "general_tools/nova_sync/watcher.py": "40503901ea5fc57c23aa0e47810e5612f7a6fbbeaad0708ca00e5b6054f55f73",
+    "general_tools/nova_updater/__init__.py": "a6d4f41b754fd7386868e6bde40c52335c56d21b7de1f3b6c4716661334a1e42",
+    "general_tools/nova_updater/__main__.py": "619ba11d445dab663ddfe215b47fe51e8cc0421a9a99dc44356a6329b8c4d5d5",
+    "general_tools/nova_updater/api.py": "4148a75a7324013d1ee84aef3a7ef909062c8702e5dcec7cd66a03f5f1cc7db9",
+    "general_tools/nova_updater/catalog.py": "150a576a1568e60ab7dff3d4738bdedc97466d65c4c018a7557e1bccf1afc629",
+    "general_tools/nova_updater/check.py": "a0bdc37bb8c14bbcc137ed679bf521fdd55d83609352b8909216f71145420b9d",
+    "general_tools/nova_updater/current.py": "19017849a18a51fdfe28a05942c5af98b5c6b70e52c48d24e40690c3eb9f8b3f",
+    "general_tools/nova_updater/gguf.py": "6f72c12c027982e7e479e3069565c41ad7050ff7e158a239c1de4158358c9207",
+    "general_tools/nova_updater/install.py": "3d9b72cfa15a11e2cde3f045dfad7b44c996f765da2601068fe4acbc65b9d6d5",
+    "general_tools/nova_updater/inventory.py": "a42acac5027fdb28ebbf400e2277d943989343ec7b34c8ddbb915b76188eb4b9",
+    "general_tools/nova_updater/jobs.py": "8be29ab753dfbb73798cab8faedc4ae0191af4c490ff3ad31be049f3ee439fb0",
+    "general_tools/nova_updater/naming.py": "dce486d761a1cd19a78ea28dc42ec890a61d3bef37c4c9b9bd074a9810e99373",
+    "general_tools/nova_updater/net.py": "e248cd84f1cdb02beee893961d1dd9c8598780013de7a51eccde8b50786a29d3",
+    "general_tools/nova_updater/paths.py": "2d7e3e3f2422aaaef437611a670d73e7d086fa4fc52a1aaaf561668031b84efa",
+    "general_tools/nova_updater/plan.py": "a736a4795e7f740fd272aed5c57eb543cfb27187f02379d40d631b7ab2730508",
+    "general_tools/nova_updater/pod/__init__.py": "e34d444923b72cebbdc59b9773c784e575b80f32f996e55e06cdca0752713ba5",
+    "general_tools/nova_updater/pod/template_gen.py": "0e4cb97c2589b9520bceb4f58ffd7d736fd7a649c5f99b6eaafaca165028d9c2",
+    "general_tools/nova_updater/pod/train_lora.py": "6b1bb4f5467f90d841b2adc8eb7e5e43b2630495599df4929f64093c263a9a35",
+    "general_tools/nova_updater/runpod.py": "631bdf592285add48d8a37aa9a07cac79858043f080cbb5d7abb8d9231ffa1c9",
+    "general_tools/nova_updater/store.py": "c0bce1e591e54d012e0cd4b5388d432cab5954253c3a91c0e1259f3b2323e2da",
+    "general_tools/nova_updater/train.py": "6079fac12e3c9095ae908d1c33a326587f01ad039f36ef2199182aa812652d8b",
+    "general_tools/restructure.py": "1db0801f00298606e8e7c2e960a4a5038096e741e8b60d27fb47f42337d4d290",
+    "general_tools/upkeep/__init__.py": "3f8cd67e2ff1ba2b699c8f5bfb396d640be14da20476531121b2a4bef68a7afd",
+    "general_tools/upkeep/code_health/__init__.py": "970947f755d84c44635477d7391d589673dcbb29b013a301c062624e1927cf14",
+    "general_tools/upkeep/code_health/audit_queue.py": "6a57d992dd7a48ec315edf0dc376e1429ca16177331643dbea15c2bab09cfcf8",
+    "general_tools/upkeep/code_health/audit_scripts.py": "e4dd273629fcee37997ca935366ebe28e58efc8eefb65aadd8a110cf0ef2503c",
+    "general_tools/upkeep/code_health/restructure.py": "77bcf3e3b7381ba324e80e149780ed48de0e61f4e8d86bd6dfe72d1aba0f502d",
+    "general_tools/upkeep/janitor.py": "ec8ed1b7cd6762bd3e13700ab52c6ca7c5e217a297943507f1a3e1915303ca26",
+    "general_tools/upkeep/nova_sync/__init__.py": "396bbce33716c5e18311a141175579026427843b4df17ce5af9984e5392bc150",
+    "general_tools/upkeep/nova_sync/backup.py": "537fd8897eb8fde00f6a1e8794d0e45df1bb34e146cada1f6aa5fbf423138305",
+    "general_tools/upkeep/nova_sync/dir_patch.py": "2e13154adc0819dce827b80555cbe2604bd5bbca480b9f4556349b296a0baf2c",
+    "general_tools/upkeep/nova_sync/drive.py": "c831a994b4fa8754863d3a347e9aad4124f4d19670881348ae8562ce28599dbb",
+    "general_tools/upkeep/nova_sync/drive_copy.py": "8f000e1812f81febe9d565036ed77b13f28191c376993df1a4ae0dd10abbe4d5",
+    "general_tools/upkeep/nova_sync/tests/test_collaboration_privacy.py": "6df194f3a55cce21444129cdaee1735212a461aacb7fbae74e15d98127b3d564",
+    "general_tools/upkeep/nova_sync/tests/test_drive_publication.py": "d8365657b7508bf13e2b67722c1570f783f1f600e00056af4dbe000460e83f43",
+    "general_tools/upkeep/nova_sync/tests/test_exclusions.py": "1a658675b01f2406a4b6a1d39955a30a13dc6acec04fa3d7891ef58646a99559",
+    "general_tools/upkeep/nova_sync/tests/test_frozen_training.py": "e9f0927b1cf760b49f620f3096ec773717b46f230f08086d90f896f1e9cfea23",
+    "general_tools/upkeep/nova_sync/tests/test_gemini_index.py": "9d091d99afd08c84df077a207e0838add9b0bbb4980c38daa5c60e8da4af1252",
+    "general_tools/upkeep/nova_sync/tests/test_updates.py": "ea671a2155c96822de4b3915cbabde5d0459805cff2078f157249afd6841ce58",
+    "general_tools/upkeep/nova_sync/tests/test_virtualenv_exclusions.py": "1a4cf7768aad331d769229ad87424d434d805825458ca9f317c89bdd08c20636",
+    "general_tools/upkeep/nova_sync/watcher.py": "abf3e7c3d35eb9974ef423f24aba6c16b7d0c55d8d7d8b87e0c691b7d5c2bf8e",
+    "general_tools/upkeep/nova_updater/__init__.py": "ad510d8e7686cd8f3648ce83f4c3cdae3294acb86a993244b82f18b4495952cc",
+    "general_tools/upkeep/nova_updater/__main__.py": "1ff914c41abc25605afe66c1b0b90e26097207d74437bfda28931cca6e539e5f",
+    "general_tools/upkeep/nova_updater/api.py": "c60cb72a0aa292e7611cc23b30df1e0d0c6dafb3451967670673add31328482b",
+    "general_tools/upkeep/nova_updater/catalog.py": "f6cc319137de8d94f9c843b5fb530f16cc3ad2916b450b881e276f3df5dbc9f0",
+    "general_tools/upkeep/nova_updater/check.py": "6f40f79003537b12cf37bf23e6fd8e43daecb45211b00fefa211b8abca8ba769",
+    "general_tools/upkeep/nova_updater/current.py": "18687f6eb9e8fa7dceaed7b0e73f74074d78925d53637fd78597a0c10ba3f961",
+    "general_tools/upkeep/nova_updater/gguf.py": "c4886b716976a79a957aaeadd0998ab6f20742b844f58e5c8a61783efc39c2a2",
+    "general_tools/upkeep/nova_updater/install.py": "779b977a8dcdce88dd317d9ea1fb58013c79f9b8f666294d1257ee686501a5a8",
+    "general_tools/upkeep/nova_updater/inventory.py": "6ed965a730da523395919454187eb7a266a68f104ee00c1d1fba64fe9c5dc2a4",
+    "general_tools/upkeep/nova_updater/jobs.py": "2ea8cc080d2a419eadd36a084b60b36a5c8005c8501f6497d77748e4c12b29ff",
+    "general_tools/upkeep/nova_updater/naming.py": "a1f3d5edd87fe022459090c8e0309e28f86efdac669ea54a47906a39006918a6",
+    "general_tools/upkeep/nova_updater/net.py": "d8f9a083866a12e3bd7fe2f9649fc67495ad1da73036e26aa6e1321160b92d48",
+    "general_tools/upkeep/nova_updater/paths.py": "6dc71c34ff4e4266c83d114ce84e1b79ca16df9b6f8e917ce64f81cebab34068",
+    "general_tools/upkeep/nova_updater/plan.py": "eebd98e4a5149ee9ad2e62a9f11f09b708a070b3622719a25bf7e483421646ff",
+    "general_tools/upkeep/nova_updater/pod/__init__.py": "af574db2603d95beeeea69945c4f78fbdef70a9e24f7222f2088bb7119a170ab",
+    "general_tools/upkeep/nova_updater/pod/run_on_pod.sh": "1b67e5494099ea598ae18d699e12a1f77333f942acd2e3a22617a705c686d85c",
+    "general_tools/upkeep/nova_updater/pod/template_gen.py": "f3bf7f2f825035f5cbf86089642145d9e696d36e6bd72f8b15f7f6f1e4b24786",
+    "general_tools/upkeep/nova_updater/pod/train_lora.py": "29cab58043ab8800bee5f2dc7af461c8b5d497fcda37d8ed02c60c5c3685e01a",
+    "general_tools/upkeep/nova_updater/runpod.py": "db90bda0e36b2d21b8727f9d6a59be818c8030850e246c22c685afd611ce4159",
+    "general_tools/upkeep/nova_updater/store.py": "0f0bf9197ce25fc3f0031a41d8a8470d4228fe3395378996a881e8a55c7570b4",
+    "general_tools/upkeep/nova_updater/tests/support.py": "ea088e7c8f7bb3af3b402ed7f4c17089fd35fbc237b294c2574ba9ba8739958a",
+    "general_tools/upkeep/nova_updater/tests/test_api.py": "25da2853fc35f3458ea274bb421939c6de24d199daa446ced49475fff7b70b5f",
+    "general_tools/upkeep/nova_updater/tests/test_check_and_naming.py": "7f2f0b2b228d307654b541ab865ec6cc90948dee1d857119d6c1807805a56c44",
+    "general_tools/upkeep/nova_updater/tests/test_install.py": "eb390574af97deea0d8f0cf905269a7e5f84d1ca439fd35b47903a307ca59403",
+    "general_tools/upkeep/nova_updater/tests/test_launcher.py": "81ca1528baba25a46497d96a9c4947376d4f260bd1383cdab7a64d5193fc7576",
+    "general_tools/upkeep/nova_updater/tests/test_pod_compat.py": "3b1276daaf73a57b46f9c5504bb719781a5bac617949b4c47b9f53f04324c5e6",
+    "general_tools/upkeep/nova_updater/tests/test_pod_venv.py": "48a04bca94b39a14bb602cb7152c9dffa7c0f320beb8a9958995baaf9b4abdd4",
+    "general_tools/upkeep/nova_updater/tests/test_runpod_cleanup.py": "799f7c2c3df135082858814d63d220ad53ba7e7d3066cf72dec316b931594acf",
+    "general_tools/upkeep/nova_updater/tests/test_runpod_delete_http.py": "7fb0d742455fc7decf0537a6dc8657307b2bdcffa011735d0c61b025021281a3",
+    "general_tools/upkeep/nova_updater/tests/test_runpod_funding.py": "21639330d57b66457e39522538b57e736da5f6f75015d15cd919c9febd68ca05",
+    "general_tools/upkeep/nova_updater/tests/test_runpod_lifecycle.py": "6657b5af30a29781a22f725f14a8013c7cd684b2325d87298c7af3023184256c",
+    "general_tools/upkeep/nova_updater/tests/test_train.py": "762fbb6f4bce4929863d159558f103a8cc712e1dc8df731934a4c924d1e590ca",
+    "general_tools/upkeep/nova_updater/tests/test_training_details.py": "e982708e7226090e2078b4a3e3fb13fa2243457469569667f9f3a59b20e7536c",
+    "general_tools/upkeep/nova_updater/tests/test_training_files.py": "c07a7e0cc9f69d771fcbaf3f73bc52a75023537dfa984c83ca7379a332b8d559",
+    "general_tools/upkeep/nova_updater/train.py": "fddc8426496e13d92b3da195d3de4a34575c8f224b1a2089e815a59bf9bd347a",
+    "general_tools/voice_gateway/VOICE_CHECK.cmd": "e217761180a6b7080bb737516b204268e10e717f45e937ff965eff1739229ad4",
+    "general_tools/voice_gateway/__init__.py": "e89475437626d53698a9b1d240fe75463b85721d02fc8907afdd193628d19f72",
+    "general_tools/voice_gateway/body.py": "f15a9ea67769d3f3520fa989a3cae23a03670a62f977f0847d5f83efc9259347",
+    "general_tools/voice_gateway/check_voice_ready.py": "e33799a7fff3b6ddad9a77e369c0cdc8ea6590e4c7c5de4fbdb55dc322b95b36",
+    "general_tools/voice_gateway/committer.py": "92ae765606567cef0217e0c2ff80ac7ae4c09db8b4033167d4940b959d562dcc",
+    "general_tools/voice_gateway/config.py": "3183465960f0c85ed8e41786912459b26fe7b0d5f7cc398934b078ca515acc9f",
+    "general_tools/voice_gateway/control_worker.py": "119fbfa5ce7c3de23b46c818f90fefa801f30f8969ed5218533cfc8218ac2a7f",
+    "general_tools/voice_gateway/fetch_models.cmd": "73999340093f62a9c77a4c3ec652f04f1a6ab29ba79d4864f444e519f1c4cdab",
+    "general_tools/voice_gateway/gateway.py": "8289587af04c99f357e6f62b51a46dd04bb83256e867308e87535b678308eaf2",
+    "general_tools/voice_gateway/nova_link.py": "ea6930475730a282d9622fb0edb462760248cf8d4649c053ba87179d83ed5411",
+    "general_tools/voice_gateway/setup_windows.py": "b8f3d126ac29d2e5f1018edd295733371e8cae677835770c01b5a5089599f773",
+    "general_tools/voice_gateway/speech.py": "e8edefc6bc81a18cb1cadf655968b081130323dbbf61e5433ba7bc655fbe48bb",
+    "general_tools/voice_gateway/stt.py": "f6aaf67e651216b0ff812b1bf73565d4f9f9b9d4ecf5b357f51357f7caa7d425",
+    "general_tools/voice_gateway/tts.py": "3627db04aaed0fff183444262029bd225880249d0350e44dc8fedbe9f2bbdacd",
+    "general_tools/voice_gateway/turns.py": "3bca62224e28088bfb8d1aeadb4934154cb12e155157816077e683ae04f650df",
+    "general_tools/voice_gateway/voice_lab/__init__.py": "33910e43e753f9d6d5895b46b56e29818426e8dfb4b30cdecc2c292902f20889",
+    "general_tools/voice_gateway/voice_lab/check_auditions.py": "77beee44b9addf99e69d7af85874f20c56848544a733db7c3d9b63afc762270f",
+    "general_tools/voice_gateway/voice_lab/generate_auditions.py": "9775d28df8ca09a0c6800f889db01725478608d1b0b08b7a17466152d7b0745b",
+    "general_tools/voice_gateway/voice_lab/measure_pitch.py": "4ef4d7e98388509dff778a1a61a94d2a5db85e4596c1425e30b0e1f6439f67b0",
+    "general_tools/voice_gateway/voice_lab/package_auditions.py": "4310e4bc2ac7750e76618075e75484c29b39c07a1aebb89ba1636f3fe83732ef",
+    "general_tools/voice_gateway/windows_tts.py": "316a290364b5b2aa66b5c7682fff648b7d82af9d0a6dbc2c2393a299a99c0d03",
+    "nova_body/nova/__init__.py": "5712220a580de1da0bed987101a82fcc8ca0a8f05e8e6f4211b8538b85f08cbf",
+    "nova_body/nova/_legacy.py": "c6f0cb690f9974029c6ce63e5f89a12bea86ef6356752025857c121d315b9871",
+    "nova_body/nova/acting/__init__.py": "d84324f3bfc8b82f04d4cd569e9bef09a2f2038b9ef12fbc00ebdae53c5a8bd7",
+    "nova_body/nova/acting/computer/HANDS.cmd": "c0aad1abb4cddbb12399000bf7ebde9866105d828f4fa29dcd730f0e86c83bd5",
+    "nova_body/nova/acting/computer/PLUCK_CHECK.cmd": "f927bcc6086f501358b182a4cc8513b6bc5aff72207b09eead2a0005c698c97c",
+    "nova_body/nova/acting/computer/REACH.cmd": "7d308e0ab993d2bcd8bd10e442f3194871242767f4089e97945d39ad7ef7b2ff",
+    "nova_body/nova/acting/computer/RUN_SETUP.cmd": "776480b4cfeaac8b203710fd86cd67b61da8b42446499f50b582eff94094ba9e",
+    "nova_body/nova/acting/computer/SET_VNC_PASSWORD.cmd": "6ae56a417202c7d9a9e5ac42dd1f538faa4614f3cd8f42133b9cda76806ca66f",
+    "nova_body/nova/acting/computer/SNAPSHOT.cmd": "7038a6b18c29d39e1287b600930f04bf9c673602404e6163de40bc7559babf5d",
+    "nova_body/nova/acting/computer/TOOLKIT.cmd": "33f9444e5f5ad353c37bb86a95df71b7c9bdc435ff30c2137d5826145faa5fb7",
+    "nova_body/nova/acting/computer/TUNE_UP.cmd": "39dd852102e9e183ef99da670f0baa0d39c3b8ce3e83bd4e3909d8997e62be15",
+    "nova_body/nova/acting/computer/__init__.py": "25bb4f203234ea3fe31e8359b56aea6b8195cb189dd31e0d3ef853acefef7afc",
+    "nova_body/nova/acting/computer/backends.py": "4ff91c7b83e6dc74d1293eb39769e69725fa5ab10984c0bcf97a04dd6800ccc4",
+    "nova_body/nova/acting/computer/computer.py": "db190f8de7501271d841aadf0dc850d0b62025fb121b3444411c9fa3ffdfb3ec",
+    "nova_body/nova/acting/computer/first_boot.py": "809aa84db19f820e85df7f2f6834efcb5a9457702c5a92c885b9ca1ad3a7774e",
+    "nova_body/nova/acting/computer/hands.py": "2cc10151516cd0d6d03557638e450411ba4a0520f02abd0a012e4251c104b83c",
+    "nova_body/nova/acting/computer/pluck_check.py": "d616204ba09bffc3c3e77d71a29dee2b46613bef9a916be8cbbd77867a91d190",
+    "nova_body/nova/acting/computer/provision/__init__.py": "979a868c3915ffdce100aece9a87ef39be66e04e8ed21ba0c3e8cc5698cea12a",
+    "nova_body/nova/acting/computer/provision/setup_guest.sh": "fc0f68f8bd1385eeb2bbfde13bbb229bea72a330207541a9fe5be59752a596e2",
+    "nova_body/nova/acting/computer/provision/vnc_password_guest.py": "59be8957ce42c75da23988f543c9aa241f0864dec514413067736dfe316395ec",
+    "nova_body/nova/acting/computer/reach.py": "d7ac68d5744099931c83cf6aebc10c4063cd974bde2004117cf4c49216eede87",
+    "nova_body/nova/acting/computer/session.py": "8b33cf28a2a6ac130e9c1ebbef68ee6c21470d95ed7aa9d729612f8bc21c7582",
+    "nova_body/nova/acting/computer/set_vnc_password.py": "a17556f51a37b8cf118b7fc22caa5df8bbcee4f608453ce58392b171e2348fa1",
+    "nova_body/nova/acting/computer/toolkit.py": "d4ebea7819290140bdbac6ee26bc9bc310fa7add774d5f7899948f08ee834166",
+    "nova_body/nova/acting/computer/tools.py": "63f6d80b386f9c5bc9901501c5be9d92d61b752975b3a08c9a4e447065e5ab50",
+    "nova_body/nova/acting/computer/tune_up.py": "6605a1042a093471aecaaebb7c8b692f047ba545e5b6eaf3f66f10ee00da50f9",
+    "nova_body/nova/acting/tool_results.py": "d952d8bcfee3a652f33e17546352bac59b13245355eb44a54faf105f43379ec2",
+    "nova_body/nova/acting/tool_router.py": "b14466ee2973867be3fa67de888fee7a56afef08fbe0df01258d307939021cf1",
+    "nova_body/nova/checking/__init__.py": "4be0ac46e9bfaca2ca5e3da99b8132072cef95045bc11fd5945d78f8b24dfc74",
+    "nova_body/nova/checking/audit_protocol.py": "4a5998f391b8d65aac2bb9cbd14571e6d88fc8505378ac2b0d897be939114ba8",
+    "nova_body/nova/checking/evaluation/__init__.py": "62fe87e1fc55c1e04b7c4899f46769a6e9c57da09976266177fe466b805b8ac4",
+    "nova_body/nova/checking/evaluation/casekit.py": "972b9060d86d9d9862f79eb28c17c959ef30a8e9ef37a6fb1eff8c53f3d519b8",
+    "nova_body/nova/checking/evaluation/controls/__init__.py": "4073afb702db11e0efa991510833a7c2ba4edc6e57f7efdfc2d761be7d67ff76",
+    "nova_body/nova/checking/evaluation/controls/build_controls_v1.py": "cfc3be2a5a938222ca70a65d876462fa7059c5ece20f06953e9cfef7a53c5f57",
+    "nova_body/nova/checking/evaluation/dev/__init__.py": "457894b72d69f4819c54ee14dc6b99975a7184e2a17cc1d096f9fab5440a0991",
+    "nova_body/nova/checking/evaluation/dev/build_dev_v1.py": "7e7b4dd37ebd22f6e446960af5aca79b0e1f838014569c2ef85520a7b54d952b",
+    "nova_body/nova/checking/evaluation/extract_golden.py": "87bad79d0db8459dd4bf0b24f2e372f254476febc97ca91084fc8c2c86013570",
+    "nova_body/nova/checking/evaluation/replay.py": "29c420ce7cf99cbfdae157e7744dcbbbbc28076dd9220b62b115c24d4ea3c76f",
+    "nova_body/nova/checking/integrity.py": "ff1efcb0b5cb1805898eff65b1772c71c1a83eb9b59c11fa6bea72f828505e4d",
+    "nova_body/nova/checking/verification.py": "5a8321939c7e2898bce51eb34c71ce68a0321a936cdabfaac23eae6b61c48930",
+    "nova_body/nova/checking/witness.py": "b5e26a1c1ee2bef8411fde3e6d679b6411926de8eb4d6a8ceb5d7fab51468670",
+    "nova_body/nova/context/__init__.py": "84a00c44e06cbea54c68cbfa6447d3b8fd92a71c5fe32202c5a7b106a00fb8d4",
+    "nova_body/nova/context/budget.py": "108e0305a50a13fc7866dc000d6f038e7361e5efd6652bfcd66ba6b63237a194",
+    "nova_body/nova/context/grounding.py": "d98adae161eda955598d2d63cd34bf0286f31cf8d5cf8d539c13690ccda09356",
+    "nova_body/nova/context/messages.py": "f647f35651aa5df6f9873fab48b80a6c3e9ec3031d7fac518d60e4c25bd973f0",
+    "nova_body/nova/context/request_contract.py": "f781f73e8d0bd9fe1e3314ff7f1c319dc7dccb2bd266bbdcd43c67cfeb03fe63",
+    "nova_body/nova/creating/__init__.py": "5949ff1704d5715227922771b6df44ae3c16ddf43e9a3f843800a432938267b6",
+    "nova_body/nova/creating/curio.py": "3496d70317ace7507a08f5e129984862377d8ca534fb9e8332bb7fc10a2fbf6f",
+    "nova_body/nova/creating/forge/__init__.py": "3c569383638da56fd29bd9d78cdc58c01e927ebf26ddbe40fb9f9609843a15b1",
+    "nova_body/nova/creating/imagination/__init__.py": "6f7f831738e85baa7ec72f83818ef20842f891632a9b5de2fda9f9dc3f377477",
+    "nova_body/nova/creating/imagination/imagination.py": "551d99fa1bb7016e6a991c626dc2ed8f157f86b7dd5b11a6c3825418d68249cd",
+    "nova_body/nova/creating/imagination/palette.py": "b37d2ebfdf5cb93138b3aa7ddf0fe8e24d97891499b5994ed1c5d63204722ce0",
+    "nova_body/nova/memory/__init__.py": "164be953b395cc3a119e6588453d2ca72d20cb912a2fca90bcd72cc5ff1d7316",
+    "nova_body/nova/memory/embedder.py": "3626897ce880f8b4da413c2546f90ca3bae41e51f429568d71c6f6f840ccca95",
+    "nova_body/nova/memory/goals.py": "7097ab6b5261a40e395637c9f4bb1f75d8d7aa08bc45640b4f60302b36178bb6",
+    "nova_body/nova/memory/journal.py": "ad67415204c7c4723fb05f0a357fc99267d75be22de80e404feb4f87feb3cfb2",
+    "nova_body/nova/memory/log_reader.py": "e175f2684f351520e917db948df8ff416862ab0e6c1005d82f5a43a3f15cadcf",
+    "nova_body/nova/memory/memory_backfill.py": "8cd7fdba19a8d2250296d8d1ed7a7a1b5bccac87e54812eb7c10d9b14089c109",
+    "nova_body/nova/memory/memory_indexer.py": "f7751b15cfd4a8715e0c100c8693421a4699b3d07cb86c20c6680390721f5b16",
+    "nova_body/nova/memory/memory_store.py": "553ceeeb12b0e5e19f390b74e900a049ff8a4042efc988b0ab241c1fde675665",
+    "nova_body/nova/memory/state.py": "fb8af0189d08fd605de2faa5e9188f8ad8aa75ff6bb15186729805b3165c22fb",
+    "nova_body/nova/runtime/__init__.py": "33ee1c101785a8865b246f6b34994d7983ed78b20f45cc8d3d77075f381f6855",
+    "nova_body/nova/runtime/__main__.py": "eace0e0480629bf5c697371fcc06dd7b9eb8c9c1728cd0663c2b0fca67f6e71b",
+    "nova_body/nova/runtime/conversation.py": "d7c6bc332b8db519c249594919fab63375acf5c7846d9ab9eeb5225a4132273b",
+    "nova_body/nova/runtime/conversation_store.py": "5a51eec5d829fe077034a363f9a9e8fc55b740cb5139dca25b29602e6fcb56da",
+    "nova_body/nova/runtime/event_bus.py": "15bcde23bbdca28dc75b034083b0b1b209430ead4467a43405c5d2831b8479f7",
+    "nova_body/nova/runtime/logbook/__init__.py": "fe6c72b735771bef28f0dcaa7512db45ac4536069b15dc80325c7d0ee6f92cd7",
+    "nova_body/nova/runtime/logbook/log_retention.py": "9b9b4c0fad639c7464428cfc5aad7c8f701b1bb159c19f70241232a475437d70",
+    "nova_body/nova/runtime/logbook/log_writer.py": "6ace2b9e923aff03e0871e9f66f10e862d7e58e608620fcca9f83300b461a8aa",
+    "nova_body/nova/runtime/model/__init__.py": "f13c5f05b976b9d464a80f7b6d13674021f7f5cf9951ed0457d828b8508edb6a",
+    "nova_body/nova/runtime/model/model_calls.py": "ca5431b879b94245f8bbde54ab0ae50a9adddbf2371d4d5a41c274c6d106d0a6",
+    "nova_body/nova/runtime/model/model_guard.py": "4ccb99852ac1bbe94208082979625cb5f9a3c4479d389699123f5de86b58c5e2",
+    "nova_body/nova/runtime/model/model_server.py": "cddafc58950c0b1cde6e53f08aa8d6c4a91c00740257c7245066533a43f13e77",
+    "nova_body/nova/runtime/model/provider_diagnostics.py": "5247b06530947f453a98b9e65555026cf9520cb5c9f5e798e2cfc069abefd777",
+    "nova_body/nova/runtime/model/specialist_loader.py": "73f63c9ece7b47b310051567ea3a211506883e23ac76cf6a3fd0bb4216bb5cae",
+    "nova_body/nova/runtime/operations.py": "2eefb44715675e506492f0b59de0433cc6b2d062775e8ffd7ce314401769d6ef",
+    "nova_body/nova/runtime/recovery.py": "e9c45ffdf91a81c7d25f21a64c05cd669bd04b0505e43e462bf1c1c757394712",
+    "nova_body/nova/runtime/runtime.py": "d2ee3c4fb1604a55ab18b292bfc8f78af8cc50234450ef410df3a9c11ed314bb",
+    "nova_body/nova/runtime/status.py": "ed81a186fd1765e78f746bf308d8f09879bcb6d27d63257ab307fcf66d9ed35e",
+    "nova_body/nova/runtime/work_owner.py": "8e5477cc2122173f21ead9161cdce33eb103895d615dcb14fc692cbaff0ee9a4",
+    "nova_body/nova/runtime/work_queue.py": "2ad213051707ba48b98690148a50e377786cfc78460e30afeb66fcf85e7ab837",
+    "nova_body/nova/senses/__init__.py": "cb5b94048f51f9b18bd53618bde45c443e740d7ac55baf49f1cbc6af7faf26b2",
+    "nova_body/nova/senses/clock.py": "416d73fd4e37d3f0e0ec504bb277952bf50a5186b1ed876158f86732b51594e0",
+    "nova_body/nova/senses/environment.py": "833f9d44ee03fd84f00e772c248366de9153741be2a3af1e620d9fdfdea41e56",
+    "nova_body/nova/senses/eyes.py": "9235fe069cb230b4ea340f6dd3cc2b2b1d0c6951fbd6efc02b476cc0f66ead29",
+    "nova_body/nova/senses/presence.py": "c461f403e29bf70a4b7e4706f1e45cd9b75657712bfd363e1435a42d7281c421",
+    "nova_body/nova/senses/proprioception.py": "f0d4d651c0fb803a3fb2714b8b3b131b9db674f25c892cb26fdbdb32a2520e50",
+    "nova_body/nova/senses/quiet_part_watcher.py": "481d72e4581c45fc8d5b1b8ade950c19fd97a5e37e46bea394a8863fba081398",
+    "nova_body/nova/senses/sight.py": "03d6e288b25fe851b39b8b8fac397266e58a92946b42d0780a7da070ea6368bd",
+    "nova_body/nova/senses/stretch.py": "433aa9e612ba23c431640d23987ae10b4100e77a5884c2d1b5934a3b46f41cfb",
+    "nova_body/nova/senses/tests/__init__.py": "a2b239b6549e4949257c6c2b15aa7dcfd18a537b4f8e6c3d895253ffa922dc92",
+    "nova_body/nova/senses/tests/test_quiet_part_watcher.py": "49dc2a9b1275d72a455fd0dfef0eecf604312e15aa66c55dfe3e5bf31daaf3a6",
+    "nova_body/nova/senses/touch.py": "b5838ab6cedacf18a439fb33d661ad5212f4d81273fd27abd11b558f8b70c3de",
+    "nova_body/nova/senses/vision.py": "a398f7edb85aebb854c342595f5f2e09f453363f5870981eadd0765f7676beed",
+    "nova_body/nova/senses/web.py": "cb2e7084b597643283cb8b82c776f7a02fc8fbd94c46a4252a0f1d0e80833523",
+    "nova_body/nova/settings/__init__.py": "145e53cc6412cdd2078a546790290b905da8c8997c140518cff6f1c442d46204",
+    "nova_body/nova/settings/config/__init__.py": "f2f9bcafd6356da226db1f3e46c5d4006a7141de080540603ab63976ca44b449",
+    "nova_body/nova/settings/tunables.py": "3f8d259dd24d2fcd4b43f273b8353c883808f4bd7a22f554478905dcaad95e11",
+    "nova_body/nova/thinking/__init__.py": "3d8d6f3b3517210efacc36a94960f3a4fd8e1e91004ccb2963c0a49be33e1452",
+    "nova_body/nova/thinking/discourse.py": "e0173f479a53269363325f9a651abed052bbfb1eb3ec60f990f7c9e45a3f8abe",
+    "nova_body/nova/thinking/drives.py": "e763e4c953567978d67439fd169f6bd8f2a7ed32ba84607543cdc0e8ce93e721",
+    "nova_body/nova/thinking/principals.py": "fb1f79e5fcec6b710e0da27b81d0157ad180f589392c002b512bb3e1135908c1",
+    "nova_body/nova/thinking/reply_loop.py": "032b84a4295b82d9af305b41c3832403923c4e985dea71111fd4339761157db1",
+    "nova_body/nova/thinking/specialist_picker.py": "33d81fecb78db7e3ff0c239f86b01194d958bd431dd0c7ac405c89daf8506e68",
+    "nova_body/nova/thinking/task_board.py": "f1afbb6d7230755477fc94a198261b31b38b4a38425ceec6fb738b5b4c227f54",
+    "nova_body/nova/thinking/task_staging.py": "9bd003684cb3b796417762a2c3971d815ea683ba313484fb743ebc052fc75e6c",
+    "nova_body/nova/thinking/wake_cycle.py": "350bbb13e67db509c0c971354e313d680ee60d5efd6c8cca87f2f2ec6ad5729a",
+    "nova_body/nova_computer/HANDS.cmd": "0628259995f01a2b258671fcd94e91cd07568c1eb494e4db8b0aaf882810f485",
+    "nova_body/nova_computer/PLUCK_CHECK.cmd": "6db6e29fbcd1f338c0584da3f305593e0d3b3e62625bd60453a3ae43686701b1",
+    "nova_body/nova_computer/REACH.cmd": "6f38e46f47ea7bc4cb3e59847d1ac1d466c6dc062b5cec2c88c71e9a2a08b2d3",
+    "nova_body/nova_computer/RUN_SETUP.cmd": "ffdb37cf461ce8aa241c09c3bcd1d385ce95cfe7175e5514b67124df2d3ecd79",
+    "nova_body/nova_computer/SET_VNC_PASSWORD.cmd": "7c9197a6dfcd44d91b2b17f0710657a60224de2916ff9c7e93ee2a9ee027e7df",
+    "nova_body/nova_computer/SNAPSHOT.cmd": "04c95412745b1dde3336d98929918266f355547e61395b90aec036e87266954f",
+    "nova_body/nova_computer/TOOLKIT.cmd": "620582278c023a2ff95d459d56a3cb78f1b39070141d67afc8c1c344be309f12",
+    "nova_body/nova_computer/TUNE_UP.cmd": "ba8be132f413ee1dc6fbf1e4effe4082d72bdc0b2256e92a3d45f8c767b2a2e7",
+    "nova_body/nova_computer/__init__.py": "fb9786fdce6fcbda355ce4a19dee4ad127efebbb9a4ca4e9bcc65a1fcc023d51",
+    "nova_body/nova_computer/backends.py": "173a5f8fdc97d555ab267216cbacdd00232bd60f569c368287a5d7be2e654937",
+    "nova_body/nova_computer/computer.py": "0b387ecf5770ff12976bf490b903df359589882db10a52874cedf8a5793c38fb",
+    "nova_body/nova_computer/first_boot.py": "552a1d786c53cf4f26cb257e17fa1752de885fc788bf0d6a9113920820aba446",
+    "nova_body/nova_computer/hands.py": "054ca4ffc5f129fbb788f29d91c218bfb400b213a3af074130b58d9f6c06847f",
+    "nova_body/nova_computer/pluck_check.py": "2000bf6bd53772b0dabbd48787a0f020e58bb0528ea54075bea4138ca3441a46",
     "nova_body/nova_computer/provision/setup_guest.sh": "fc0f68f8bd1385eeb2bbfde13bbb229bea72a330207541a9fe5be59752a596e2",
     "nova_body/nova_computer/provision/vnc_password_guest.py": "59be8957ce42c75da23988f543c9aa241f0864dec514413067736dfe316395ec",
-    "nova_body/nova_computer/reach.py": "53ded486af88633a1916d01351d6871d589728c6217c3d51ae1c05f7fa308f5f",
-    "nova_body/nova_computer/session.py": "50c73ceda041d36586e818b8acac4ad5a57a697f74d56bb93b1d8d25cf5292bd",
-    "nova_body/nova_computer/set_vnc_password.py": "c4956d4e8ecd8f0941ef7cd1be695b9def6224ea1d4e7c83de87a4595c651492",
-    "nova_body/nova_computer/toolkit.py": "6a75abbdabc3e9871cd0e50d238c5e5c2b1795de3ecb137087ba43094ee90054",
-    "nova_body/nova_computer/tools.py": "624a3bc195cb775e34668263b3a7d71312bce51b3f74ffe35a65c2cca4357fe7",
-    "nova_body/nova_computer/tune_up.py": "f09f82b856b0a6d28301ee8229b2ff83a2c30a726ec140e924d6469484f7a586",
-    "nova_body/nova_config/__init__.py": "cd945321b2faa836f0402418ec2912bfd375f2d5ba2e1a212369130510b6d92a",
-    "nova_body/nova_cortex/__init__.py": "864e38a0d2d9ac991e70cf02de4ef3a8a9c24f4f0dbcaaaf2317646e021fe42c",
-    "nova_body/nova_cortex/audit_protocol.py": "deb30a8793802d8c8e82d7f292a25c606d73d2904ecf306f687501445384c54b",
-    "nova_body/nova_cortex/context_budget.py": "9b5751a9aa5b1fe3b33e184725c58d7f42c6c2b0cbcc22636d9c61b9271c3e84",
-    "nova_body/nova_cortex/discourse.py": "eab90a6ddd4adce3ffb813cfae0d118496eefd72bb55d523c6b4ae3f2e3541af",
-    "nova_body/nova_cortex/drives.py": "50c842c8984babca283d38c7bcccb70d5ac77e8c20737dadaff977829b154f93",
-    "nova_body/nova_cortex/executive.py": "dd3cf4bb2d12235ee168b73c78b468df5f76aa1fdaab4bc618ba9293ebd47c93",
-    "nova_body/nova_cortex/integrity.py": "d2f02bf9c1c7d3a49d72ad2f8fbe5fec9354c094e8b82e6ed5f898e884520e98",
-    "nova_body/nova_cortex/loadout.py": "2cae26ce8697d74e5cc7076c10ff1304f2619561f697fbcfa488ea10bce7a3d2",
-    "nova_body/nova_cortex/nova_status.py": "3715643b1d7a66c328f60d11e78a56593b8ab5ec727cb128274ebcc69315080b",
-    "nova_body/nova_cortex/principals.py": "a699f0ac910a50f41f04dd9f8e2cc91c2914e7ed1beca4e3f5f485f93217edd9",
-    "nova_body/nova_cortex/request_contract.py": "a89a3521f799a4e396ff9924c64c6c98b5979590aed29b38659dbb9c0bf3771e",
-    "nova_body/nova_cortex/task_workspace.py": "b9499ad311ac562f331b88d0deffa8e82a9a1b096f4a873d21aaa07ccd3c769d",
-    "nova_body/nova_cortex/tasking.py": "d46101fc2a26629d13ff0d00acda95f7c6e906d551011c55ac6f48424f81928c",
-    "nova_body/nova_cortex/tunables.py": "986797d6aec81b05c549a06c8fa0e0c0335cac8061a83369501eb0e7d062138c",
-    "nova_body/nova_cortex/verification.py": "55065879af95e3e1bc8ddc23d47b79ad2228f1269308f659c1e70509a7b6ce23",
-    "nova_body/nova_cortex/witness.py": "24e60baf8784cbb7f70535a4e75064daa17516bfd8988f2e0920eb0a7ce8ae5e",
-    "nova_body/nova_cortex/workspace_context.py": "81c58a4c3e136fc766e350b621b725d258a73d1dc8fb2c1459aa4834793516b7",
-    "nova_body/nova_forge/__init__.py": "cddbe7d0af2be88c081e567f1c920dff8f0c4c6b53567c629ce0eb85ec18a5cc",
-    "nova_body/nova_imagination/__init__.py": "25f5fee856bbd979abf5b0d6a28702c95abfacb293f0f0904fb1d22aae2d01fb",
-    "nova_body/nova_imagination/imagination.py": "780a922d33554452a0ff9c2cae49f817a750df6694eea61e3ca359b9bb7d86f0",
-    "nova_body/nova_imagination/palette.py": "caa64e51762f09fc138b49beda0dffc0bb394e128d13384babec43a3d09bbf17",
-    "nova_body/nova_lancedb/__init__.py": "d0573ef5ceed3dee471c19228525ceabb04376fe796a2f772b1a19ed3f9eff51",
-    "nova_body/nova_lancedb/backfill.py": "db53b980e80bc385e7934918162413ca56c93d222dc717b4ff20058183aa3ebf",
-    "nova_body/nova_lancedb/embedder.py": "be4ef40bbb3e6e22691937eae1f6410a79e6454461dcdfdb7d2485fc348b494e",
-    "nova_body/nova_lancedb/hippocampus.py": "5a1711e60d930ebb50b41708136c9035099f711d85bb75262d8cea63b61a1bd7",
-    "nova_body/nova_lancedb/indexer.py": "1ca900c2872345656b93ccf3b636fd1af380b69b547d36cdb1bb762749434596",
-    "nova_body/nova_logs/__init__.py": "746688652de80aba3c9e6947678e5cff3aa373409adcb0115bf624d0010790ab",
-    "nova_body/nova_logs/logger.py": "ab30f5122e37309517366c95bf26ad77bb18cacd304b4db8b8066a73b98d01b7",
-    "nova_body/nova_logs/retention.py": "6ca9f75f434921e3c3d8967d10f83664bbf952474e056ab498c6e93360d94f0e",
-    "nova_body/nova_memory/__init__.py": "2ed08e8fd7a8720e6fff7b2174fac85c961b6b1a73d0f0ece76bf1b0efcc44fb",
-    "nova_body/nova_memory/goals.py": "fac332302409d8aa6bcf7f6c2c83865711bfd62f6db957f74b3e2f1775f98a0e",
-    "nova_body/nova_memory/journal.py": "182fc2b203f8bb9817616864daf7a5ce2951cae592b60ed2036bd5d27f422f94",
-    "nova_body/nova_memory/log_reader.py": "fca852e0e5cec5037eb3d5b0166be027458d75d70b5df91d962ad23c45542f93",
-    "nova_body/nova_memory/state.py": "91dda0707b1b94d75f45f15d088be8015f2d218e740922bc6ea480d946f2e0fb",
+    "nova_body/nova_computer/reach.py": "5b2becc31f2d0ade22d0464c2eb9a71c79c42fa79416dd1530419e12468282b5",
+    "nova_body/nova_computer/session.py": "7700700d5061d2a1c73a8cbafa8d3ff82f69dfbabca981decd658f46c6288912",
+    "nova_body/nova_computer/set_vnc_password.py": "b39aec258d595cca2fe76b8e9d193a90e66bbb0507f96e31a37cc4b871ed9fa9",
+    "nova_body/nova_computer/toolkit.py": "860ed96bf2af1ef9215ed6259746df8326511717b7b19c019241eba5d36a6f32",
+    "nova_body/nova_computer/tools.py": "4f98e08d85e16e8b3f5ab2fac756c90ee600818df8f14d102b5e35096a54feea",
+    "nova_body/nova_computer/tune_up.py": "bda9e237d1375a8403cb387efc267846b2f244538283add475e54f15d669e853",
+    "nova_body/nova_config/__init__.py": "4ac69bc687605822ce6ae7997e8317d1bd0ed837001595f4361363beea260c55",
+    "nova_body/nova_cortex/__init__.py": "bdd2e81d8f6c735d579cb4cea3566b6613f521e39d2f5fd80e3b4a5d31a6d308",
+    "nova_body/nova_cortex/audit_protocol.py": "1da47b02861642a331af887108153541ef179a45f2335d2e2bb648b158a675dc",
+    "nova_body/nova_cortex/context_budget.py": "a873a8ad03a06c25366853ecc435677fd50e889bb3ab2773dd7a0a363b244184",
+    "nova_body/nova_cortex/discourse.py": "6e9d711efbc466e40ee76787f516398512d4863abec53eeeb63aa882e3c09898",
+    "nova_body/nova_cortex/drives.py": "66c80f27e243f9550bca91121092bb56bd80b338cd68624cc5f4a73481739056",
+    "nova_body/nova_cortex/executive.py": "b9fe8da1a26caf9c5f64b67230f94b3db6bc5e520f39be47497af39823fb76dc",
+    "nova_body/nova_cortex/integrity.py": "def193f283672001f08a68ab2a5c6c28189f0749e3528803e30ab8328d9a577f",
+    "nova_body/nova_cortex/loadout.py": "8fb0ab62dd0a1871e253b1f1b231a1fde66a5829d55219385558894c1246b03e",
+    "nova_body/nova_cortex/nova_status.py": "e687823a9f3b585931354b8f984a1d873dc6d8f52da2a26583e8f8a2cc6a2ed4",
+    "nova_body/nova_cortex/principals.py": "488bf4837a245a2f2a6be05228a0431b58bbdcf884abdc6b9689430dc717ab24",
+    "nova_body/nova_cortex/request_contract.py": "e63af48ae2377a3e1ea4136fa1ec26585c72ef734af45da5e5443011836879d4",
+    "nova_body/nova_cortex/task_workspace.py": "b5570a296b62e7c09f17146a3bca629c15438dab422a45fe14de8a44e00b0093",
+    "nova_body/nova_cortex/tasking.py": "3280053660539453c200f4a5f43353551d4062d49a04b995406c58c67b0aa25b",
+    "nova_body/nova_cortex/tunables.py": "af977097df88f0106276249a098413934e5bf222af408ec7c876cca5c05bf4aa",
+    "nova_body/nova_cortex/verification.py": "d892479a7afad6da4c29a0129897f60c00c1cc83dd00ea5cc4a31ce1e3da15fa",
+    "nova_body/nova_cortex/witness.py": "052ccfc685fdcbca7f5822d3f322bc3e03288a9cdd213379faec185bd46cdf25",
+    "nova_body/nova_cortex/workspace_context.py": "fbcadcde35329876e7c6aefc5cb5a34d1b56fa84476300be0210d346a0c2cf21",
+    "nova_body/nova_forge/__init__.py": "7d2d65be298a9af99e948c792381aa4c18daac765a36ab91d1010fb0a6195fb2",
+    "nova_body/nova_imagination/__init__.py": "a3a9f88f69c0c2b51d55ac36371076e1e3b94f09f54775205a781416a4fb790d",
+    "nova_body/nova_imagination/imagination.py": "661e1eb7dd6a177a82f7fe278c11f8fb43131f89c6ff9b714c313b26b5ce0607",
+    "nova_body/nova_imagination/palette.py": "6e063d0ac4d6107993e7856cbc0ddfd0da658765d05dbfc782f170a655992e26",
+    "nova_body/nova_lancedb/__init__.py": "865d8a924d551fe4e64d7f8159838d9a6f1ecc685f7c794e93d5d356e91f1e06",
+    "nova_body/nova_lancedb/backfill.py": "708c284cfaf8fb557462c618b4322cbf6395b6eff6691e9e7c1de6731cc1337e",
+    "nova_body/nova_lancedb/embedder.py": "55faa22e7d69bd1a63201d9a2d87b1d6ad6ce5b2c983d0297baf880f773e1ff7",
+    "nova_body/nova_lancedb/hippocampus.py": "9e52fbdcc63f6f6089849fd81eac5bbdf9b99f1e8d896633829a9c972537fd9d",
+    "nova_body/nova_lancedb/indexer.py": "8c56ac4d693d6cf2e1811199a072e9eba04a7f30884bab7e770a1003c8567f8b",
+    "nova_body/nova_logs/__init__.py": "26ea33e71650abf3dedfe12d55222ace4436f4ddcabf483194778bd28bc2f922",
+    "nova_body/nova_logs/logger.py": "067e8e00cbe009a220f0ca78fd20c30e85da63ee5ee1d835cefa989a11c61bbf",
+    "nova_body/nova_logs/retention.py": "ba823d05dc9beff6c912187271ab7e40b41b00549f423dfee04a307668b20343",
+    "nova_body/nova_memory/__init__.py": "e236def7d53bb2f499757fbc33e567d537278561ede5c1c1a0752bbaacbc7386",
+    "nova_body/nova_memory/goals.py": "a4862b0d8d9fceb064c74e2ff4ee3c29da735d86b0396cc051ae7ab5cd192be2",
+    "nova_body/nova_memory/journal.py": "ce65aca3f1f2afd1cbc58daf5956be4a3db096b53af3163ae00b3aef18f3b5ed",
+    "nova_body/nova_memory/log_reader.py": "0ddecf4826392877cb35678d7139fa0fd85109ff9921779f30ee7fb123c72b55",
+    "nova_body/nova_memory/state.py": "11d43c581ba5eb32a770ff0f94f58d9ce2bd248a8fa72cfc6d64d896615b7ce9",
     "nova_body/nova_paths.py": "381aac97ab9c7e9e58c6f5d5c07cc53ba3167a16289ca720a1975ce34e0d4fdf",
-    "nova_body/nova_play/__init__.py": "893e97f2fe05c661d9a6589113ff51fd05e480f934dfbc322a9ac224795d4f4c",
-    "nova_body/nova_play/curio.py": "945ed05dfa2f5e8a88e0168c5d09185fd645ba8c7b26e432917e1cf272eafb58",
-    "nova_body/nova_runtime/__init__.py": "0a24bde00a0b41c8e7eee4b4da0bca1467387b48b08b9249eb8e17778fbd0c1c",
-    "nova_body/nova_runtime/__main__.py": "e3bd4f009e97b00daa5a88a6d26df4227982580f9930753beb3535184b09ed66",
-    "nova_body/nova_runtime/conversation.py": "587aad6cdfac31d96619a864c21d93934d0ced78e058b8685d53aab102c2262d",
-    "nova_body/nova_runtime/conversation_context.py": "71b52a1087483b3578d67862544547f3b5309040fc4148f3e064f5acf38b8517",
-    "nova_body/nova_runtime/event_bus.py": "f13cf00086f865eba8210adc6d6bfb926329cfd1569538e7f0e6b623e24695c6",
-    "nova_body/nova_runtime/koels_equip.py": "e297739681f9063e902042b60f44113258c63b20ae4735c7c2c51879d90b558e",
-    "nova_body/nova_runtime/llama_control.py": "8549282aaa3d195168defdc903485ba5f7af3e6f71cfddbcfea0fa127460f4ae",
-    "nova_body/nova_runtime/model_client.py": "f52ebc271cf6a7dc8c72447466fb29f744806b3f37ca3a57dac01235e3494dfd",
-    "nova_body/nova_runtime/model_guard.py": "2bc0714d6135083f8d1e964c004c81c4545feb4c6a7eff7d68149f23afaedfd9",
-    "nova_body/nova_runtime/operations.py": "6589318cabb773a436a1aa3841fc8b5f3fd7bb239d37474a7cea1e530f551702",
-    "nova_body/nova_runtime/recovery.py": "4cb5d40eea151aa87d8e9ca3790bf1b33f2eb2d3d04e5fdde2f3280eba3e3e59",
-    "nova_body/nova_runtime/runtime.py": "e6fe4ca131d128055d9722b96a63777e21295d8cc266d8c0def919bac007797c",
-    "nova_body/nova_runtime/transcript_store.py": "d08ddd5d642ff998f91cc9a26e8c2dd58163d067e09065f62e644de2b6be9121",
-    "nova_body/nova_runtime/work_owner.py": "4307ed5b2c8e7d84c26019a928ffec86db5ea8d03976bcd21ffcb095b7b5b8a5",
-    "nova_body/nova_runtime/work_queue.py": "7882dbbbc5eea693215e90f4d83087604b41a9af2ab00aaf3b96eb33e2044bca",
-    "nova_body/nova_senses/__init__.py": "4c90e2d9c73d80acdbd32db6685b70f48e6206d5aedffe76e459595ee8548ac4",
-    "nova_body/nova_senses/clock.py": "3b86a83d142e8ccc2bf5e1e29026197607fa0071830655948c68d61c8d500cb2",
-    "nova_body/nova_senses/environment.py": "27053479a2f505802e999fc7fbc8547665bc571f879cb771a37a1a77e8762c64",
-    "nova_body/nova_senses/eyes.py": "33edf174e1c2bd7ac53eb6d720d67dc07b71e0d3b6b3f8fe59cc0f143f7db576",
-    "nova_body/nova_senses/presence.py": "2fc738142ca5e8f7975a30e7321403e76887325f984240fc9721f01819ec3d7d",
-    "nova_body/nova_senses/proprioception.py": "812fedac3bac6b8afcee0975317ccba5ff40771b64174aa34dc677e14253a819",
-    "nova_body/nova_senses/quiet_part_watcher.py": "d0969b0cb983b5cd49c599dc2a14bdfbcae6103df0df3ae5d3d3de9c4b11cbbe",
-    "nova_body/nova_senses/sight.py": "f7f949075b57fa8b0da7b54d27b653c933992df4b3cf90c7807afb7acfc44ee4",
-    "nova_body/nova_senses/stretch.py": "011ec70f2e35d0afda4f3102c15fa5b72ffd9b0d0bcc4cecec71710bc6e739fb",
-    "nova_body/nova_senses/tests/test_quiet_part_watcher.py": "1e19987bac231817a0d510d0af408030e4ff49151c54f6a094b85f5e74b4638d",
-    "nova_body/nova_senses/touch.py": "7cef7d797bafb1dba85725f19bc5510f81ac4ed5364facbe8af7ffa31154eeb0",
-    "nova_body/nova_senses/vision.py": "9f20604a945f1c5a3cefd6a25125cf478da53023ab2bc2b56928e3857759f32c",
-    "nova_body/nova_senses/web.py": "18223f74479324758f225ab429ef8655a5264eb51fc8d8d76ef26580674adda7",
-    "nova_body/nova_voice/__init__.py": "38123c488fd6b9c1bf04319632742755c6cc8d162e7d93fb4df2630aea6ab76f",
-    "nova_body/nova_voice/nova.py": "01c64050021bed16b124d710b1299b8915b5b8cb1e7398516039cde970661a2f",
-    "nova_body/nova_voice/provider_diagnostics.py": "e48868b876659d60c2f05729e54e64e418836914aaae2c94aa23ea7e9179232d",
-    "nova_body/nova_voice/tool_result.py": "4d5edaaf89e065379e0c8ba5725969dafa5f7cb7749f8f63a7aebc32bd185a66",
-    "nova_body/nova_voice/tool_router.py": "40d9feb8433ad76a83c15dfdfd772f7ceb6c00280a40dbd44bf2ec16147f1042",
-    "nova_body/nova_witness/casekit.py": "a2e5a37651c3a76a605ac657106774da385208fd69197777fc2e1f30d2131d55",
-    "nova_body/nova_witness/controls/build_controls_v1.py": "0d2c542187ebb79523cc68f0acab96e67929c7f7dbda88ac61f62660042bc20c",
-    "nova_body/nova_witness/dev/build_dev_v1.py": "f0c2609c480354a4aaa2e9d8ed1be0b004b6e167a68e9ae3f900b3d97302d063",
-    "nova_body/nova_witness/extract_golden.py": "4a3562cebf34ae9f2a2d53cf019177cf036c1258c8f3d32e2b6c4c4379a8ba7a",
-    "nova_body/nova_witness/fetch_witness_model.cmd": "0e27eb07932af5e179fc3f317a2e6a9eecc9a6f82220ec54fbcc3e4f295ced33",
-    "nova_body/nova_witness/replay.py": "f3bc41882924ef2066d806b4b69aca0afe730a70ceb98aa9c67821fbb34237b0",
-    "nova_body/nova_witness/start_witness.cmd": "fdbd3ac598b9ac5a8443e1479836013b910080e1e612a85896cbad31f1978b8b",
-    "nova_start.py": "5cf480c03c90bb3ed7e0c82d9e10e85bf5f6313a7cbeb755e43f134391221d49",
+    "nova_body/nova_play/__init__.py": "97621aecfb82a664323c90f627232648a7cb4ffe2775e6f09529d70045809647",
+    "nova_body/nova_play/curio.py": "18728041098493242865b86a4e21e8364d564b04a831ddcf7921b90ecff9b404",
+    "nova_body/nova_runtime/__init__.py": "b2e94af5aa695f58e400125b14e59c67bc77488f58c540ffebd0bc5f9ad6a399",
+    "nova_body/nova_runtime/__main__.py": "4cb0eb09fceb1d8b1e279b766867af3794a48adf5b533cbb7b9d6993aa71f3bb",
+    "nova_body/nova_runtime/conversation.py": "e82b56020209eabd050851c0824d03a07f085f22194ce11756bea7f15c6869f9",
+    "nova_body/nova_runtime/conversation_context.py": "553df7e2f31dd3df88689ee5fbab2f8072343b119ccffce9454e154cb3f3ad64",
+    "nova_body/nova_runtime/event_bus.py": "0e7109ccaf4f26ed15fbd6b0b717f7a2b341e2c3a9acc9ca2bb4121632b5ccf9",
+    "nova_body/nova_runtime/koels_equip.py": "20fdb8e7a532ac1854e7f7e5016e6f1efce03c96aefdf767bfd2293c15800bd1",
+    "nova_body/nova_runtime/llama_control.py": "ade6530b7f8b26015a6c9fd54dd762469b7b90cadf2a40ecb2a60313e0bd63f8",
+    "nova_body/nova_runtime/model_client.py": "da2a4cd1659f2a74ed06e62981408c979a1bc77b150b1d0d7b304c5517248a91",
+    "nova_body/nova_runtime/model_guard.py": "75a19db2a037213ceae1345b6582c674d9864a7ee57711ed03be1aa1588fe4e2",
+    "nova_body/nova_runtime/operations.py": "e06b1be25ce396908904658826945eaef879ca2a0349b7c17ef37a90e1edf221",
+    "nova_body/nova_runtime/recovery.py": "4f8f143551fc51d6e201a9c32a85f458aeded5a2235de46a88dc6dfd4ae25742",
+    "nova_body/nova_runtime/runtime.py": "52d51742b3e4eb6e6997058c9642c1e1810a13beba252ca3d80ff52c941ce292",
+    "nova_body/nova_runtime/transcript_store.py": "76a3446882415d31bd3787c9bcdf3af5ec7ec3df7781c795b6a2c61e09615842",
+    "nova_body/nova_runtime/work_owner.py": "6831dc18b8c2444f566679fc0c827fb3f712cf1be8b1f856be53d5c44cbb2ecf",
+    "nova_body/nova_runtime/work_queue.py": "4a8340bd91536783da8092cc639b75a270b8f69d77682f6cb059c14ad3a5c5e9",
+    "nova_body/nova_senses/__init__.py": "73d7cbcdb6539a05fc9352bc3a6c1c8231eab57399495650946f45c6ac1a03a2",
+    "nova_body/nova_senses/clock.py": "64fe2762d0423b79c175d99da254beae958b7e8c9d61fa55dd87624021d2a7a6",
+    "nova_body/nova_senses/environment.py": "a4295887e569afae2358c1156776c6ee6efa3cfb1cdef650c02a62d2330a7808",
+    "nova_body/nova_senses/eyes.py": "f157de6e9b0c216013aadc76fbb09061c2440a937457671b1d5c832a65dce8e2",
+    "nova_body/nova_senses/presence.py": "ff634728f5906dd66bf9b99f8a3b9cfb6f077b567fd30f763ec794d6f830b41b",
+    "nova_body/nova_senses/proprioception.py": "33475a89462296b2405fe427ebce4d3c323da5085e006dcd53c390ca8d8d1d8e",
+    "nova_body/nova_senses/quiet_part_watcher.py": "0f54c9eec249ba5c86884771ae71debc37d0736806c195acec68f1272e3d3fe1",
+    "nova_body/nova_senses/sight.py": "766ee6709df987f3727357650bc577bc90f8c1112552f45b4294b70c9b60bf97",
+    "nova_body/nova_senses/stretch.py": "c418341d92318cd85fdf7acac2acd799f5e08599e09df89be30885bb90b1cebf",
+    "nova_body/nova_senses/tests/test_quiet_part_watcher.py": "4698b249295797082a9647d1e507f48ba25f20f0e023ae3bf656211d7cd0536f",
+    "nova_body/nova_senses/touch.py": "a0b135e77908f3abbbfb391e8d09f3786de25c70078eb1af424fdbe3caf06879",
+    "nova_body/nova_senses/vision.py": "b9fcf61f02f5d95848b95f25da31f6bc26a42e473be7d0cb087fbb0bfa15feb6",
+    "nova_body/nova_senses/web.py": "2ec5d8f881a162508439aca7319fd810f3ff16ba5d37449c51627f7039ef33a1",
+    "nova_body/nova_voice/__init__.py": "a737a84c39e3aa96c8087763ca65bb9be38464d903acce6e437fa00e167c3af6",
+    "nova_body/nova_voice/nova.py": "d20549afeb2bd8ee86eae2230682a53a0a2a06f42872c18e206697e10def915b",
+    "nova_body/nova_voice/provider_diagnostics.py": "a815d20bb1aefa3260581c7ca1e011b33ff1ab0f24d58472e2861e12f38531d3",
+    "nova_body/nova_voice/tool_result.py": "576039d7e0c3120e405ec13f9082351b3b85c25137d4cf459c8f0d7ada6c0d2b",
+    "nova_body/nova_voice/tool_router.py": "ec41744ba2f3cbb587df7a2a62d88ba17b1a351ed2af19468074303733855ad5",
+    "nova_body/nova_witness/__init__.py": "04218d0f2f5065126bb8d61915c1ce71447090e5cf76501a2c033c95ff464f75",
+    "nova_body/nova_witness/casekit.py": "674da7666d9b827f1f5348cfc9a6ae6f003be86430892d598023275a85cd6b94",
+    "nova_body/nova_witness/controls/build_controls_v1.py": "ca1a81b6fc06b1e8befa3ed63156e6a12f11c8a39f91654731d7b965aa338f39",
+    "nova_body/nova_witness/dev/build_dev_v1.py": "bb0c333f8c9a7fabbcda3991fbca1aeec4e8585dc8c11bfaf12126e710c49a03",
+    "nova_body/nova_witness/extract_golden.py": "4a0b568e7ce2ca424b444b6801a0d822e28a14d4775a777c49c8cbb066d31a27",
+    "nova_body/nova_witness/fetch_witness_model.cmd": "133bf15b6d56632cff5b98bd1e6ed7c0bd820b59ba7aa35fc265fcb022d3120d",
+    "nova_body/nova_witness/replay.py": "6d646c988a950f7fdde4f8417e0e5cd5ba2641683f90b72f99cba8c9878b48bb",
+    "nova_body/nova_witness/start_witness.cmd": "a809d90d57e2b984fa52829cedfd2b6e31f5f35e2cfbe4b83b3dc58b53e7c084",
+    "nova_start.py": "ac30985be0606c62b5c2ae9d91691882df56cbe8d20f2d205e82e32fc840e0c8",
     "start_llama_qwen36.cmd": "3297f9b8977d45d037c3043c9bafccd4c8f6a737a5dae5eb7f88dc171c6a2fb0"
   },
   "document_hashes": {
-    "README.md": "6ac42f607d802d1faac351fd7f8f05695511faa7092051fc533091945f61108f",
-    "ARCHITECTURE.md": "842dbed03930555b8991c17b6cae63c1594488dbf3b11f5335b9ef9a4aefe56f",
-    "OPERATIONS.md": "ea1ca18413ce1891dc0b980466e82672c6b5bdea96434ae35a7fcd991c9e1795",
-    "INDEX.md": "f84f9b49dd24fa89bf1a81ff3e99e8602d383b9c67a53f67fbf5d0a51b20b9bd"
+    "README.md": "b83620beb518976b1dcb36a589ac2fe7f1fc745aabd61aaa245754256ebe716f",
+    "ARCHITECTURE.md": "036ecff51dc2c8224d5edbf4ae43f0e23b1d84a69f1390904b42804131052eb0",
+    "OPERATIONS.md": "73c8c33632e7c1fa577e8ce6f39ec8de672eebe1e1333c75603130473a16850d",
+    "INDEX.md": "9a0f9ff37e60c2beb03b9e95a7f3172d50ea8f30ec081fe277b409f565b1c1ce"
   },
   "review_needed": [],
   "unknown_review_sections": [],

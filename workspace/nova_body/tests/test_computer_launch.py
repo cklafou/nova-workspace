@@ -14,9 +14,9 @@ from unittest.mock import Mock, patch
 BODY = Path(__file__).resolve().parents[1]
 if str(BODY) not in sys.path:
     sys.path.insert(0, str(BODY))
-from nova_computer.backends import nova_desktop_command
-from nova_computer.hands import Hands, _launch_probe
-from nova_computer import tools
+from nova.acting.computer.backends import nova_desktop_command
+from nova.acting.computer.hands import Hands; from nova.acting.computer.hands import _launch_probe
+from nova.acting.computer import tools
 
 
 class LaunchProbeTests(unittest.TestCase):
@@ -224,9 +224,9 @@ class DesktopContractTests(unittest.TestCase):
         with patch.object(tools, 'NovaComputer', return_value=self.pc), \
              patch.object(tools, 'Hands', return_value=self.hands), \
              patch.object(tools, 'handoff', return_value={'owner':'nova'}), \
-             patch('nova_computer.session.ensure', return_value=None), \
+             patch('nova.acting.computer.session.ensure', return_value=None), \
              patch.object(self.hands, 'launch', return_value=probe), \
-             patch.dict(sys.modules, {'nova_voice.tool_router':fake_router}):
+             patch.dict(sys.modules, {'nova.acting.tool_router':fake_router}):
             result = tools.call('computer_action', {'action':'launch','parameters':{'command':'firefox'}})
         self.assertIsNone(result.ok)
         self.assertEqual(result.stderr, 'diagnostic')
@@ -236,7 +236,7 @@ class DesktopContractTests(unittest.TestCase):
         with patch.object(tools, 'NovaComputer', return_value=self.pc), \
              patch.object(tools, 'Hands', return_value=self.hands), \
              patch.object(tools, 'handoff', return_value={'owner':'human'}), \
-             patch('nova_computer.session.ensure', return_value=None), \
+             patch('nova.acting.computer.session.ensure', return_value=None), \
              patch.object(self.hands, 'launch') as launch:
             result = tools.call('computer_action', {'action':'launch','parameters':{'command':'firefox'}})
         self.assertEqual(result.status, 'refused')

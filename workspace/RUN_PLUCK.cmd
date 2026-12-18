@@ -1,3 +1,4 @@
+@REM @nova: Run Nova headless through the canonical runtime module, retaining body-owned logs.
 @echo off
 REM @nova: Pluck test — boots my runtime headless (no chat server) to prove my faculties
 REM        live in my body. Output tees to nova_body\logs\pluck_<date>.log. Claude/Cole tool.
@@ -16,13 +17,15 @@ echo ==== PLUCK TEST: nova_runtime headless boot (no chat server) ====
 echo ==== Live output below; also logging to nova_body\logs\pluck_2026-06-10.log ====
 echo.
 
+pushd "nova_body"
 where py >nul 2>nul
 if %errorlevel%==0 (
-    py -3 -u nova_body\nova_runtime\__main__.py 2>&1 | powershell -NoProfile -Command "$input | ForEach-Object { Write-Host $_; Add-Content -LiteralPath 'nova_body\logs\pluck_2026-06-10.log' -Value $_ -Encoding UTF8 }"
+    py -3 -u -m nova.runtime 2>&1 | powershell -NoProfile -Command "$input | ForEach-Object { Write-Host $_; Add-Content -LiteralPath 'logs\pluck_2026-06-10.log' -Value $_ -Encoding UTF8 }"
 ) else (
-    python -u nova_body\nova_runtime\__main__.py 2>&1 | powershell -NoProfile -Command "$input | ForEach-Object { Write-Host $_; Add-Content -LiteralPath 'nova_body\logs\pluck_2026-06-10.log' -Value $_ -Encoding UTF8 }"
+    python -u -m nova.runtime 2>&1 | powershell -NoProfile -Command "$input | ForEach-Object { Write-Host $_; Add-Content -LiteralPath 'logs\pluck_2026-06-10.log' -Value $_ -Encoding UTF8 }"
 )
 
 echo.
+popd
 echo Pluck run ended.
 pause

@@ -8,7 +8,7 @@ Double-click NovaStart.cmd (or, once built, NovaStart.exe) and this script:
   1. Starts llama-server.exe (if it isn't already healthy) with the dual-GPU
      tensor split, logging its output to logs/llama/.
   2. Polls http://127.0.0.1:8080/health until llama-server reports ready.
-  3. Starts Nova (general_tools/NovaLauncher.py), which brings up the
+  3. Starts Nova (general_tools/launch/NovaLauncher.py), which brings up the
      nova_chat (8765) server.
   4. Opens NovaController.exe (or the Qt source). Closing hides it to the tray;
      Quit Nova ends the launcher-owned services in their normal shutdown order.
@@ -19,6 +19,8 @@ clean, human-readable step-by-step so you can see exactly what is happening.
 This file is also the PyInstaller entry point for NovaStart.exe (see
 build_nova_start.cmd).
 """
+_NOVA_WORKSPACE_ROOT = next((_p for _p in __import__("pathlib").Path(__file__).resolve().parents if (_p / "nova_body" / "nova_paths.py").is_file()), __import__("pathlib").Path(__file__).resolve().parents[0])
+__import__("sys").path.append(str(_NOVA_WORKSPACE_ROOT)) if str(_NOVA_WORKSPACE_ROOT) not in __import__("sys").path else None
 
 
 import os
@@ -55,8 +57,8 @@ from nova_paths import body_path
 LLAMA_EXE   = WS / "llama" / "llama-server.exe"
 MODEL       = WS / "models" / "qwen3.6" / "Qwen3.6-27B-UD-Q6_K_XL.gguf"   # Qwen 3.6 27B Q6 + MTP (was qwen-27b-q8.gguf, 3.5)
 MMPROJ      = WS / "models" / "qwen3.6" / "mmproj-F16.gguf"
-NOVA_LAUNCH = WS / "general_tools" / "NovaLauncher.py"
-WATCHER     = WS / "general_tools" / "nova_sync" / "watcher.py"
+NOVA_LAUNCH = WS / 'general_tools/launch/NovaLauncher.py'
+WATCHER     = WS / 'general_tools/upkeep/nova_sync/watcher.py'
 GUARDIAN    = WS / "_admin" / "nova_guardian.py"
 PROMPT_CACHE = WS / "prompt_cache"
 
@@ -82,13 +84,13 @@ LOG_FILE = LOG_DIR / f"nova_start-{_STAMP}.log"
 # buffers over http://127.0.0.1:8799 for BOTH the console app and the Nova Chat widget.
 sys.path.insert(0, str(WS / "general_tools"))
 try:
-    from nova_console.hub import LogHub, HUB_PORT
+    from general_tools.faces.nova_console.hub import LogHub, HUB_PORT
     HUB = LogHub(WS)
 except Exception as _hub_e:                      # never let the viewer break the boot
     HUB, HUB_PORT = None, 8799
     print(f"[nova_start] console hub unavailable: {_hub_e}")
 
-CONSOLE_APP = WS / "general_tools" / "nova_console" / "console_app.py"
+CONSOLE_APP = WS / 'general_tools/faces/nova_console/console_app.py'
 _NO_WINDOW = subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0
 
 
@@ -489,8 +491,8 @@ def start_nova() -> subprocess.Popen | None:
     command = _console_python(py) + [str(NOVA_LAUNCH)]
     if CHAT_ONLY:
         # Skip NovaLauncher's runtime-primary boot and body log-retention jobs.
-        command = _console_python(py) + ["-m", "uvicorn", "nova_chat.server:app",
-                   "--app-dir", str(WS / "general_tools"), "--host", "127.0.0.1",
+        command = _console_python(py) + ["-m", "uvicorn", "general_tools.faces.nova_chat.server:app",
+                   "--app-dir", str(WS), "--host", "127.0.0.1",
                    "--port", str(CHAT_PORT), "--log-level", "warning"]
     proc = subprocess.Popen(command, cwd=str(WS),
                             env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -561,7 +563,7 @@ def _grant_clipboard(profile: Path, port: int) -> None:
 
         origin = f"http://127.0.0.1:{port},*"
         allow = {"setting": 1}
-        cs = prefs.setdefault("profile", {}).setdefault("content_settings", {}) \
+        cs = prefs.setdefault("profile", {}).setdefault("content_settings", {})\
                   .setdefault("exceptions", {})
         for perm in ("clipboard", "clipboard_read_write", "notifications"):
             cs.setdefault(perm, {})[origin] = dict(allow)
@@ -649,7 +651,7 @@ def open_app_window():
     if os.environ.get("NOVA_UI") == "browser":
         _app_backend = "browser"
         return _open_browser_window()
-    desktop = WS / "general_tools" / "nova_chat" / "desktop.py"
+    desktop = WS / 'general_tools/faces/nova_chat/desktop.py'
     executable = WS / "_build" / "NovaController" / "NovaController.exe"
     if executable.exists() and executable.stat().st_mtime >= desktop.stat().st_mtime:
         log("Opening NovaController.exe. Close hides to tray; Quit Nova shuts down.")
@@ -920,7 +922,7 @@ def _stop_mode_model(proc, *, witness=False):
     (stop_witness if witness else stop_llama)(proc)
     # A model restarted from Services has a different process handle. Stop its exact
     # port and batch launcher too; never kill llama-server processes by global name.
-    from nova_runtime.llama_control import LlamaControl
+    from nova.runtime.model.model_server import LlamaControl
     control = LlamaControl(WS, port=WITNESS_PORT if witness else LLAMA_PORT,
                            launcher="nova_body/nova_witness/start_witness.cmd" if witness else "start_llama_qwen36.cmd")
     result = control.stop()
@@ -951,7 +953,7 @@ def _configure_nova_mode(services, console_proc, app_proc=None):
     """Wire a mutable service set into the surviving launcher/hub; the app is never replaced."""
     if not HUB:
         return
-    from nova_console.lifecycle import NovaServiceSwitch
+    from general_tools.faces.nova_console.lifecycle import NovaServiceSwitch
 
     def cancelled():
         # Qt Quit exits this owned process. Browser launchers can hand off to another

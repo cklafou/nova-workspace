@@ -67,7 +67,7 @@ class CloudSkip(Exception):
 
 def _pipeline_event(stage: str, what: str, **fields) -> None:
     try:
-        from nova_cortex import witness as _w
+        from nova.checking import witness as _w
         _w.pipeline_event(stage, what, **fields)
     except Exception:
         try:
@@ -166,7 +166,7 @@ def cloud_chat(lane: str, messages: list, max_tokens: int = 2048,
     cap = float(cfg.get("monthly_cap_usd", 0) or 0)
     est = float(lane_cfg.get("est_cost_per_call_usd", 0.01) or 0.01)
     led = _ledger_read()
-    if cap and led.get("month") == datetime.now().strftime("%Y-%m") and \
+    if cap and led.get("month") == datetime.now().strftime("%Y-%m") and\
             _month_spend(led) + est > cap:
         _pipeline_event("cloud_skip", f"lane {lane}: monthly cap ${cap} reached — running local",
                         lane=lane, reason="over_budget")
@@ -258,7 +258,7 @@ def heavy_witness(draft: str, turn_tools: list, history: list | None = None,
     her own base model (no persona LoRA) in the cloud. Every exchange — the full payload and the
     full reply — is written to logs/heavy_witness/. Returns the raw verdict; raises CloudSkip on
     any failure (the inline verdict simply stands)."""
-    from nova_cortex import witness as _w
+    from nova.checking import witness as _w
     messages = _w.build_heavy_witness(draft, turn_tools, history=history, thinking=thinking,
                                       prior_concern=prior_concern, checks=checks,
                                       has_image=has_image, request_context=request_context,

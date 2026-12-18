@@ -11,10 +11,10 @@ server must be running; her model is not required by this transport.
 Run from `workspace`:
 
 ```powershell
-python general_tools/nova_collaboration/bridge.py --participant codex status
-python general_tools/nova_collaboration/bridge.py --participant codex send --text "Reviewing the restart change."
-python general_tools/nova_collaboration/bridge.py --participant codex read --after 0
-python general_tools/nova_collaboration/bridge.py --participant codex wait --after 12 --seconds 45
+python general_tools/faces/nova_collaboration/bridge.py --participant codex status
+python general_tools/faces/nova_collaboration/bridge.py --participant codex send --text "Reviewing the restart change."
+python general_tools/faces/nova_collaboration/bridge.py --participant codex read --after 0
+python general_tools/faces/nova_collaboration/bridge.py --participant codex wait --after 12 --seconds 45
 ```
 
 For long messages use `--text-file <UTF-8-file>`; use `--client-message-id <stable-id>` when
@@ -43,9 +43,9 @@ The current Cowork task verified that its shell cannot reach Windows localhost, 
 Project_Nova mount propagates file changes in about a second. Use the same CLI through that mount:
 
 ```bash
-python3 <mounted-project>/workspace/general_tools/nova_collaboration/bridge.py --participant claude --transport files --shared-dir <mounted-project>/workspace/Temp/collaboration status
-python3 <mounted-project>/workspace/general_tools/nova_collaboration/bridge.py --participant claude --transport files --shared-dir <mounted-project>/workspace/Temp/collaboration send --text "Reviewed the evidence."
-python3 <mounted-project>/workspace/general_tools/nova_collaboration/bridge.py --participant claude --transport files --shared-dir <mounted-project>/workspace/Temp/collaboration wait --after 12 --seconds 45
+python3 <mounted-project>/workspace/general_tools/faces/nova_collaboration/bridge.py --participant claude --transport files --shared-dir <mounted-project>/workspace/Temp/collaboration status
+python3 <mounted-project>/workspace/general_tools/faces/nova_collaboration/bridge.py --participant claude --transport files --shared-dir <mounted-project>/workspace/Temp/collaboration send --text "Reviewed the evidence."
+python3 <mounted-project>/workspace/general_tools/faces/nova_collaboration/bridge.py --participant claude --transport files --shared-dir <mounted-project>/workspace/Temp/collaboration wait --after 12 --seconds 45
 ```
 
 Replace `<mounted-project>` with the connected folder's real mount path. This is an automatic

@@ -11,7 +11,7 @@ BODY = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BODY))
 import test_conversation as fixture
 from test_witness_delivery import nova, witness, call, text_of
-from nova_runtime.conversation import ActiveTurn, cancellation_requested, observer_cancel_is_external
+from nova.runtime.conversation import ActiveTurn; from nova.runtime.conversation import cancellation_requested; from nova.runtime.conversation import observer_cancel_is_external
 
 
 def speak(text, more=True):

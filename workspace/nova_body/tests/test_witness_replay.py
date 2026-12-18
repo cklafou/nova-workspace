@@ -1,6 +1,6 @@
 # Last updated: 2026-10-06 03:43:11
 # @nova: Prove the witness replay harness audits like runtime: pixels, read detection, read budget, refusals, sampling parity and separately scored failures.
-"""Offline tests for nova_witness/replay.py (harness v3). No network, no provider, no live logs:
+"""Offline tests for nova/checking/evaluation/replay.py (harness v3). No network, no provider, no live logs:
 every case's world is pinned and every endpoint is scripted."""
 import ast
 import asyncio
@@ -21,7 +21,7 @@ sys.path.insert(0, str(BODY))
 
 
 def _load_replay():
-    spec = importlib.util.spec_from_file_location("replay_under_test", BODY / "nova_witness" / "replay.py")
+    spec = importlib.util.spec_from_file_location("replay_under_test", BODY / 'nova/checking/evaluation/replay.py')
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -212,7 +212,7 @@ class FrozenSourceReplay(unittest.TestCase):
     def test_frozen_source_uses_its_own_detector_and_preserves_dataclass_import(self):
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / "witness.py"
-            source.write_bytes((BODY / "nova_cortex" / "witness.py").read_bytes())
+            source.write_bytes((BODY / 'nova/checking/witness.py').read_bytes())
             frozen = replay.load_witness(WORKSPACE, source)
             self.assertEqual(frozen.parse_witness_verdict("PASS").status, "PASS")
             endpoint = Scripted("PASS")
@@ -223,7 +223,7 @@ class FrozenSourceReplay(unittest.TestCase):
             self.assertNotEqual(frozen.__name__, WITNESS.__name__)
 
     def test_cli_records_exact_selected_source_hash_without_swapping_runtime(self):
-        original = (BODY / "nova_cortex" / "witness.py").read_bytes()
+        original = (BODY / 'nova/checking/witness.py').read_bytes()
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / "frozen.py"
             source.write_bytes(original + b"\n# frozen test fixture\n")
@@ -239,7 +239,7 @@ class FrozenSourceReplay(unittest.TestCase):
             self.assertEqual(summary["witness_source"], str(source.resolve()))
             self.assertEqual(summary["source_sha256"][str(source.resolve())], hashlib.sha256(source.read_bytes()).hexdigest())
             self.assertEqual(summary["model"], "fixture-model")
-        self.assertEqual((BODY / "nova_cortex" / "witness.py").read_bytes(), original)
+        self.assertEqual((BODY / 'nova/checking/witness.py').read_bytes(), original)
 
     def test_open_dev_labels_are_never_injected_into_model_requests(self):
         path = BODY / "nova_witness" / "dev" / "dev_v1.jsonl"
@@ -261,7 +261,7 @@ class SamplingParity(unittest.TestCase):
     """replay's RUNTIME_SAMPLING / RUNTIME_READS must equal what nova.py's inline audit really sends."""
 
     def test_mirror_matches_novas_inline_audit_request(self):
-        tree = ast.parse((BODY / "nova_voice" / "nova.py").read_text(encoding="utf-8"))
+        tree = ast.parse((BODY / 'nova/thinking/reply_loop.py').read_text(encoding="utf-8"))
         audits = [node for node in ast.walk(tree)
                   if isinstance(node, ast.Call) and getattr(node.func, "id", "") == "_fetch_llama_streaming"
                   and node.args and isinstance(node.args[0], ast.Call)
@@ -288,7 +288,7 @@ class SamplingParity(unittest.TestCase):
         self.assertEqual(payload, replay.RUNTIME_SAMPLING)
 
     def test_receipt_render_matches_novas_observation_text(self):
-        tree = ast.parse((BODY / "nova_voice" / "nova.py").read_text(encoding="utf-8"))
+        tree = ast.parse((BODY / 'nova/thinking/reply_loop.py').read_text(encoding="utf-8"))
         wanted = {"_observation_meta", "_observation"}
         statements = sorted((node for node in ast.walk(tree) if isinstance(node, ast.Assign)
                              and {getattr(t, "id", None) for t in node.targets} & wanted),
@@ -297,7 +297,7 @@ class SamplingParity(unittest.TestCase):
                          ["_observation"])
         code = compile(ast.fix_missing_locations(ast.Module(body=statements, type_ignores=[])),
                        "nova.py:_observation", "exec")
-        from nova_voice.tool_result import ToolResult, observation_text
+        from nova.acting.tool_results import ToolResult; from nova.acting.tool_results import observation_text
         env = {"backend": "wsl", "target": "guest", "shell": "bash", "default_display": ":1"}
         for status, exit_code, text in (("failed", 127, "bash: line 1: x: command not found"),
                                         ("unknown", 0, '{"page_verified": false}'),
@@ -319,11 +319,11 @@ class SamplingParity(unittest.TestCase):
                       text_of(endpoint.requests[0]))
 
     def _payload(self, keywords):
-        from nova_cortex import witness as live_witness
-        logger = types.ModuleType("nova_logs.logger")
+        from nova.checking import witness as live_witness
+        logger = types.ModuleType("nova.runtime.logbook.log_writer")
         logger.log_thought = lambda *a, **k: None
-        with patch.dict(sys.modules, {"nova_logs.logger": logger}), patch.object(live_witness, "pipeline_event"):
-            from nova_voice import nova
+        with patch.dict(sys.modules, {"nova.runtime.logbook.log_writer": logger}), patch.object(live_witness, "pipeline_event"):
+            from nova.thinking import reply_loop as nova
         captured = []
 
         class Response:

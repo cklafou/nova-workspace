@@ -10,8 +10,8 @@ import test_witness_delivery as delivery
 from test_witness_delivery import nova, witness, call, text_of
 import test_conversation_segments as segments_fixture
 from test_conversation_segments import speak
-from nova_cortex.request_contract import CurrentRequest
-from nova_runtime.conversation import ActiveTurn
+from nova.context.request_contract import CurrentRequest
+from nova.runtime.conversation import ActiveTurn
 
 
 class Incoming:

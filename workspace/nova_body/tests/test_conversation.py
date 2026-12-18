@@ -13,9 +13,9 @@ from unittest.mock import patch
 
 BODY = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BODY))
-from nova_runtime.conversation import ActiveTurn, ConversationTurns, ANCHOR, provider_messages
-from nova_runtime.model_client import ModelClient
-from nova_cortex.context_budget import anchor_current_request, fit_messages, text_size
+from nova.runtime.conversation import ActiveTurn; from nova.runtime.conversation import ConversationTurns; from nova.runtime.conversation import ANCHOR; from nova.runtime.conversation import provider_messages
+from nova.runtime.model.model_calls import ModelClient
+from nova.context.budget import anchor_current_request; from nova.context.budget import fit_messages; from nova.context.budget import text_size
 import test_witness_delivery as delivery_fixture
 from test_witness_delivery import Transcript, text_of, call, nova, witness, operations
 
@@ -314,7 +314,7 @@ class RelocatedBodyTests(unittest.TestCase):
             target = Path(temporary) / 'plucked_body'
             target.mkdir()
             # Copy code only: no identity, memory, logs, credentials, models or state.
-            for package in ['nova_runtime', 'nova_voice', 'nova_cortex', 'nova_logs']:
+            for package in ['nova', 'nova_runtime', 'nova_voice', 'nova_cortex', 'nova_logs']:
                 for source in (BODY / package).rglob('*.py'):
                     if '__pycache__' in source.parts:
                         continue

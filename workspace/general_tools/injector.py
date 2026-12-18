@@ -39,6 +39,8 @@ step's output via $$prev substitution.
 """
 
 from __future__ import annotations
+_NOVA_WORKSPACE_ROOT = next((_p for _p in __import__("pathlib").Path(__file__).resolve().parents if (_p / "nova_body" / "nova_paths.py").is_file()), __import__("pathlib").Path(__file__).resolve().parents[1])
+__import__("sys").path.append(str(_NOVA_WORKSPACE_ROOT)) if str(_NOVA_WORKSPACE_ROOT) not in __import__("sys").path else None
 
 import asyncio
 import logging
@@ -93,7 +95,7 @@ class NCLInjector:
             {"chain_output": str, "error": str|None}
         One dict per chain across all parallel groups.
         """
-        from nova_chat.nova_lang import summarize_ncl
+        from general_tools.faces.nova_chat.nova_lang import summarize_ncl
         log.info("[NCL] Executing: %s", summarize_ncl(ncl_call))
 
         tasks = []
@@ -234,10 +236,10 @@ class NCLInjector:
         """
         @eyes handler.
 
-        Calls NovaEyes from nova_senses.eyes with the [[instructions]] as
+        Calls NovaEyes from nova.senses.eyes with the [[instructions]] as
         the vision query and <<context_files>> prepended as framing context.
 
-        NovaEyes tier fallback (defined in nova_senses/eyes.py):
+        NovaEyes tier fallback (defined in nova/senses/eyes.py):
           Tier 1: pywinauto accessibility tree (free, instant, structured)
           Tier 2: moondream2 (local)
           Tier 3: her own Qwen3.6+mmproj via llama.cpp (local — no API tier).
@@ -256,7 +258,7 @@ class NCLInjector:
             for _p in [str(self.workspace / "nova_body"), str(self.workspace / "general_tools")]:
                 if _p not in _sys.path:
                     _sys.path.insert(0, _p)
-            from nova_senses.eyes import NovaEyes
+            from nova.senses.eyes import NovaEyes
             eyes = NovaEyes()
 
             # Prefer describe() (returns rich text); fall back to verify() (bool)
@@ -450,7 +452,7 @@ async def dispatch_ncl(content: str, workspace_root: Optional[Path] = None) -> l
 
     Convenience wrapper used by nova_chat/server.py.
     """
-    from nova_chat.nova_lang import parse_ncl
+    from general_tools.faces.nova_chat.nova_lang import parse_ncl
     ncl = parse_ncl(content)
     if not ncl:
         return []

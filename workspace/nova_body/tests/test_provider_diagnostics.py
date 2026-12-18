@@ -14,8 +14,8 @@ from unittest.mock import patch
 
 BODY = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BODY))
-from nova_voice import provider_diagnostics as diagnostics
-from nova_cortex.context_budget import fit_messages
+from nova.runtime.model import provider_diagnostics as diagnostics
+from nova.context.budget import fit_messages
 
 
 class ProviderDiagnostics(unittest.IsolatedAsyncioTestCase):
@@ -36,7 +36,7 @@ class ProviderDiagnostics(unittest.IsolatedAsyncioTestCase):
         return [json.loads(p.read_text(encoding='utf-8')) for p in (self.root / 'fixture').glob('*.json')]
 
     def fetch(self, handler):
-        path = BODY / 'nova_voice/nova.py'
+        path = BODY / 'nova/thinking/reply_loop.py'
         tree = ast.parse(path.read_text(encoding='utf-8'))
         functions = [n for n in tree.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
                      and n.name in {'_fetch_llama_streaming', '_diagnostic_payload'}]

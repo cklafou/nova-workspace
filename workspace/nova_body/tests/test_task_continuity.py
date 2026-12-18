@@ -13,9 +13,9 @@ from unittest.mock import Mock, patch
 
 BODY = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BODY))
-from nova_cortex import tasking
-from nova_cortex.context_budget import fit_messages, text_size, prompt_char_budget
-from nova_voice.tool_result import ToolResult
+from nova.thinking import task_board as tasking
+from nova.context.budget import fit_messages; from nova.context.budget import text_size; from nova.context.budget import prompt_char_budget
+from nova.acting.tool_results import ToolResult
 
 
 def extract(path, names, namespace):
@@ -48,7 +48,7 @@ class TaskContinuity(unittest.TestCase):
         tasking.progress(self.tid, 'Read fixture.py; receipt in test log', continuity={
             'next_step': 'Run its isolated tests', 'constraints': ['No live model calls'],
             'observations': ['Fixture exposes two paths']})
-        spec = importlib.util.spec_from_file_location('restarted_task_board', BODY / 'nova_cortex/tasking.py')
+        spec = importlib.util.spec_from_file_location('restarted_task_board', BODY / 'nova/thinking/task_board.py')
         restarted = importlib.util.module_from_spec(spec); spec.loader.exec_module(restarted)
         restarted._STORE = self.board
         task = restarted.get(self.tid)
@@ -140,7 +140,7 @@ class TaskContinuity(unittest.TestCase):
         self.assertEqual(tasking.get(task['id'])['continuity']['next_step'], 'Verify')
 
     def test_real_tool_dispatch_forwards_optional_checkpoint_and_errors(self):
-        ns = extract(BODY / 'nova_voice/tool_router.py', {'task_progress', '_execute_tool_inner'},
+        ns = extract(BODY / 'nova/acting/tool_router.py', {'task_progress', '_execute_tool_inner'},
                      {'ToolResult': ToolResult})
         result = ns['_execute_tool_inner']('task_progress', {'task_id': self.tid, 'note': 'Saved',
                                                           'continuity': {'next_step': 'Continue'}})
@@ -152,11 +152,11 @@ class TaskContinuity(unittest.TestCase):
         self.assertEqual(tasking.get(self.tid)['progress'][-1]['note'], 'Saved')
 
     def test_workspace_context_reads_checkpoint_fresh_before_large_self_model(self):
-        ns = extract(BODY / 'nova_cortex/workspace_context.py', {'build_nova_context_block'}, {
+        ns = extract(BODY / 'nova/context/grounding.py', {'build_nova_context_block'}, {
             '_clock_stamp': lambda: 'fixture time', '_load_self_core': lambda: ('SELF_SENTINEL' + 's' * 52000, 52013),
             'NOVA_TOTAL_MAX': 100000, 'NOVA_ONDEMAND_FILE_MAX': 15000})
         fake = types.SimpleNamespace(_always={}, _on_demand={})
-        with patch.dict(sys.modules, {'nova_cortex.executive': types.SimpleNamespace(active_focus=lambda: self.tid)}):
+        with patch.dict(sys.modules, {'nova.thinking.wake_cycle': types.SimpleNamespace(active_focus=lambda: self.tid)}):
             # Import-from may use a previously imported package attribute; patch that too.
             import nova_cortex
             with patch.object(nova_cortex, 'executive', types.SimpleNamespace(active_focus=lambda: self.tid), create=True):
@@ -170,7 +170,7 @@ class TaskContinuity(unittest.TestCase):
     def test_execution_prompt_contains_persisted_continuity(self):
         tasking.progress(self.tid, 'Reached checkpoint', continuity={'next_step': 'Continue exact step',
                                                                    'constraints': ['No inference']})
-        ns = extract(BODY / 'nova_cortex/executive.py', {'build_execution'}, {
+        ns = extract(BODY / 'nova/thinking/wake_cycle.py', {'build_execution'}, {
             'json': json, 'tasking': tasking, 'clock': types.SimpleNamespace(stamp=lambda: 'time'),
             '_progress_loop_count': lambda task: 0, '_artifact_hint': lambda task: '',
             '_asked_by': lambda task: '', '_asker': lambda task: 'fixture author'})
@@ -184,7 +184,7 @@ class TaskContinuity(unittest.TestCase):
 class ContextBudget(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.source = BODY / 'nova_voice/nova.py'
+        cls.source = BODY / 'nova/thinking/reply_loop.py'
         cls.prefix = literal(cls.source, 'SYSTEM_PREFIX')
         cls.ns = extract(cls.source, {'_fit_messages_to_window', '_truncate_to_context'}, {
             'MAX_TOKENS_CHAT': 16384, '_PER_MSG_MAX_CHARS': 24000, '_PROMPT_MAX_CHARS': 174000})
@@ -203,7 +203,7 @@ class ContextBudget(unittest.TestCase):
         # Avoid even Pipeline logging from the actual wrapper in this isolated test.
         import nova_cortex
         witness = types.SimpleNamespace(pipeline_event=Mock())
-        with patch.dict(sys.modules, {'nova_cortex.witness': witness}), patch.object(nova_cortex, 'witness', witness, create=True):
+        with patch.dict(sys.modules, {'nova.checking.witness': witness}), patch.object(nova_cortex, 'witness', witness, create=True):
             fitted = self.ns['_truncate_to_context'](messages)
             final = self.ns['_fit_messages_to_window'](fitted)
         self.assertTrue(final[0]['content'].startswith(self.prefix))
@@ -260,7 +260,7 @@ class ContextBudget(unittest.TestCase):
     def test_real_headless_objective_survives_internal_witness_and_repair_turns(self):
         # Execute actual prompt builders and actual inline nudge expressions. This
         # catches drift in their role=user prefixes without loading the runtime.
-        builders = extract(BODY / 'nova_cortex/witness.py',
+        builders = extract(BODY / 'nova/checking/witness.py',
                            {'build_challenge_turn', 'build_promise_turn'}, {})
         nudges = [builders[name]('Fixture claim needs evidence') for name in
                   ('build_challenge_turn', 'build_promise_turn')]
@@ -277,12 +277,22 @@ class ContextBudget(unittest.TestCase):
                 continue
             try:
                 value = eval(compile(ast.Expression(content), str(self.source), 'eval'),
-                             {'_concern': 'fixture concern', '_rw_text': 'REACH: fixture'})
-            except NameError:
-                continue  # Tool-result templates are covered separately.
-            if isinstance(value, str) and value.startswith(('[System]', '[reach_watcher', '[The cloud arbiter', '[The witness raised')):
+                             {'_concern': 'fixture concern', '_rw_text': 'REACH: fixture',
+                              'proposed': True, '_reconciliation': {'status': 'fixture'},
+                              'tool_name': 'fixture_tool', 'result': 'fixture result',
+                              '_observation': 'fixture observation', 'e': ValueError('fixture error'),
+                              '_why': 'fixture hold', '_committed_segments': [], '_segment_continue': False,
+                              '_step_request': types.SimpleNamespace(render=lambda *a, **k: 'fixture request'),
+                              '_current_request': types.SimpleNamespace(render=lambda *a, **k: 'fixture request')})
+            except NameError as exc:
+                self.fail(f'Internal prompt fixture missing at line {node.lineno}: {exc}')
+            if isinstance(value, str) and value.startswith(('[System', '[reach_watcher', '[The cloud arbiter', '[The witness raised')):
                 nudges.append(value)
-        self.assertGreaterEqual(len(nudges), 7)
+        self.assertEqual(len(nudges), 15, 'Review every inline correction when prompt builders change')
+        for prefix in ('[System]', '[System Recovery Reconciliation]', '[System Recovery Hold]',
+                       '[System request constraint]', '[System Result from ', '[System Error parsing JSON',
+                       '[Your witness', '[reach_watcher', '[The cloud arbiter', '[The witness raised'):
+            self.assertTrue(any(n.startswith(prefix) for n in nudges), prefix)
         for nudge in nudges:
             with self.subTest(nudge=nudge[:45]):
                 messages = [{'role': 'system', 'content': self.prefix + 's' * 180000},

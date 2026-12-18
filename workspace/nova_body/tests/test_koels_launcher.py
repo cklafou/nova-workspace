@@ -10,7 +10,7 @@ import tempfile
 import unittest
 
 WORKSPACE = Path(__file__).resolve().parents[2]
-SOURCE = WORKSPACE / "nova_body/nova_runtime/koels_equip.py"
+SOURCE = WORKSPACE / "nova_body/nova/runtime/model/specialist_loader.py"
 LAUNCHER = WORKSPACE / "start_llama_qwen36.cmd"
 PARSER = WORKSPACE / "llama/llama-server.exe"
 

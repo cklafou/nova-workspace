@@ -5,7 +5,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from nova_cortex.audit_protocol import audit_response_format, classify_audit_response
+from nova.checking.audit_protocol import audit_response_format; from nova.checking.audit_protocol import classify_audit_response
 
 
 class AuditProtocolTests(unittest.TestCase):

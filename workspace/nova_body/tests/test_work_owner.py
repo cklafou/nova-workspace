@@ -14,13 +14,13 @@ from unittest.mock import AsyncMock, Mock, patch
 
 BODY = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BODY))
-from nova_runtime.work_owner import WorkCoordinator
-from nova_runtime.conversation import ConversationTurns
-from nova_runtime.transcript_store import TranscriptStore
+from nova.runtime.work_owner import WorkCoordinator
+from nova.runtime.conversation import ConversationTurns
+from nova.runtime.conversation_store import TranscriptStore
 
 
 def runtime_methods(namespace):
-    path = BODY / 'nova_runtime/runtime.py'
+    path = BODY / 'nova/runtime/runtime.py'
     tree = ast.parse(path.read_text(encoding='utf-8'))
     cls = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == 'NovaRuntime')
     names = {'run_autonomy', '_run_one_wake', '_attend_inputs_headless', '_generate_headless'}
@@ -123,7 +123,10 @@ class RuntimeAttentionTests(unittest.IsolatedAsyncioTestCase):
         cortex.executive = self.executive
         cortex.tasking = self.tasking
         cortex.integrity = types.SimpleNamespace(reconcile_board=lambda: None)
-        self.modules = patch.dict(sys.modules, {'nova_cortex': cortex})
+        self.enterContext(patch('nova.thinking.wake_cycle', self.executive, create=True))
+        self.enterContext(patch('nova.thinking.task_board', self.tasking, create=True))
+        self.enterContext(patch('nova.checking.integrity', cortex.integrity, create=True))
+        self.modules = patch.dict(sys.modules, {})
         self.modules.start(); self.addCleanup(self.modules.stop)
         async def worker(fn, *args, **kwargs): return fn(*args, **kwargs)
         from datetime import datetime
@@ -406,10 +409,10 @@ class RuntimeAttentionTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(reopened.attended_through, first['seq'])
 
     async def test_real_headless_adapter_forwards_body_turn_and_persists_only_segment(self):
-        from nova_runtime.conversation_context import ConversationContext
+        from nova.context.messages import ConversationContext
         self.runtime.transcript = TranscriptStore(self.root/'transcript.jsonl')
         self.runtime.transcript.append('Cole', 'fixture request')
-        workspace_context = types.ModuleType('nova_cortex.workspace_context')
+        workspace_context = types.ModuleType('nova.context.grounding')
         workspace_context.WorkspaceContext = lambda: types.SimpleNamespace(prepare_nova_context=AsyncMock(return_value='fixture grounding'))
         calls = []
         async def generate(name, context, **callbacks):
@@ -427,7 +430,7 @@ class RuntimeAttentionTests(unittest.IsolatedAsyncioTestCase):
                 'segment_index': 1, 'input_revision': 0, 'audit': {'status': 'NOT_RUN'}, 'final': True})
             await callbacks['on_done']('Delivered once.')
         self.runtime.model_client = types.SimpleNamespace(generate=generate)
-        with patch.dict(sys.modules, {'nova_cortex.workspace_context': workspace_context}):
+        with patch.dict(sys.modules, {'nova.context.grounding': workspace_context}):
             async with self.runtime.work_owner.lease('autonomy', focus='t1') as owner:
                 self.assertTrue(await self.runtime._attend_inputs_headless(owner))
         self.assertEqual(len(calls), 1)
@@ -436,7 +439,7 @@ class RuntimeAttentionTests(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(self.runtime.transcript.has_unread_cole())
 
     async def test_real_headless_autonomy_adapter_forwards_active_owner_boundary(self):
-        workspace_context = types.ModuleType('nova_cortex.workspace_context')
+        workspace_context = types.ModuleType('nova.context.grounding')
         workspace_context.WorkspaceContext = lambda: types.SimpleNamespace(prepare_nova_context=AsyncMock(return_value='grounding'))
         self.ns['_TickContext'] = lambda prompt: types.SimpleNamespace(prompt=prompt)
         async def generate(name, context, **callbacks):
@@ -448,7 +451,7 @@ class RuntimeAttentionTests(unittest.IsolatedAsyncioTestCase):
             await callbacks['on_boundary']({'stage': 'provider_complete', 'draft': {'text_preview':'fact'}})
             await callbacks['on_done']('phase output')
         self.runtime.model_client = types.SimpleNamespace(generate=generate)
-        with patch.dict(sys.modules, {'nova_cortex.workspace_context': workspace_context}):
+        with patch.dict(sys.modules, {'nova.context.grounding': workspace_context}):
             async with self.runtime.work_owner.lease('autonomy') as owner:
                 self.assertEqual(await self.runtime._generate_headless('private phase', False), 'phase output')
                 self.assertEqual(owner.phase_outputs[-1]['phase'], 'boundary:provider_complete')

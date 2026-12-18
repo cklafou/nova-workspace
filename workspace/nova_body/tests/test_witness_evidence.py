@@ -8,8 +8,8 @@ from unittest.mock import patch
 
 BODY=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(BODY))
-from nova_cortex import witness
-from nova_voice.tool_result import ToolResult, observation_text
+from nova.checking import witness
+from nova.acting.tool_results import ToolResult; from nova.acting.tool_results import observation_text
 
 class EvidenceTests(unittest.TestCase):
     def prompt(self, result, **kwargs):

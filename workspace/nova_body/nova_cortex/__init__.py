@@ -15,3 +15,5 @@ Logging lives in nova_logs: `from nova_logs.logger import log`.
 """
 
 __all__ = []
+
+import nova as _nova  # Install reviewed child aliases without importing faculties.

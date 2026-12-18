@@ -1,2 +1,13 @@
-# Last updated: 2026-10-06 03:19:20
-# @nova: Marks pod/ as a package so tests can import template_gen; the pod scripts themselves run standalone on the GPU machine.
+# @nova: Compatibility entry for general_tools.upkeep.nova_updater.pod; implementation lives at general_tools/upkeep/nova_updater/pod/__init__.py.
+import sys as _sys
+from pathlib import Path as _Path
+_ws = _Path(__file__).resolve().parents[3]
+if str(_ws) not in _sys.path: _sys.path.append(str(_ws))
+if __name__ == '__main__':
+    import runpy as _runpy
+    _runpy.run_module('general_tools.upkeep.nova_updater.pod', run_name='__main__', alter_sys=True)
+else:
+    import importlib as _importlib
+    _target = _importlib.import_module('general_tools.upkeep.nova_updater.pod')
+    if _sys.modules.get(__name__) is not _target and __spec__ is not None and __spec__.name == __name__: _sys.modules[__name__] = _target
+    def __getattr__(name): return getattr(_target, name)

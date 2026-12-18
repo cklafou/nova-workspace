@@ -15,3 +15,5 @@ except ImportError:
 # No wildcard imports -- state.py imports from nova_senses
 # which causes circular imports if loaded here at package init time.
 
+
+import nova as _nova  # Install reviewed child aliases without importing faculties.

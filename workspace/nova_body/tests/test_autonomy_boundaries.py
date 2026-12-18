@@ -12,8 +12,8 @@ BODY = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BODY))
 import test_witness_delivery as fixture
 from test_witness_delivery import nova, witness, Transcript, call, text_of, operations, ToolResult
-from nova_runtime.model_client import ModelClient
-from nova_runtime.conversation import ANCHOR, RECEIPT_ANCHOR
+from nova.runtime.model.model_calls import ModelClient
+from nova.runtime.conversation import ANCHOR; from nova.runtime.conversation import RECEIPT_ANCHOR
 
 _REAL_BEGIN_TURN = witness.begin_turn
 

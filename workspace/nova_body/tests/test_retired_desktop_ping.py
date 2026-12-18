@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from nova_voice import tool_router
+from nova.acting import tool_router
 
 
 class RetiredDesktopPing(unittest.TestCase):
@@ -34,7 +34,7 @@ class RetiredDesktopPing(unittest.TestCase):
         self.assertFalse(hasattr(tool_router, "ping_claude"))
         with patch.object(tool_router, "_forged_section", return_value=""):
             self.assertNotIn("ping_claude", tool_router.list_tools())
-        source = (Path(__file__).resolve().parents[1] / "nova_voice/nova.py").read_text(encoding="utf-8")
+        source = (Path(__file__).resolve().parents[1] / "nova/thinking/reply_loop.py").read_text(encoding="utf-8")
         self.assertNotIn("ping_claude", source)
 
 

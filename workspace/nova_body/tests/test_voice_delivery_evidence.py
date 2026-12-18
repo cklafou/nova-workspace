@@ -6,8 +6,8 @@ import unittest
 from unittest.mock import patch
 import test_witness_delivery as fixture
 from test_witness_delivery import nova, witness, text_of, call
-from nova_cortex.request_contract import CurrentRequest, voice_delivery_context
-from nova_runtime.conversation import ActiveTurn
+from nova.context.request_contract import CurrentRequest; from nova.context.request_contract import voice_delivery_context
+from nova.runtime.conversation import ActiveTurn
 
 
 class Incoming:

@@ -1,3 +1,4 @@
+# @nova: Nova module at nova_body/nova_voice/__init__.py.
 # Last updated: 2026-10-06 03:19:21
 """nova_voice — her MOUTH and her HANDS, moved body-ward 2026-07-20.
 
@@ -24,3 +25,5 @@ WHY THE MOVE WAS SMALL IN THE END
     chat-server deps), so importing it here doesn't drag the server in." That stopped being
     true when the tool_router import landed. It is true again now.
 """
+
+import nova as _nova  # Install reviewed child aliases without importing faculties.

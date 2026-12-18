@@ -54,7 +54,7 @@
         "Preserve the callback signatures used by the runtime.",
         "Check a normal reply and an autonomous wake as separate paths."
       ],
-      "start": "general_tools/nova_chat/workspace_context.py"
+      "start": "general_tools/faces/nova_chat/workspace_context.py"
     },
     "nova_runtime": {
       "why": "Nova needs a coordinator that owns her lifecycle and wake cycle independently of one particular communication interface.",
@@ -73,7 +73,7 @@
         "Identify whether the host supplies a callback or the body supplies a default.",
         "Check busy-state release, interruption and result persistence as well as generation."
       ],
-      "start": "nova_body/nova_runtime/runtime.py"
+      "start": "nova_body/nova/runtime/runtime.py"
     },
     "nova_cortex": {
       "why": "The body needs explicit policies and state for deciding what to do, tracking work and checking claims against evidence.",
@@ -92,7 +92,7 @@
         "Keep a proposed action distinct from a performed action.",
         "Check both accepted and rejected decisions, including missing evidence."
       ],
-      "start": "nova_body/nova_cortex/executive.py"
+      "start": "nova_body/nova/thinking/wake_cycle.py"
     },
     "nova_voice": {
       "why": "Model output needs a controlled loop that can distinguish thoughts, replies and requested actions, then feed real results back into reasoning.",
@@ -111,7 +111,7 @@
         "Follow requested action → dispatcher → result → next model request.",
         "Keep the final reply boundary and failure/timeout paths visible."
       ],
-      "start": "nova_body/nova_voice/nova.py"
+      "start": "nova_body/nova/thinking/reply_loop.py"
     },
     "nova_senses": {
       "why": "Reasoning about the machine or surroundings needs observations supplied by code, not plausible text invented by the model.",
@@ -129,7 +129,7 @@
         "Trace how the observation reaches the prompt or action result.",
         "Check unavailable and stale inputs without substituting plausible data."
       ],
-      "start": "nova_body/nova_senses/vision.py"
+      "start": "nova_body/nova/senses/vision.py"
     },
     "nova_lancedb": {
       "why": "The model's current request cannot contain every prior interaction, so code needs a bounded way to retrieve potentially relevant material.",
@@ -148,7 +148,7 @@
         "Check embedding model, vector dimensions and retrieval limits together.",
         "Verify the retrieved text is actually inserted into the intended request."
       ],
-      "start": "nova_body/nova_lancedb/hippocampus.py"
+      "start": "nova_body/nova/memory/memory_store.py"
     },
     "nova_logs": {
       "why": "You need durable records to distinguish what Nova attempted, performed and merely said.",
@@ -166,7 +166,7 @@
         "Keep event names, timestamps and request/turn identifiers consistent.",
         "Check failures in the logging path itself."
       ],
-      "start": "nova_body/nova_logs/logger.py"
+      "start": "nova_body/nova/runtime/logbook/log_writer.py"
     },
     "nova_imagination": {
       "why": "Image creation requires a workflow, model assets and an external generation service; a language-model request alone does not render an image.",
@@ -185,7 +185,7 @@
         "Check the actual asset names and service endpoint.",
         "Treat a submitted job separately from a usable returned image."
       ],
-      "start": "nova_body/nova_imagination/imagination.py"
+      "start": "nova_body/nova/creating/imagination/imagination.py"
     },
     "nova_forge": {
       "why": "Created capabilities need a discoverable interface and a dispatch path before the rest of Nova can use them.",
@@ -204,7 +204,7 @@
         "Check missing, malformed and failing capabilities.",
         "Keep detachable implementation details outside body coupling."
       ],
-      "start": "nova_body/nova_forge/__init__.py"
+      "start": "nova_body/nova/creating/forge/__init__.py"
     },
     "nova_play": {
       "why": "Curiosity needs a concrete way to obtain material and retain selected results, beyond a prompt asking the model to be curious.",
@@ -223,7 +223,7 @@
         "Keep external text as input data rather than execution authority.",
         "Check unavailable sources and empty results."
       ],
-      "start": "nova_body/nova_play/curio.py"
+      "start": "nova_body/nova/creating/curio.py"
     },
     "nova_computer": {
       "why": "A computer faculty needs a stable contract for shell and GUI actions across available backends.",
@@ -241,7 +241,7 @@
         "Identify the X display and shell used for both action and observation.",
         "Check result/receipt delivery before calling the feature integrated."
       ],
-      "start": "nova_body/nova_computer/computer.py"
+      "start": "nova_body/nova/acting/computer/computer.py"
     },
     "nova_memory": {
       "why": "These older helpers express journaling, goals and state operations, but the current main paths can write those files elsewhere.",
@@ -258,7 +258,7 @@
         "Compare direct writes in tool_router with this package.",
         "Check whether the old retirement plan changed; do not remove code from an import count alone."
       ],
-      "start": "nova_body/nova_memory/journal.py"
+      "start": "nova_body/nova/memory/journal.py"
     },
     "nova_config": {
       "why": "A settings helper centralizes defaults only when the real call paths consume it.",
@@ -275,7 +275,7 @@
         "Check precedence between files, environment and runtime values.",
         "Use an observable consumer-side check after changing a default."
       ],
-      "start": "nova_body/nova_config/__init__.py"
+      "start": "nova_body/nova/settings/config/__init__.py"
     },
     "nova_witness": {
       "why": "Changing an evidence-checking model needs repeatable cases and a way to compare errors and latency.",
@@ -293,7 +293,7 @@
         "Inspect both missed errors and false concerns.",
         "Verify a model switch in the live caller separately from replay results."
       ],
-      "start": "nova_body/nova_witness/replay.py"
+      "start": "nova_body/nova/checking/evaluation/replay.py"
     }
   },
   "glossary": [
@@ -403,49 +403,49 @@
       "scenario": "Imagine you ask Nova to check a file and explain what it contains.",
       "steps": [
         {
-          "node": "general_tools/nova_chat/server.py",
+          "node": "general_tools/faces/nova_chat/server.py",
           "title": "1. The conversation host receives your message",
           "what": "The chat path accepts the request and coordinates the active conversation.",
           "why": "The body needs a concrete input, session and output destination.",
           "mechanism": "HTTP / WebSocket boundary"
         },
         {
-          "node": "general_tools/nova_chat/workspace_context.py",
+          "node": "general_tools/faces/nova_chat/workspace_context.py",
           "title": "2. Assemble the information the model will see",
           "what": "Written background and relevant archive excerpts are selected for the request.",
           "why": "A database or file on disk is invisible to the model until code supplies its contents.",
           "mechanism": "File reads + retrieval"
         },
         {
-          "node": "nova_body/nova_runtime/model_client.py",
+          "node": "nova_body/nova/runtime/model/model_calls.py",
           "title": "3. Dispatch through the registered model client",
           "what": "ModelClient forwards the conversation, context and output callbacks to the registered response implementation.",
           "why": "The body can use an injected host interface instead of owning a particular chat window.",
           "mechanism": "Injected client / callback"
         },
         {
-          "node": "nova_body/nova_voice/nova.py",
+          "node": "nova_body/nova/thinking/reply_loop.py",
           "title": "4. Generate, interpret and continue",
           "what": "The response loop requests inference and interprets reasoning, reply text and action requests.",
           "why": "A request to check a file must become an actual operation before its contents can ground an answer.",
           "mechanism": "HTTP inference + response loop"
         },
         {
-          "node": "nova_body/nova_voice/tool_router.py",
+          "node": "nova_body/nova/acting/tool_router.py",
           "title": "5. Perform the requested operation",
           "what": "When an action is requested, the dispatcher invokes the relevant capability and returns its result.",
           "why": "A proposed action is not a performed action. The result needs to reach the next reasoning step.",
           "mechanism": "Dispatch + result / receipt"
         },
         {
-          "node": "nova_body/nova_cortex/witness.py",
+          "node": "nova_body/nova/checking/witness.py",
           "title": "6. Check relevant claims against evidence",
           "what": "The witness path builds checks from available observations and receipts; the response loop handles its verdict.",
           "why": "Plausible prose is not proof. The checker itself also needs evidence and evaluation.",
           "mechanism": "Conditional evidence check"
         },
         {
-          "node": "general_tools/nova_chat/server.py",
+          "node": "general_tools/faces/nova_chat/server.py",
           "title": "7. Deliver and persist the reply",
           "what": "The host receives the final callbacks and handles the conversation-facing output and persistence paths.",
           "why": "The human needs the result, and later turns need a reliable record of what was delivered.",
@@ -457,35 +457,35 @@
       "scenario": "Imagine no new message arrives, and the body reaches its next wake cycle.",
       "steps": [
         {
-          "node": "nova_body/nova_runtime/runtime.py",
+          "node": "nova_body/nova/runtime/runtime.py",
           "title": "1. Wake and collect the situation",
           "what": "The runtime checks coordination and gathers perception for the wake.",
           "why": "Autonomy needs a real trigger and current context, not just a prompt saying to be autonomous.",
           "mechanism": "Async loop + host callbacks"
         },
         {
-          "node": "nova_body/nova_cortex/executive.py",
+          "node": "nova_body/nova/thinking/wake_cycle.py",
           "title": "2. Reflect, then decide",
           "what": "Executive code prepares the prompts and interprets the decision path.",
           "why": "Reflection is a different phase from deciding whether to act, wait or rest.",
           "mechanism": "Prompt construction + interpretation"
         },
         {
-          "node": "nova_body/nova_cortex/tasking.py",
+          "node": "nova_body/nova/thinking/task_board.py",
           "title": "3. Consult or update the task board",
           "what": "Structured task state records priorities, progress and status.",
           "why": "Durable task ids prevent every wake from starting as an unrelated conversation.",
           "mechanism": "State read / transition"
         },
         {
-          "node": "nova_body/nova_runtime/runtime.py",
+          "node": "nova_body/nova/runtime/runtime.py",
           "title": "4. Execute only the applicable branch",
           "what": "The runtime coordinates the next action-capable generation when the relevant conditions hold.",
           "why": "A loop that only reflects can produce intentions indefinitely without doing the work.",
           "mechanism": "Conditional generation callback"
         },
         {
-          "node": "general_tools/nova_chat/server.py",
+          "node": "general_tools/faces/nova_chat/server.py",
           "title": "5. Observe the hosted outcome",
           "what": "In chat-hosted mode, callbacks and events connect the wake to output and host coordination. Headless mode uses another path.",
           "why": "Shared body code does not guarantee equivalent context or persistence in every host.",
@@ -497,42 +497,42 @@
       "scenario": "Follow a conversation fragment into storage, then follow a later recall request back out.",
       "steps": [
         {
-          "node": "general_tools/nova_chat/server.py",
+          "node": "general_tools/faces/nova_chat/server.py",
           "title": "1. Queue material for later indexing",
           "what": "The host submits chat or image material to the memory ingestion path.",
           "why": "Saving a conversation and making it searchable are related but separate operations.",
           "mechanism": "Queue submission"
         },
         {
-          "node": "nova_body/nova_lancedb/indexer.py",
+          "node": "nova_body/nova/memory/memory_indexer.py",
           "title": "2. Process it in the background",
           "what": "A worker consumes queued records and passes them to the store.",
           "why": "Embedding and storage can take time; a queue separates the producer from that work.",
           "mechanism": "Worker thread"
         },
         {
-          "node": "nova_body/nova_lancedb/embedder.py",
+          "node": "nova_body/nova/memory/embedder.py",
           "title": "3. Compute the representation",
           "what": "The selected text or image embedding model converts input into a vector.",
           "why": "The index compares vectors; it cannot search semantically without a compatible representation.",
           "mechanism": "Embedding computation"
         },
         {
-          "node": "nova_body/nova_lancedb/hippocampus.py",
+          "node": "nova_body/nova/memory/memory_store.py",
           "title": "4. Store and retrieve bounded candidates",
           "what": "The store manages local tables, search and formatted recall excerpts.",
           "why": "The model needs a small relevant selection, not an entire archive. Similarity is only a candidate-ranking signal.",
           "mechanism": "Embedded LanceDB + retrieval"
         },
         {
-          "node": "nova_body/nova_voice/tool_router.py",
+          "node": "nova_body/nova/acting/tool_router.py",
           "title": "5. Deliberate recall uses a callable action",
           "what": "The response loop can request memory_search through the body dispatcher.",
           "why": "Some questions require explicit recall beyond automatic context selection.",
           "mechanism": "Action dispatch"
         },
         {
-          "node": "general_tools/nova_chat/workspace_context.py",
+          "node": "general_tools/faces/nova_chat/workspace_context.py",
           "title": "6. Automatic recall joins the request context",
           "what": "The chat context builder can add selected archive text automatically. Written memory files follow a separate read path.",
           "why": "The last mile is injection into the request. Successful storage alone does not establish usable memory.",
@@ -544,35 +544,35 @@
       "scenario": "Nova drafts a factual claim. Follow how a check can ask for evidence before delivery.",
       "steps": [
         {
-          "node": "nova_body/nova_voice/nova.py",
+          "node": "nova_body/nova/thinking/reply_loop.py",
           "title": "1. A draft reaches a check boundary",
           "what": "The response loop decides whether the current draft needs checking.",
           "why": "Checks need a concrete draft and the evidence available for that turn.",
           "mechanism": "Conditional response gate"
         },
         {
-          "node": "nova_body/nova_cortex/witness.py",
+          "node": "nova_body/nova/checking/witness.py",
           "title": "2. Build an evidence-limited question",
           "what": "The witness receives relevant wire records, receipts and prior checks.",
           "why": "An auditor can also invent or overrule incorrectly if its evidence is incomplete.",
           "mechanism": "Prompt / verdict protocol"
         },
         {
-          "node": "nova_body/nova_voice/tool_router.py",
+          "node": "nova_body/nova/acting/tool_router.py",
           "title": "3. Perform permitted verification reads",
           "what": "Where requested and allowed, verification operations obtain additional evidence.",
           "why": "A menu that only permits PASS or CONCERN can prevent the model from choosing to read.",
           "mechanism": "Read-only verification path"
         },
         {
-          "node": "nova_body/nova_cortex/integrity.py",
+          "node": "nova_body/nova/checking/integrity.py",
           "title": "4. Keep a durable receipt",
           "what": "Receipt helpers retain what an action actually returned.",
           "why": "Later diagnosis needs more than a transient UI message saying an action occurred.",
           "mechanism": "Logging / evidence"
         },
         {
-          "node": "nova_body/nova_voice/nova.py",
+          "node": "nova_body/nova/thinking/reply_loop.py",
           "title": "5. Revise, accept or use the applicable escalation path",
           "what": "The loop interprets the verdict, limits repeated rounds and can invoke an optional deferred second opinion.",
           "why": "More checking is not automatically better; latency, false concerns and deadlocks also matter.",
@@ -584,35 +584,35 @@
       "scenario": "Compare two paths: observing the host and operating the separate computer environment.",
       "steps": [
         {
-          "node": "nova_body/nova_senses/eyes.py",
+          "node": "nova_body/nova/senses/eyes.py",
           "title": "1. Identify the host capture path",
           "what": "The host vision path begins with the relevant capture/observation code.",
           "why": "A screenshot must have a known source before an answer about the screen is meaningful.",
           "mechanism": "Host observation"
         },
         {
-          "node": "nova_body/nova_senses/vision.py",
+          "node": "nova_body/nova/senses/vision.py",
           "title": "2. Interpret captured visual input",
           "what": "Vision code sends the appropriate image request to the local multimodal model path.",
           "why": "Interpreting an image does not itself supply mouse or keyboard control.",
           "mechanism": "Image + model request"
         },
         {
-          "node": "nova_body/nova_computer/backends.py",
+          "node": "nova_body/nova/acting/computer/backends.py",
           "title": "3. Separately, select an execution environment",
           "what": "The computer faculty probes available execution backends.",
           "why": "Availability differs across machines; a stable interface needs an honest unavailable case.",
           "mechanism": "Backend discovery"
         },
         {
-          "node": "nova_body/nova_computer/hands.py",
+          "node": "nova_body/nova/acting/computer/hands.py",
           "title": "4. Hands uses the computer shell and X display",
           "what": "GUI primitives invoke screenshot/input commands in the selected environment.",
           "why": "The display being controlled must match the display being observed. noVNC is a viewer, not the Hands API.",
           "mechanism": "Shell / X display"
         },
         {
-          "node": "nova_body/nova_computer/computer.py",
+          "node": "nova_body/nova/acting/computer/computer.py",
           "title": "5. Establish the missing end-to-end link",
           "what": "The current map has not established an ordinary chat/router caller into this computer faculty.",
           "why": "Standalone capability and integrated embodiment are different claims. Trace the full caller and result path before building on it.",
@@ -624,21 +624,21 @@
       "scenario": "Imagine Nova wants a specialist adapter for a task. Follow choice, equip and process control.",
       "steps": [
         {
-          "node": "nova_body/nova_cortex/loadout.py",
+          "node": "nova_body/nova/thinking/specialist_picker.py",
           "title": "1. Choose the desired working set",
           "what": "Selection code uses specialist information to determine a loadout.",
           "why": "The reasoning about which specialist is useful is distinct from the mechanics of loading it.",
           "mechanism": "Decision / manifest read"
         },
         {
-          "node": "nova_body/nova_runtime/koels_equip.py",
+          "node": "nova_body/nova/runtime/model/specialist_loader.py",
           "title": "2. Translate the choice into an equip operation",
           "what": "The equip mechanism reconciles the requested loadout with the inference setup.",
           "why": "An adapter name is not proof that its weights are actually active in the running model.",
           "mechanism": "Runtime equip contract"
         },
         {
-          "node": "nova_body/nova_runtime/llama_control.py",
+          "node": "nova_body/nova/runtime/model/model_server.py",
           "title": "3. Coordinate model lifecycle when required",
           "what": "Model control owns relevant status and restart operations.",
           "why": "Changing the loaded working set can affect ongoing generation and must be coordinated.",

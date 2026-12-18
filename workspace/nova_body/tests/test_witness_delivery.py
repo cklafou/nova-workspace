@@ -14,16 +14,16 @@ from unittest.mock import patch
 
 BODY = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BODY))
-from nova_cortex import witness
-from nova_runtime import operations
-from nova_voice.tool_result import ToolResult
+from nova.checking import witness
+from nova.runtime import operations
+from nova.acting.tool_results import ToolResult
 
 # Nova's log module creates session folders on import; use an inert logger while
 # loading the actual inference module. No personal state or provider is touched.
-_logger = types.ModuleType('nova_logs.logger')
+_logger = types.ModuleType('nova.runtime.logbook.log_writer')
 _logger.log_thought = lambda *a, **k: None
-with patch.dict(sys.modules, {'nova_logs.logger': _logger}), patch.object(witness, 'pipeline_event'):
-    from nova_voice import nova
+with patch.dict(sys.modules, {'nova.runtime.logbook.log_writer': _logger}), patch.object(witness, 'pipeline_event'):
+    from nova.thinking import reply_loop as nova
 
 
 def text_of(messages):
@@ -64,10 +64,10 @@ class DeliveryTests(unittest.IsolatedAsyncioTestCase):
         self.stack.enter_context(patch.object(witness, 'pipeline_event', side_effect=
             lambda stage, detail='', **kw: self.events.append({'stage': stage, 'detail': detail, **kw})))
         self.stack.enter_context(patch.object(nova, '_fetch_llama_streaming', side_effect=self.fetch))
-        self.router = types.ModuleType('nova_voice.tool_router')
+        self.router = types.ModuleType('nova.acting.tool_router')
         self.router.execute_tool = self.execute
         self.router._execute_tool_inner = self.verify
-        self.stack.enter_context(patch.dict(sys.modules, {'nova_voice.tool_router': self.router}))
+        self.stack.enter_context(patch.dict(sys.modules, {'nova.acting.tool_router': self.router}))
         self.stack.enter_context(patch.object(operations, 'run_in_worker', side_effect=self.worker))
         token = operations.current_operation.set(operations.Operation(id='fixture-run'))
         self.addCleanup(operations.current_operation.reset, token)
@@ -234,7 +234,7 @@ class DeliveryTests(unittest.IsolatedAsyncioTestCase):
                     'I checked the desktop; the command failed with exit code 127.']
                 self.results = [ToolResult('fixture failure', status=status, exit_code=127)]
                 self.verdicts = ['PASS']
-                from nova_cortex import integrity
+                from nova.checking import integrity
                 self.assertTrue(integrity.claims_a_receipt(self.generations[-1]))
                 with patch.object(nova, '_claims_a_receipt', integrity.claims_a_receipt):
                     await self.run_turn()
@@ -247,7 +247,7 @@ class DeliveryTests(unittest.IsolatedAsyncioTestCase):
         self.generations = [draft, call('computer_look'),
                             'The screenshot confirms only the desktop, not video playback or audio.']
         self.verdicts = ['PASS']
-        from nova_cortex import integrity
+        from nova.checking import integrity
         with patch.object(nova, '_claims_a_receipt', integrity.claims_a_receipt):
             await self.run_turn()
         challenged = [e for e in self.events if e['stage'] == 'assertion_challenge']
@@ -516,7 +516,7 @@ class VerdictTests(unittest.TestCase):
         self.assertEqual(witness.parse_witness_verdict('PASS', error='provider failed').status, 'ERROR')
 
     def test_replay_load_and_incomplete_status_without_network(self):
-        spec = importlib.util.spec_from_file_location('fixture_replay', BODY / 'nova_witness' / 'replay.py')
+        spec = importlib.util.spec_from_file_location('fixture_replay', BODY / 'nova/checking/evaluation/replay.py')
         replay = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(replay)
         loaded = replay.load_witness(BODY.parent)

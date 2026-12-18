@@ -73,3 +73,22 @@ general_tools/nova_updater/state/
 # Local Python environments are reproducible dependencies, never source.
 .venv/
 venv/
+
+# Recoverable local archives, build caches, editor saves and atomic write residue.
+/_admin/Trash/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.hypothesis/
+.ipynb_checkpoints/
+node_modules/
+*.tmp
+*.tmp.*
+*.temp
+*.py[co]
+*.orig
+*.swp
+*~
+.coverage
+htmlcov/

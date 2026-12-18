@@ -1,13 +1,13 @@
-# Last updated: 2026-10-06 03:19:20
-# @nova: Nova's file-sync layer — watchdog file watcher (auto-indexing), GitHub push, Google Drive mirror for Gemini (drive.py), and local backups.
-"""
-nova_sync -- Nova's file-sync package (watcher, drive mirror, backup).
-Re-exports public names from watcher / backup.
-Logging lives in nova_logs: `from nova_logs.logger import log`.
-"""
-
-from nova_sync.watcher import *  # noqa: F401,F403
-from nova_sync.backup import *  # noqa: F401,F403
-
-__all__ = []  # populated by wildcard imports above
-
+# @nova: Compatibility entry for general_tools.upkeep.nova_sync; implementation lives at general_tools/upkeep/nova_sync/__init__.py.
+import sys as _sys
+from pathlib import Path as _Path
+_ws = _Path(__file__).resolve().parents[2]
+if str(_ws) not in _sys.path: _sys.path.append(str(_ws))
+if __name__ == '__main__':
+    import runpy as _runpy
+    _runpy.run_module('general_tools.upkeep.nova_sync', run_name='__main__', alter_sys=True)
+else:
+    import importlib as _importlib
+    _target = _importlib.import_module('general_tools.upkeep.nova_sync')
+    if _sys.modules.get(__name__) is not _target and __spec__ is not None and __spec__.name == __name__: _sys.modules[__name__] = _target
+    def __getattr__(name): return getattr(_target, name)

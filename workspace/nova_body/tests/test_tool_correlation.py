@@ -8,10 +8,10 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from nova_cortex import integrity
-from nova_runtime.operations import Operation, current_operation, current_phase
-from nova_voice import tool_router
-from nova_voice.tool_result import ToolResult
+from nova.checking import integrity
+from nova.runtime.operations import Operation; from nova.runtime.operations import current_operation; from nova.runtime.operations import current_phase
+from nova.acting import tool_router
+from nova.acting.tool_results import ToolResult
 
 
 class ToolCorrelationTests(unittest.TestCase):

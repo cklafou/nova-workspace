@@ -1,3 +1,4 @@
+# @nova: Nova module at nova_body/tests/test_modernization.py.
 # Last updated: 2026-10-05 21:27:11
 """Isolated runtime contracts; never load a model or write Nova's personal state.
 
@@ -13,13 +14,13 @@ import unittest
 from unittest.mock import patch, MagicMock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from nova_voice import tool_router
-from nova_voice.tool_result import ToolResult, tool_event
-from nova_cortex import integrity
-from nova_runtime.operations import Operations, Operation, current_operation, run_process, run_in_worker
-from nova_cortex import tasking, executive
-from nova_runtime.work_queue import WorkQueue
-from nova_lancedb.indexer import MemoryIndexer
+from nova.acting import tool_router
+from nova.acting.tool_results import ToolResult; from nova.acting.tool_results import tool_event
+from nova.checking import integrity
+from nova.runtime.operations import Operations; from nova.runtime.operations import Operation; from nova.runtime.operations import current_operation; from nova.runtime.operations import run_process; from nova.runtime.operations import run_in_worker
+from nova.thinking import task_board as tasking; from nova.thinking import wake_cycle as executive
+from nova.runtime.work_queue import WorkQueue
+from nova.memory.memory_indexer import MemoryIndexer
 
 
 class Outcomes(unittest.TestCase):
@@ -28,8 +29,8 @@ class Outcomes(unittest.TestCase):
         self.root = Path(self.tmp.name)
         self.receipts = self.root / 'receipts.jsonl'
         self.addCleanup(self.tmp.cleanup)
-        for target, value in [('nova_voice.tool_router.WORKSPACE_ROOT', self.root),
-                              ('nova_cortex.integrity.RECEIPTS_PATH', self.receipts)]:
+        for target, value in [('nova.acting.tool_router.WORKSPACE_ROOT', self.root),
+                              ('nova.checking.integrity.RECEIPTS_PATH', self.receipts)]:
             p = patch(target, value); p.start(); self.addCleanup(p.stop)
 
     def test_nonzero_exit_matches_receipt_and_widget(self):
@@ -127,8 +128,8 @@ class SchedulingAndEvidence(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory(); self.root=Path(self.tmp.name)
         self.addCleanup(self.tmp.cleanup)
-        for name,path in [('nova_cortex.tasking._STORE',self.root/'tasks.json'),
-                          ('nova_cortex.executive._STATE',self.root/'autonomy.json')]:
+        for name,path in [('nova.thinking.task_board._STORE',self.root/'tasks.json'),
+                          ('nova.thinking.wake_cycle._STATE',self.root/'autonomy.json')]:
             p=patch(name,path);p.start();self.addCleanup(p.stop)
 
     def test_new_priority_task_gets_turn_after_checkpoint(self):
@@ -180,7 +181,7 @@ class SchedulingAndEvidence(unittest.TestCase):
         def verification(_):
             tasking.set_acceptance(tid,[{'kind':'file','path':'new-requirement.txt'}])
             return {'ok':True,'state':'passed','checks':[]}
-        with patch('nova_cortex.verification.verify',verification):
+        with patch('nova.checking.verification.verify',verification):
             self.assertFalse(tasking.complete(tid,'done'))
         self.assertEqual(tasking.get(tid)['status'],'waiting')
         self.assertIn('changed',tasking.get(tid)['verification']['reason'])
@@ -193,7 +194,7 @@ class SchedulingAndEvidence(unittest.TestCase):
 
 class ComputerSession(unittest.TestCase):
     def test_guest_lifetime_is_reused_and_closed_by_eof(self):
-        from nova_computer import session
+        from nova.acting.computer import session
         from types import SimpleNamespace
         backend=SimpleNamespace(name='wsl',distro='test-guest',_wsl='wsl')
         with patch.object(session,'_sessions',{}), patch.object(session.subprocess,'Popen') as start:
@@ -245,12 +246,12 @@ class DurableWork(unittest.TestCase):
         self.assertFalse(q.ready());self.assertEqual(q.retry_failed(),1);self.assertTrue(q.ready())
 
     def test_failed_embedder_does_not_return_fake_vector(self):
-        from nova_lancedb import embedder
+        from nova.memory import embedder
         with patch.object(embedder,'_load_text_model',return_value=None):
             with self.assertRaises(RuntimeError):embedder.embed_text('remember me')
 
     def test_backfill_preserves_bad_row_and_recovers_later_rows(self):
-        from nova_lancedb import backfill
+        from nova.memory import memory_backfill as backfill
         root=self.path.parent
         sessions=root/'logs'/'chat_sessions';sessions.mkdir(parents=True)
         source=sessions/'sample_chat.jsonl'
@@ -264,27 +265,27 @@ class DurableWork(unittest.TestCase):
         self.assertEqual(result['queue']['counts']['pending'],1)
 
     def test_cached_hash_does_not_acknowledge_an_evicted_record(self):
-        from nova_lancedb.hippocampus import NovaMemoryStore
-        from nova_lancedb.embedder import content_hash
+        from nova.memory.memory_store import NovaMemoryStore
+        from nova.memory.embedder import content_hash
         store=NovaMemoryStore.__new__(NovaMemoryStore)
         store._ready=True;store._known_hashes={content_hash('restored record')}
         store._text_tbl=MagicMock();store._text_tbl.count_rows.return_value=0
         store._text_tbl.search.return_value.limit.return_value.metric.return_value.to_list.return_value=[]
-        with patch('nova_lancedb.embedder.embed_text',return_value=[1.0]):
+        with patch('nova.memory.embedder.embed_text',return_value=[1.0]):
             self.assertTrue(store.add_text('restored record',source='archive:chat'))
         store._text_tbl.add.assert_called_once()
 
 
 class StagedChanges(unittest.TestCase):
     def setUp(self):
-        from nova_cortex import task_workspace
+        from nova.thinking import task_staging as task_workspace
         self.ws=task_workspace
         self.tmp=tempfile.TemporaryDirectory();self.root=Path(self.tmp.name)
         self.addCleanup(self.tmp.cleanup)
-        for name,value in [('nova_cortex.tasking._STORE',self.root/'tasks.json'),
-                           ('nova_cortex.task_workspace.WORKSPACE_ROOT',self.root),
-                           ('nova_cortex.task_workspace.workspace_path',lambda p:self.root/p),
-                           ('nova_cortex.task_workspace.body_path',lambda *p:self.root.joinpath('body',*p))]:
+        for name,value in [('nova.thinking.task_board._STORE',self.root/'tasks.json'),
+                           ('nova.thinking.task_staging.WORKSPACE_ROOT',self.root),
+                           ('nova.thinking.task_staging.workspace_path',lambda p:self.root/p),
+                           ('nova.thinking.task_staging.body_path',lambda *p:self.root.joinpath('body',*p))]:
             x=patch(name,value);x.start();self.addCleanup(x.stop)
         self.file=self.root/'code'/'answer.txt';self.file.parent.mkdir();self.file.write_text('before')
         self.tid=tasking.create('fix answer',acceptance=[{'kind':'file','path':'code/answer.txt','contains':'after'}])
@@ -309,14 +310,14 @@ class StagedChanges(unittest.TestCase):
 
 class WakeIntegration(unittest.IsolatedAsyncioTestCase):
     async def test_queued_work_reaches_execution_before_reflection(self):
-        from nova_runtime.runtime import NovaRuntime
-        from nova_runtime.operations import current_phase
+        from nova.runtime.runtime import NovaRuntime
+        from nova.runtime.operations import current_phase
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);artifact=root/'answer';artifact.write_text('verified')
             with patch.object(tasking,'_STORE',root/'tasks.json'), patch.object(executive,'_STATE',root/'state.json'), \
                  patch.object(executive,'ensure_standing_chores',return_value=[]), \
                  patch.object(integrity,'reconcile_board',return_value=None), \
-                 patch('nova_runtime.runtime.WorkQueue',side_effect=lambda:WorkQueue(path=root/'events.db')):
+                 patch('nova.runtime.runtime.WorkQueue',side_effect=lambda:WorkQueue(path=root/'events.db')):
                 tid=tasking.create('concrete work',acceptance=[{'kind':'file','path':str(artifact),'contains':'verified'}])
                 runtime=NovaRuntime.__new__(NovaRuntime);runtime.workspace=root
                 class Bus:
@@ -332,7 +333,7 @@ class WakeIntegration(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(tasking.get(tid)['status'],'done')
 
     async def test_old_directive_is_not_a_current_instruction(self):
-        from nova_senses import environment
+        from nova.senses import environment
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)/'intent.json';p.write_text(json.dumps({'text':'old question','speaker':'Cole','consumed':False,'ts':'2000-01-01T00:00:00'}))
             with patch.object(environment,'_COLE_INTENT',p):

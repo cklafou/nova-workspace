@@ -8,11 +8,11 @@ from pathlib import Path
 import unittest
 from unittest.mock import Mock, patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from nova_runtime.llama_control import LlamaControl
-from nova_runtime.koels_equip import KoELSEquip
-from nova_runtime.work_queue import WorkQueue
-from nova_voice import tool_router
-from nova_cortex import integrity
+from nova.runtime.model.model_server import LlamaControl
+from nova.runtime.model.specialist_loader import KoELSEquip
+from nova.runtime.work_queue import WorkQueue
+from nova.acting import tool_router
+from nova.checking import integrity
 
 class ReviewFollowupTests(unittest.TestCase):
     def setUp(self):

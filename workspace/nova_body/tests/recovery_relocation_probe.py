@@ -29,9 +29,9 @@ class NoFace:
             raise AssertionError('Detached face imported')
 sys.meta_path.insert(0, NoFace())
 
-from nova_runtime.runtime import NovaRuntime
-from nova_runtime.conversation_context import ConversationContext
-from nova_cortex import tasking, executive
+from nova.runtime.runtime import NovaRuntime
+from nova.context.messages import ConversationContext
+from nova.thinking import task_board as tasking; from nova.thinking import wake_cycle as executive
 from nova_paths import body_path
 
 async def main():

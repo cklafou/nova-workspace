@@ -1,12 +1,17 @@
-# Last updated: 2026-10-06 03:19:20
-# @nova: nova_runtime — Nova's life-support engine (runtime / layer 2 of the three-layer
-#        model). Brings up and holds what keeps her alive and thinking, independent of any
-#        interaction surface: the event bus (publish-to-faces), the transcript store
-#        (perceive Cole without depending on the chat server), and — as the extraction
-#        proceeds — her model client, memory indexer, sense population, llama health, and
-#        KoELS loadout equip. Pluck every face and this layer still runs.
-from nova_runtime.event_bus import EventBus
-from nova_runtime.transcript_store import TranscriptStore
-from nova_runtime.runtime import NovaRuntime
-
-__all__ = ["EventBus", "TranscriptStore", "NovaRuntime"]
+# @nova: Compatibility entry for nova.runtime; implementation lives at nova_body/nova/runtime/__init__.py.
+import sys as _sys
+from pathlib import Path as _Path
+_body = _Path(__file__).resolve().parents[1]
+if str(_body) not in _sys.path: _sys.path.insert(0, str(_body))
+if __name__ == '__main__':
+    import runpy as _runpy
+    _runpy.run_module('nova.runtime', run_name='__main__')
+else:
+    import importlib as _importlib
+    _canonical = _importlib.import_module('nova.runtime')
+    _sys.modules[__name__] = _canonical
+    # File loaders may retain module_from_spec's original object after exec_module.
+    def __getattr__(name):
+        return getattr(_canonical, name)
+    def __dir__():
+        return sorted(set(globals()) | set(dir(_canonical)))

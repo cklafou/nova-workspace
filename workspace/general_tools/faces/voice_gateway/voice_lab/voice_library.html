@@ -1,0 +1,290 @@
+<!-- @nova: Offline voice library with waveform playback, searchable takes and exportable favorites. -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nova · Voice library</title>
+<style>
+:root{color-scheme:dark;--bg:#101116;--panel:#191a22;--text:#f6f3ff;--soft:#b5b4c3;--line:#363642;--ink:#252033;--accent:#d3bbff;--gold:#ffd28c;font:16px/1.45 "Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 82% 4%,#292039 0,transparent 45%),var(--bg);color:var(--text)}
+main{max-width:1240px;margin:auto;padding:30px 28px 18px}header,.bar,.transport,.clock,.heading{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;margin-bottom:25px}.brand{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+h1,h2,p{margin:0}h1{font-size:clamp(25px,4vw,38px);letter-spacing:-.045em}h2{font-size:clamp(24px,3vw,33px);letter-spacing:-.035em;line-height:1.2;overflow-wrap:anywhere}
+button,input,textarea,select{font:inherit;color:inherit}button,.download{display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;background:#24242e;border:1px solid var(--line);border-radius:10px;min-height:42px;padding:8px 14px;font-weight:600;font-size:14px;line-height:1.25;text-decoration:none;color:inherit}
+button:hover,.download:hover{background:#353443;border-color:#79738c}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #96e6dc;outline-offset:2px}
+svg{height:20px;width:20px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;flex:none}
+.layout{display:grid;grid-template-columns:minmax(365px,.95fr) minmax(380px,1.15fr);align-items:start;gap:22px}
+section{border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden}
+.library{display:flex;flex-direction:column;max-height:calc(100dvh - 150px);min-height:425px}.controls{padding:17px 17px 10px;border-bottom:1px solid var(--line)}
+input[type=search],textarea{background:#111219;border-radius:10px;border:1px solid #42414e;padding:11px 13px;width:100%}
+input::placeholder,textarea::placeholder{color:#9998ab}.search{position:relative}.search svg{position:absolute;left:12px;top:13px;color:var(--soft)}.search input{padding-left:41px}
+.filters{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}.filters button{padding:6px 10px;min-height:37px;background:transparent;border-color:transparent;color:var(--soft);font-size:13px}
+.filters button[aria-pressed=true]{background:#40344f;color:#ecdfff;border-color:#64517b}.filters button:hover{border-color:#656270}
+.filters .latest::after{content:"Latest";font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+#narrow{display:flex;gap:8px;margin-bottom:6px}
+#narrow select{min-width:0;flex:1;padding:8px;border:1px solid #42414e;border-radius:10px;background:#111219;min-height:42px}
+.track small{display:block;font-weight:400;font-size:12px;color:var(--soft)}
+.bar{justify-content:space-between}.soft,.clock,#status,footer{font-size:13px;color:var(--soft)}#all{color:var(--accent);background:transparent;border:0;padding:6px;min-height:36px}
+#rows{overflow:auto;scrollbar-color:#555264 transparent;overscroll-behavior:contain}.row{display:flex;align-items:center;border-bottom:1px solid #2f3039;padding:3px 10px 3px 6px;border-left:3px solid transparent}
+.row:last-child{border-bottom:0}.row.active{background:#302840;border-left-color:var(--accent)}.row:hover{background:#292933}.row.active:hover{background:#392e4b}
+.pick{min-width:0;flex:1;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;justify-content:start;text-align:left;min-height:55px;background:none;border:0;padding:5px 9px}
+.pick:hover,.star:hover{background:#ffffff09}.code,.clock,.duration,#count{font-variant-numeric:tabular-nums}.code{font-size:14px;color:var(--accent);overflow-wrap:anywhere}
+.track{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;font-weight:600}.duration{font-size:13px;font-weight:400;color:var(--soft)}.star{flex:none;width:43px;padding:0;color:#a19fab;background:transparent;border:0}
+.star[aria-pressed=true]{color:var(--gold)}.star[aria-pressed=true] svg{fill:currentColor}.empty{padding:30px;color:var(--soft)}
+.player{padding:clamp(19px,3vw,34px);background:linear-gradient(160deg,#272332,#191a22 56%)}
+.heading{justify-content:space-between;margin:8px 0 12px}.heading .star{border:1px solid #53495e}
+#compare{margin-top:12px;color:var(--accent);border-color:#64517b}
+#desc{font-size:14px;color:var(--soft);min-height:1.4em}#wavebox{position:relative;margin:24px 0 0;min-height:72px}
+#wave{width:100%;height:72px;display:block}#seek{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#wavebox:focus-within{outline:2px solid #96e6dc;border-radius:8px}.clock{justify-content:space-between;margin:5px 0 14px}
+.transport{justify-content:center}.transport button{border-radius:50%;width:46px;height:46px;padding:0}.transport #play{width:62px;height:62px;background:var(--accent);color:var(--ink);border-color:transparent}.transport #play:hover{background:#e4d4ff}
+#play svg{width:26px;height:26px;fill:currentColor}#status{text-align:center;min-height:1.5em;margin:10px 0 15px}#words{border-left:2px solid #89749e;padding-left:15px;font-size:16px;line-height:1.55;margin-bottom:20px}
+.notes{border-top:1px solid var(--line);padding-top:18px}.notes label{font-size:14px;font-weight:600}textarea{display:block;resize:vertical;margin:7px 0 12px;min-height:74px;font-size:15px}
+.download{font-size:13px;white-space:nowrap}.download svg{width:16px}footer{margin-top:16px;text-align:center}#storage{color:var(--gold)}[hidden]{display:none!important}
+@media(max-width:860px){main{padding:18px 14px}.layout{grid-template-columns:1fr;gap:14px}.player{grid-row:1;padding:18px}.library{max-height:66dvh;min-height:340px}header{margin-bottom:14px}#save{padding:8px 10px}#wavebox,#wave{min-height:44px;height:44px}#wavebox{margin-top:10px}.transport #play{width:50px;height:50px}.clock{margin-bottom:5px}#status{margin:5px 0}#words{font-size:14px;margin:12px 0}.notes{padding-top:10px}textarea{min-height:44px;height:44px;font-size:16px}.heading{margin:4px 0}.filters{gap:2px}.filters button{min-height:41px;padding:6px 8px}.controls{padding:12px}.pick{grid-template-columns:38px minmax(0,1fr) auto;gap:5px}footer{display:none}}
+</style></head><body>
+<svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.5 7.1 1-5.1 5 .9 7.1-6-3.4-6 3.4.9-7.1-5.1-5 7.1-1Z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M5 5v14M19 5 9 12l10 7Z"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7Z"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></symbol>
+</defs></svg>
+<main>
+<header><div><div class="brand">✦ &nbsp;Nova / Avatar</div><h1>Voice library</h1></div><button id="save"><svg aria-hidden="true"><use href="#i-save"/></svg>Save picks</button></header>
+<div class="layout">
+<section class="library" aria-label="Recordings">
+<div class="controls"><div class="search"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="search" type="search" placeholder="Find a number, name or line" aria-label="Find a number, name or line"></div>
+<div id="filters" class="filters" role="group" aria-label="Show recordings"></div>
+<div id="narrow" hidden>
+<select id="character" aria-label="Filter by character"><option value="">All characters</option></select>
+<select id="reference" aria-label="Filter by original voice"><option value="">All originals</option></select>
+</div>
+<div class="bar"><span class="soft" id="count"></span><button id="all"><svg aria-hidden="true"><use href="#i-play"/></svg>Play all</button></div></div>
+<div id="rows"></div></section>
+<section class="player" aria-label="Selected recording">
+<div class="brand" id="label"></div>
+<div class="heading"><h2 id="name"></h2><button id="favorite" class="star"><svg aria-hidden="true"><use href="#i-star"/></svg></button></div>
+<p id="desc"></p>
+<button id="compare" hidden></button>
+<div id="wavebox"><canvas id="wave" aria-hidden="true"></canvas><input type="range" id="seek" min="0" max="1" value="0" step=".01" aria-label="Playback position"></div>
+<div class="clock"><span id="elapsed">0:00</span><span id="total"></span></div>
+<div class="transport">
+<button id="prev" aria-label="Previous recording" title="Previous"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
+<button id="play" aria-label="Play"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+<button id="next" aria-label="Next recording" title="Next"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+</div><p id="status" role="status"></p>
+<p id="words"></p><div class="notes">
+<label for="note">Listening notes</label>
+<textarea rows="2" id="note" placeholder="What should Nova keep or change?"></textarea>
+<div class="bar"><span id="summary" class="soft"></span><a class="download" id="download" download><svg aria-hidden="true"><use href="#i-save"/></svg>Save WAV</a></div>
+<p id="storage" class="soft" role="status"></p></div>
+<audio id="audio" preload="metadata"></audio>
+</section></div>
+<footer>Space plays or pauses &nbsp;·&nbsp; ← → switch takes &nbsp;·&nbsp; F stars a take &nbsp;·&nbsp; Save picks exports favorites and notes</footer>
+</main>
+<script id="catalog" type="application/json">__RECORDINGS__</script>
+<script>
+
+'use strict';
+const $=id=>document.getElementById(id), tracks=JSON.parse($('catalog').textContent), audio=$('audio');
+const key='nova.voice.library.picks.v1', stars=new Set(), notes=new Map();
+const storageWarning=()=>{$('storage').textContent='Browser storage is unavailable. Use Save picks before leaving.'};
+try{
+  const saved=JSON.parse(localStorage.getItem(key)||'{}');
+  for(const path of saved.stars||[])stars.add(path);
+  for(const [path,note] of Object.entries(saved.notes||{}))if(typeof note==='string')notes.set(path,note);
+}catch{storageWarning()}
+function store(){
+  try{localStorage.setItem(key,JSON.stringify({stars:[...stars],notes:Object.fromEntries(notes)}))}
+  catch{storageWarning()}
+}
+let current=tracks[0], group=current.group, list=[], sequence=false, comparing=null;
+const groups=['New','Earlier','Drafts','Favorites','All'];
+if(tracks.some(t=>t.group==='Contenders'))groups.unshift('Contenders');
+const auditions=tracks.filter(t=>t.group==='Auditions');
+if(auditions.length)groups.unshift('Auditions');
+const byPath=new Map(tracks.map(t=>[t.path,t]));
+// During a comparison, navigation still follows the new take's position in the filtered list.
+const position=()=>list.indexOf(comparing||current);
+const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const duration=s=>s.toFixed(1)+' s';
+const element=(tag,cls,value)=>{const e=document.createElement(tag);e.className=cls;e.textContent=value;return e};
+const label=(b,t)=>{b.title=t;b.setAttribute('aria-label',t)};
+const say=t=>{$('status').textContent=t};
+const title=t=>[t.code,t.character,t.name].filter(Boolean).join(' · ');
+function starButton(b,t){
+  const yes=stars.has(t.path);
+  b.setAttribute('aria-pressed',String(yes));
+  label(b,(yes?'Remove from favorites · ':'Add to favorites · ')+title(t));
+}
+function tick(){
+  const s=audio.currentTime||0, progress=Math.min(1,s/current.seconds);
+  $('seek').value=String(s);
+  $('seek').setAttribute('aria-valuetext',s.toFixed(1)+' seconds of '+current.seconds.toFixed(1));
+  $('elapsed').textContent=clock(s);
+  const canvas=$('wave'), ratio=window.devicePixelRatio||1;
+  const w=Math.max(1,Math.floor(canvas.clientWidth*ratio)),h=Math.max(1,Math.floor(canvas.clientHeight*ratio));
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+  const ctx=canvas.getContext('2d'),dx=w/current.peaks.length;
+  ctx.clearRect(0,0,w,h);
+  current.peaks.forEach((peak,i)=>{
+    const bar=Math.max(2*ratio,h*.92*peak/100);
+    ctx.fillStyle=i*dx<w*progress?'#d5baff':'#726784';
+    ctx.fillRect(i*dx,(h-bar)/2,Math.max(1,dx*.67),bar);
+  });
+  ctx.fillStyle='#f9eaff';ctx.fillRect(Math.min(w-2*ratio,w*progress),0,2*ratio,h);
+}
+function summary(){
+  const n=tracks.filter(t=>stars.has(t.path)).length,m=tracks.filter(t=>notes.get(t.path)?.trim()).length;
+  $('summary').textContent=n+' starred · '+m+' with notes';
+  $('save').disabled=!(n||m);
+}
+function buttons(){
+  const i=position();
+  $('prev').disabled=i<=0;
+  $('next').disabled=!list.length||i===list.length-1;
+  $('all').disabled=!list.length;
+  label($('play'),audio.paused?'Play':'Pause');
+  $('play').querySelector('use').setAttribute('href',audio.paused?'#i-play':'#i-pause');
+  $('all').lastChild.nodeValue=sequence?'End queue':'Play all';
+  const original=byPath.get(current.originalPath);
+  $('compare').hidden=!(original||comparing);
+  $('compare').textContent=comparing?'Return to '+comparing.code:original?'Play original '+original.code:'';
+  starButton($('favorite'),current);
+  summary();
+}
+function showRows(){
+  const q=$('search').value.trim().toLowerCase().split(/\s+/);
+  const narrow=group==='Auditions';
+  $('narrow').hidden=!narrow;
+  const character=$('character').value,reference=$('reference').value;
+  list=tracks.filter(t=>{
+    if(narrow&&((character&&t.character!==character)||(reference&&t.reference!==reference)))return false;
+    if(group==='Favorites'?!stars.has(t.path):group!=='All'&&group!==t.group)return false;
+    const text=[t.code,t.name,t.character,t.description,t.words,t.path,t.reference,notes.get(t.path)].join(' ').toLowerCase();
+    return q.every(word=>text.includes(word));
+  });
+  $('filters').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===group)));
+  $('count').textContent=list.length+(list.length===1?' take':' takes')+' · '+clock(list.reduce((s,t)=>s+t.seconds,0));
+  const rows=$('rows');rows.replaceChildren();
+  if(!list.length)rows.append(element('p','empty',group==='Favorites'&&!q[0]?'Star any recording to compare your picks here.':'No matching takes. Try a different search or group.'));
+  for(const t of list){
+    const row=element('div','row'+(t===current?' active':''),'');
+    const pick=element('button','pick','');
+    const name=element('span','track',t.name);
+    if(t.character)name.append(element('small','',t.character+' · Original '+t.reference));
+    pick.append(element('span','code',t.code),name,element('span','duration',duration(t.seconds)));
+    label(pick,'Play '+title(t));pick.setAttribute('aria-current',String(t===current));
+    pick.onclick=()=>{sequence=false;select(t,true);rowFocus(t,'.pick')};
+    const star=$('favorite').cloneNode(true);star.removeAttribute('id');starButton(star,t);
+    star.onclick=()=>{toggleStar(t);rowFocus(t,'.star')};
+    row.append(pick,star);rows.append(row);
+  }
+  buttons();
+}
+function rowFocus(t,selector){
+  const row=$('rows').children[list.indexOf(t)];
+  if(row)row.querySelector(selector).focus({preventScroll:true});
+}
+function toggleStar(t){
+  if(stars.has(t.path))stars.delete(t.path);else stars.add(t.path);
+  store();showRows();
+}
+function select(t,play,returnTo=null){
+  current=t;comparing=returnTo;
+  audio.pause();audio.src=t.path;
+  $('label').textContent=[t.group,t.code,t.character].filter(Boolean).join(' / ');
+  $('name').textContent=t.name;
+  $('desc').textContent=t.description;
+  $('words').textContent=t.words?'“'+t.words+'”':'';
+  $('words').hidden=!t.words;
+  $('note').value=notes.get(t.path)||'';
+  $('download').href=t.path;
+  $('seek').max=t.seconds;
+  $('total').textContent=duration(t.seconds);
+  say('Ready');
+  showRows();tick();
+  const row=$('rows').querySelector('.active'),rows=$('rows');
+  if(row){
+    const delta=row.getBoundingClientRect().top-rows.getBoundingClientRect().top;
+    if(delta<0||delta+row.offsetHeight>rows.clientHeight)rows.scrollTop+=delta-(rows.clientHeight-row.offsetHeight)/2;
+  }
+  if(play)start();
+}
+function start(){
+  const target=current;
+  audio.play().catch(e=>{
+    if(current===target&&e.name!=='AbortError'){
+      sequence=false;buttons();say('Playback failed. Keep the audio folders beside Listen.html and try again.');
+    }
+  });
+}
+function toggle(){if(audio.paused)start();else audio.pause()}
+function step(n){
+  const t=list[position()+n];
+  if(t)select(t,!audio.paused||sequence);
+}
+for(const field of ['character','reference']){
+  const menu=$(field);
+  for(const value of [...new Set(auditions.map(t=>t[field]))].sort()){
+    menu.add(new Option(field==='reference'?'Original '+value:value,value));
+  }
+  menu.onchange=()=>{sequence=false;showRows();$('rows').scrollTop=0};
+}
+for(const name of groups){
+  const b=element('button',name==='Auditions'?'latest':'',name);
+  b.onclick=()=>{group=name;sequence=false;showRows();$('rows').scrollTop=0};
+  $('filters').append(b);
+}
+$('search').oninput=()=>{sequence=false;showRows();$('rows').scrollTop=0};
+$('note').oninput=()=>{
+  const s=$('note').value;
+  if(s.trim())notes.set(current.path,s);else notes.delete(current.path);
+  store();summary();
+};
+$('favorite').onclick=()=>toggleStar(current);
+$('compare').onclick=()=>{
+  sequence=false;
+  if(comparing)select(comparing,true);
+  else if(current.originalPath)select(byPath.get(current.originalPath),true,current);
+};
+$('all').onclick=()=>{
+  if(sequence){sequence=false;audio.pause();say('Queue ended');buttons();return}
+  if(list.length){sequence=true;select(list[0],true)}
+};
+$('play').onclick=toggle;
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('seek').oninput=()=>{if(audio.readyState>0)audio.currentTime=Number($('seek').value)};
+audio.onplay=()=>{buttons();say(sequence?'Playing list · '+(list.indexOf(current)+1)+' of '+list.length:'Playing')};
+audio.onpause=()=>{buttons();if(!audio.ended&&audio.currentTime>0)say('Paused')};
+audio.onended=()=>{
+  const next=list[list.indexOf(current)+1];
+  if(sequence&&next)select(next,true);
+  else{sequence=false;buttons();say('Finished')}
+};
+audio.onerror=()=>{sequence=false;buttons();say('Audio unavailable. Download and extract the whole folder before opening Listen.html.')};
+audio.ontimeupdate=tick;audio.onloadedmetadata=tick;window.addEventListener('resize',tick);
+$('save').onclick=()=>{
+  const picks=tracks.filter(t=>stars.has(t.path)||notes.get(t.path)?.trim());
+  const lines=['# @nova: Export the listener’s starred voice samples and comments.','Nova voice picks',''];
+  for(const t of picks){
+    lines.push((stars.has(t.path)?'★ ':'  ')+title(t),t.path);
+    if(notes.has(t.path))lines.push(notes.get(t.path).trim());
+    lines.push('');
+  }
+  const link=document.createElement('a'),url=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/plain;charset=utf-8'}));
+  link.href=url;link.download='Nova voice picks.txt';document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+};
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,textarea,select,[contenteditable]'))return;
+  if(e.code==='Space'&&!e.target.closest('button,a'))toggle();
+  else if(e.key==='ArrowRight')step(1);
+  else if(e.key==='ArrowLeft')step(-1);
+  else if(e.key.toLowerCase()==='f')toggleStar(current);
+  else return;
+  e.preventDefault();
+});
+select(current,false);
+</script></body></html>

@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-SCRIPT = Path(__file__).resolve().parents[1] / "nova_computer/provision/setup_guest.sh"
+SCRIPT = Path(__file__).resolve().parents[1] / "nova/acting/computer/provision/setup_guest.sh"
 SOURCE = SCRIPT.read_text(encoding="utf-8").split("<<'MOZILLA_PY'", 1)[1].split("\n", 1)[1].split("\nMOZILLA_PY", 1)[0]
 
 

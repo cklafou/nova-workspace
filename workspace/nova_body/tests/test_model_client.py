@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import AsyncMock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from nova_runtime.model_client import ModelClient, normalize_register
+from nova.runtime.model.model_calls import ModelClient; from nova.runtime.model.model_calls import normalize_register
 
 
 class RegisterTests(unittest.TestCase):

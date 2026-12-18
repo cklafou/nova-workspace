@@ -1,7 +1,7 @@
 <!-- @nova: Explain how to run, inspect, verify and recover Project Nova. -->
 # Operations and verification
 
-_Facts regenerated 2026-10-06T04:47:40+00:00 from source (input `b977dc121a11`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-18T16:40:06+00:00 from source (input `41920ef0e24c`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 ## Run and stop
 
@@ -11,14 +11,14 @@ _Facts regenerated 2026-10-06T04:47:40+00:00 from source (input `b977dc121a11`).
 | Controller with Nova off | `NovaChatOnly.cmd` or `python nova_start.py --chat-only` | `/api/version` reports `chat_only`; no model, witness, guardian, watcher or autonomy is started |
 | Start/stop Nova; keep controller open | Conversation widget power button; POST `/api/nova/start` or `/api/nova/stop` | `/api/nova/lifecycle` reaches `on` or `off`; verify service ports and generation separately |
 | Local model only | `start_llama_qwen36.cmd` | `http://127.0.0.1:8080/health` plus a bounded inference probe |
-| Standalone body | `python nova_body/nova_runtime/__main__.py` | Relocate first to test true portability |
+| Standalone body | `python -m nova.runtime` from `nova_body/` (what `RUN_PLUCK.cmd` runs) | Relocate first to test true portability |
 | Graceful stack shutdown | POST `http://127.0.0.1:8799/api/shutdown` | Confirm owned processes/ports exit |
 | Shutdown fallback | `StopNova.cmd` | Inspect its process matching before use on a shared machine |
 | Stop current activity | POST `http://127.0.0.1:8765/stop` | `stopped` and `remaining` report supervised cleanup; partial effects can remain |
 | Pause/resume autonomy | Control widget or POST `/api/runtime/pause` / `/api/runtime/resume` | Persistent autonomy setting; resume rejects pending cleanup |
 | Inspect runtime | GET `/api/runtime/state` | Focus, operations, task checks, queue failures and VM handoff |
 | Architecture explorer | `Orient/Architecture/RUN_MAP.cmd` | Source-derived map; current runtime evidence is separate |
-| Refresh these docs | `python general_tools/architecture_map/orient.py` | Changed inputs regenerate; stable inputs do not rewrite timestamps |
+| Refresh these docs | `python general_tools/maps/architecture_map/orient.py` | Changed inputs regenerate; stable inputs do not rewrite timestamps |
 
 Default services: model 8080, witness 8081, chat 8765, console/control hub 8799. VM display and
 other applications have their own configuration. The guardian belongs to the launcher and must
@@ -73,7 +73,7 @@ observation/reconciliation before further mutations; inspect the runtime recover
 
 ## Configuration and evidence
 
-Collaboration is a detachable controller service (`general_tools/nova_chat/collaboration.py`). Its
+Collaboration is a detachable controller service (`general_tools/faces/nova_chat/collaboration.py`). Its
 SQLite history and per-agent credentials live outside the repository at
 `%USERPROFILE%/ProjectNovaData/Collaboration`. Messages never enter chat sessions, runtime transcripts,
 semantic indexing, task inboxes or autonomy events. Mentioning Nova there does not invite her.
@@ -94,12 +94,12 @@ The widget uses cursor replay and retry IDs. Presence reports recent activity or
 wait, and expires when an agent stops checking. It does not prove that a desktop task is awake.
 Its Latest control appears above a 60-pixel bottom gap, including manual scroll; incoming messages
 preserve the older reading position until Latest is chosen. This changes the view, not room routing.
-`general_tools/nova_collaboration` provides a CLI and a Cowork local MCP plugin. Neither substitutes
+`general_tools/faces/nova_collaboration` provides a CLI and a Cowork local MCP plugin. Neither substitutes
 an API model for the actual app session nor automatically wakes an ended Codex/Cowork turn.
 
 Body settings live in `nova_body/nova_config.json`; live knobs in
-`nova_body/memory/tunables.json`. The Variables widget reads the cortex registry and updates
-those knobs. The provider launcher still has its own flags, and some body modules retain constants:
+`nova_body/memory/tunables.json`. The Variables widget reads the tunables registry
+(`nova_body/nova/settings/tunables.py`) and updates those knobs. The provider launcher still has its own flags, and some body modules retain constants:
 editing one configuration file does not imply every subsystem obeys it.
 
 Adapter intent is in `nova_body/memory/active_lora.*`; KoELS desired/boot state lives beside it.
@@ -110,8 +110,8 @@ from both Git and Drive, including relocated `.auth_token` and `nova_users.json`
 Useful evidence lives under `nova_body/logs/`: `tool_calls.jsonl`, `generation_trace.jsonl`,
 events, runtime transcript, chat sessions and launcher/model logs. Read current receipts and loaded
 source before changing prompts. `/api/version` compares normalized content hashes of watched
-sources against startup, including task/context assembly, `nova_runtime/conversation.py`,
-`nova_cortex/context_budget.py`, request/audit contracts, durable recovery, transcript/session
+sources against startup, including task/context assembly, `nova/runtime/conversation.py`,
+`nova/context/budget.py`, request/audit contracts, durable recovery, transcript/session
 publication, optional heavy-audit adapter and the opt-in provider diagnostic helper, while
 ignoring watcher header timestamps and line endings. This detects even
 same-size edits with unchanged timestamps; it is not a census of every imported module.
@@ -154,7 +154,10 @@ restart is needed, inspect both the chat worker and launcher versions; a fresh s
 be connected to old processes. `starting`/`stopping` acknowledge work in progress, not readiness.
 
 For desktop voice, open **Widgets → Voice → Settings & tests**. Run
-`voice_gateway/setup_windows.py` to recreate the isolated CPU environment and pinned speech assets.
+`faces/voice_gateway/setup_windows.py` on Windows Python 3.12 to create the isolated CPU environment if it is
+missing, install the pinned lock into it and install hash-checked speech assets (`--assets-only` skips the
+packages). It does not delete or rebuild an existing environment. The environment stays at
+`general_tools/voice_gateway/.venv`, and voice settings at `_admin/voice_gateway.json`.
 The default is faster-whisper large-v3-turbo, CPU int8, English, with local Silero VAD and temporary
 Windows system speech. Readiness checks dependencies and selected assets without audio capture;
 choose a listed compatible device, apply while stopped and explicitly run microphone/speaker tests.
@@ -208,8 +211,8 @@ disk rather than a slow network mount.
 7. For Collaboration, verify real clients publishing and receiving through the broker, replay after
    reconnect, retry deduplication and Nova exclusion. Simulated participant messages are fixtures,
    not proof that Cowork connected. Chat-only verification must confirm the model port stays off.
-8. For the updater, run the Nova Chat integration tests and `nova_updater/tests` against disposable
-   fixtures, plus `node general_tools/nova_chat/tests/test_updater_ui.cjs`. The Windows launcher tests
+8. For the updater, run the Nova Chat integration tests and `upkeep/nova_updater/tests` against disposable
+   fixtures, plus `node general_tools/faces/nova_chat/tests/test_updater_ui.cjs`. The Windows launcher tests
    replace llama-server with an argument recorder. They prove parsing, not a real model load.
    A successful simulated install or GPU quote does not certify a real download or paid training run.
    The opt-in pod compatibility tests exercise a tiny actual model, assistant masks and GGUF conversion;
@@ -221,19 +224,19 @@ disk rather than a slow network mount.
 9. For the controller, verify menu opening does not rearrange widgets, layout changes survive reload,
    old popouts close before switching layouts, and small windows keep controls reachable.
 10. For Conversation power, run `test_lifecycle.py`, `test_launcher_mode.py` and
-    `node general_tools/nova_chat/tests/test_conversation_power.cjs`. Fixtures cover draining,
+    `node general_tools/faces/nova_chat/tests/test_conversation_power.cjs`. Fixtures cover draining,
     updater conflicts, inherited transition guards, failed startup, app-quit cancellation and draft
     restoration. A browser fixture can prove buttons/reconnection with simulated services; the
     separate live check must confirm full start/stop, model readiness and native window continuity.
 
-11. For voice, run `general_tools/nova_chat/tests/test_voice_transport.py`, `nova_body/tests/test_model_client.py`,
+11. For voice, run `general_tools/faces/nova_chat/tests/test_voice_transport.py`, `nova_body/tests/test_model_client.py`,
     `nova_body/tests/test_witness_delivery.py` and the gateway's `test_voice_flow.py`,
     `test_link_socket.py` and `test_committer.py`. Use fake providers/audio and disposable state first.
     Distinguish a local socket fixture from a live Nova turn; test wrong identities, delayed replies,
     cancellation during synthesis, Stop, queue replacement and audit status before native playback.
     Measure mic/STT, first-audio latency, interruption and avatar timing separately on real hardware.
     The Voice widget and controller also have `test_voice_control.py` and `test_voice_ui.cjs` coverage;
-    native/API/segmentation tests are in `voice_gateway/test_native_voice.py` and
+    native/API/segmentation tests are in `faces/voice_gateway/test_native_voice.py` and
     `test_worker_readiness.py`. Include acknowledgement delays past 300 seconds, scoped Stop that cannot
     cancel another socket's request, recognizing-state reporting, device/output failures and actual
     request/message/run correlation. `--smoke-link` remains silent; `--smoke-audio` uses real TTS and
@@ -243,7 +246,7 @@ disk rather than a slow network mount.
     Cole authorized Nova and audio tests on October 5; future restrictions override that permission.
 12. For active conversation continuation, include `nova_body/tests/test_conversation.py`,
     `nova_chat/tests/test_voice_transport.py`, gateway `test_voice_steering.py` / `test_stt_turns.py`,
-    and `nova_chat/tests/test_queue_badge.cjs` (the latter paths are under `general_tools/`). Check
+    and `nova_chat/tests/test_queue_badge.cjs` (the latter paths are under `general_tools/faces/`). Check
     ordered follow-ups during provider/tool work, retained original input and completed-action facts,
     no execution of an obsolete proposal, audit/final revision agreement, final-seal admission races,
     explicit Stop and other-conversation isolation. Protected input that exceeds the context budget
@@ -286,6 +289,18 @@ disk rather than a slow network mount.
     Verify generation state refresh without stale snapshots, duplicated unbounded anchors or missing
     ordinary-action facts. Constrained JSON only proves valid format; real response content requires live acceptance.
 
+16. For the November follow-up, include `faces/nova_chat/tests/test_prompt_cache.py`,
+    `test_voice_package_imports.py` and `faces/voice_gateway/test_config_home.py` (under
+    `general_tools/`). Keep fixture policy changes reviewable; never regenerate expectations
+    inside the test. Fresh-process imports must not rely on adding the voice sibling folder to
+    `sys.path`. Test canonical and legacy identity plus both direct and module entrypoints.
+    Run native Windows pipe/import tests in the original installed voice environment too; a
+    dependency skip in a general Python environment is not native validation. Use disposable
+    state, isolate model ports/cache, retain failure receipts and verify cleanup. Test synthesis,
+    recognition, VAD, device capture, playback and cancellation separately. Do not infer human
+    hearing, natural voice quality or avatar timing from a device callback. Guest shell/desktop
+    readiness checks do not establish the model-driven embodiment criterion in step 6.
+
 ## Files and recovery
 
 Local Python `.venv/` and `venv/` trees are dependencies, including any model assets installed inside
@@ -299,6 +314,15 @@ Adding Git ignore rules does not untrack an existing dependency tree: verify the
 index-only removal and retain its installed files. Existing processes need a normal restart to load
 source-level exclusions. Reconstruct environments from their setup instructions, rather than relying
 on source backup archives to contain third-party packages.
+
+The Drive publisher keeps the avatar tree local except for the review collection in
+`nova_body/SELF/Avatar/Voice Samples/`. See **Working away from this PC** for scope and recovery.
+Drive keeps remote copies after local deletion, so archiving locally does not remove a published copy.
+
+Git excludes `_admin/Trash/`, nested `Temp/` directories, Python and test caches, local environments,
+and common temporary file suffixes. The October archives were removed from the index only in the
+December baseline. New archives remain local. Preserve the prior source commit and verify a recovery
+copy before retiring anything that Git never held. Ignore rules leave previously tracked files tracked.
 
 Temporary diagnostics belong in `Temp/` beside their owner. Retired files go to
 `_admin/Trash/<change>_<date>/` with a manifest and `WHY.md`; preserve original relative paths,
@@ -350,15 +374,17 @@ once awake. The principle is **guards and reversibility, never amputation.**
 
 ### Exposure today
 
-Every listener binds `127.0.0.1`: chat 8765 (`nova_chat/server_runner.py`, `nova_chat/launch.py`,
-`NovaLauncher.py`), model 8080 and witness 8081 (`nova_start.py`). Nothing is reachable from the
-network unless something on this machine forwards to it.
+Nova's own launcher-started services bind `127.0.0.1`: chat 8765 (`faces/nova_chat/server_runner.py`,
+`faces/nova_chat/launch.py`, `launch/NovaLauncher.py`), the console/control hub 8799
+(`faces/nova_console/hub.py`), model 8080 and witness 8081 (`nova_start.py`). None of these is reachable
+from the network unless something on this machine forwards to it. This covers only those services: her VM
+desktop viewer, the avatar preview and other programs on this PC have their own bindings.
 
-### The HTTP gate — `nova_chat/server.py::_auth_gate`
+### The HTTP gate — `faces/nova_chat/server.py::_auth_gate`
 
 1. **Loopback passes untouched** (`_LOCAL_HOSTS`) — the owner, at the machine.
 2. **Machine-level routes are loopback-only, token or not** (`_LOOPBACK_ONLY`: terminal, file
-   read/write/tree, bridge, LoRA, restart, eyes, sight, llama start/stop, `/nova-message`) → 403.
+   inject/read/tree, bridge, LoRA, restart, eyes, sight, llama start/stop, voice, `/nova-message`) → 403.
    A stolen phone must not be a shell on the desktop.
 3. **Bearer token** from `nova_body/memory/.auth_token`, sent as `Authorization: Bearer …`, or as
    `?token=` for `<img>`/EventSource (URL tokens leak into history and logs — prefer the header) → 401.
@@ -380,14 +406,14 @@ The phone/watch tunnel is on the roadmap. Close both **before** it ships:
    tunnel at something that authenticates, or stop treating forwarded requests as local.
 2. **`/ws` is outside the gate.** `@app.middleware("http")` never sees WebSocket handshakes.
    `websocket_endpoint` accepts any connection and immediately sends the last 100 messages and the
-   session list; `_resolve_speaker` accepts a claimed registered name. An explicitly unknown name now
+   session list (both withheld in chat-only mode); `_resolve_speaker` accepts a claimed registered name. An explicitly unknown name now
    stays unknown/untrusted, but omitting the name still defaults to the active user, normally Cole.
    Whoever reaches the socket can still claim that identity; fixing fallback attribution is not authentication.
    Authenticate it (a token in the first frame, as originally designed) or require loopback.
 
 ### Collaboration room boundary
 
-`nova_chat/collaboration.py` validates its own local routes in addition to the outer gate:
+`faces/nova_chat/collaboration.py` validates its own local routes in addition to the outer gate:
 loopback socket, literal local Host, same Origin, no forwarded headers, and JSON writes.
 The UI speaks as Cole; Codex and Claude Cowork use separate local credentials, outside the
 repository. Message payloads cannot choose their author. No CORS or public tunnel is enabled.
@@ -404,7 +430,7 @@ This route-specific gate does not close the older HTTP/WebSocket gaps described 
 
 ### Conversation lifecycle boundary
 
-`nova_chat/lifecycle.py` shares the updater's loopback, literal Host, same-Origin, no-forwarding and
+`faces/nova_chat/lifecycle.py` shares the updater's loopback, literal Host, same-Origin, no-forwarding and
 JSON-write checks. It proxies mode requests to the launcher hub. The hub's new mode POST routes
 require direct loopback JSON requests without browser Origin or forwarding headers; browser clients
 use the guarded chat route. Pending transitions reject new body operations over HTTP and WebSocket
@@ -428,7 +454,7 @@ A future remote voice gateway still needs the transport identity work above.
 
 ### Local audio controls
 
-`nova_chat/voice_control.py` exposes `/api/voice` only to direct loopback requests with a literal local
+`faces/nova_chat/voice_control.py` exposes `/api/voice` only to direct loopback requests with a literal local
 Host, matching browser Origin, no forwarding headers and JSON writes. This controls host audio devices;
 remote chat access does not grant microphone activation through this API. Status probes never capture
 or play audio. Explicit commands own one hidden worker, with cooperative Stop and a bounded owned-PID
@@ -436,7 +462,7 @@ tree fallback; runtime shutdown closes it. Device IDs live in detachable `_admin
 The worker's speech transport still uses the existing WebSocket, whose identity limits are described
 above; an audio-control route guard is not a replacement for transport authentication.
 
-### Who is speaking — `nova_cortex/principals.py`
+### Who is speaking — `nova/thinking/principals.py`
 
 This lives in her body, not the server, because who someone is to her is part of how she thinks.
 **Cole** is `owner`. **Claude** is `trusted`, with the same system permissions (Cole: *"I trust Claude
@@ -454,15 +480,16 @@ authenticates the speaker (see gap 2).
 - **Prompt injection through what she reads** — files, web pages, images. Their text is data, but
   nothing mechanically enforces that; honesty training is not a control.
 - **Excessive agency** — `run_command` is a full shell behind one catastrophe guard
-  (`nova_voice/tool_router.py::_catastrophic`). That is deliberate. The controls are receipts and
+  (`nova/acting/tool_router.py::_catastrophic`). That is deliberate. The controls are receipts and
   reversibility, so receipts have to be trustworthy (see *Configuration and evidence*).
-- **Supply chain** — pip dependencies are unpinned, and she can `pip install`.
+- **Supply chain** — the body and chat pip dependencies are unpinned (the voice environment has its own
+  version lock), and she can `pip install`.
 
 ### Secrets
 
 Secrets may live in files; they must never leave in an upload. `.gitignore` and the Drive exclusions in
-`nova_sync/drive.py` must cover the same set, including `.auth_token` and `nova_users.json`.
-`audit_scripts.py::check_secret_exclusions` asserts that the two lists match.
+`upkeep/nova_sync/drive.py` must cover the same set, including `.auth_token` and `nova_users.json`.
+`upkeep/code_health/audit_scripts.py::check_secret_exclusions` asserts that the two lists match.
 
 ## Tunable variables
 
@@ -471,15 +498,16 @@ code and restarting belongs in the tunables registry, not as a literal. If a num
 rounds, depth, a threshold, a timeout, a feature switch — ask whether you would ever want to turn it
 live to see what happens. If yes, register it. It costs three lines.
 
-**How it works.** The registry is `REGISTRY` in `nova_body/nova_cortex/tunables.py` (default, type,
+**How it works.** The registry is `REGISTRY` in `nova_body/nova/settings/tunables.py` (default, type,
 `min`/`max`, label, description, category); values persist in `nova_body/memory/tunables.json`.
-`tunables.get(key)` re-reads the store (cached about two seconds), so a change applies on her **next
-turn** without a restart. Inside `nova_voice/nova.py` use `_tune(key, fallback)`, which returns the
+`tunables.get(key)` reads through a two-second cache. `tunables.set` (the Variables panel) clears that
+cache, so the next `get` sees the change, possibly later in the same turn; a hand edit of `tunables.json`
+is seen once the cache expires. No restart is needed. Inside `nova/thinking/reply_loop.py` use `_tune(key, fallback)`, which returns the
 literal you would have hard-coded if the registry cannot load. The **Variables** panel (`/variables`,
 backed by `GET/POST /api/variables`) renders itself from the registry: register a knob and it appears.
 
 **Adding one:** register it in `REGISTRY`, then replace the literal with `tunables.get("key")` — or
-`_tune("key", <old literal>)` in `nova.py`. Nothing else is needed.
+`_tune("key", <old literal>)` in `nova/thinking/reply_loop.py`. Nothing else is needed.
 
 **Non-negotiable:** a knob never crashes a turn — `get()` never raises, and a missing or corrupt store
 or a bad value falls back to the registered default (an unregistered key returns `None`). Every number
@@ -494,7 +522,7 @@ for guest window verification. These defaults change the earlier narrow evidence
 three-second launch wait; no personal tunables store was rewritten.
 
 **Context limits are currently source-defined, not live Variables controls.** The model client
-passes its configured window/output reserve to `nova_cortex/context_budget.py`; the default window
+passes its configured window/output reserve to `nova/context/budget.py`; the default window
 is 65,536 tokens and output allowance is 16,384. A 4,096-token reserve and 3.4 characters/token
 estimate determine the text budget, additionally capped at 174,000 characters. Ordinary message
 text is capped at 24,000 characters; the merged system context is instead fitted to the total budget.
@@ -508,12 +536,14 @@ The saved resume block is at most 6,000 characters across three unfinished tasks
 validation permits next_step text up to 1,000 characters, eight constraints up to 400 each, and eight
 observations up to 600 each; the prompt may shorten them while preserving the complete saved record.
 
-**Voice settings are separate interface configuration.** `voice_gateway/config.py` loads
+**Voice settings are separate interface configuration.** `faces/voice_gateway/config.py` loads
 `_admin/voice_gateway.json` and `VOICE_GW_<FIELD>` environment overrides. The prepared Windows baseline
 uses faster-whisper large-v3-turbo, CPU int8, English (`speech_language="en"`) and Silero;
 `whisper_cpu_threads` defaults to eight. Moonshine is an explicit optional backend, not a silent fallback.
-The gateway register defaults to `voice_fast`: with `voice_fast_thinking_off` enabled, first-loop
-provider reasoning is disabled while subsequent tool loops retain thinking. Set `register="voice"`
+The gateway register defaults to `voice_fast`: with `voice_fast_thinking_off` enabled, provider reasoning stays
+off while the run is plain speech and its follow-ups. Once tool work, a held premise, witness rounds, a
+challenged receipt, a reach nudge, an echo retry or other reasoning work occurs, thinking turns on for
+the rest of that run (`nova/thinking/reply_loop.py`, `_think_this`). Set `register="voice"`
 for the ordinary thinking-enabled voice path. Neither bypasses final auditing or guarantees response
 time; no utterance classifier selects a register automatically.
 The temporary Windows system voice honors an installed name supplied through `windows_voice`; with
@@ -574,7 +604,7 @@ nothing, reported success, and Nova took the blame — her personality, her trai
    error at the cut. Compare bytes with `git show HEAD:<path>` or a second reader before repairing
    anything. A fix was once nearly shipped for a bug that did not exist.
 3. **Her hands must leave receipts.** Every tool call is written to `nova_body/logs/tool_calls.jsonl`
-   by `nova_cortex/integrity.py::log_receipt`. Before that, nobody could tell whether she *did* a thing
+   by `nova/checking/integrity.py::log_receipt`. Before that, nobody could tell whether she *did* a thing
    or *said* she did. Her fabrications were never dishonesty: something plausible was simply the
    cheapest available answer. Make the honest path cheaper, structurally. When she states a fact,
    check the receipt.
@@ -621,12 +651,40 @@ its temp folder stopped autosave (lesson 7 above).
   also skips binaries, `node_modules`, `.venv`, `venv`, files over 5 MB and
   `workspace/Temp/collaboration` (even if a dependency or transport artifact were accidentally tracked). The private Collaboration room is not
   part of this remote reading copy. The watcher refreshes it after every
-  autosave (`general_tools/nova_sync/drive_copy.py`). It is a copy, so edits made there are
+  autosave (`general_tools/upkeep/nova_sync/drive_copy.py`). It is a copy, so edits made there are
   overwritten.
 - `Nova_Drive/inbox/` is where Cole puts anything he writes away from this PC. Nothing modifies or
   deletes it automatically; agents read it when he mentions it.
 
 `Nova_Drive/` is ignored by git and by the watcher, and Orient does not index it.
+
+### Watcher uploads
+
+Watcher also publishes directly through Google's API. This works independently of Drive for Desktop.
+Commands below run from `workspace/general_tools/upkeep/nova_sync/`.
+
+- `python drive.py --reauthorize` renews access in your browser. A failed login preserves the existing authorization.
+- On first use, run `python watcher.py --drive-only --drive-root FOLDER_ID --once` with the ID of your private
+  Project_Nova folder. After validating write access, Watcher remembers the destination in
+  `%LOCALAPPDATA%/Project_Nova/drive-root.json`. Check the folder's sharing settings yourself.
+- `python watcher.py --drive-only` checks the Avatar voice gallery every two minutes. Cole's selection
+  is **H — Easy Mischief**, at `workspace/nova_body/SELF/Avatar/Voice Samples/Earlier/Top contenders/H_EasyMischief.wav`.
+  Play the WAV directly in Drive or download the gallery with its folder structure intact and open `Listen.html`.
+- The publisher uploads WAVs under the gallery's `New/` and `Earlier/` directories. It also accepts the
+  root listening page, README, and named casting manifests and reels when present. Earlier rounds are
+  archived under `workspace/_admin/Trash/VoiceAuditions_2026-12-13/`. Watcher skips Trash. To keep the
+  active gallery clean, restore any past audition to a separate working folder.
+- `python watcher.py --drive-project` also publishes eligible working files, including pending changes,
+  and refreshes the Gemini index after successful publication. Most new text files become Google Docs.
+  Git exclusions and path filters omit local settings, known credential files, models, temporary work,
+  private collaboration transport and the rest of Avatar. Keep sensitive material out of publishable files.
+- Both Drive modes leave Git untouched. Add `--once` for one pass with a success or failure exit code.
+  Normal Watcher also autosaves and pushes Git changes. Its separate project publisher checks every ten
+  minutes and retries failures after two minutes. Concurrent passes on this PC take turns.
+
+The publisher updates matching paths in place and checks uploaded file bytes against Drive's MD5.
+For native Docs it records the local source digest instead. Edit the local originals. Duplicate remote names
+need manual resolution. Local deletion and renaming leave old remote files alone, even with `--full`.
 
 ## Controller menus and layouts
 
@@ -754,7 +812,7 @@ verification. The October 5 follow-through passes 24 isolated Pipeline scenarios
 
 ## Model updates
 
-`general_tools/nova_updater/` is a general tool; its README has the full route contract. At each Nova
+`general_tools/upkeep/nova_updater/` is a general tool; its README has the full route contract. At each Nova
 Chat start one cached catalog query looks for a newer dense Qwen of 27-32B with a permissive license,
 and Nova Chat offers Update / Decline / "Remember my decision". The manual widget searches Hugging Face
 and ModelScope (installable) and the Ollama library (link only).
@@ -844,7 +902,7 @@ pod deletion removes that pod's storage. Separate network-volume charges require
 Google browser sign-in does not configure the updater API key. New pods default to Japan
 (`AP-JP-1`) near Korea; unavailability does not silently select a distant datacenter.
 
-State lives in `general_tools/nova_updater/state/` (git-ignored), scratch in `Temp/updater/`, secrets in
+State stays in its original home `general_tools/nova_updater/state/` (git-ignored; only the code moved), scratch in `Temp/updater/`, secrets in
 `%USERPROFILE%\ProjectNovaData\Updater\credentials.json` beside the collaboration room's data. Not in
 AppData: each MSIX-packaged launcher gets its own private AppData, which once split the room in two.
 
@@ -959,10 +1017,10 @@ Generated from decorators; authentication and behavior must be read/tested separ
 
 ## Orient health
 
-Derived on every regeneration. `python general_tools/architecture_map/orient.py --check` exits non-zero while these documents are stale, a reference below is dangling, or `reviews.json` names a section that does not exist; add `--strict` to fail on pending reviews too.
+Derived on every regeneration. `python general_tools/maps/architecture_map/orient.py --check` exits non-zero while these documents are stale, a reference below is dangling, or `reviews.json` names a section that does not exist; add `--strict` to fail on pending reviews too.
 
 **Dangling references:** none.
 
-**Files without a purpose line:** 71, listed at the end of [INDEX.md](INDEX.md#files-without-a-purpose-line).
+**Files without a purpose line:** 83, listed at the end of [INDEX.md](INDEX.md#files-without-a-purpose-line).
 
 **Sections awaiting review:** none.

@@ -1,0 +1,13 @@
+# @nova: Compatibility entry for general_tools.maps.architecture_map.migration_inventory; implementation lives at general_tools/maps/architecture_map/migration_inventory.py.
+import sys as _sys
+from pathlib import Path as _Path
+_ws = _Path(__file__).resolve().parents[2]
+if str(_ws) not in _sys.path: _sys.path.append(str(_ws))
+if __name__ == '__main__':
+    import runpy as _runpy
+    _runpy.run_module('general_tools.maps.architecture_map.migration_inventory', run_name='__main__', alter_sys=True)
+else:
+    import importlib as _importlib
+    _target = _importlib.import_module('general_tools.maps.architecture_map.migration_inventory')
+    if _sys.modules.get(__name__) is not _target and __spec__ is not None and __spec__.name == __name__: _sys.modules[__name__] = _target
+    def __getattr__(name): return getattr(_target, name)

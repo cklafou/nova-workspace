@@ -1,26 +1,13 @@
-# Last updated: 2026-10-06 03:19:20
-"""Bounded reads for frequently refreshed controller widgets."""
-import json
-from pathlib import Path
-
-
-def read_jsonl_tail(path: Path, limit: int = 400, max_bytes: int = 512_000) -> list[dict]:
-    try:
-        with path.open("rb") as stream:
-            stream.seek(0, 2)
-            start = max(0, stream.tell() - max_bytes)
-            stream.seek(start)
-            if start:
-                stream.readline()  # discard the partial first record
-            lines = stream.read(max_bytes).splitlines()
-    except FileNotFoundError:
-        return []
-    rows = []
-    for line in lines:
-        try:
-            row = json.loads(line)
-            if isinstance(row, dict):
-                rows.append(row)
-        except (ValueError, UnicodeDecodeError):
-            continue  # a writer may still be finishing its final record
-    return rows[-limit:]
+# @nova: Compatibility entry for general_tools.faces.nova_chat.widget_data; implementation lives at general_tools/faces/nova_chat/widget_data.py.
+import sys as _sys
+from pathlib import Path as _Path
+_ws = _Path(__file__).resolve().parents[2]
+if str(_ws) not in _sys.path: _sys.path.append(str(_ws))
+if __name__ == '__main__':
+    import runpy as _runpy
+    _runpy.run_module('general_tools.faces.nova_chat.widget_data', run_name='__main__', alter_sys=True)
+else:
+    import importlib as _importlib
+    _target = _importlib.import_module('general_tools.faces.nova_chat.widget_data')
+    if _sys.modules.get(__name__) is not _target and __spec__ is not None and __spec__.name == __name__: _sys.modules[__name__] = _target
+    def __getattr__(name): return getattr(_target, name)

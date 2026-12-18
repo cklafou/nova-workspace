@@ -12,8 +12,8 @@ from unittest.mock import patch
 
 BODY = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BODY))
-from nova_runtime.work_owner import WorkCoordinator, current_work_owner
-from nova_runtime.recovery import RecoveryStore, RecoveryWriteError
+from nova.runtime.work_owner import WorkCoordinator; from nova.runtime.work_owner import current_work_owner
+from nova.runtime.recovery import RecoveryStore; from nova.runtime.recovery import RecoveryWriteError
 
 
 def entry(text='original goal', suffix='0'):
@@ -144,7 +144,7 @@ class RecoveryTests(unittest.IsolatedAsyncioTestCase):
         coordinator = WorkCoordinator(self.path)
         async with coordinator.lease('conversation') as owner:
             before = self.path.read_bytes()
-            with patch('nova_runtime.recovery.os.replace', side_effect=OSError('fixture full disk')):
+            with patch('nova.runtime.recovery.os.replace', side_effect=OSError('fixture full disk')):
                 with self.assertRaises(RecoveryWriteError):
                     await owner.checkpoint({'type':'tool_started','tool':'write_file','args':{},'operation_id':'never'})
             self.assertEqual(self.path.read_bytes(), before)
@@ -160,7 +160,7 @@ class RecoveryTests(unittest.IsolatedAsyncioTestCase):
         task = asyncio.create_task(run())
         await entered.wait()
         owner = coordinator.active
-        with patch('nova_runtime.recovery.os.replace', side_effect=OSError('full disk')):
+        with patch('nova.runtime.recovery.os.replace', side_effect=OSError('full disk')):
             self.assertTrue(owner.request_stop())
             with self.assertRaises(RecoveryWriteError):
                 await task
@@ -231,8 +231,8 @@ class RecoveryTests(unittest.IsolatedAsyncioTestCase):
 # Real stream_response/ModelClient integration, isolated with established provider/tool fakes.
 import test_conversation as fixture
 from test_witness_delivery import nova, call, Transcript
-from nova_runtime.conversation import ActiveTurn
-from nova_runtime.model_client import ModelClient
+from nova.runtime.conversation import ActiveTurn
+from nova.runtime.model.model_calls import ModelClient
 
 
 class RecoveryBodyTests(unittest.IsolatedAsyncioTestCase):
@@ -287,7 +287,7 @@ class RecoveryBodyTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(coordinator.recovery_pending)
 
     async def test_actual_reconcile_control_uses_read_receipt_then_allows_verified_retry(self):
-        from nova_voice.tool_result import ToolResult
+        from nova.acting.tool_results import ToolResult
         coordinator = WorkCoordinator(self.path)
         try:
             async with coordinator.lease('conversation') as owner:
@@ -349,7 +349,7 @@ class RelocationAcceptanceTests(unittest.TestCase):
             old_workspace = root/'old-workspace'
             original = old_workspace/'nova_body'
             original.mkdir(parents=True)
-            for package in ('nova_runtime','nova_cortex','nova_voice','nova_senses'):
+            for package in ('nova','nova_runtime','nova_cortex','nova_voice','nova_senses'):
                 for source in (BODY/package).rglob('*.py'):
                     if '__pycache__' in source.parts: continue
                     target = original/source.relative_to(BODY)
@@ -388,8 +388,8 @@ class RelocationAcceptanceTests(unittest.TestCase):
                 import hashlib
                 receipt={'@nova':'Disposable hard-crash and relocated-body acceptance receipt', **receipt,
                     'source_sha256':{name:hashlib.sha256((BODY/name).read_bytes()).hexdigest() for name in
-                        ['nova_runtime/runtime.py','nova_runtime/work_owner.py','nova_runtime/recovery.py',
-                         'nova_runtime/transcript_store.py','nova_runtime/model_client.py','nova_voice/nova.py']}}
+                        ['nova/runtime/runtime.py','nova/runtime/work_owner.py','nova/runtime/recovery.py',
+                         'nova/runtime/conversation_store.py','nova/runtime/model/model_calls.py','nova/thinking/reply_loop.py']}}
                 destination=Path(output); destination.parent.mkdir(parents=True,exist_ok=True)
                 temporary=destination.with_name(destination.name+'.tmp')
                 temporary.write_text(json.dumps(receipt,indent=2),encoding='utf-8'); os.replace(temporary,destination)

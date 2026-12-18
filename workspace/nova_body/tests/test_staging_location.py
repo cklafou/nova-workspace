@@ -8,19 +8,19 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from nova_cortex import tasking
+from nova.thinking import task_board as tasking
 
 
 class StagingLocation(unittest.TestCase):
     def test_copies_are_staged_under_temp(self):
-        from nova_cortex import task_workspace as ws
+        from nova.thinking import task_staging as ws
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         root = Path(tmp.name)
-        for target, value in [('nova_cortex.tasking._STORE', root / 'tasks.json'),
-                              ('nova_cortex.task_workspace.WORKSPACE_ROOT', root),
-                              ('nova_cortex.task_workspace.workspace_path', lambda p: root / p),
-                              ('nova_cortex.task_workspace.body_path', lambda *p: root.joinpath('body', *p))]:
+        for target, value in [('nova.thinking.task_board._STORE', root / 'tasks.json'),
+                              ('nova.thinking.task_staging.WORKSPACE_ROOT', root),
+                              ('nova.thinking.task_staging.workspace_path', lambda p: root / p),
+                              ('nova.thinking.task_staging.body_path', lambda *p: root.joinpath('body', *p))]:
             p = patch(target, value); p.start(); self.addCleanup(p.stop)
         (root / 'code').mkdir()
         (root / 'code' / 'a.py').write_text('x = 1\n')

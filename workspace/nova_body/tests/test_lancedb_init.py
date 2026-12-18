@@ -15,7 +15,7 @@ BODY = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BODY))
 
 def load(name, filename):
-    spec = importlib.util.spec_from_file_location(name, BODY / 'nova_lancedb' / filename)
+    spec = importlib.util.spec_from_file_location(name, BODY / 'nova/memory' / {'hippocampus.py': 'memory_store.py', 'indexer.py': 'memory_indexer.py'}.get(filename, filename))
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module

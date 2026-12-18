@@ -7,11 +7,11 @@ import unittest
 from unittest.mock import patch
 import test_witness_delivery as fixture
 from test_witness_delivery import nova, witness, call, text_of
-from nova_voice.tool_result import ToolResult
+from nova.acting.tool_results import ToolResult
 from test_conversation_segments import speak
-from nova_runtime.conversation import ActiveTurn, ANCHOR, provider_messages
-from nova_cortex.context_budget import fit_messages
-from nova_cortex.request_contract import CurrentRequest
+from nova.runtime.conversation import ActiveTurn; from nova.runtime.conversation import ANCHOR; from nova.runtime.conversation import provider_messages
+from nova.context.budget import fit_messages
+from nova.context.request_contract import CurrentRequest
 
 MARKER = "[System] CURRENT WORK STEP"
 

@@ -16,3 +16,5 @@ Currently:
 """
 
 from .curio import surprise, keep, shelf, toss   # noqa: F401
+
+import nova as _nova  # Install reviewed child aliases without importing faculties.

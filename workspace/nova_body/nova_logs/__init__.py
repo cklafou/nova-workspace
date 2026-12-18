@@ -1,2 +1,17 @@
-# Last updated: 2026-10-06 03:19:20
-# @nova: Nova's unified log manager — the single logging system shared by all subsystems.
+# @nova: Compatibility entry for nova.runtime.logbook; implementation lives at nova_body/nova/runtime/logbook/__init__.py.
+import sys as _sys
+from pathlib import Path as _Path
+_body = _Path(__file__).resolve().parents[1]
+if str(_body) not in _sys.path: _sys.path.insert(0, str(_body))
+if __name__ == '__main__':
+    import runpy as _runpy
+    _runpy.run_module('nova.runtime.logbook', run_name='__main__')
+else:
+    import importlib as _importlib
+    _canonical = _importlib.import_module('nova.runtime.logbook')
+    _sys.modules[__name__] = _canonical
+    # File loaders may retain module_from_spec's original object after exec_module.
+    def __getattr__(name):
+        return getattr(_canonical, name)
+    def __dir__():
+        return sorted(set(globals()) | set(dir(_canonical)))

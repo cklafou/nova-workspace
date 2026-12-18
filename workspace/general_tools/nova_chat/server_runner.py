@@ -1,20 +1,13 @@
-# Last updated: 2026-10-06 03:19:20
-# @nova: Starts the Nova Chat server by itself (uvicorn on 127.0.0.1:8765) with nova_body and general_tools importable.
-import sys
-from pathlib import Path
-_WS = Path(__file__).resolve().parent.parent.parent
-for _p in [str(_WS / "nova_body"), str(_WS / "general_tools")]:
-    if _p not in sys.path:
-        sys.path.insert(0, _p)
-
-import uvicorn
-from nova_chat.server import app
-
-print()
-print('=' * 52)
-print('  NOVA GROUP CHAT  --  http://127.0.0.1:8765')
-print('  Close this window to stop the server.')
-print('=' * 52)
-print()
-
-uvicorn.run(app, host='127.0.0.1', port=8765, log_level='info')
+# @nova: Compatibility entry for general_tools.faces.nova_chat.server_runner; implementation lives at general_tools/faces/nova_chat/server_runner.py.
+import sys as _sys
+from pathlib import Path as _Path
+_ws = _Path(__file__).resolve().parents[2]
+if str(_ws) not in _sys.path: _sys.path.append(str(_ws))
+if __name__ == '__main__':
+    import runpy as _runpy
+    _runpy.run_module('general_tools.faces.nova_chat.server_runner', run_name='__main__', alter_sys=True)
+else:
+    import importlib as _importlib
+    _target = _importlib.import_module('general_tools.faces.nova_chat.server_runner')
+    if _sys.modules.get(__name__) is not _target and __spec__ is not None and __spec__.name == __name__: _sys.modules[__name__] = _target
+    def __getattr__(name): return getattr(_target, name)

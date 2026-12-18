@@ -10,8 +10,8 @@ import unittest
 from unittest.mock import patch
 BODY=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(BODY))
-from nova_runtime.conversation_context import ConversationContext, build_messages, now_block
-FACE=BODY.parent/'general_tools/nova_chat/transcript.py'
+from nova.context.messages import ConversationContext; from nova.context.messages import build_messages; from nova.context.messages import now_block
+FACE=BODY.parent/'general_tools/faces/nova_chat/transcript.py'
 
 def face_methods():
     tree=ast.parse(FACE.read_text(encoding='utf-8'))
@@ -62,7 +62,7 @@ class SharedContext(unittest.TestCase):
             def now(cls,tz=None):return cls(2026,10,5,22,0,0)
         context=ConversationContext([{'author':'Cole','content':'hello','timestamp':'2026-10-05T21:58:00'}])
         clock=SimpleNamespace(stamp=lambda:'Monday fixture',time_of_day=lambda:'night')
-        with patch.dict(sys.modules,{'nova_senses':SimpleNamespace(clock=clock)}), patch('datetime.datetime',Frozen):
+        with patch.dict(sys.modules,{'nova.senses':SimpleNamespace(clock=clock)}), patch('datetime.datetime',Frozen):
             body_text=now_block(context)
             face_text=self.face['_now_block'](context)
         self.assertEqual(face_text,body_text)
