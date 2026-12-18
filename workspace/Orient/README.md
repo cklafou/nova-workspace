@@ -1,10 +1,14 @@
 <!-- @nova: Introduce Project Nova and its canonical orientation documents. -->
 # Project Nova
 
-_Facts regenerated 2026-12-18T19:58:40+00:00 from source (input `3826005b9253`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-18T22:18:49+00:00 from source (input `ad6c625cdcc0`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 Nova is Cole's companion and development partner. Her long-term goal is increasing agency,
 continuity and ownership of her environment. Her broad host/VM access is intentional.
+
+Open Observatory with `workspace/Observatory.cmd`. See `general_tools/faces/observatory/README.md`.
+Explore the source map or replay a simulated interruption offline. Atlas can also connect to
+local NovaChat on demand. The existing controller remains available separately.
 
 Start with these four documents:
 
@@ -161,12 +165,12 @@ watcher reports that error and continues autosave; documentation failure must no
 
 The [interactive explorer](Architecture/index.html) and the call-order pages under `Architecture/`
 are rebuilt on demand (`Architecture/REBUILD_MAP.cmd`, `python general_tools/maps/calls_order.py`).
-Last built 2026-11-04 09:57 UTC; as of this generation, 23 source file(s) had been modified since.
+Last built 2026-11-04 09:57 UTC; as of this generation, 33 source file(s) had been modified since.
 
 **AI notes.** Claude, Codex and the other agents leave a note in [AI Notes](AI%20Notes/ReadMeBeforeNoteTaking.md) after each session: what changed, why, and what is still open. Read the rules once, then every note since your own last one. Newest first:
 
+- [2026-12-19_0718_Codex_Observatory.md](AI%20Notes/2026-12-19_0718_Codex_Observatory.md)
 - [2026-12-19_0458_Codex_SourceExplorer.md](AI%20Notes/2026-12-19_0458_Codex_SourceExplorer.md)
 - [2026-12-19_0203_Codex_ArchitectureGuide.md](AI%20Notes/2026-12-19_0203_Codex_ArchitectureGuide.md)
 - [2026-12-19_0140_Codex_SourceBaseline.md](AI%20Notes/2026-12-19_0140_Codex_SourceBaseline.md)
 - [2026-12-15_1817_Codex_MigrationScratchCleanup.md](AI%20Notes/2026-12-15_1817_Codex_MigrationScratchCleanup.md)
-- [2026-12-13_2046_Claude_FreshStartConsolidation.md](AI%20Notes/2026-12-13_2046_Claude_FreshStartConsolidation.md)

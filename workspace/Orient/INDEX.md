@@ -1,7 +1,7 @@
 <!-- @nova: Inventory project source and documentation without exposing personal records or secrets. -->
 # Project file index
 
-_Facts regenerated 2026-12-18T19:58:40+00:00 from source (input `3826005b9253`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-18T22:18:49+00:00 from source (input `ad6c625cdcc0`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 Canonical inventory owned by Orient. Secrets, personal history, stores, caches, archives and large model weights are omitted from the documentation inventory. The ownership table in Architecture describes those stores. Links are local; sync transports this output.
 
@@ -11,6 +11,7 @@ Canonical inventory owned by Orient. Secrets, personal history, stores, caches, 
 - [nova_start.py](../nova_start.py) — Launch the full Nova stack or an explicit chat-only controller without starting her body.
 - [NovaChatOnly.cmd](../NovaChatOnly.cmd) — Open Nova Chat for collaboration without starting Nova's model or autonomous body.
 - [NovaStart.cmd](../NovaStart.cmd) — Launcher — runs nova_start.py to bring up the whole Nova stack (double-click entry point).
+- [Observatory.cmd](../Observatory.cmd) — Build and open the local Observatory atlas without starting any Nova services.
 - [README.md](../README.md) — Point readers to Nova purpose, current task navigation and canonical Orient documentation.
 - [RUN_PLUCK.cmd](../RUN_PLUCK.cmd) — Pluck test — boots my runtime headless (no chat server) to prove my faculties
 - [start_llama_qwen36.cmd](../start_llama_qwen36.cmd) — Starts Nova's model server (llama.cpp): Qwen 3.6 27B by default, or the model the model updater picked in nova_body\memory.
@@ -117,6 +118,17 @@ Canonical inventory owned by Orient. Secrets, personal history, stores, caches, 
 - [general_tools/faces/nova_console/plainspeak.py](../general_tools/faces/nova_console/plainspeak.py) — Plain-speak — turns machine log spew into a sentence a human can read.
 - [general_tools/faces/nova_console/README.md](../general_tools/faces/nova_console/README.md) — Nova Console — one window instead of cmd-window confetti
 - [general_tools/faces/nova_console/stray_janitor.py](../general_tools/faces/nova_console/stray_janitor.py) — Stray-console janitor — the safety net under the Nova Console.
+- [general_tools/faces/observatory/build.py](../general_tools/faces/observatory/build.py) — Assemble Observatory offline from a checked guide and its reviewed source inventory.
+- [general_tools/faces/observatory/catalogue.py](../general_tools/faces/observatory/catalogue.py) — Attach explanations, relationships and verified line anchors for Observatory's own files.
+- [general_tools/faces/observatory/controls.js](../general_tools/faces/observatory/controls.js) — Keep chat, playback, static exploration and their evidence visibly separate.
+- [general_tools/faces/observatory/observatory.css](../general_tools/faces/observatory/observatory.css) — Observatory's celestial atlas, responsive inspector and compact persistent navigation.
+- [general_tools/faces/observatory/observatory.js](../general_tools/faces/observatory/observatory.js) — A persistent system map, interruption lab, optional local chat and scrub-through receipt inspector.
+- [general_tools/faces/observatory/README.md](../general_tools/faces/observatory/README.md) — Launch, rebuild and validate Observatory without changing NovaChat or Nova's records.
+- [general_tools/faces/observatory/signals.js](../general_tools/faces/observatory/signals.js) — Normalize a chosen conversation's confirmed NovaChat receipts for bounded, in-memory Atlas playback.
+- [general_tools/faces/observatory/sky.js](../general_tools/faces/observatory/sky.js) — Draw Observatory's original planetary horizon, dust lanes and stellar plates without network assets.
+- [general_tools/faces/observatory/test_live.py](../general_tools/faces/observatory/test_live.py) — Exercise the real ResponseEvents contract over a disposable loopback socket with invented messages only.
+- [general_tools/faces/observatory/test_signals.cjs](../general_tools/faces/observatory/test_signals.cjs)
+- [general_tools/faces/observatory/test_ui.py](../general_tools/faces/observatory/test_ui.py) — Verify navigation, example branches, source anchors and Atlas layout offline.
 - [general_tools/faces/voice_gateway/__init__.py](../general_tools/faces/voice_gateway/__init__.py) — voice_gateway — Cole's microphone to Nova. A comms tool (pluck test: her body is
 - [general_tools/faces/voice_gateway/body.py](../general_tools/faces/voice_gateway/body.py) — Publish versioned voice state, captions and speech events for avatar and console subscribers.
 - [general_tools/faces/voice_gateway/check_voice_ready.py](../general_tools/faces/voice_gateway/check_voice_ready.py) — One-click, read-only readiness check for Nova's voice: GPU memory, voice packages, audio devices and which local services answer. Writes…

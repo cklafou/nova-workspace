@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-18T19:58:40+00:00",
-  "input_sha256": "3826005b925356149b4bc0a84426e90082c1c2f45212db4cd8b4c0dbfc89ec33",
+  "generated_at": "2026-12-18T22:18:49+00:00",
+  "input_sha256": "ad6c625cdcc01822578e1e3caf21d4b9457634fedb5a5727f7dc100d6522109b",
   "files": [
     {
       "path": "NovaChatOnly.cmd",
@@ -12,6 +12,11 @@
       "path": "NovaStart.cmd",
       "owner": "project",
       "bytes": 1311
+    },
+    {
+      "path": "Observatory.cmd",
+      "owner": "project",
+      "bytes": 411
     },
     {
       "path": "README.md",
@@ -479,6 +484,61 @@
       "bytes": 5622
     },
     {
+      "path": "general_tools/faces/observatory/README.md",
+      "owner": "detachable tool",
+      "bytes": 3207
+    },
+    {
+      "path": "general_tools/faces/observatory/build.py",
+      "owner": "detachable tool",
+      "bytes": 7049
+    },
+    {
+      "path": "general_tools/faces/observatory/catalogue.py",
+      "owner": "detachable tool",
+      "bytes": 6557
+    },
+    {
+      "path": "general_tools/faces/observatory/controls.js",
+      "owner": "detachable tool",
+      "bytes": 20073
+    },
+    {
+      "path": "general_tools/faces/observatory/observatory.css",
+      "owner": "detachable tool",
+      "bytes": 16663
+    },
+    {
+      "path": "general_tools/faces/observatory/observatory.js",
+      "owner": "detachable tool",
+      "bytes": 15868
+    },
+    {
+      "path": "general_tools/faces/observatory/signals.js",
+      "owner": "detachable tool",
+      "bytes": 6613
+    },
+    {
+      "path": "general_tools/faces/observatory/sky.js",
+      "owner": "detachable tool",
+      "bytes": 5923
+    },
+    {
+      "path": "general_tools/faces/observatory/test_live.py",
+      "owner": "detachable tool",
+      "bytes": 5438
+    },
+    {
+      "path": "general_tools/faces/observatory/test_signals.cjs",
+      "owner": "detachable tool",
+      "bytes": 3312
+    },
+    {
+      "path": "general_tools/faces/observatory/test_ui.py",
+      "owner": "detachable tool",
+      "bytes": 3886
+    },
+    {
       "path": "general_tools/faces/voice_gateway/README.md",
       "owner": "detachable tool",
       "bytes": 22145
@@ -856,7 +916,7 @@
     {
       "path": "general_tools/maps/architecture_map/orient.py",
       "owner": "detachable tool",
-      "bytes": 99292
+      "bytes": 99710
     },
     {
       "path": "general_tools/maps/architecture_map/serve.py",
@@ -10097,6 +10157,7 @@
   "source_hashes": {
     "NovaChatOnly.cmd": "e8878ef307d2def577292f29a32840068df9b3b25cbfe13271eb11014c37e742",
     "NovaStart.cmd": "4a2f2669149dfcfbeae4de8dbe06720bf981aeaae8aceb2dda8f418895c84a09",
+    "Observatory.cmd": "e26125405cdeac90563fba544f6c6c5731d15579f582ec960e41d87acc257aa5",
     "RUN_PLUCK.cmd": "bf1dedc318173ef193828d91d84ecdbc0a71eb61d1a85e111d5f178cadd6170a",
     "StopNova.cmd": "2cf5d257e8859867ed79525c8d3cf2bb265fec2c3555917606908dc0a8ed7b9a",
     "general_tools/NovaLauncher.py": "543ee3790c41f3c9cdd61b1fa8b9de71cde4942bf2132f7ae0e137669bbb5582",
@@ -10171,6 +10232,15 @@
     "general_tools/faces/nova_console/lifecycle.py": "df307a86ee13cab1e04272aa9186d1630af1ae9a16526eeec46f35b9c2455a15",
     "general_tools/faces/nova_console/plainspeak.py": "7b680baa534551b637a16d90d79da2547246b5e7c341a7fbb48b3e2d7d0bab7a",
     "general_tools/faces/nova_console/stray_janitor.py": "8c668ccd9c15b825eb5f657f20641c7071134fc18d8b765379700987ddfdcc21",
+    "general_tools/faces/observatory/build.py": "51aa5c3e59531dd822c0d77a6c36e002c10f6e5ae6e7905873e023326bce98c3",
+    "general_tools/faces/observatory/catalogue.py": "e7061663096689928edc5f66f7c742f2e01bc2b3ade607397e453b352f4504ea",
+    "general_tools/faces/observatory/controls.js": "45ed3d46f5fa6602da93fd8bb04acecec271aafd7d4950cb80c8dd77e24be5fc",
+    "general_tools/faces/observatory/observatory.css": "31b87952a87c513f297e5239b5daf5313b2dcaff86534c44a6eca00463c44834",
+    "general_tools/faces/observatory/observatory.js": "9b09ff7f2ad4d23b669537e59a43e58da4f9b0dce9c938adf34b601c6ae55902",
+    "general_tools/faces/observatory/signals.js": "d155960d998688eca0f02cf4d00191d102d5a6fda654b3170d30226a94737eb6",
+    "general_tools/faces/observatory/sky.js": "676810ccaf2620eb221197410537c1496e9990dd7d298fa6213709364665b907",
+    "general_tools/faces/observatory/test_live.py": "48e50bd80f3f73ad7ebc7daccfc1a29c10ecb1a5328f093f8cf91344bda32a89",
+    "general_tools/faces/observatory/test_ui.py": "ea5c2779d1f8db96e90ba1e549149b1ca01255881363d219326d6bc2dfd067ea",
     "general_tools/faces/voice_gateway/VOICE_CHECK.cmd": "bcdd959ec07fb81a455beb3719841258e84bf2a385bff66e5551845dabe25234",
     "general_tools/faces/voice_gateway/__init__.py": "7540880d73daa47d329818026f22bb1e82a7aba0f79f5857ae37954d5767e6b6",
     "general_tools/faces/voice_gateway/body.py": "a42c0b7a7298883e6ab8aa69921510b26adec1bee904a4b05819e161a953d3ab",
@@ -10230,7 +10300,7 @@
     "general_tools/maps/architecture_map/experience.js": "c14627f09fdc1b7449bd0447741649c66eec0393084e9a8fd35a146b2141d3a6",
     "general_tools/maps/architecture_map/migration_inventory.py": "ce45a179719e7a58a7480ed48e438af97a49c3812d99410fcd87f80a013b4d4a",
     "general_tools/maps/architecture_map/organization.py": "bd9733a4e022259882de5a5ff6fc446df1a5b44454aac4e2e6b7b74beeec52b3",
-    "general_tools/maps/architecture_map/orient.py": "e31244272fa7a1c03edebd4418046cb480060891f291056efe5f3999b544d899",
+    "general_tools/maps/architecture_map/orient.py": "27f188f5b5dd29d12cb293b7f7e5cc5236afb2ac191b269ff15a33f5d272a8d8",
     "general_tools/maps/architecture_map/serve.py": "e127b7f3a8c942a895745b3b82d14d467be2e17421a0304a198c2e868a1f25e4",
     "general_tools/maps/architecture_map/test_architecture.py": "593c5ed66df703f95ffb526e6b8c11e9d353b642d0b6c4e6f7f72f81bedc8b71",
     "general_tools/maps/architecture_map/test_history.py": "f4e5f865909cf21fe863ca92b1b81aa83d1d0e1abb110b5be39297344fc84e2c",
@@ -10584,10 +10654,10 @@
     "start_llama_qwen36.cmd": "3297f9b8977d45d037c3043c9bafccd4c8f6a737a5dae5eb7f88dc171c6a2fb0"
   },
   "document_hashes": {
-    "README.md": "0f690fd60aa46305c9977cffc1addd2e387b4e0099733daf81a9ccb10a038d01",
-    "ARCHITECTURE.md": "774d7541e3c8f2a337a70f925a8d4bc842eddad4c8ebea3155991ae2b5eebd56",
-    "OPERATIONS.md": "47ef2923e5acf5de8a90ff0504f9a76b58df5cfdd9de26084146d0a326ab9505",
-    "INDEX.md": "40ae3317cd6afba13f4cc2e04ddec2963673b061d9d65bae48e01adc0f4e8b6b"
+    "README.md": "ee2359f84dce2db2c7556d3608302d647f0dfa96600fd575ca6903f4ebfdd68d",
+    "ARCHITECTURE.md": "479f8a32baa450aa848de92d8d258d8472207a5b8df1864bd6290bc5675cd38a",
+    "OPERATIONS.md": "357c9822ea00bbdf884dd923830463e7dd8c6fc0074b8780d2ceb5702755e5c0",
+    "INDEX.md": "ca2cd764060ede670f527be040de37b79337fcab23006ee71b40b9d79d5d4245"
   },
   "review_needed": [],
   "unknown_review_sections": [],

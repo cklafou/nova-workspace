@@ -1,0 +1,91 @@
+# @nova: Exercise the real ResponseEvents contract over a disposable loopback socket with invented messages only.
+from pathlib import Path
+import asyncio,importlib.util,json,sys
+here=Path(__file__).resolve().parent
+if __name__=='__main__':
+    from playwright.async_api import async_playwright
+    from websockets.asyncio.server import serve
+    face=Path(sys.argv[1])/'workspace/general_tools/faces/nova_chat' if len(sys.argv)>1 else here.parent/'nova_chat'
+    spec=importlib.util.spec_from_file_location('response_events',face/'response_events.py')
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+async def main():
+    testfile=here/'Temp'/'Observatory.html'
+    sent=asyncio.Queue()
+    outgoing=[]
+    async def handler(ws):
+        assert ws.request.path=='/ws'
+        outgoing.append(ws)
+        for event in [{'type':'sessions_init','active_id':'fiction','sessions':[],'chat_only':False},{'type':'history','content':'do not show'}]:
+            await ws.send(json.dumps(event))
+        async for txt in ws:
+            await sent.put(json.loads(txt))
+    async with serve(handler,'127.0.0.1',0) as listener, async_playwright() as pw:
+        port=listener.sockets[0].getsockname()[1]
+        chrome=await pw.chromium.launch(channel='chrome',headless=True)
+        page=await chrome.new_page(viewport={'width':1320,'height':970})
+        page.set_default_timeout(3800)
+        # Only the test page sees the ephemeral server. No connection to port 8765.
+        await page.add_init_script("""window.WebSocket=class extends WebSocket{constructor(address){
+          if(address!=='ws://127.0.0.1:8765/ws')throw Error('Unrecognized address');
+          super('ws://127.0.0.1:%d/ws')}}"""%port)
+        errors=[]
+        page.on('pageerror',lambda e:errors.append(str(e)))
+        await page.goto(testfile.as_uri())
+        async def a(k):await page.locator('[data-ob="'+k+'"]:visible').first.click()
+        ev=page.evaluate
+        wait=page.wait_for_function
+        await a('live');assert not outgoing
+        await a('connect');await wait('obs.linked')
+        socket=outgoing[0]
+        async def send(data):await socket.send(json.dumps(data))
+        async def say(message,n):
+            await page.fill('#obsInput',message)
+            await page.press('#obsInput','Enter')
+            req=await asyncio.wait_for(sent.get(),2)
+            assert req['content']==message and req['type']=='message' and req['register']=='text'
+            key=req['request_id']
+            await send(dict(type='user_message',request_id=key,id=n,conversation_id='fiction',content=message,author='Example'))
+            return key
+        q1=await say('Ten minutes',1)
+        stream=module.ResponseEvents(author='Nova',message_id='m',run_id='synthetic',reply_to=1,request_id=q1,conversation_id='fiction')
+        await send(stream.event('message_start'))
+        await send(dict(type='user_message',id=333,conversation_id='other',content='private'))
+        await send(dict(type='nova_activity',id='m',directive='write',detail='private'))
+        await send(dict(type='think_token',token='private'))
+        await wait('signalsObs.events.length===2')
+        q2=await say('Make it five',2)
+        await send(dict(type='queued',request_id=q2,reply_to=2,mode='steer'))
+        await wait("activeObs().step==='steer'")
+        await a('freeze')
+        stream.apply_inputs([dict(request_id=q2,reply_to=2)],1)
+        await send(stream.event('message_context'))
+        await wait("signalsObs.events.at(-1).step==='apply'")
+        assert await ev("activeObs().step==='steer'")
+        await a('thaw')
+        assert await ev("activeObs().step==='apply'")
+        await stream.on_audit(dict(status='PASS',input_revision=1))
+        receipt=stream.prepare_segment('Five.',dict(turn_id='synthetic',segment_index=1,input_revision=1,audit=stream.audit))
+        stream.commit_segment(receipt)
+        await send(receipt)
+        await send(receipt)
+        await send(stream.event('message_end',content='Five.',delivery='delivered'))
+        await wait("activeObs().step==='delivered'")
+        assert await ev("signalsObs.lines.length===3 && signalsObs.events.length===8 && signalsObs.events[5].title==='Witness · PASS'")
+        assert not await ev("document.body.innerText.includes('private') || document.body.innerText.includes('do not show') || JSON.stringify(localStorage).includes('Make it five')")
+        await page.screenshot(path=here/'Temp'/'socket.png')
+        await a('captured');await a('seek-5')
+        assert await ev("activeObs().title==='Witness · PASS'")
+        await a('live');await page.fill('#obsInput','discard draft')
+        await send(dict(type='session_switched',session_id='new',history=[]))
+        await wait("signalsObs.session==='new'")
+        assert await ev("!obs.draft&&!signalsObs.lines.length&&!obs.replay.length&&!signalsObs.events.length")
+        assert sent.empty()
+        await send(dict(type='sessions_init',active_id=None,chat_only=True))
+        await wait("signalsObs.chatOnly")
+        assert await page.is_disabled('#obsInput')
+        await a('disconnect');assert not await ev('obs.linked')
+        assert sent.empty() and not errors,errors
+        print('Loopback passed. Two explicit messages, eight receipts, no duplicates, paused view, replay, switch, chat-only and disconnect.')
+        await chrome.close()
+if __name__=='__main__':
+    asyncio.run(main())

@@ -1,0 +1,171 @@
+/* @nova: Observatory's celestial atlas, responsive inspector and compact persistent navigation. */
+:root{--obsborder:#393454;--obsglass:#16152beb;--obssky:#a49dd1}
+body{background:radial-gradient(ellipse at 68% 0,#201b403e,transparent 60%),#0b0b18}
+html{scroll-padding-top:62px}
+header{position:relative;z-index:9}
+header .toolbar{height:80px;gap:14px}
+header .wordmark{font:700 17px var(--title);letter-spacing:.16em;gap:10px}
+header .wordmark svg{width:34px;height:34px}
+header .toolbar nav{gap:clamp(12px,1.45vw,21px);flex-wrap:nowrap}
+header .toolbar .tab{font-size:14px;font-weight:600}
+.moreObs,.obsTail,.obsBadge,.obsForward,.trailObs,.obsBar,.obsModes,.obsChartTitle,.obsStep,.obsFile b,.obsCard b,.eyebrowObs,.obsPath,.obsFacts,.obsResume,.obsOptions,.obsKey{display:flex;align-items:center;gap:9px}
+header .actions #sourcesBtn{width:36px;padding:0}
+#sourcesBtn span{display:none}
+header .actions #obsLink{width:auto;gap:7px;font-size:12px;letter-spacing:.01em;font-weight:600;padding:0 13px;border-radius:20px}
+#obsLink:before,.obsDot{content:"";width:7px;height:7px;border-radius:50%;background:#b6b0cc}
+#obsLink.onlineObs:before,.obsDot{background:var(--cyan);box-shadow:0 0 9px #7ff2e980}
+#orbit{height:46px;position:sticky;top:6px;z-index:8;width:min(1190px,92%);margin:0 auto 20px;display:flex;align-items:stretch;justify-content:space-between;padding:0 14px;border:1px solid #3a3652;background:#141327f5;backdrop-filter:blur(18px);border-radius:14px;box-shadow:0 12px 18px #06041b2e}
+body[data-place=home] #orbit,body[data-place=atlas] #orbit{position:fixed;inset:auto 20px 20px auto;width:auto;max-width:calc(100% - 40px);margin:0;box-shadow:0 9px 34px #050412a6}
+body[data-place=atlas] #orbit{display:none}
+body[data-place=home] .obsCrumb{display:none}
+body[data-place=home] #orbit .obsTail{margin-left:14px}
+.trailObs{min-width:0;font-size:14px}.trailObs strong{color:#efe9ff}.obsTail{margin-left:10px;flex:none}.obsTail .link,.obsBadge{font-size:13px}
+.obsMini{position:relative;display:block;width:39px;height:32px;flex:none}
+.obsMini:before{content:"";position:absolute;inset:3px 4px;border:1px solid #7e749f91;transform:rotate(-11deg);border-radius:100%}
+.obsMini i{width:4px;height:4px;position:absolute;transform:translate(-50%,-50%);border-radius:100%;background:#897daa}
+.obsMini .here,.obsMini .signal{width:7px;height:7px;background:var(--t);box-shadow:0 0 7px var(--t)}
+.obsMini .signal{outline:1px solid #87f8ec;outline-offset:2px}
+.obsCrumb{border-left:1px solid #46435b;padding-left:10px;color:var(--muted);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.obsForward{color:var(--lilac);width:24px;justify-content:center}.obsBadge{color:var(--cyan)}
+#main.home{padding-top:3px}
+.heroObs{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(400px,35vw,475px);overflow:hidden;border-radius:29px;border:1px solid #524671;background:#151529;box-shadow:inset 0 1px 0 #d9c5fa1c}
+#skyObs,.hazeObs{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none}
+.hazeObs{background:linear-gradient(90deg,#111029fb 0%,#15112de6 24%,#1b18476b 43%,transparent 65%),linear-gradient(0deg,#100e2585,transparent 22%);z-index:-1}
+.hIntro{padding:40px clamp(28px,4vw,60px)}
+.eyebrowObs,.obsChartTitle,.heroCaption,.obsKey,.obsNum,.obsFacts span,.obsBar>span{font:600 11.5px/1.45 var(--mono);letter-spacing:.105em;color:var(--t,var(--cyan));text-transform:uppercase}
+.eyebrowObs i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 16px #70ffe2}
+.heroObs h1,.atlasHead h1{font:700 clamp(56px,5.8vw,82px)/.99 var(--title);letter-spacing:-.06em;margin:22px 0 17px;color:#faf9ff}
+.heroObs h1 em{font-style:normal;background:linear-gradient(95deg,#ccabff,#a2d5ff 68%,#8cf7e3);background-clip:text;color:transparent}
+.heroObs p{font-size:clamp(17px,1.42vw,20px);line-height:1.43;color:#d4d1e5;margin:0 0 25px;letter-spacing:-.02em}
+.heroObs .btn{background:#22203cd6;border-color:#655a86;padding:13px 18px;font-size:15px}
+.heroObs .btn.mainBtn,.obsInside .mainBtn,.obsChat .mainBtn{background:linear-gradient(113deg,#ddcaff,#bda2fc);color:#191128;border-color:#d1bdff;box-shadow:0 4px 26px #8d67d925}
+.heroObs .btn:hover,.obsInside .mainBtn:hover{filter:brightness(1.13);transform:translateY(-2px)}
+.obsResume{flex-wrap:wrap;margin-top:20px;gap:6px 20px}.obsResume .link{font-size:14px;color:#9be9e3}
+.heroCaption{position:absolute;right:30px;bottom:26px;color:#cdc4e9;font-size:10px;letter-spacing:.2em}.heroCaption span{color:#ffdbbb}
+.homeTitle{margin:30px 0 16px;align-items:center;flex-direction:row}
+.homeTitle h2,.obsPanel h2{font:700 clamp(24px,2.2vw,32px)/1.12 var(--title);letter-spacing:-.045em;margin:0}
+.obsShelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.obsCard,.obsPanel,.obsBar{background:linear-gradient(140deg,#1c1935,#141428 72%);border:1px solid var(--obsborder);border-radius:21px;min-width:0}
+.obsCard{padding:0 24px 22px;display:flex;flex-direction:column;overflow:hidden;align-items:stretch;position:relative}
+.obsPlate{display:block;margin:0 -24px 15px;width:calc(100% + 48px);height:125px;background:radial-gradient(ellipse at center,color-mix(in srgb,currentColor 15%,transparent),transparent 74%),#101125;border-bottom:1px solid var(--obsborder);transition:filter .24s}
+.obsCard:hover .obsPlate{filter:brightness(1.32)}.obsCard:hover,.obsPanel .obsFile:hover{transform:translateY(-2px);border-color:#9882cb}
+.obsCard strong{font:650 clamp(20px,1.85vw,26px)/1.24 var(--title);letter-spacing:-.036em}.obsCard span,.obsFile>span,.obsInside p,.obsInfo p,.obsChat small,.obsInside small{display:block;color:var(--muted);line-height:1.5;font-size:15px;margin:8px 0 16px}
+.obsCard b{font-size:14px;margin-top:auto;color:var(--lilac)}.obsCard:first-child b{color:var(--cyan)}.obsCard:last-child b{color:var(--peach)}
+.atlasHead{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:8px 0 0}
+.atlasHead h1{font-size:clamp(42px,4.3vw,63px);margin:7px 0 0}
+#obsSummary{margin:13px 0 23px;color:var(--muted);font-size:16px}
+.obsModes{border:1px solid #42395f;background:#16152b;border-radius:40px;padding:5px;gap:2px}
+.obsMode{font-weight:600;color:#c4bed9;font-size:15px;line-height:1.3;padding:10px 23px;border-radius:26px}
+.obsMode[aria-pressed=true]{color:#1c1131;background:#ceb2ff}.obsMode:hover:not([aria-pressed=true]){background:#312954}
+.obsBench{display:grid;grid-template-columns:minmax(0,1.54fr) minmax(305px,1fr);gap:20px;align-items:start}
+.leftObs,.obsPanel,.obsStep>span,.obsLine{min-width:0}
+.obsChart{position:relative;overflow:hidden;background:radial-gradient(ellipse 58% 80% at 50% 50%,#352067,transparent),#101126}
+.obsChartTitle{color:#d3c5f3;justify-content:space-between;padding:16px 22px 0;gap:0}
+.obsChartTitle .link{font:600 13px var(--body);letter-spacing:0;text-transform:none}
+.obsSystem{position:relative;height:clamp(315px,29vw,399px);margin:4px 0 0;isolation:isolate}
+.obsWires,.obsStars{position:absolute;width:100%;height:100%;inset:0;z-index:-1}
+.obsStars i{position:absolute;border-radius:50%;background:#d8ccff;box-shadow:0 0 5px #e8e6ff80}
+.obsWires{stroke:#ada5ee65;stroke-width:1.25;fill:none}
+.obsWires *{vector-effect:non-scaling-stroke}.obsWires .lit{stroke:#c9b2ff;stroke-width:1.7}
+.obsRings{stroke-width:1;stroke:#b5a9e324;stroke-dasharray:3 5}.obsRings :first-child{stroke-dasharray:none}
+.obsArc{stroke:#86fff0;stroke-width:2.7;stroke-dasharray:4 6;animation:dashObs 2s linear infinite}
+@keyframes dashObs{to{stroke-dashoffset:-40}}
+.orbObs{display:flex;flex-direction:column;align-items:center;justify-content:center;position:absolute;transform:translate(-50%,-50%);gap:5px;color:#eeebff;isolation:isolate;font:600 13px/1.2 var(--title)}
+.orbObs svg{color:var(--t);padding:11px;box-sizing:content-box;border:1px solid color-mix(in srgb,var(--t) 55%,transparent);border-radius:100%;background:#211d3d;box-shadow:0 0 10px #0c0924}
+.orbObs span{padding:3px 8px;border-radius:10px;background:#15132ded}
+.orbObs:hover{transform:translate(-50%,-50%) scale(1.06)}
+.orbObs.dimObs{opacity:.7}.orbObs[aria-pressed=true] svg,.orbObs.hotObs svg{background:color-mix(in srgb,var(--t) 29%,#1d1a3f);box-shadow:0 0 0 4px #1a1331,0 0 0 5px var(--t),0 0 37px color-mix(in srgb,var(--t) 55%,transparent)}
+.orbObs[aria-pressed=true] span,.orbObs.hotObs span{color:var(--t)}
+.orbObs.echoObs svg{animation:obsTrail 2.65s both}
+@keyframes obsTrail{0%,24%{box-shadow:0 0 0 3px var(--t),0 0 32px var(--t)}100%{box-shadow:0 0 12px transparent}}
+.orbObs.warnObs svg{outline:2px dashed #ff998f;outline-offset:6px}
+.orbObs.sunObs svg{background:linear-gradient(160deg,#ac87ff,#633abc);color:#fff;padding:18px;box-shadow:0 0 38px #a478ff88}
+.orbObs.sunObs[aria-pressed=true] svg,.orbObs.sunObs.hotObs svg{outline:1px solid #e0cdff;outline-offset:6px}
+.obsKey{font-size:10px;letter-spacing:.07em;justify-content:center;padding:0 12px 14px;color:#bab2d5;text-align:center}
+.obsInfo,.obsInside,.obsChat{padding:24px}.obsInfo{margin-top:14px}.obsPanel h2{margin:11px 0 7px;font-size:26px}
+.obsInfo details{padding:13px 16px;color:#dedcea;background:#111126;border:1px solid #393753;border-radius:13px;margin-top:16px;font-size:14px}
+.obsInfo summary{cursor:pointer;font-weight:600;font-size:14px}.obsInfo p,.obsInside p{margin-bottom:14px}
+.obsPath{margin-top:14px;gap:12px 18px}.obsPath .link{font-size:14px;overflow-wrap:anywhere}
+.obsFacts,.obsOptions{flex-wrap:wrap}.obsFacts span{color:#decfff;background:#30264a;padding:5px 10px;border-radius:9px;letter-spacing:.04em;overflow-wrap:anywhere}
+.obsFacts .chip,.obsOptions .chip{font-size:13px;padding:7px 11px}.obsInside small,.obsChat small{margin-bottom:0;font-size:13px}
+.obsBar{margin-top:12px;gap:11px;justify-content:space-between;padding:10px 15px;border-radius:18px}
+.obsBar .row{gap:6px;flex-wrap:nowrap}.obsBar .round{height:34px;width:34px;display:grid;place-items:center}.obsBar button:disabled{opacity:.4}
+.obsBar .onObs{background:var(--lilac);color:#201434}.obsBar>span{white-space:nowrap;color:#c4bfdb;letter-spacing:0}
+#seekObs{width:100%;min-width:40px;padding:0;height:24px;accent-color:#cbb4ff;cursor:pointer;background:none;border:none}
+.obsSteps{display:grid;gap:6px;position:relative;padding:0 18px;max-height:540px;overflow:auto;scrollbar-width:thin}
+.obsStep{width:100%;border-radius:15px;gap:13px;border:1px solid #3b3557;background:#17152b;min-height:60px;padding:9px 14px}
+.obsStep b,.obsFile b{display:block;line-height:1.3;font-size:15px;overflow-wrap:anywhere}.obsStep>svg{margin-left:auto;flex:none;color:var(--t)}
+.obsStep small{display:block;font:12px/1.35 var(--mono);color:#beb9d4;margin-top:4px;overflow-wrap:anywhere}
+.obsStep:hover,.obsStep[aria-pressed=true]{background:color-mix(in srgb,var(--t) 12%,#18142e);border-color:var(--t)}
+.obsStep[aria-pressed=true] b{color:var(--t)}.obsNum{font-size:13px;letter-spacing:.025em}
+.obsMore,.obsFiles{display:grid;gap:8px;margin:18px 0}
+.obsFile{display:block;border:1px solid #3b3656;background:#131328;border-radius:13px;padding:13px 15px;min-width:0}
+.obsFile b{color:var(--t,#ceb5ff);display:flex;justify-content:space-between}.obsFile b svg{flex:none}.obsFile>span{margin:5px 0 0;font-size:13px}
+.obsChat{border-top:1px solid #393452}.obsChat[hidden]{display:none}.obsChat .split{gap:7px;flex-wrap:wrap}.obsChat h2{font-size:21px}
+#obsLines{max-height:310px;overflow:auto;margin:10px 0 16px;scrollbar-width:thin}
+.obsBubble{border-radius:13px;padding:12px 14px;background:#24203b;margin:9px 0;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.obsBubble b{font-size:13px;color:var(--cyan)}
+#obsForm label{font-weight:600;font-size:14px}
+#obsInput{width:100%;font-size:16px;min-height:75px;max-height:220px;resize:vertical;padding:10px 12px;border:1px solid #554d76;border-radius:12px;background:#100f23;margin:7px 0}
+.obsInside .obsWarning{color:#ffce9b}.obsLiveSteps{max-height:202px;margin-bottom:18px}.slimObs{padding-bottom:8px}
+.obsChat .btn{padding:9px 16px}#obsSend:disabled{opacity:.55}
+.obsPanel code{overflow-wrap:anywhere}
+.calm .obsArc{animation:none}
+footer{padding-bottom:90px}
+@media(min-width:861px) and (max-height:860px){
+ .obsSystem{height:clamp(260px,36vh,310px)}.atlasHead h1{font-size:44px}.atlasHead{margin:0}
+ #obsSummary{margin:9px 0 14px}.obsInfo{padding:18px}.obsInfo h2{margin:5px 0}.obsLiveSteps{max-height:138px}
+ #obsLines{max-height:165px}.obsChat{padding:15px 20px}
+}
+@media(max-width:1090px){
+ header .toolbar{flex-wrap:wrap;height:auto;padding:14px 0;gap:9px}
+ header .toolbar nav{order:3;width:100%;height:auto;justify-content:space-between}
+ .heroObs h1{font-size:56px}.hIntro{padding:34px 31px}
+ .obsInfo,.obsInside,.obsChat{padding:19px}.obsBench{gap:14px;grid-template-columns:minmax(0,1.32fr) minmax(314px,1fr)}
+ .obsCard{padding-inline:17px}.obsStep{gap:9px;padding:10px}.obsBar{gap:7px;padding-inline:10px}
+ .heroObs .btn{font-size:14px;padding:12px}
+}
+@media(max-width:860px){
+ .obsBench{grid-template-columns:minmax(0,1fr)}.obsSystem{height:360px}
+ body[data-view=live][data-linked=false] .rightObs{grid-row:1}
+ .obsShelf{gap:10px}.obsCard{padding:0 14px 16px}.obsPlate{height:94px;margin-bottom:10px}
+ .obsCard strong{font-size:20px}.obsCard span{font-size:14px}
+ .heroObs{min-height:360px}.heroObs h1{font-size:49px}
+ .hazeObs{background:linear-gradient(90deg,#12102b 1%,#16102ed9 33%,transparent 78%)}
+ .obsSteps{max-height:none}.obsLiveSteps{max-height:190px}.heroCaption{display:none}
+ .atlasHead{margin:3px 0}.obsMode{padding:9px 16px}
+}
+@media(max-width:660px){
+ header .toolbar{padding:12px 0 14px;gap:7px}header .toolbar nav{margin:0;flex-wrap:wrap;justify-content:center;gap:2px 16px}
+ header .toolbar .tab{font-size:13px;line-height:26px}header .wordmark{font-size:14px;letter-spacing:.105em;gap:6px}header .wordmark svg{width:28px}
+ .toolbar .actions{gap:5px}header .actions #sourcesBtn,header .actions #focus{height:30px;width:30px}
+ header .actions #obsLink{font-size:11px;padding:0 8px;height:30px}
+ #orbit{margin-bottom:12px;padding:0 9px;height:43px}.obsMini{width:30px;height:28px}.trailObs,.obsBadge,.obsTail .link{font-size:12px}.obsBadge{max-width:108px;line-height:1.15}.obsTail{gap:4px}
+ .heroObs{align-items:flex-end;min-height:0;border-radius:22px}.hIntro{width:100%;padding:clamp(165px,47vw,279px) 21px 24px}
+ #skyObs{object-position:84% center;height:clamp(226px,65vw,410px)}
+ .hazeObs{background:linear-gradient(180deg,transparent 20%,#14112c80 34%,#14122d 50%,#141329)}
+ .heroObs h1{font-size:clamp(41px,9.5vw,54px);margin:11px 0}.heroObs p{font-size:16px;margin:6px 0 15px}
+ .heroObs .btn{font-size:13px;padding:10px 11px;gap:5px}.heroObs .btn svg{width:15px}.heroObs .row{gap:7px}
+ .obsResume{margin-top:15px}.obsResume .link{font-size:13px}.eyebrowObs{font-size:10px}
+ .obsShelf{grid-template-columns:1fr;gap:11px}.obsCard{display:grid;grid-template-columns:29% 1fr;gap:0 14px;padding:0 14px 0 0;border-radius:16px}
+ body[data-place=home] #orbit{bottom:10px;right:10px;height:40px;padding:0 9px}
+ body[data-place=home] .obsTail .link{display:none}
+ body[data-place=home] #orbit .obsTail{margin-left:3px}
+ .obsCard strong{padding-top:13px}.obsCard span{margin:4px 0 9px;line-height:1.34}.obsCard b{padding-bottom:12px;font-size:13px}
+ .obsPlate{grid-row:1 / 4;height:100%;width:100%;margin:0;border:0;border-right:1px solid var(--obsborder)}
+ .homeTitle{margin:21px 0 12px;gap:7px;flex-wrap:wrap}.homeTitle h2{font-size:22px}.homeTitle .link{font-size:12px}
+ .atlasHead{gap:10px}.atlasHead h1{font-size:41px}.obsMode{padding:9px 12px;font-size:14px}
+ .obsModes{padding:4px}#obsSummary{font-size:14px;margin:9px 0 13px}
+ .obsSystem{height:294px}.orbObs{font-size:12px}.orbObs svg{padding:8px}.orbObs.sunObs svg{padding:13px}
+ .obsChartTitle{padding:12px 13px 0;font-size:10px}.obsKey{font-size:9px}.obsBar .round{width:30px;height:30px}.obsBar .row{gap:4px}
+ .obsBar>span{font-size:11px}.obsBar .chip{padding:6px 9px}.obsBar .link{font-size:13px}
+ .obsInfo,.obsInside,.obsChat{padding:17px}.obsPanel h2{font-size:23px}.obsPanel p{font-size:15px}
+ .obsSteps{padding:0 14px}.obsPath{gap:10px}.obsPath .link{font-size:13px}
+}
+@media(max-width:380px){
+ header .wordmark{font-size:12px}header .actions #obsLink{max-width:71px;justify-content:center}
+ .hIntro{padding-inline:15px}.heroObs .btn{font-size:12px;padding:10px 8px}.heroObs .btn svg{width:12px}
+ .wideObs{display:none}.obsBar{flex-wrap:wrap}.obsBar #seekObs{flex:1}
+ .orbObs span{font-size:11px;padding:3px 4px}.obsCard strong{font-size:18px}.obsCrumb{max-width:94px}
+}
+@media(prefers-reduced-motion:reduce){.obsArc{animation:none}.obsCard,.obsPlate{transition:none}}
