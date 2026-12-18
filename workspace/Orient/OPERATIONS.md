@@ -1,7 +1,7 @@
 <!-- @nova: Explain how to run, inspect, verify and recover Project Nova. -->
 # Operations and verification
 
-_Facts regenerated 2026-12-18T16:40:06+00:00 from source (input `41920ef0e24c`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-18T16:44:57+00:00 from source (input `a633fa22a4dd`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 ## Run and stop
 
@@ -198,6 +198,10 @@ disk rather than a slow network mount.
 
 ## Test meaningful behavior
 
+For the task continuity tests, patch the actual nova.thinking.wake_cycle and nova.checking.witness
+bindings. The old nova_cortex names can leave real package attributes unpatched. Run tests against
+disposable state, include the Windows native readiness rerun, and count provider skips separately.
+
 1. Save source fingerprints, relevant state and receipt offsets; identify test author explicitly.
 2. Queue a bounded task with a known oracle through the normal interface. Record whether it is selected.
 3. Check reproduction, actual tool results, file changes, tests, final artifact and board transition.
@@ -320,7 +324,7 @@ The Drive publisher keeps the avatar tree local except for the review collection
 Drive keeps remote copies after local deletion, so archiving locally does not remove a published copy.
 
 Git excludes `_admin/Trash/`, nested `Temp/` directories, Python and test caches, local environments,
-and common temporary file suffixes. The October archives were removed from the index only in the
+and common temporary file suffixes. The old Drive checksum cache filename is also ignored. The October archives were removed from the index only in the
 December baseline. New archives remain local. Preserve the prior source commit and verify a recovery
 copy before retiring anything that Git never held. Ignore rules leave previously tracked files tracked.
 

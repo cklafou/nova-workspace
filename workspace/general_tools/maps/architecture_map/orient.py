@@ -945,7 +945,13 @@ Drives/wants and the hormone design are not evidence of online weight learning. 
 
 ## Runtime evidence and open modernization work
 
-**Current checkpoint: 2026-11-04.** The organization migration is deployed. Canonical body code
+**December 19 source baseline.** Commit 8ad6ea8b64 records the migrated code and excludes local
+archives. The isolated baseline ran 295 body cases, 634 external cases (four initially skipped)
+and 33 browser-interface cases. The installed voice environment covered the native readiness skip.
+Three optional training checks were skipped. No live conversation or personal data was used.
+The canonical static import report is in Architecture/Calls_Master_Index.md.
+
+**Last live migration checkpoint: 2026-11-04.** The organization migration is deployed. Canonical body code
 is under `nova_body/nova/`; interfaces, maintenance, maps and launch tools are under
 `general_tools/{faces,upkeep,maps,launch}/`. Personal data, installed environments and model files
 remain in place. Old imports and script paths retain explicit compatibility forwarding; edit
@@ -1196,6 +1202,10 @@ disk rather than a slow network mount.
 
 ## Test meaningful behavior
 
+For the task continuity tests, patch the actual nova.thinking.wake_cycle and nova.checking.witness
+bindings. The old nova_cortex names can leave real package attributes unpatched. Run tests against
+disposable state, include the Windows native readiness rerun, and count provider skips separately.
+
 1. Save source fingerprints, relevant state and receipt offsets; identify test author explicitly.
 2. Queue a bounded task with a known oracle through the normal interface. Record whether it is selected.
 3. Check reproduction, actual tool results, file changes, tests, final artifact and board transition.
@@ -1318,7 +1328,7 @@ The Drive publisher keeps the avatar tree local except for the review collection
 Drive keeps remote copies after local deletion, so archiving locally does not remove a published copy.
 
 Git excludes `_admin/Trash/`, nested `Temp/` directories, Python and test caches, local environments,
-and common temporary file suffixes. The October archives were removed from the index only in the
+and common temporary file suffixes. The old Drive checksum cache filename is also ignored. The October archives were removed from the index only in the
 December baseline. New archives remain local. Preserve the prior source commit and verify a recovery
 copy before retiring anything that Git never held. Ignore rules leave previously tracked files tracked.
 

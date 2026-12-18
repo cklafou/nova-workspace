@@ -1,5 +1,4 @@
-# Last updated: 2026-10-05 21:27:11
-# @nova: Verify canonical task checkpoint persistence and bounded context fitting without live Nova state or inference.
+# @nova: Verify task continuity using the same context and witness namespaces as the runtime.
 import ast
 from copy import deepcopy
 import importlib.util
@@ -158,8 +157,8 @@ class TaskContinuity(unittest.TestCase):
         fake = types.SimpleNamespace(_always={}, _on_demand={})
         with patch.dict(sys.modules, {'nova.thinking.wake_cycle': types.SimpleNamespace(active_focus=lambda: self.tid)}):
             # Import-from may use a previously imported package attribute; patch that too.
-            import nova_cortex
-            with patch.object(nova_cortex, 'executive', types.SimpleNamespace(active_focus=lambda: self.tid), create=True):
+            import nova.thinking
+            with patch.object(nova.thinking, 'wake_cycle', types.SimpleNamespace(active_focus=lambda: self.tid), create=True):
                 first = ns['build_nova_context_block'](fake)
                 tasking.progress(self.tid, 'Checkpoint now', continuity={'next_step': 'Fresh next step'})
                 second = ns['build_nova_context_block'](fake)
@@ -201,9 +200,9 @@ class ContextBudget(unittest.TestCase):
                     {'role': 'user', 'content': '[System Result from read_file]\n' + 'z' * 50000}]
         original = deepcopy(messages)
         # Avoid even Pipeline logging from the actual wrapper in this isolated test.
-        import nova_cortex
+        import nova.checking
         witness = types.SimpleNamespace(pipeline_event=Mock())
-        with patch.dict(sys.modules, {'nova.checking.witness': witness}), patch.object(nova_cortex, 'witness', witness, create=True):
+        with patch.dict(sys.modules, {'nova.checking.witness': witness}), patch.object(nova.checking, 'witness', witness, create=True):
             fitted = self.ns['_truncate_to_context'](messages)
             final = self.ns['_fit_messages_to_window'](fitted)
         self.assertTrue(final[0]['content'].startswith(self.prefix))

@@ -29,7 +29,17 @@ Personal data has not been included in the code migration: memory, tasks, journa
 
 Installed voice environments stay at `general_tools/voice_gateway/.venv/` and `general_tools/voice_gateway/voice_lab/.venv/`. Updater state, sync cache, collaboration spool, launcher lock and architecture catalog/review/learning JSON retain their existing data homes. Orient's JSON paths are remapped while original review digests are retained, so changed sections still request review.
 
-Old Python paths are compatibility entries, not places to develop a second implementation. Supported legacy imports resolve to the same canonical module, including mutable globals and retained serialized module names. Old direct scripts and supported `python -m` commands forward to canonical code. The voice gateway retains its existing script-style sibling imports: launch its worker or gateway by file path; importing `turns` or `windows_tts` as standalone package modules without that script directory remains unsupported, as before. Old witness CMD entrypoints forward to `general_tools/launch/witness/`. Those model-support launchers are external infrastructure and are not part of the body-only PLUCK guarantee. Guest provisioning payloads remain compatible with shallow guest copies. The installed collaboration plugin retains its old metadata/commands and bridge entrypoint until a separate installed-plugin cutover is verified.
+Old Python paths are compatibility entries, not places to develop a second implementation. Supported legacy imports resolve to the same canonical module, including mutable globals and retained serialized module names. Old direct scripts and supported `python -m` commands forward to canonical code. The November follow-up supports both package-relative gateway imports and direct worker scripts. Keep both original Windows environments and the audition paths used by the voice lab. Old witness CMD entrypoints forward to `general_tools/launch/witness/`. Those model-support launchers are external infrastructure and are not part of the body-only PLUCK guarantee. Guest provisioning payloads remain compatible with shallow guest copies. The installed collaboration plugin retains its old metadata/commands and bridge entrypoint until a separate installed-plugin cutover is verified.
+
+## December compatibility review
+
+The current import report is in [Calls_Master_Index.md](Architecture/Calls_Master_Index.md).
+It scans canonical modules. Older October body package reports and the standalone June Drive
+checksum cache went to the local December 19 archive. The publisher compares fresh remote
+listings against content. Keep both Python alias registries, the public entry scripts,
+guest provisioning files, plugin payloads and witness fixtures. A missing static import
+cannot rule out a persisted module name, installed command or external caller.
+The inventory includes the migration scanner and its legacy entry point.
 
 ## Exact inventories and checks
 

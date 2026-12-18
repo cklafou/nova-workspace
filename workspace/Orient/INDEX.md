@@ -1,7 +1,7 @@
 <!-- @nova: Inventory project source and documentation without exposing personal records or secrets. -->
 # Project file index
 
-_Facts regenerated 2026-12-18T16:40:06+00:00 from source (input `41920ef0e24c`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-18T16:44:57+00:00 from source (input `a633fa22a4dd`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 Canonical inventory owned by Orient. Secrets, personal history, stores, caches, archives and large model weights are omitted from the documentation inventory. The ownership table in Architecture describes those stores. Links are local; sync transports this output.
 
@@ -2112,7 +2112,7 @@ Canonical inventory owned by Orient. Secrets, personal history, stores, caches, 
 - [nova_body/tests/test_retired_desktop_ping.py](../nova_body/tests/test_retired_desktop_ping.py) — Keep retired desktop-message aliases unavailable without spawning processes or touching Nova records.
 - [nova_body/tests/test_review_followup.py](../nova_body/tests/test_review_followup.py) — Reproduces lifecycle, outcome and durable-queue edge cases from the shared review.
 - [nova_body/tests/test_staging_location.py](../nova_body/tests/test_staging_location.py) — Guards where task workspaces are staged: under workspace/Temp, outside git, Orient and the sync watcher.
-- [nova_body/tests/test_task_continuity.py](../nova_body/tests/test_task_continuity.py) — Verify canonical task checkpoint persistence and bounded context fitting without live Nova state or inference.
+- [nova_body/tests/test_task_continuity.py](../nova_body/tests/test_task_continuity.py) — Verify task continuity using the same context and witness namespaces as the runtime.
 - [nova_body/tests/test_tool_correlation.py](../nova_body/tests/test_tool_correlation.py) — Verify that tool lifecycle identifiers match canonical receipts on success, refusal and exceptions.
 - [nova_body/tests/test_voice_cache_mode.py](../nova_body/tests/test_voice_cache_mode.py) — Preserve voice_fast cache mode across conversational segments while retaining reasoning for tools and factual correction.
 - [nova_body/tests/test_voice_delivery_evidence.py](../nova_body/tests/test_voice_delivery_evidence.py) — Verify voice delivery-stage evidence reaches body drafts and frozen audits without inventing playback or overriding requested content.

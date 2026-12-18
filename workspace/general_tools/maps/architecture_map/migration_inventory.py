@@ -87,11 +87,11 @@ def paths():
 def build():
     rows=[]; deps=[]; parse_errors=[]
     scanned=paths()
-    reference_names=sorted({p.name for p in scanned if p.name not in {'__init__.py','__main__.py','README.md','calls.md','requirements.txt'}},key=len,reverse=True)
+    reference_names=sorted({p.name for p in scanned if p.name not in {'__init__.py','__main__.py','README.md','calls.md','requirements.txt'}},key=lambda name: (-len(name),name))
     references=re.compile(r'(?<![\w.])(?:'+ '|'.join(re.escape(n) for n in reference_names)+r')(?![\w.])')
     for p in scanned:
         rel=p.relative_to(ROOT).as_posix()
-        if p.name.startswith('migration_') or p.name=='MIGRATION_MANIFEST.md': continue
+        if p.name in ('migration_manifest.tsv','migration_dependencies.tsv','MIGRATION_MANIFEST.md'): continue
         target,action,stage,reason=mapping(rel)
         content_safe=p.suffix not in {'.json','.jsonl','.yaml','.yml'}
         raw=p.read_bytes() if content_safe else b''

@@ -1,7 +1,7 @@
 <!-- @nova: Describe Nova faculties, ownership boundaries and execution paths. -->
 # Architecture and ownership
 
-_Facts regenerated 2026-12-18T16:40:06+00:00 from source (input `41920ef0e24c`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-18T16:44:57+00:00 from source (input `a633fa22a4dd`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 ## Execution path
 
@@ -179,7 +179,13 @@ Drives/wants and the hormone design are not evidence of online weight learning. 
 
 ## Runtime evidence and open modernization work
 
-**Current checkpoint: 2026-11-04.** The organization migration is deployed. Canonical body code
+**December 19 source baseline.** Commit 8ad6ea8b64 records the migrated code and excludes local
+archives. The isolated baseline ran 295 body cases, 634 external cases (four initially skipped)
+and 33 browser-interface cases. The installed voice environment covered the native readiness skip.
+Three optional training checks were skipped. No live conversation or personal data was used.
+The canonical static import report is in Architecture/Calls_Master_Index.md.
+
+**Last live migration checkpoint: 2026-11-04.** The organization migration is deployed. Canonical body code
 is under `nova_body/nova/`; interfaces, maintenance, maps and launch tools are under
 `general_tools/{faces,upkeep,maps,launch}/`. Personal data, installed environments and model files
 remain in place. Old imports and script paths retain explicit compatibility forwarding; edit

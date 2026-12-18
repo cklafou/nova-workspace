@@ -76,6 +76,7 @@ venv/
 
 # Recoverable local archives, build caches, editor saves and atomic write residue.
 /_admin/Trash/
+.drive_sync_cache.json
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/

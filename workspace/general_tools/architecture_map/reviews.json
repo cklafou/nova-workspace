@@ -251,7 +251,7 @@
       "edit": "general_tools/maps/architecture_map/orient.py"
     },
     "ARCHITECTURE.md#Runtime evidence and open modernization work": {
-      "reviewed": "2026-11-04",
+      "reviewed": "2026-12-18",
       "edit": "general_tools/maps/architecture_map/orient.py",
       "watch": [
         "nova_body/nova/thinking/wake_cycle.py",
@@ -372,7 +372,7 @@
         "nova_body/nova/thinking/wake_cycle.py": "abfaa832f9fd7a4d105e5bd421297f8a34314d4e882d95db5930e973a771817d",
         "nova_body/tests/test_autonomy_boundaries.py": "3c15dda97dbb0fcfaed4d479387b69a46409262eea90e7536510a03cbd144c30",
         "nova_body/tests/test_conversation_context.py": "88bb7c2e3f5536a1cd7d32086ba54d13e3035e8771980fc9e141a9d5003d66af",
-        "nova_body/tests/test_task_continuity.py": "5d18a93ae9476f0694f21637e7c147520a275c5f26b3bd9bfa6a2ca5064f00a9",
+        "nova_body/tests/test_task_continuity.py": "11cdaab77cca69ac3ad339bca3620de0290655733a01638d6a301b46ef7d7aac",
         "nova_body/tests/test_work_owner.py": "70e783918f1fb459a930d7b6212cb4ce0fe115ba9daad6a1d3fa0a1614c99fcc"
       }
     },
@@ -505,7 +505,7 @@
       "edit": "general_tools/maps/architecture_map/orient.py"
     },
     "OPERATIONS.md#Test meaningful behavior": {
-      "reviewed": "2026-11-04",
+      "reviewed": "2026-12-18",
       "edit": "general_tools/maps/architecture_map/orient.py",
       "watch": [
         "general_tools/faces/nova_chat/tests/test_collaboration.py",
@@ -641,7 +641,7 @@
         "nova_body/tests/test_model_client.py": "853363a9580a01b6ac1673d404f19efa11bb1aebcb9e26b175f748f9331aa2e4",
         "nova_body/tests/test_provider_diagnostics.py": "204cb96eda1b297e6f8e0aa6268765648825b12745319c3bcd4770b2b3470284",
         "nova_body/tests/test_request_contract.py": "073a13d4f107e7108456ccc43edefceedeef9738580bb5ff1179d0c2208fedb5",
-        "nova_body/tests/test_task_continuity.py": "5d18a93ae9476f0694f21637e7c147520a275c5f26b3bd9bfa6a2ca5064f00a9",
+        "nova_body/tests/test_task_continuity.py": "11cdaab77cca69ac3ad339bca3620de0290655733a01638d6a301b46ef7d7aac",
         "nova_body/tests/test_voice_delivery_evidence.py": "2237e2f66c765f9a93bba7411be175c34242ed4ae3a65e188593d47f2c54a7e3",
         "nova_body/tests/test_witness_delivery.py": "139880396c43df9d84e718136cd98e3f018ae091b96dc5127e9bbb8268469900",
         "nova_body/tests/test_work_owner.py": "70e783918f1fb459a930d7b6212cb4ce0fe115ba9daad6a1d3fa0a1614c99fcc",
@@ -683,7 +683,7 @@
         "../.aignore": "c8d6c8e09d19b6baa2aea2a280c754da742477715783f81f6675f8017f0e8f2a",
         "../.gitignore": "b27e7b7d4da171b0b2b31b14f618e229d9bd8cbc8c516009c3cbebb1df9a4458",
         ".aignore": "b1178cb51e6f3562dd9112e2d37e5dff397a234af7464b21870272c3646348b3",
-        ".gitignore": "f145efdf12a1e9f8d53ada7d381e1f8c8707cd5b6347760c297b2e920f32c53f",
+        ".gitignore": "6a9ac9c07b6876ff0b4c936409e91ffa74b62cc5bf0f5d966c1a0dab1e5358ed",
         "general_tools/upkeep/code_health/audit_scripts.py::_audit_paths": "31e3b3f9cd5e82e34ebbdd92e5b0ee400a29796de5dbd86ec32ab7e6e2d3db54",
         "general_tools/upkeep/code_health/audit_scripts.py::_entrypoint_scripts": "912c35a09c2480307cf3af0c903b6259c2a1177061f1a04da9ac0074439ceae6",
         "general_tools/upkeep/code_health/audit_scripts.py::collect_files": "a3cc21c5a4ecb9413a898c6563f4878200f431e6588af4957fdc97178236d2e8",

@@ -3,14 +3,11 @@
 """
 general_tools/maps/calls.py -- Nova Package Call Graph Generator
 ============================================================
-Walks every nova_* package under nova_body/ and general_tools/ and generates:
-  - <root>/<package>/calls.md  (what each file in that package imports/calls)
-  - general_tools/Calls_Master_Index.md  (cross-package call relationships)
-
-Run this after any structural change to keep the call graph current.
+Build the canonical import report at Orient/Architecture/Calls_Master_Index.md.
+The CLI never writes to compatibility directories. Static imports are not an execution trace.
 
 Usage (from workspace root):
-    python general_tools/maps/calls.py          # generate all calls.md files
+    python general_tools/maps/calls.py          # refresh the canonical import report
     python general_tools/maps/calls.py --dry    # print without writing
 """
 _NOVA_WORKSPACE_ROOT = next((_p for _p in __import__("pathlib").Path(__file__).resolve().parents if (_p / "nova_body" / "nova_paths.py").is_file()), __import__("pathlib").Path(__file__).resolve().parents[2])
@@ -40,28 +37,21 @@ _THIS_FILE      = Path(__file__).resolve()
 GENERAL_TOOLS   = (_NOVA_WORKSPACE_ROOT / 'general_tools')                    # workspace/general_tools/
 WORKSPACE_ROOT  = GENERAL_TOOLS.parent                 # workspace/
 NOVA_TOOLS      = WORKSPACE_ROOT / "nova_body"
-# The TOOL lives in general_tools/. The DOCUMENT it produces is reference material someone reads to
-# orient themselves, so it belongs in Orient/ (2026-07-14). Per-package calls.md files stay next to
-# their code — those describe their own package and are read in place.
 MASTER_INDEX    = WORKSPACE_ROOT / "Orient" / "Architecture" / "Calls_Master_Index.md"
 
 DRY_RUN = "--dry" in sys.argv
 
 
-def _scan_root(root_dir: Path) -> list[Path]:
-    """Return all nova_* package directories under a root."""
-    if not root_dir.exists():
-        return []
-    return sorted(
-        [d for d in root_dir.iterdir()
-         if d.is_dir() and d.name.startswith("nova_")
-         and not d.name.startswith(".")
-         and d.name not in {"__pycache__", "nova_memory_db"}],
-        key=lambda p: p.name,
-    )
+def _packages():
+    # Bound traversal to implementation roots. Never scan old aliases, state or installed packages.
+    for base in (NOVA_TOOLS / 'nova', *(GENERAL_TOOLS / name for name in ('faces', 'upkeep', 'maps', 'launch'))):
+        for folder, dirs, files in os.walk(base):
+            dirs[:] = sorted(d for d in dirs if d not in {'tests','fixtures','node_modules','__pycache__','venv','Temp','state','build','dist'} and not d.startswith('.') and not (Path(folder)/d).is_symlink())
+            if any(name.endswith('.py') and not name.startswith('test_') for name in files):
+                yield Path(folder)
 
 
-PACKAGES = _scan_root(NOVA_TOOLS) + _scan_root(GENERAL_TOOLS)
+PACKAGES = list(_packages())
 
 
 def get_imports(filepath: Path) -> list[dict]:
@@ -79,7 +69,7 @@ def get_imports(filepath: Path) -> list[dict]:
                 imports.append({"type": "import", "module": alias.name,
                                  "alias": alias.asname, "line": node.lineno})
         elif isinstance(node, ast.ImportFrom):
-            module = node.module or ""
+            module = "." * node.level + (node.module or "")
             names  = [a.name for a in node.names]
             imports.append({"type": "from", "module": module,
                              "names": names, "line": node.lineno})
@@ -114,14 +104,14 @@ _LOCAL_MODULES = _local_module_names()
 def classify_import(module: str) -> str:
     """Classify an import as nova (first-party), stdlib, or third_party."""
     root = module.split(".")[0]
-    if root.startswith("nova_") or root in _LOCAL_MODULES:
+    if module.startswith(".") or root in {"nova", "general_tools"} or root.startswith("nova_") or root in _LOCAL_MODULES:
         return "nova"
     stdlib = {"os", "sys", "re", "json", "time", "pathlib", "threading",
               "datetime", "subprocess", "shutil", "asyncio", "typing",
               "collections", "functools", "itertools", "math", "hashlib",
               "gzip", "zipfile", "io", "uuid", "traceback", "inspect",
               "contextlib", "dataclasses", "enum", "abc", "copy"}
-    if root in stdlib:
+    if root in stdlib or root in getattr(sys, "stdlib_module_names", ()):
         return "stdlib"
     return "third_party"
 
@@ -130,7 +120,7 @@ def scan_package(package_dir: Path) -> dict:
     """Scan all .py files in a package and return their call graph."""
     results = {}
     for py_file in sorted(package_dir.glob("*.py")):
-        if py_file.name.startswith("_"):
+        if py_file.name.startswith("test_") or py_file.is_symlink():
             continue
         imports = get_imports(py_file)
         nova_calls    = []
@@ -166,7 +156,7 @@ def write_calls_md(package_dir: Path, scan: dict, dry: bool = False):
         f"# calls.md -- {package_dir.name}",
         f"_Auto-generated by general_tools/maps/calls.py_",
         f"_Last updated: {ts}_",
-        f"_Location: {rel_root}/{package_dir.name}_",
+        f"_Location: {package_dir.relative_to(WORKSPACE_ROOT).as_posix()}_",
         "",
         "Lists every file in this package and what Nova packages/tools it calls.",
         "",
@@ -193,6 +183,8 @@ def write_calls_md(package_dir: Path, scan: dict, dry: bool = False):
             lines.append("")
 
     content = "\n".join(lines)
+    if package_dir not in PACKAGES:
+        raise ValueError("Use a canonical package for local reports")
     dest    = package_dir / "calls.md"
 
     if dry:
@@ -213,7 +205,7 @@ def write_master_index(all_scans: dict[str, dict], dry: bool = False):
     for pkg_key, scan in all_scans.items():
         for filename, data in scan.items():
             for call in data["nova_calls"]:
-                target_pkg = call.split()[1].split(".")[0]  # "from nova_memory..." -> "nova_memory"
+                target_pkg = call.split()[1] if not call.split()[1].startswith(".") else pkg_key + " " + call.split()[1]  # "from nova_memory..." -> "nova_memory"
                 callers[target_pkg].append(f"{pkg_key}/{filename}")
 
     lines = [
@@ -228,14 +220,14 @@ def write_master_index(all_scans: dict[str, dict], dry: bool = False):
     ]
     for pkg_dir in PACKAGES:
         try:
-            root = pkg_dir.relative_to(WORKSPACE_ROOT).parts[0]
+            root = pkg_dir.parent.relative_to(WORKSPACE_ROOT).as_posix()
         except ValueError:
             root = "?"
         lines.append(f"| `{pkg_dir.name}` | `{root}/` | — |")
 
     lines += [
         "",
-        "## Who calls what",
+        "## Static imports, including conditional imports",
         "",
         "| Nova Package | Called By |",
         "|---|---|",
@@ -275,14 +267,8 @@ if __name__ == "__main__":
     print(f"[calls] Scanning {len(PACKAGES)} packages across nova_body/ and general_tools/")
     all_scans = {}
     for pkg in PACKAGES:
-        try:
-            root_prefix = pkg.relative_to(WORKSPACE_ROOT).parts[0]
-        except ValueError:
-            root_prefix = "unknown"
-        pkg_key = f"{root_prefix}/{pkg.name}"
-        scan = scan_package(pkg)
-        all_scans[pkg_key] = scan
-        write_calls_md(pkg, scan, dry=DRY_RUN)
+        pkg_key = pkg.relative_to(WORKSPACE_ROOT).as_posix()
+        all_scans[pkg_key] = scan_package(pkg)
 
     write_master_index(all_scans, dry=DRY_RUN)
     print(f"[calls] Done.")
