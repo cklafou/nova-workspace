@@ -31,9 +31,19 @@ async def main():
         errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
         await page.goto(testfile.as_uri())
-        async def a(k):await page.locator('[data-ob="'+k+'"]:visible').first.click()
-        ev=page.evaluate
-        wait=page.wait_for_function
+        await page.locator('.portal[data-launch=chat]').click()
+        await page.locator('[data-chat=pair]').click()
+        await page.frame_locator('iframe[title="Atlas"]').locator('.atlasHead').wait_for()
+        atlas=next(f for f in page.frames if f.parent_frame is page.main_frame)
+        async def a(k):
+            if k in ('connect','disconnect'):
+                await page.locator('[data-chat="'+k+'"]').click()
+            else:
+                await atlas.locator('[data-ob="'+k+'"]:visible').first.click()
+        def target(expr):
+            return atlas if 'activeObs()' in expr or 'obs.replay' in expr else page
+        async def ev(expr):return await target(expr).evaluate(expr.replace('signalsObs.','feed.'))
+        async def wait(expr):await target(expr).wait_for_function(expr.replace('signalsObs.','feed.'))
         await a('live');assert not outgoing
         await a('connect');await wait('obs.linked')
         socket=outgoing[0]
@@ -76,9 +86,13 @@ async def main():
         await a('captured');await a('seek-5')
         assert await ev("activeObs().title==='Witness · PASS'")
         await a('live');await page.fill('#obsInput','discard draft')
+        await page.locator('#dock [data-act=home]').click()
+        await page.locator('#restore').click()
+        assert await page.input_value('#obsInput')=='discard draft' and len(outgoing)==1
         await send(dict(type='session_switched',session_id='new',history=[]))
         await wait("signalsObs.session==='new'")
-        assert await ev("!obs.draft&&!signalsObs.lines.length&&!obs.replay.length&&!signalsObs.events.length")
+        await wait("!obs.replay.length")
+        assert await ev("!obs.draft&&!signalsObs.lines.length&&!signalsObs.events.length")
         assert sent.empty()
         await send(dict(type='sessions_init',active_id=None,chat_only=True))
         await wait("signalsObs.chatOnly")

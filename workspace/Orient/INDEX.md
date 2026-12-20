@@ -1,7 +1,7 @@
 <!-- @nova: Inventory project source and documentation without exposing personal records or secrets. -->
 # Project file index
 
-_Facts regenerated 2026-12-18T22:18:49+00:00 from source (input `ad6c625cdcc0`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-20T05:29:49+00:00 from source (input `c6166de37565`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 Canonical inventory owned by Orient. Secrets, personal history, stores, caches, archives and large model weights are omitted from the documentation inventory. The ownership table in Architecture describes those stores. Links are local; sync transports this output.
 
@@ -11,7 +11,7 @@ Canonical inventory owned by Orient. Secrets, personal history, stores, caches, 
 - [nova_start.py](../nova_start.py) — Launch the full Nova stack or an explicit chat-only controller without starting her body.
 - [NovaChatOnly.cmd](../NovaChatOnly.cmd) — Open Nova Chat for collaboration without starting Nova's model or autonomous body.
 - [NovaStart.cmd](../NovaStart.cmd) — Launcher — runs nova_start.py to bring up the whole Nova stack (double-click entry point).
-- [Observatory.cmd](../Observatory.cmd) — Build and open the local Observatory atlas without starting any Nova services.
+- [Observatory.cmd](../Observatory.cmd) — Open the local Observatory control desk without starting Nova.
 - [README.md](../README.md) — Point readers to Nova purpose, current task navigation and canonical Orient documentation.
 - [RUN_PLUCK.cmd](../RUN_PLUCK.cmd) — Pluck test — boots my runtime headless (no chat server) to prove my faculties
 - [start_llama_qwen36.cmd](../start_llama_qwen36.cmd) — Starts Nova's model server (llama.cpp): Qwen 3.6 27B by default, or the model the model updater picked in nova_body\memory.
@@ -121,11 +121,18 @@ Canonical inventory owned by Orient. Secrets, personal history, stores, caches, 
 - [general_tools/faces/observatory/build.py](../general_tools/faces/observatory/build.py) — Assemble Observatory offline from a checked guide and its reviewed source inventory.
 - [general_tools/faces/observatory/catalogue.py](../general_tools/faces/observatory/catalogue.py) — Attach explanations, relationships and verified line anchors for Observatory's own files.
 - [general_tools/faces/observatory/controls.js](../general_tools/faces/observatory/controls.js) — Keep chat, playback, static exploration and their evidence visibly separate.
+- [general_tools/faces/observatory/desk.css](../general_tools/faces/observatory/desk.css) — A single-layer desktop with large touch targets, glass windows, a fixed tool dock and responsive stacking.
+- [general_tools/faces/observatory/desk.html](../general_tools/faces/observatory/desk.html) — Start with the control desk. Each tool owns a movable panel, with a persistent launcher outside it.
+- [general_tools/faces/observatory/desk.js](../general_tools/faces/observatory/desk.js) — Manage the dock, draggable panels, documentation and guide routes on one persistent desktop.
+- [general_tools/faces/observatory/desktop.py](../general_tools/faces/observatory/desktop.py) — Serve the local control surface, three read-only Orient guides and an explicit chat-only launch button.
+- [general_tools/faces/observatory/inside-desk.js](../general_tools/faces/observatory/inside-desk.js) — Route the embedded guide's navigation to sibling windows. Only the desk owns the socket.
 - [general_tools/faces/observatory/observatory.css](../general_tools/faces/observatory/observatory.css) — Observatory's celestial atlas, responsive inspector and compact persistent navigation.
 - [general_tools/faces/observatory/observatory.js](../general_tools/faces/observatory/observatory.js) — A persistent system map, interruption lab, optional local chat and scrub-through receipt inspector.
-- [general_tools/faces/observatory/README.md](../general_tools/faces/observatory/README.md) — Launch, rebuild and validate Observatory without changing NovaChat or Nova's records.
+- [general_tools/faces/observatory/panels.js](../general_tools/faces/observatory/panels.js) — Keep a single NovaChat conversation active across tools and refresh local Orient documents without losing the reader's place.
+- [general_tools/faces/observatory/README.md](../general_tools/faces/observatory/README.md) — Launch the Observatory desk, use the local conversation and verify the interface with synthetic data.
 - [general_tools/faces/observatory/signals.js](../general_tools/faces/observatory/signals.js) — Normalize a chosen conversation's confirmed NovaChat receipts for bounded, in-memory Atlas playback.
 - [general_tools/faces/observatory/sky.js](../general_tools/faces/observatory/sky.js) — Draw Observatory's original planetary horizon, dust lanes and stellar plates without network assets.
+- [general_tools/faces/observatory/test_desk.py](../general_tools/faces/observatory/test_desk.py) — Verify the local desk with disposable documents and an inert NovaChat controller.
 - [general_tools/faces/observatory/test_live.py](../general_tools/faces/observatory/test_live.py) — Exercise the real ResponseEvents contract over a disposable loopback socket with invented messages only.
 - [general_tools/faces/observatory/test_signals.cjs](../general_tools/faces/observatory/test_signals.cjs)
 - [general_tools/faces/observatory/test_ui.py](../general_tools/faces/observatory/test_ui.py) — Verify navigation, example branches, source anchors and Atlas layout offline.

@@ -1,5 +1,5 @@
 @echo off
-REM @nova: Build and open the local Observatory atlas without starting any Nova services.
+REM @nova: Open the local Observatory control desk without starting Nova.
 setlocal
 pushd "%~dp0general_tools\faces\observatory" || exit /b 1
 python -B build.py
@@ -9,6 +9,7 @@ if errorlevel 1 (
     popd
     exit /b 1
 )
-start "" "%CD%\Temp\Observatory.html"
+python -B desktop.py
+if errorlevel 1 pause
 popd
 endlocal

@@ -703,8 +703,9 @@ Nova is Cole's companion and development partner. Her long-term goal is increasi
 continuity and ownership of her environment. Her broad host/VM access is intentional.
 
 Open Observatory with `workspace/Observatory.cmd`. See `general_tools/faces/observatory/README.md`.
-Explore the source map or replay a simulated interruption offline. Atlas can also connect to
-local NovaChat on demand. The existing controller remains available separately.
+Choose NovaChat on the home screen for conversation and the full controller. Arrange > Chat + Atlas
+shows both together. Documentation follows three local Orient guides. The source explorer and workflow
+examples use a reviewed snapshot. Opening the desk leaves Nova and her services alone.
 
 Start with these four documents:
 
@@ -1026,7 +1027,7 @@ claim about the processes running now. Use Operations, Test meaningful behavior,
 | Pause/resume autonomy | Control widget or POST `/api/runtime/pause` / `/api/runtime/resume` | Persistent autonomy setting; resume rejects pending cleanup |
 | Inspect runtime | GET `/api/runtime/state` | Focus, operations, task checks, queue failures and VM handoff |
 | Architecture explorer | `Orient/Architecture/RUN_MAP.cmd` | Source-derived map; current runtime evidence is separate |
-| Observatory | `Observatory.cmd` | Opens a local snapshot. Atlas > Live > Connect to NovaChat follows the current conversation on port 8765. |
+| Observatory | `Observatory.cmd` | Opens the local desk on 8767. NovaChat can start the chat-only controller on 8765. Use Conversation to power up Nova separately. Connect follows the active conversation. |
 | Refresh these docs | `python general_tools/maps/architecture_map/orient.py` | Changed inputs regenerate; stable inputs do not rewrite timestamps |
 
 Default services: model 8080, witness 8081, chat 8765, console/control hub 8799. VM display and

@@ -34,7 +34,26 @@ def inventory_source(doc,repo):
         git.stdin.close()
     return json.dumps(bundle,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 
-def build(guide,repo,out):
+def compose_desk(page,code):
+    """Use isolated guide documents to keep each panel's scroll, decisions and unsent text intact."""
+    page=page.replace('function navigate(page,reset=true){','function navigate(page,reset=true){\nif(deskTarget(page))return;')
+    page=page.replace('function orbitObs(){',"function orbitObs(){\n if(cur!=='atlas')tellDesk('context',{node:contextObs()[0]});")
+    page=page.replace("navigate('home');\n</script>",code('inside-desk.js')+'\n</script>')
+    page=page.replace("if(cur!=='map')navigate('map');else refresh('map');","if(cur!=='map'){if(deskTarget('map'))return;navigate('map')}else refresh('map');")
+    page=page.replace("if(brief===0&&modal.open&&$('#studio'))delete drafts[brief];navigate('team');", "if(brief===0&&modal.open&&$('#studio'))delete drafts[brief];if(deskTarget('team')){closeDialog();return}navigate('team');")
+    page=page.replace(".teamBrief').scrollIntoView", ".teamBrief')?.scrollIntoView")
+    page=page.replace("function sideLiveObs(){", """function sideLiveObs(){
+ if(!obs.linked)return '<div class="obsInside"><h2>Connect NovaChat</h2><p>Open the conversation window to connect. Atlas follows new events here.</p>'+obsButton('Open NovaChat','connect','btn mainBtn')+'</div>';""")
+    page=page.replace('function renderChatObs(){','function renderChatObs(){if(typeof deskId!=="undefined")return;')
+    page=page.replace("obs.mode==='live'?chatObs():''","obs.mode==='live'?obsButton('Open NovaChat','connect','btn mainBtn'):''")
+    page=page.replace('</style>','header,#orbit,footer{display:none!important}#main.shell{padding-block:16px 64px;width:min(1190px,94%)}.atlasHead .eyebrowObs{display:none}.atlasHead h1{font-size:34px}.rightObs>.mainBtn{margin:14px}.home .heroObs{min-height:0}html{scroll-padding-top:16px}</style>',1)
+    data=json.JSONDecoder().raw_decode(page.split(',blobs3=',1)[1])[0]
+    docs={k:data['workspace/Orient/'+name+'.md']['raw'] for k,name in [('start','README'),('architecture','ARCHITECTURE'),('operations','OPERATIONS')]}
+    library=json.dumps({'html':page,'docs':docs,'studio':',media=true;' in page},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+    scripts='\n'.join(code(k) for k in ['sky.js','signals.js','desk.js','panels.js'])
+    return code('desk.html').replace('@@DESKSTYLE@@',code('desk.css')).replace('@@DESKCODE@@',scripts).replace('@@SOURCE@@',library)
+
+def build(guide,repo,out,in_desktop=True):
     src=guide.read_bytes().replace(b'\r\n',b'\n')
     if sha(src) not in GUIDE_HASH:
         raise ValueError('Guide changed. Review the source allowlist and navigation before rebuilding.')
@@ -60,9 +79,10 @@ def build(guide,repo,out):
     patch('let why=m.why||','let why=m.roleObs||m.why||')
     patch("const header=mirror?", "const header=r.obs?'Observatory · included at build time':mirror?")
     patch("const b=blobs3[k];return b?", "const b=blobs3[k];return b?.obs?'Observatory source':b?")
-    patch("Read 587 files offline.", "Read 587 reference files and 12 Observatory files offline.")
+    num=len(json.loads(snaps))
+    patch("Read 587 files offline.", f"Read 587 reference files and {num} Observatory files offline.")
     if '587 source snapshots from the reviewed Git tree are included.' in page:
-        patch("587 source snapshots from the reviewed Git tree are included.", "587 Git snapshots and 12 Observatory files are included.")
+        patch("587 source snapshots from the reviewed Git tree are included.", f"587 Git snapshots and {num} Observatory files are included.")
     patch('</style>',code('observatory.css')+'\n</style>')
     patch('aria-label="Nova home"','aria-label="Observatory home"')
     patch('</svg>NOVA</button>','</svg>OBSERVATORY</button>')
@@ -84,6 +104,8 @@ def build(guide,repo,out):
     page=page.replace("a.type==='Test'?k.includes(", "a.roleObs&&a.type==='Test'?'Development test':a.type==='Test'?k.includes(")
     page=page.replace("navigate('home');\n</script>",code('sky.js')+'\n'+code('signals.js')+'\n'+code('observatory.js')+'\n'+code('controls.js')+"\nnavigate('home');\n</script>")
     if 'function atlasView(' not in page:raise ValueError('Missing app')
+    if in_desktop:
+        page=compose_desk(page,code)
     out.parent.mkdir(exist_ok=True,parents=True)
     with tempfile.NamedTemporaryFile('wb',dir=out.parent,delete=False,suffix='.tmp') as f:
         f.write(page.encode('utf8'))
@@ -94,7 +116,8 @@ if __name__=='__main__':
     args=argparse.ArgumentParser(description=__doc__)
     args.add_argument('--repo',type=Path,default=HERE.parents[3])
     args.add_argument('--private-guide',type=Path)
+    args.add_argument('--guide-only',action='store_true',help='Render the original reference layout for regression checks')
     args.add_argument('--output',type=Path,default=HERE/'Temp'/'Observatory.html')
     opt=args.parse_args()
     if opt.output.name!='Observatory.html':raise ValueError('Use a separate Observatory.html')
-    build(opt.private_guide or opt.repo/'workspace/Orient/Architecture'/GUIDE,opt.repo,opt.output)
+    build(opt.private_guide or opt.repo/'workspace/Orient/Architecture'/GUIDE,opt.repo,opt.output,not opt.guide_only)

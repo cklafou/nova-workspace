@@ -1,0 +1,137 @@
+# @nova: Serve the local control surface, three read-only Orient guides and an explicit chat-only launch button.
+import json,os,secrets,subprocess,sys,threading,time,webbrowser
+from pathlib import Path
+from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+from http.client import HTTPConnection
+from hashlib import sha256
+
+def workspace_id(root):
+    return sha256(str(root).encode()).hexdigest()[:16]
+
+HERE=Path(__file__).resolve().parent
+WS=HERE.parents[2]
+PORT=8767
+HOST='127.0.0.1'
+DOCS={'architecture':'ARCHITECTURE.md','operations':'OPERATIONS.md','start':'README.md'}
+HTML=HERE/'Temp/Observatory.html'
+def controller():
+    conn=HTTPConnection(HOST,8765,timeout=1.4)
+    try:
+        conn.request('GET','/api/version')
+        response=conn.getresponse()
+        obj=json.loads(response.read(131072))
+        if response.status==200 and isinstance(obj.get('chat_only'),bool) and 'loaded_at_boot' in obj:
+            return 'controller' if obj['chat_only'] else 'available'
+        return 'busy'
+    except ConnectionRefusedError:return 'offline'
+    except Exception:return 'busy'
+    finally:conn.close()
+
+def launch_chat(ws):
+    entry=ws/'nova_start.py'
+    if not entry.is_file():raise FileNotFoundError('Missing Nova launcher')
+    child=Path(sys.executable).with_name('pythonw.exe')
+    return subprocess.Popen([str(child if child.is_file() else sys.executable),'-B',str(entry),'--chat-only'],
+        env={**os.environ,'NOVA_CHAT_ONLY':'1'},cwd=ws,stdin=subprocess.DEVNULL,
+        stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+
+class LocalDesk(ThreadingHTTPServer):
+    daemon_threads=True
+    def __init__(self,port=PORT,workspace=WS,page=HTML,check=controller,start=launch_chat):
+        super().__init__((HOST,port),DeskHandler)
+        self.origin='http://'+HOST+':'+str(self.server_port)
+        self.token=secrets.token_urlsafe(32)
+        self.workspace=workspace
+        self.page=page
+        self.seen=time.monotonic()
+        self.opened=0
+        self.check=check
+        self.start=start
+        self.lock=threading.Lock()
+    def status(self,launch=False):
+        with self.lock:
+            state=self.check()
+            if state=='offline' and self.opened and time.monotonic()-self.opened<50:return 'starting'
+            if state=='offline' and launch:
+                try:self.start(self.workspace)
+                except OSError:return 'error'
+                self.opened=time.monotonic()
+                return 'starting'
+            if state in ('available','controller'):self.opened=0
+            return state
+
+class DeskHandler(BaseHTTPRequestHandler):
+    def log_message(self,*args):pass
+    def send(self,value,status=200,kind='application/json'):
+        if not isinstance(value,bytes):value=json.dumps(value,ensure_ascii=False).encode()
+        self.send_response(status)
+        self.send_header('Content-Type',kind+'; charset=utf-8')
+        self.send_header('Cache-Control','no-store')
+        self.send_header('X-Content-Type-Options','nosniff')
+        self.send_header('Referrer-Policy','no-referrer')
+        self.send_header('Content-Security-Policy',"frame-ancestors 'none'; object-src 'none'; base-uri 'none'")
+        self.send_header('Cross-Origin-Resource-Policy','same-origin')
+        self.send_header('Content-Length',str(len(value)))
+        self.end_headers()
+        self.wfile.write(value)
+    def valid(self):
+        return (self.headers.get('Host')==self.server.origin[7:] and
+                self.headers.get('Origin',self.server.origin)==self.server.origin and
+                self.headers.get('Sec-Fetch-Site','none') in ('same-origin','none'))
+    def authorized(self):
+        return self.valid() and secrets.compare_digest(self.headers.get('X-Observatory',''),self.server.token)
+    def do_GET(self):
+        if not self.valid():return self.send({},403)
+        if self.path=='/ready':return self.send({'app':'observatory-desk-1','root':workspace_id(self.server.workspace)})
+        if self.path=='/':
+            self.server.seen=time.monotonic()
+            return self.send(self.server.page.read_bytes().replace(b'__OBS_DESKTOP_KEY__',self.server.token.encode(),1),kind='text/html')
+        if not self.authorized():return self.send({},403)
+        self.server.seen=time.monotonic()
+        if self.path=='/ping':return self.send({'ok':True})
+        if self.path=='/chat':return self.send({'state':self.server.status()})
+        if self.path.startswith('/docs/') and self.path[6:] in DOCS:
+            file=self.server.workspace/'Orient'/DOCS[self.path[6:]]
+            try:
+                if file.resolve()!=file or file.stat().st_size>600000:return self.send({},403)
+                with file.open('rb') as f:
+                    stat=os.fstat(f.fileno())
+                    stamp=str(stat.st_mtime_ns)+'-'+str(stat.st_size)
+                    if self.headers.get('X-Revision')==stamp:return self.send({'same':True})
+                    return self.send({'rev':stamp,'text':f.read().decode('utf-8-sig'),'mtime':stat.st_mtime})
+            except (OSError,UnicodeError):return self.send({},503)
+        return self.send({},404)
+    def do_POST(self):
+        if self.path!='/open-chat' or self.headers.get('Origin')!=self.server.origin or not self.authorized():
+            return self.send({},403)
+        self.server.seen=time.monotonic()
+        self.send({'state':self.server.status(True)})
+
+def already_running():
+    conn=HTTPConnection(HOST,PORT,timeout=1)
+    try:
+        conn.request('GET','/ready')
+        return json.loads(conn.getresponse().read(2048))=={'app':'observatory-desk-1','root':workspace_id(WS)}
+    except Exception:return False
+    finally:conn.close()
+
+def open_desk():
+    if not already_running():
+        subprocess.Popen([sys.executable,'-B',str(Path(__file__).resolve()),'--serve'],cwd=HERE,
+                         creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0),
+                         stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        for _ in range(20):
+            time.sleep(.15)
+            if already_running():break
+        else:
+            print('Local workspace unavailable. Opening the self-contained copy.')
+            return webbrowser.open(HTML.as_uri())
+    return webbrowser.open('http://'+HOST+':'+str(PORT)+'/')
+
+if __name__=='__main__':
+    if sys.argv[1:]==['--serve']:
+        with LocalDesk() as desk:
+            desk.timeout=3
+            while time.monotonic()-desk.seen<600:desk.handle_request()
+    else:
+        if not open_desk():raise SystemExit('Open Observatory.html in the Temp folder.')

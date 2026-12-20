@@ -1,20 +1,36 @@
-<!-- @nova: Launch, rebuild and validate Observatory without changing NovaChat or Nova's records. -->
+<!-- @nova: Launch the Observatory desk, use the local conversation and verify the interface with synthetic data. -->
 # Observatory
 
-Open `workspace/Observatory.cmd` on Windows. It prepares a standalone HTML file from the checked local Git source and opens it in your browser. The generated copy stays in this directory's ignored Temp folder. The original NovaChat and orientation guide remain available. The downloadable private edition also includes the guide's verified Drive links and Studio.
+Open `workspace/Observatory.cmd` on this PC. It rebuilds the page and opens the desk at `http://127.0.0.1:8767/`. You do not need Google Drive. The launcher leaves the model, Watcher and autonomous work alone. If the desk port is unavailable, it opens the self-contained snapshot with fewer local controls.
 
 ## Start exploring
 
-- Use **Play the interruption** to compare three versions of a mid-reply correction. Replay shows a simulation until you select a captured session. Use the arrow keys to step or drag the slider. Reduced motion starts with playback paused.
-- In **Atlas → Explore**, pick a component, open a file and inspect the source. The reference inventory and line numbers use the December 19 snapshot at 8edc2c3746. The Observatory files are added at build time. This is a point-in-time view.
-- In **Atlas → Live**, start Nova normally first, then select **Connect to NovaChat**. Only connect on your own PC. The local server uses port 8765 and may require browser permission to reach the local network. NovaChat's active speaker and current conversation apply. Existing tabs keep working. Sending a message affects the real conversation.
-- Atlas ignores earlier conversation history and token streams. It displays new conversation messages and keeps up to 160 receipts and 30 messages in this tab. Messages and receipts stay out of browser storage. The inspector reads the source snapshot. The server does not report execution line numbers.
-- **Pause map** freezes the selection while chat continues. **Catch up** returns to the newest event. **Replay session** takes a snapshot without submitting anything. The connection menu lets you disconnect and clear. Changing sessions clears the trace and draft. There is no automatic reconnection, backfill or retry.
-- The current integration handles chat input, waiting, steering, applied revisions, segment verdicts and delivery. Other subsystems are educational paths. A Witness result comes from a delivery receipt. The UI cannot infer earlier attempts or unreported calls. A connection indicates the chat handshake succeeded. Model readiness is separate.
-- The Workshop is the existing brief editor. NovaChat still owns private agent collaboration, services and docked layouts. No private room data flows into Atlas.
+- **NovaChat** opens the conversation. If the controller is stopped, choose **Start NovaChat** to run the existing chat-only launcher. A separate NovaChat app window may open too. In **Full NovaChat**, select **Conversation** and use its power control when you want to start Nova. The controller owns the model and service lifecycle. Wait for it to be ready.
+- **Connect to NovaChat** attaches to the active conversation on this PC. The current speaker applies. Enter sends a real message. Shift + Enter adds a line. Use **Full NovaChat** for session history, Collaboration, services and the original widgets. Use **Open separately** if the embedded controller needs more room.
+- **Arrange → Chat + Atlas** places the map alongside the composer. When connected, new NovaChat events light the map. Explore and Replay work offline. The example illustrates a mid-reply correction with three possible outcomes. Pausing the map leaves the conversation running. A delivered message and a matching Witness verdict are separate facts. The trace cannot show unreported model or tool calls.
+- **Documentation** reads the local Orient start guide, Architecture and Operations. Jump to a section, search or choose **Arrange → Documentation + files**. The desk checks the open document every six seconds while visible. Editing documents elsewhere updates this view. The offline fallback is labeled. **Files**, **Workflows** and **Chronicle** retain the reviewed guide snapshot at Git revision `8edc2c3746`, plus this app's files at build time. Find the original tour under **More → Field guide**.
+- **Move** a window by its title bar. Drag the lower right corner to resize. Drag a tool from the dock. The side edges snap a window to a half and the top edge maximizes it. You can use the title bar buttons instead. On small screens, tap a dock icon to switch windows. **Home** hides the open windows. **Return to workspace** restores them with their contents intact.
+- **Arrange → Save this layout** records window positions and which tools to reopen in this browser. Use **Open saved layout** to recall it. **Reset positions** clears the layout. Leave the page open to keep drafts and reading positions. Closing chat disconnects it unless the draft needs to be preserved, in which case it minimizes.
+
+## Local data
+
+The page checks the controller's version endpoint at `127.0.0.1:8765`. The compact chat uses one opt-in socket, ignores history and token streams, and keeps up to 30 messages and 160 events in memory. A session change clears the current draft and trace. There is no automatic resend. Disconnect and choose **Clear trace** to discard receipts, or close the tab. The embedded controller has its own connections, data and layout. Private Collaboration messages are separate from the map.
+
+The local desk server exposes the generated page, fixed Orient routes and an explicit chat-only launch action. It normally exits after ten minutes without contact. Reopen the launcher if a sleeping PC or frozen tab loses the local connection. Never publish a generated source bundle or expose the server on the network.
 
 ## Rebuild and test
 
-From this folder, `python -B build.py` uses Python 3 and Git. Source is assembled from the reviewed guide, exact Git blobs and these files. If the guide changes, verify the new inventory and anchors before updating the pinned hashes. Keep source-bearing output local. The separate private package uses the already reviewed personal edition as input. Never commit a generated source bundle.
+From `workspace/general_tools/faces/observatory/` run `python -B build.py`. Python 3 and Git must be available. The builder checks the guide hash and source anchors before atomically replacing `Temp/Observatory.html`. Launch with `python -B desktop.py`. The downloaded guide is optional and separate from this installation.
 
-Run `node test_signals.cjs`, `python -B test_ui.py -1360 -390` and `python -B test_live.py`. The browser checks need Playwright and Chrome. The live check also needs websockets and uses a disposable loopback socket, real ResponseEvents and synthetic messages. It never starts the body. The normal launcher needs no test dependencies.
+Run the following checks from this folder. The browser checks require Playwright and Chrome. The socket test also uses websockets. These checks use invented messages, a disposable controller and local test documents. They do not start Nova.
+
+```text
+python -B build.py
+node test_signals.cjs
+python -B test_desk.py
+python -B test_live.py
+python -B build.py --guide-only --output Temp/legacy/Observatory.html
+python -B test_ui.py
+```
+
+The final two commands exercise the original guide and Atlas layout in isolation. The other browser checks exercise the new desk.

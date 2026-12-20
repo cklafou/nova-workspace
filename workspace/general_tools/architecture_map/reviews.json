@@ -3,7 +3,7 @@
   "about": "Hand-written sections of Orient and the sources each one describes. The generator flags a section whose sources changed since 'reviewed'. Edit 'watch' by hand (paths, globs, or path::symbol); never edit 'baseline' - run orient.py --mark-reviewed \"<DOC>#<Heading>\" after re-reading a section. A baseline value of \"unknown\" means the section's reviewed state could not be reconstructed: on 2026-10-01 these files were edited between auto-commits, so no commit holds the bytes that generation read. Such entries stay flagged until the next review.",
   "sections": {
     "README.md": {
-      "reviewed": "2026-11-04",
+      "reviewed": "2026-12-20",
       "edit": "general_tools/maps/architecture_map/orient.py",
       "watch": [
         "NovaStart.cmd",
@@ -387,7 +387,7 @@
       }
     },
     "OPERATIONS.md#Run and stop": {
-      "reviewed": "2026-11-04",
+      "reviewed": "2026-12-20",
       "watch": [
         "NovaStart.cmd",
         "StopNova.cmd",

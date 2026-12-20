@@ -11,7 +11,7 @@ def run_ui():
  with sync_playwright() as pw:
   browser=pw.chromium.launch(channel='chrome',headless=True)
   for width in map(int,sys.argv[1:] or [-1360,-390,-1040,-320]):
-   path=here.parent/'Observatory.html' if width>0 else out/'Observatory.html'
+   path=here.parent/'Observatory.html' if width>0 else out/'legacy'/'Observatory.html'
    w=abs(width)
    pg=browser.new_page(viewport={'width':w,'height':970},offline=True)
    pg.set_default_timeout(3500)
