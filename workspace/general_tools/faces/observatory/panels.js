@@ -1,6 +1,6 @@
 // @nova: Keep a single NovaChat conversation active across tools and refresh local Orient documents without losing the reader's place.
 const feed=new ObsSignals();
-const obs={linked:false,draft:'',epoch:0,notice:'',socket:null};
+const obs={linked:false,draft:'',epoch:0,notice:'',socket:null,speaker:'',people:[],busy:false};
 let statusRequest=0;
 async function apiDesk(path,revision=''){
  if(!localDesk)throw new Error('offline');
@@ -9,20 +9,33 @@ async function apiDesk(path,revision=''){
  return r.json()
 }
 async function refreshStatus(start=false){
+ if(!start&&obs.launch&&chatState==='starting'&&obs.sendingStart)return;
+ if(start)obs.sendingStart=true;
  const n=++statusRequest;
  if(localDesk){
   try{
    const {state}=await apiDesk(start?'/open-chat':'/chat');
+   if(start)obs.sendingStart=false;
    if(n!==statusRequest)return;
    chatState=state;
-   if(state==='starting')setTimeout(()=>{if(statusRequest===n)refreshStatus()},1600);
+   if(['starting','powering','stopping'].includes(state))setTimeout(()=>{if(statusRequest===n)refreshStatus()},1600);
    if(obs.launch&&['available','controller'].includes(state)){
     obs.launch=false;
     if(views.has('chat')&&!views.get('chat').hidden)openPanel('controller')
    }
    if(state!=='starting')obs.launch=false
-  }catch{if(n!==statusRequest)return;chatState='lost';obs.launch=false}
+  }catch{if(start)obs.sendingStart=false;if(n!==statusRequest)return;chatState='lost';obs.launch=false}
  }
+ renderDeskChat()
+}
+function setSpeakers(data){
+ if(!Array.isArray(data?.users)||!data.users.includes(data.active)||typeof data.active!=='string')return;
+ obs.people=data.users.filter(s=>typeof s==='string'&&s.trim()&&s.length<=32);
+ if(!obs.people.includes(data.active))return;
+ obs.speaker=data.active;
+ const select=$('#whoDesk');if(!select)return;
+ select.replaceChildren(...obs.people.map(name=>new Option(name,name)));
+ select.value=obs.speaker;
  renderDeskChat()
 }
 function signalDesk(){
@@ -45,16 +58,17 @@ function makeChat(w){
  w.surface.classList.add('chatPane');
  w.surface.innerHTML=`<div class="chatTop"><div id="chatTools"></div><div id="chatNotice" role="status"></div></div>
  <div id="obsLines" role="log" aria-label="Messages" tabindex="0"></div>
- <form id="compose"><textarea rows="2" aria-label="Message Nova" id="obsInput" maxlength="6000" placeholder="Message Nova…" disabled></textarea>
+ <form id="compose"><div class="sendAs" hidden><label for="whoDesk">Send as</label><select id="whoDesk" aria-label="Send as" title="Choose a speaker for this chat window"></select><span id="replyStatus" role="status"></span></div><textarea rows="2" aria-label="Message Nova" id="obsInput" maxlength="6000" placeholder="Message Nova…" disabled></textarea>
  <div class="formTools"><span id="sendInfo">Connect to send</span><button id="obsSend" class="pill" disabled>Send ${icon('send',18)}</button></div></form>`;
  const box=$('#obsInput');box.value=obs.draft;
+ $('#whoDesk').onchange=e=>{obs.speaker=e.target.value};
  box.oninput=()=>{obs.draft=box.value;$('#obsSend').disabled=box.disabled||!box.value.trim()};
  box.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('#compose').requestSubmit()}};
  $('#compose').onsubmit=e=>{
   e.preventDefault();const text=box.value.trim(),s=obs.socket;
   if(box.disabled||!obs.linked||!text||s?.readyState!==1||!feed.session||feed.chatOnly)return;
   const id=Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(16).padStart(8,'0')).join('');
-  try{s.send(JSON.stringify({type:'message',request_id:id,content:text,register:'text'}))}
+  try{s.send(JSON.stringify({type:'message',request_id:id,content:text,register:'text',speaker:obs.speaker||undefined}))}
   catch{obs.notice='Send failed. Check NovaChat before retrying.';renderDeskChat();return}
   feed.remember(feed.requests,id,{});obs.draft='';box.value='';box.focus();obs.notice='Waiting for NovaChat to confirm receipt…';renderDeskChat()
  };
@@ -62,7 +76,7 @@ function makeChat(w){
 }
 function renderDeskChat(){
  const {linked,socket}=obs,mode=linked?(feed.chatOnly?'controller':'connected'):socket?'connecting':chatState;
- const labels={checking:'Checking',connected:'Connected',connecting:'Connecting',controller:'Controller only',available:'Available',lost:'Local link lost',offline:'Offline',busy:'Unavailable',starting:'Starting',error:'Start failed'};
+ const labels={checking:'Checking',connected:'Connected',connecting:'Connecting',controller:'Controller only',available:'Available',lost:'Local link lost',offline:'Offline',busy:'Unavailable',starting:'Starting',powering:'Starting Nova',stopping:'Stopping Nova',error:'Start failed'};
  $('#state span').textContent='NovaChat · '+(labels[mode]||'Offline');
  $('#state').dataset.online=linked?'on':'off';
  let full=views.get('controller');if(full&&!full.frame&&(linked||['controller','available'].includes(chatState)))fullChat(full);
@@ -75,7 +89,11 @@ function renderDeskChat(){
  ((linked||!localDesk||['controller','available'].includes(chatState))?fullBtn:'')+button('pair',icon('arrange',18)+' Chat + Atlas','subtle')+(!socket&&feed.events.length?button('clear','Clear trace','subtle'):'');
  if(w.tools!==toolsHTML){tools.innerHTML=toolsHTML;w.tools=toolsHTML}
  $('#chatNotice').textContent=obs.notice;
- box.disabled=!active;$('#obsSend').disabled=!active||!box.value.trim();
+ const waiting=localDesk&&active&&!obs.speaker;
+ $('.sendAs').hidden=!active;
+ $('#whoDesk').hidden=!obs.speaker;$('.sendAs label').hidden=!obs.speaker;
+ $('#replyStatus').textContent=obs.busy?'Nova is replying…':waiting?'Checking speaker…':!obs.speaker?'Using the active speaker in Full NovaChat':'';
+ box.disabled=!active||!!waiting;$('#obsSend').disabled=box.disabled||!box.value.trim();
  $('#sendInfo').textContent=active?'Enter sends · Shift + Enter adds a line':'Connect to send';
  const key=[mode,feed.sequence,obs.epoch,linked,feed.session].join('|');
  if(w.last===key)return;w.last=key;
@@ -85,6 +103,9 @@ function renderDeskChat(){
   heading='Ready for a message';desc='You’re in the active NovaChat conversation. New messages appear here. Open Full NovaChat for earlier history and widgets.'
  }else if(mode==='connecting'||mode==='checking'||mode==='starting'){
   heading=mode==='starting'?'Opening the controller…':'Checking NovaChat…';desc='No messages will be sent automatically.'
+ }else if(mode==='powering'||mode==='stopping'){
+  heading=mode==='powering'?'Starting Nova…':'Stopping Nova…';
+  desc='The controller is reconnecting. This window will update automatically.'
  }else if(mode==='controller'){
   heading='Nova is switched off';desc='Open the controller for widgets and collaboration. Use the power button in Conversation to start Nova when you’re ready.';
   action='<button data-launch="controller" class="pill">Open full controller '+icon('go',18)+'</button>'+button('retry','Check again','subtle')
@@ -104,7 +125,7 @@ function renderDeskChat(){
  if(follow)lines.scrollTop=lines.scrollHeight
 }
 function disconnectDesk(notice='Disconnected.'){
- const ws=obs.socket;obs.socket=null;obs.linked=false;obs.notice=notice;
+ const ws=obs.socket;obs.socket=null;obs.linked=false;obs.notice=notice;obs.busy=false;obs.people=[];obs.speaker='';
  if(ws){clearTimeout(ws.timer);ws.close()}
  signalDesk();renderDeskChat()
 }
@@ -122,6 +143,13 @@ function connectDesk(){
   if(!d||typeof d!=='object')return;
   if(d.type==='sessions_init'||(d.type==='session_switched'&&obs.linked)){
    const previous=feed.session;
+   obs.busy=false;
+   if(localDesk&&d.type==='sessions_init'&&!d.chat_only){
+    const version=obs.people;
+    apiDesk('/speakers').then(data=>{if(obs.socket===ws&&obs.people===version)setSpeakers(data)}).catch(()=>{
+     if(obs.socket===ws&&!obs.speaker){disconnectDesk('Could not confirm the speaker. Reconnect or use Full NovaChat.')}
+    })
+   }
    clearTimeout(ws.timer);feed.accept(d);obs.epoch++;obs.linked=true;
    if(d.type==='session_switched'||previous&&previous!==feed.session){
     obs.draft='';if($('#obsInput'))$('#obsInput').value='';
@@ -131,7 +159,10 @@ function connectDesk(){
    const map=views.get('atlas');if(map){if(map.ready)post(map,'route',{state:{mode:'live'}});else map.pending={mode:'live'}}
   }else{
    if(d.type==='error'&&d.chat_only){disconnectDesk('Controller changing state. Reconnect when ready.');return}
+   if(obs.linked&&d.type==='users_changed'){setSpeakers(d);return}
    if(!obs.linked||!feed.accept(d))return;
+   if(d.type==='message_start')obs.busy=true;
+   if(['message_end','error'].includes(d.type))obs.busy=false;
    obs.notice=d.type==='error'?'NovaChat reported an error. Check the full controller.':''
   }
   signalDesk();renderDeskChat()

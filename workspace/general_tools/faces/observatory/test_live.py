@@ -53,9 +53,12 @@ async def main():
             await page.press('#obsInput','Enter')
             req=await asyncio.wait_for(sent.get(),2)
             assert req['content']==message and req['type']=='message' and req['register']=='text'
+            assert req['speaker']=='Codex'
             key=req['request_id']
-            await send(dict(type='user_message',request_id=key,id=n,conversation_id='fiction',content=message,author='Example'))
+            await send(dict(type='user_message',request_id=key,id=n,conversation_id='fiction',content=message,author=req['speaker']))
             return key
+        await send(dict(type='users_changed',users=['Example','Codex'],active='Example'))
+        await page.select_option('#whoDesk','Codex')
         q1=await say('Ten minutes',1)
         stream=module.ResponseEvents(author='Nova',message_id='m',run_id='synthetic',reply_to=1,request_id=q1,conversation_id='fiction')
         await send(stream.event('message_start'))
@@ -63,6 +66,7 @@ async def main():
         await send(dict(type='nova_activity',id='m',directive='write',detail='private'))
         await send(dict(type='think_token',token='private'))
         await wait('signalsObs.events.length===2')
+        assert 'replying' in await page.inner_text('#replyStatus')
         q2=await say('Make it five',2)
         await send(dict(type='queued',request_id=q2,reply_to=2,mode='steer'))
         await wait("activeObs().step==='steer'")
@@ -80,6 +84,7 @@ async def main():
         await send(receipt)
         await send(stream.event('message_end',content='Five.',delivery='delivered'))
         await wait("activeObs().step==='delivered'")
+        assert not await page.inner_text('#replyStatus')
         assert await ev("signalsObs.lines.length===3 && signalsObs.events.length===8 && signalsObs.events[5].title==='Witness · PASS'")
         assert not await ev("document.body.innerText.includes('private') || document.body.innerText.includes('do not show') || JSON.stringify(localStorage).includes('Make it five')")
         await page.screenshot(path=here/'Temp'/'socket.png')

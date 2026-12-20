@@ -71,7 +71,10 @@ function startDesk(){
  $('[data-act=arrange]').setAttribute('aria-label','Arrange workspace');
  $('[data-act=help]').innerHTML=icon('help',22);
  deskSync();refreshStatus();
- if(localDesk)setInterval(()=>{apiDesk('/ping').catch(()=>{});if(!document.hidden&&!obs.launch)refreshStatus()},24000);
+ if(localDesk){
+  setInterval(()=>apiDesk('/ping').catch(()=>{}),24000);
+  setInterval(()=>{if(!document.hidden&&!obs.launch&&!['starting','powering','stopping'].includes(chatState))refreshStatus()},12000)
+ }
  window.addEventListener('resize',()=>{for(const w of views.values())drawPanel(w);deskSync()})
 }
 function activeWindow(){

@@ -14,8 +14,34 @@ PORT=8767
 HOST='127.0.0.1'
 DOCS={'architecture':'ARCHITECTURE.md','operations':'OPERATIONS.md','start':'README.md'}
 HTML=HERE/'Temp/Observatory.html'
-def controller():
-    conn=HTTPConnection(HOST,8765,timeout=1.4)
+def launcher_transition(port=8799):
+    # The launcher survives while it restarts the chat worker. Only trust a pending transition.
+    conn=HTTPConnection(HOST,port,timeout=.65)
+    try:
+        conn.request('GET','/api/nova/status')
+        response=conn.getresponse()
+        obj=json.loads(response.read(8192))
+        if response.status==200 and obj.get('pending') is True and isinstance(obj.get('chat_only'),bool):
+            return {('starting','on'):'powering',('stopping','off'):'stopping'}.get((obj.get('state'),obj.get('target')))
+    except Exception:pass
+    finally:conn.close()
+
+def speakers():
+    conn=HTTPConnection(HOST,8765,timeout=2)
+    try:
+        conn.request('GET','/api/users')
+        response=conn.getresponse()
+        data=json.loads(response.read(32768))
+        if response.status==200 and isinstance(data.get('users'),list):
+            names=[v for v in data['users'] if isinstance(v,str) and 0<len(v)<=32]
+            if data.get('active') in names:return {'users':names,'active':data['active']}
+    except Exception:pass
+    finally:conn.close()
+
+def controller(port=8765):
+    # A closed Windows loopback port can take just over two seconds to refuse.
+    # Keep a timeout distinct from refusal so we never launch over a slow listener.
+    conn=HTTPConnection(HOST,port,timeout=3.5)
     try:
         conn.request('GET','/api/version')
         response=conn.getresponse()
@@ -37,7 +63,7 @@ def launch_chat(ws):
 
 class LocalDesk(ThreadingHTTPServer):
     daemon_threads=True
-    def __init__(self,port=PORT,workspace=WS,page=HTML,check=controller,start=launch_chat):
+    def __init__(self,port=PORT,workspace=WS,page=HTML,check=controller,start=launch_chat,transition=launcher_transition,people=speakers):
         super().__init__((HOST,port),DeskHandler)
         self.origin='http://'+HOST+':'+str(self.server_port)
         self.token=secrets.token_urlsafe(32)
@@ -46,11 +72,19 @@ class LocalDesk(ThreadingHTTPServer):
         self.seen=time.monotonic()
         self.opened=0
         self.check=check
+        self.transition=transition
+        self.people=people
         self.start=start
         self.lock=threading.Lock()
     def status(self,launch=False):
+        # Windows probes can take seconds. Do not block a click behind a background probe.
+        progress=self.transition()
+        if progress:return progress
+        state=self.check()
         with self.lock:
-            state=self.check()
+            if state=='offline' and launch:
+                progress=self.transition()
+                if progress:return progress
             if state=='offline' and self.opened and time.monotonic()-self.opened<50:return 'starting'
             if state=='offline' and launch:
                 try:self.start(self.workspace)
@@ -90,6 +124,9 @@ class DeskHandler(BaseHTTPRequestHandler):
         self.server.seen=time.monotonic()
         if self.path=='/ping':return self.send({'ok':True})
         if self.path=='/chat':return self.send({'state':self.server.status()})
+        if self.path=='/speakers':
+            result=self.server.people()
+            return self.send(result or {},200 if result else 503)
         if self.path.startswith('/docs/') and self.path[6:] in DOCS:
             file=self.server.workspace/'Orient'/DOCS[self.path[6:]]
             try:

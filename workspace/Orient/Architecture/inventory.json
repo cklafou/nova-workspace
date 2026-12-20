@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-20T05:29:49+00:00",
-  "input_sha256": "c6166de37565f02d5b71a9c77b8669b825a7110fe439a18abe0e4d945165dd9d",
+  "generated_at": "2026-12-20T09:53:52+00:00",
+  "input_sha256": "6ec3f74bfdffa95ad2ced1cbdd2af87ffab88b94f7092a63c9b101cb4487a835",
   "files": [
     {
       "path": "NovaChatOnly.cmd",
@@ -486,7 +486,7 @@
     {
       "path": "general_tools/faces/observatory/README.md",
       "owner": "detachable tool",
-      "bytes": 4488
+      "bytes": 4925
     },
     {
       "path": "general_tools/faces/observatory/build.py",
@@ -506,7 +506,7 @@
     {
       "path": "general_tools/faces/observatory/desk.css",
       "owner": "detachable tool",
-      "bytes": 16849
+      "bytes": 17189
     },
     {
       "path": "general_tools/faces/observatory/desk.html",
@@ -516,12 +516,12 @@
     {
       "path": "general_tools/faces/observatory/desk.js",
       "owner": "detachable tool",
-      "bytes": 17944
+      "bytes": 18033
     },
     {
       "path": "general_tools/faces/observatory/desktop.py",
       "owner": "detachable tool",
-      "bytes": 6660
+      "bytes": 8456
     },
     {
       "path": "general_tools/faces/observatory/inside-desk.js",
@@ -541,7 +541,7 @@
     {
       "path": "general_tools/faces/observatory/panels.js",
       "owner": "detachable tool",
-      "bytes": 16751
+      "bytes": 18877
     },
     {
       "path": "general_tools/faces/observatory/signals.js",
@@ -556,12 +556,12 @@
     {
       "path": "general_tools/faces/observatory/test_desk.py",
       "owner": "detachable tool",
-      "bytes": 7901
+      "bytes": 8834
     },
     {
       "path": "general_tools/faces/observatory/test_live.py",
       "owner": "detachable tool",
-      "bytes": 6344
+      "bytes": 6659
     },
     {
       "path": "general_tools/faces/observatory/test_signals.cjs",
@@ -8656,7 +8656,7 @@
     {
       "path": "nova_body/SELF/core/03_body_manifest.md",
       "owner": "body",
-      "bytes": 10159
+      "bytes": 10143
     },
     {
       "path": "nova_body/SELF/core/04_tools_and_voice.md",
@@ -8681,7 +8681,7 @@
     {
       "path": "nova_body/SELF/reference/manifest.json",
       "owner": "body",
-      "bytes": 37220
+      "bytes": 37257
     },
     {
       "path": "nova_body/SELF/reference/ncl_master.md",
@@ -10270,18 +10270,18 @@
     "general_tools/faces/observatory/build.py": "50ab08362572ced3be65fa28bcd3ab99a0119d57d6727884a92c77c96749a347",
     "general_tools/faces/observatory/catalogue.py": "11fedd430394a988bab990be7d9430afef52f11631f4d96644ec7fa9585cfd34",
     "general_tools/faces/observatory/controls.js": "45ed3d46f5fa6602da93fd8bb04acecec271aafd7d4950cb80c8dd77e24be5fc",
-    "general_tools/faces/observatory/desk.css": "cc4c713ec3cc0ab118ed9c1a4eb0cbae0c070b6ba55b0ad595bba326decbe17a",
+    "general_tools/faces/observatory/desk.css": "824ea628fa76bde0563be50bfc1e66d085411f6427a3204b066869002d03c5fd",
     "general_tools/faces/observatory/desk.html": "d06da366a39a5c29921e36b262322a02582b832a4ebb0ce6615b066f1d0785ef",
-    "general_tools/faces/observatory/desk.js": "f620f3d28f14c2debcbdb265cfe9cf221ce0218cff53053b2e7dc7fecb8a080c",
-    "general_tools/faces/observatory/desktop.py": "407f7c57458917463a68d19f429f410df92f1c41c9b000363bd2aedb3c792c62",
+    "general_tools/faces/observatory/desk.js": "cd00bd3088a8e979c822b8d19dd0c6b78064c9404cc65780b6ff7f4f90b8cd4c",
+    "general_tools/faces/observatory/desktop.py": "2c40bed3f55041f6d9c7a38bac176091b0ae6f1e9de2f4cb6e37526a961fe24e",
     "general_tools/faces/observatory/inside-desk.js": "74a63b7a632409a7c02a1f24a5a05c9450e7f4f19c26f20269f585035b9c5a76",
     "general_tools/faces/observatory/observatory.css": "31b87952a87c513f297e5239b5daf5313b2dcaff86534c44a6eca00463c44834",
     "general_tools/faces/observatory/observatory.js": "9b09ff7f2ad4d23b669537e59a43e58da4f9b0dce9c938adf34b601c6ae55902",
-    "general_tools/faces/observatory/panels.js": "c2faa30ee554ea71543254775eabf1fe72b78b63e93eed2392813469a640647f",
+    "general_tools/faces/observatory/panels.js": "994c961627b48e91ca5abd788a61d0af23ea964f00f1e8a8e11028e9c6e26612",
     "general_tools/faces/observatory/signals.js": "d155960d998688eca0f02cf4d00191d102d5a6fda654b3170d30226a94737eb6",
     "general_tools/faces/observatory/sky.js": "676810ccaf2620eb221197410537c1496e9990dd7d298fa6213709364665b907",
-    "general_tools/faces/observatory/test_desk.py": "29369c814896c14d7903d78ca8c82d0175ca7425ef5a03f1021e2d0b0c999830",
-    "general_tools/faces/observatory/test_live.py": "45106730ac414fdc31f2afd644c1182fad9ec115bf1d2fc73d62a002ddb2876c",
+    "general_tools/faces/observatory/test_desk.py": "adddc1634842f2a505a3df831d33a8e8949bed059d896047c7100b0d97d786bc",
+    "general_tools/faces/observatory/test_live.py": "b4ff56442a8ac555fcd4be1745ec9db5d7d75f0e86b84a2feb6722c0093ebdad",
     "general_tools/faces/observatory/test_ui.py": "a6afd20b711450b495a998caa9cee0f05fdf7f79e9ce80ed5a7c183ed0c34f1c",
     "general_tools/faces/voice_gateway/VOICE_CHECK.cmd": "bcdd959ec07fb81a455beb3719841258e84bf2a385bff66e5551845dabe25234",
     "general_tools/faces/voice_gateway/__init__.py": "7540880d73daa47d329818026f22bb1e82a7aba0f79f5857ae37954d5767e6b6",
@@ -10696,10 +10696,10 @@
     "start_llama_qwen36.cmd": "3297f9b8977d45d037c3043c9bafccd4c8f6a737a5dae5eb7f88dc171c6a2fb0"
   },
   "document_hashes": {
-    "README.md": "d34964b6d58356f60c6707c3c3dd9f39d48451a908f4bc60c0208ffd12f6df67",
-    "ARCHITECTURE.md": "dec83d8f9aaa4b24bf58a608fca9d5e3a39f6cab2c237ec2ec54db62dbb80d18",
-    "OPERATIONS.md": "951000c31fa63ca18c4fe9bf29dc1a142bfa3c5a6588609ab5b51b7df7793102",
-    "INDEX.md": "5e1e93f5a8ebbe84d2706300504368cd832137ccfc07fc12549993dea539f7d9"
+    "README.md": "1a25d192dd4b73e88bbc301c9c1a5463e656072c20103c785c0e3757d0d45f43",
+    "ARCHITECTURE.md": "02a72a8099b0cd5e07b99ab69cf274832f72ff3414705ec0885687be6d39b445",
+    "OPERATIONS.md": "813f86f263853b287d1746a31b41a114375c982dd542237b870f2e9c794172f5",
+    "INDEX.md": "c926c479b9d8d1ef074254ac225de77dd26efad4ae7b991fb75dbdffab69fd82"
   },
   "review_needed": [],
   "unknown_review_sections": [],

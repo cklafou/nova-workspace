@@ -1,21 +1,29 @@
 # @nova: Verify the local desk with disposable documents and an inert NovaChat controller.
-import tempfile,threading
+import socket,tempfile,threading
 from http.client import HTTPConnection
 from pathlib import Path
 
 def verify_desk():
-    from desktop import LocalDesk
+    from desktop import LocalDesk,controller
     from playwright.sync_api import sync_playwright
     here=Path(__file__).resolve().parent
+    with socket.socket() as unused:
+        unused.bind(('127.0.0.1',0))
+        port=unused.getsockname()[1]
+        assert controller(port)=='offline','A closed loopback port must offer Start NovaChat'
+        unused.listen(1)
+        assert controller(port)=='busy','An unresponsive listener must block duplicate startup'
+    print('Real closed and unresponsive loopback ports passed.',flush=True)
     calls=[]
     state=['offline']
+    power=[None]
     with tempfile.TemporaryDirectory() as temp:
         ws=Path(temp).resolve()
         folder=ws/'Orient'
         folder.mkdir()
         for k in ('README','ARCHITECTURE','OPERATIONS'):
             (folder/(k+'.md')).write_text('# Example '+k+'\n\nA fictional guide.\n'+('\n\nA line of text.'*120),encoding='utf8')
-        with LocalDesk(0,ws,check=lambda:state[0],start=calls.append) as service:
+        with LocalDesk(0,ws,check=lambda:state[0],start=calls.append,transition=lambda:power[0],people=lambda:{'users':['A'],'active':'A'}) as service:
             threading.Thread(target=service.serve_forever,daemon=True).start()
             try:
                 def request(path,method='GET',headers=None):
@@ -26,6 +34,7 @@ def verify_desk():
                     c.close()
                     return r.status
                 token={'X-Observatory':service.token}
+                assert request('/speakers')==403 and request('/speakers',headers=token)==200
                 assert request('/docs/start')==403
                 assert request('/docs/start',headers=token)==200
                 assert request('/docs/other',headers=token)==404
@@ -117,8 +126,14 @@ def verify_desk():
                     pg.frame_locator('iframe[title="Original NovaChat controller"]').get_by_text('Test controller').wait_for()
                     click('[data-window=controller] [data-win=close]')
                     assert find('#obsInput').is_disabled()
-                    state[0]='available'
+                    power[0]='powering'
+                    state[0]='offline'
                     click('[data-chat=retry]')
+                    pg.get_by_role('heading',name='Starting Nova…').wait_for()
+                    assert find('[data-chat=start]').count()==0
+                    assert service.status(True)=='powering' and calls==[ws]
+                    power[0]=None
+                    state[0]='available'
                     find('[data-chat=connect]').wait_for()
                     assert calls==[ws] and not errors,errors
                     print('Saved layout, code routes, workflows, chat startup, embedded controller and availability passed.',flush=True)
