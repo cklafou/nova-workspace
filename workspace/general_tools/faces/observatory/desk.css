@@ -10,7 +10,70 @@ header,.topTools,.control,.state,.bar,.popupTitle,.formTools,.docBar,.docTabs,.c
 header{flex:none;height:82px;justify-content:space-between;padding:0 28px}
 .brand{font-weight:750;font-size:17px;letter-spacing:.17em;gap:11px;border-radius:14px}
 .control,.state,.subtle,.docTabs button,.docLinks button,.docBar button,.frameHelp a{min-height:44px;min-width:44px;padding:0 16px;border-radius:16px;border:1px solid var(--line);background:#1a192fee;color:#dfdbf5;font-size:14px;font-weight:600}
-.topTools [data-act=help]{padding:0;width:44px;border-radius:50%}
+.topTools [data-act=help],.topTools [data-act=settings]{padding:0;width:44px;border-radius:50%}
+.sideOptions{display:grid;gap:10px}
+.sideOptions label{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#26243e;border-radius:16px;padding:16px;cursor:pointer;font-weight:650}
+.sideOptions small,.sideHint{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:5px}
+.sideHint{margin-top:18px}
+.sideOptions input{appearance:none;width:46px;height:26px;flex:none;padding:2px;margin:0;background:#494560;border:1px solid #83799f;border-radius:18px;cursor:pointer}
+.sideOptions input:before{content:"";display:block;background:#f7f1ff;width:20px;height:20px;border-radius:50%;transition:transform .16s}
+.sideOptions input:checked{background:var(--mint);border-color:var(--mint)}
+.sideOptions input:checked:before{background:#163634;transform:translateX(20px)}
+#rail{position:relative;flex:none;z-index:99900;display:flex;align-items:center;justify-content:center}
+#fold{position:absolute;background:#201e39eb;color:#ded2ff;border:1px solid #605580;box-shadow:0 4px 20px #06051f52;width:26px;height:52px;border-radius:14px;touch-action:manipulation}
+#fold:after{content:"";position:absolute;inset:-4px -6px}
+#fold:hover,#fold:focus-visible{background:#383252;color:var(--mint)}
+#rail.collapsed:not(.peek) #dock{visibility:hidden;opacity:0;pointer-events:none}
+#rail.collapsed #fold svg{transform:rotate(180deg)}
+#rail.peek #dock{background:#15152afa;box-shadow:0 8px 42px #040316bd}
+#dock{transition:transform .18s ease-out,opacity .16s}
+#dock button.running[aria-pressed=false]:before{background:transparent;box-shadow:none;border:1px solid var(--t)}
+@media(min-width:841px){
+ main:has(#rail){padding-left:0;gap:14px}
+ #rail{width:124px;justify-content:start;padding-left:16px}
+ #rail.collapsed{width:18px;padding-left:0}
+ #rail.collapsed #dock{position:absolute;left:10px;top:50%;transform:translate(-120%,-50%)}
+ #rail.peek #dock{transform:translate(0,-50%)}
+ #fold{left:102px;top:50%;transform:translateY(-50%)}
+ #rail.collapsed #fold{left:-1px;width:27px;border-radius:0 14px 14px 0}
+ #rail.peek #fold{left:96px;border-radius:14px}
+ #rail.peek:before{content:"";position:absolute;inset:0 -86px 0 0}
+}
+@media(max-width:840px){
+ #rail{width:100%;padding:0 0 0 28px;max-height:74px}
+ #rail.collapsed{height:10px;max-height:10px}
+ #rail.collapsed #dock{position:absolute;bottom:0;left:28px;transform:translateY(120%);max-width:calc(100% - 28px)}
+ #rail.peek #dock{transform:translateY(0)}
+ #rail #fold{left:0;bottom:10px;width:25px}
+ #rail.collapsed #fold{bottom:-6px;height:32px}
+ #rail #fold svg{transform:rotate(-90deg)}
+ #rail.collapsed #fold svg{transform:rotate(90deg)}
+ #rail.peek #fold{bottom:10px;height:52px}
+}
+@media(max-width:485px){
+ .topTools{gap:4px}.topTools [data-act=settings]{width:36px;min-width:36px}
+ .topTools .state{max-width:95px}
+}
+@media(max-width:360px){
+ header .brand{font-size:10px;gap:2px}header .brand svg{width:20px}
+ header .topTools .state{max-width:71px;gap:3px;font-size:10px}
+ header .topTools [data-act=help]{display:none}
+ .popupTitle h2{font-size:20px}dialog{padding:16px}
+}
+.startChat{background:var(--mint);color:#0d282d;display:inline-flex;padding:10px 16px;font-size:15px;font-weight:700;min-height:45px;border-radius:16px}
+.startChat:hover:not(:disabled){background:#b6fff1}
+.startChat:disabled{opacity:.76}
+.chatTop{position:sticky;top:0;z-index:1;background:#16162b}
+#compose[hidden]{display:none}
+.panelEmpty .actionsDesk:empty{display:none}
+.panelEmpty .launchHint{font-size:14px;line-height:1.55;max-width:44ch}
+.panelEmpty code{color:var(--mint);overflow-wrap:anywhere}
+.startChat:focus-visible{outline-offset:3px}
+.fullPower{margin-left:auto;color:var(--mint);font-size:14px}
+.fullPower:empty{display:none}
+@container(max-width:510px){.frameHelp:has(.fullPower:not(:empty))>span{display:none}.fullPower{margin-left:0}.frameHelp{flex-wrap:wrap;gap:6px}.frameHelp a{padding-inline:8px}}
+@container(max-width:460px){#chatTools .startChat{padding:9px 12px;font-size:14px;gap:6px}.chatTop #chatTools .subtle{gap:5px}.panelEmpty h2{font-size:24px}}
+
 .state i{border-radius:50%;background:#bfbbd3;width:8px;height:8px}
 .state[data-online=on] i{background:var(--mint);box-shadow:0 0 12px var(--mint)}
 main{flex:1;min-height:0;display:flex;gap:18px;padding:0 22px 20px}
@@ -120,6 +183,6 @@ dialog::backdrop{background:#050519a6;backdrop-filter:blur(10px)}.popupTitle{jus
  .topTools .state{min-height:38px;max-width:117px;line-height:1.2;gap:6px;font-size:11px}
  .allTools{grid-template-columns:1fr}
 }
-@media(max-width:420px){#welcome{padding:6px 3px}header{padding:0 8px}.brand{font-size:11px;letter-spacing:.08em}.brand svg{width:25px}.topTools{gap:4px}.topTools button,.topTools [data-act=help]{min-width:34px;width:34px;padding:0}.topTools .state{width:90px}.portal{padding:12px;gap:3px 9px;grid-template-columns:46px 1fr 18px}.portal .emblem{width:46px;height:46px}.portal .sub{font-size:13px}.intro p{font-size:14px}#dock button{width:clamp(48px,14vw,59px);font-size:10px}#dock button span{font-size:clamp(9px,2.5vw,11px)}.shortcut{font-size:13px}}
-@media(max-width:370px){#dock button{width:calc((100vw - 32px)/7);font-size:9px}#dock button span{font-size:9px;letter-spacing:-.03em}#dock button[data-launch=walk] span{font-size:0}#dock button[data-launch=walk] span:after{content:"Flow";font-size:9px}}
+@media(max-width:420px){#welcome{padding:6px 3px}header{padding:0 8px}.brand{font-size:11px;letter-spacing:.08em}.brand svg{width:25px}.topTools{gap:4px}.topTools button,.topTools [data-act=help],.topTools [data-act=settings]{min-width:34px;width:34px;padding:0}.topTools .state{width:90px}.portal{padding:12px;gap:3px 9px;grid-template-columns:46px 1fr 18px}.portal .emblem{width:46px;height:46px}.portal .sub{font-size:13px}.intro p{font-size:14px}#dock button{width:clamp(44px,calc((100vw - 61px)/7),59px);font-size:10px}#dock button span{font-size:clamp(9px,2.5vw,11px)}.shortcut{font-size:13px}}
+@media(max-width:370px){#dock button{width:calc((100vw - 60px)/7);font-size:9px}#dock button span{font-size:9px;letter-spacing:-.03em}#dock button[data-launch=walk] span{font-size:0}#dock button[data-launch=walk] span:after{content:"Flow";font-size:9px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

@@ -32,6 +32,9 @@ async def main():
         page.on('pageerror',lambda e:errors.append(str(e)))
         await page.goto(testfile.as_uri())
         await page.locator('.portal[data-launch=chat]').click()
+        await page.locator('[data-chat=launcher]').click()
+        assert 'Observatory.cmd' in await page.inner_text('#choices') and not outgoing
+        await page.get_by_role('button',name='Got it').click()
         await page.locator('[data-chat=pair]').click()
         await page.frame_locator('iframe[title="Atlas"]').locator('.atlasHead').wait_for()
         atlas=next(f for f in page.frames if f.parent_frame is page.main_frame)
@@ -91,6 +94,13 @@ async def main():
         await a('captured');await a('seek-5')
         assert await ev("activeObs().title==='Witness · PASS'")
         await a('live');await page.fill('#obsInput','discard draft')
+        for tool in ['chat','atlas']:
+            button=page.locator('#dock [data-launch='+tool+']')
+            await button.click()
+            assert await page.locator('[data-window='+tool+']').is_hidden()
+            await button.click()
+            assert await page.locator('[data-window='+tool+']').is_visible()
+        assert await ev("obs.linked&&feed.events.length===8") and await page.input_value('#obsInput')=='discard draft'
         await page.locator('#dock [data-act=home]').click()
         await page.locator('#restore').click()
         assert await page.input_value('#obsInput')=='discard draft' and len(outgoing)==1
@@ -102,7 +112,9 @@ async def main():
         await send(dict(type='sessions_init',active_id=None,chat_only=True))
         await wait("signalsObs.chatOnly")
         assert await page.is_disabled('#obsInput')
+        assert 'Open Full NovaChat, choose Conversation' in await page.inner_text('#obsLines')
         await a('disconnect');assert not await ev('obs.linked')
+        assert await page.locator('[data-chat=connect]').is_visible()
         assert sent.empty() and not errors,errors
         print('Loopback passed. Two explicit messages, eight receipts, no duplicates, paused view, replay, switch, chat-only and disconnect.')
         await chrome.close()

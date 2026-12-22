@@ -5,7 +5,10 @@ const safe=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAl
 const keyDesk=$('meta[name=observatory-key]').content;
 const localDesk=location.hostname==='127.0.0.1'&&location.protocol==='http:'&&keyDesk.length>28;
 const library=JSON.parse($('#library').textContent),desk=$('#desk'),home=$('#welcome'),dock=$('#dock'),chooser=$('#choices');
-const glyphs={check:'M4 12l5 5L20 6',
+const glyphs={
+ settings:'M4 7h5m4 0h7M4 17h10m4 0h2M13 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0m5 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+ fold:'M15 6l-6 6 6 6',power:'M12 2v10M7 5a9 9 0 1 0 10 0',
+ check:'M4 12l5 5L20 6',
  home:'M3 10l9-7 9 7v10H15v-6H9v6H3z',
  chat:'M3 6q0-3 3-3h12q3 0 3 3v9q0 3-3 3h-8l-6 4v-5q-1-1-1-3zM8 9h8m-8 4h5',
  atlas:'M12 3a9 9 0 1 0 .01 0M4 16L15 6l5 8-11 6M5 8l14 8M8 4l3 16',
@@ -62,6 +65,64 @@ function dockItem(id){
  const [name,t]=toolsDesk[id];
  return `<button data-launch="${id}" title="${name}" aria-label="Open ${name}" style="--t:${t}">${icon(id)}<span>${id==='docs'?'Docs':id==='files'?'Files':id==='controller'?'Full chat':name}</span></button>`
 }
+const rail=$('#rail'),fold=$('#fold'),sideKey='observatory.sidebar.v1';
+const side={collapsed:false,hover:false};
+let peekTimer,leaveTimer;
+function updateSidebar(peek=false){
+ const closed=side.collapsed&&!peek;
+ rail.classList.toggle('collapsed',side.collapsed);
+ rail.classList.toggle('peek',peek);
+ dock.inert=closed;
+ fold.setAttribute('aria-expanded',String(!closed));
+ fold.title=peek?'Keep sidebar open':closed?'Expand sidebar':'Collapse sidebar';
+ fold.setAttribute('aria-label',fold.title);
+}
+function saveSidebar(){
+ clearTimeout(peekTimer);clearTimeout(leaveTimer);
+ updateSidebar();
+ try{localStorage.setItem(sideKey,JSON.stringify(side))}catch{noteDesk('Sidebar setting kept for this visit.')}
+}
+function initSidebar(){
+ try{
+  const data=JSON.parse(localStorage.getItem(sideKey));
+  side.collapsed=data?.collapsed===true;side.hover=data?.hover===true
+ }catch{}
+ fold.innerHTML=icon('fold',19);
+ fold.onclick=()=>{side.collapsed=!side.collapsed;saveSidebar()};
+ rail.addEventListener('pointerenter',e=>{
+  clearTimeout(leaveTimer);
+  if(!side.collapsed||!side.hover||e.pointerType==='touch'||chooser.open)return;
+  peekTimer=setTimeout(()=>{if(!drag&&rail.matches(':hover')&&!chooser.open)updateSidebar(true)},140)
+ });
+ function hidePeek(){
+  clearTimeout(peekTimer);
+  leaveTimer=setTimeout(()=>{
+   if(rail.classList.contains('peek')&&!drag&&!rail.matches(':hover')&&!dock.querySelector(':focus-visible'))updateSidebar()
+  },210)
+ }
+ rail.addEventListener('pointerleave',hidePeek);
+ rail.addEventListener('focusout',hidePeek);
+ document.addEventListener('pointerup',()=>{if(rail.classList.contains('peek')&&!rail.matches(':hover'))hidePeek()});
+ document.addEventListener('pointercancel',hidePeek);
+ window.addEventListener('blur',()=>{clearTimeout(peekTimer);updateSidebar()});
+ updateSidebar();
+ new ResizeObserver(()=>{for(const w of views.values())drawPanel(w);deskSync()}).observe(desk)
+}
+function shownInDesk(w){
+ if(!w||w.el.hidden)return false;
+ if(activeWindow()===w)return true;
+ // A maximized tool may be covering the entire target. In that case bring it forward.
+ const r=rectFor(w);
+ return !order.slice(order.indexOf(w.id)+1).some(id=>{
+  const above=views.get(id);if(!above||above.el.hidden)return false;
+  const q=rectFor(above);
+  return q.x<=r.x&&q.y<=r.y&&q.x+q.w>=r.x+r.w&&q.y+q.h>=r.y+r.h
+ })
+}
+function toggleDockTool(id){
+ const w=views.get(id);
+ if(shownInDesk(w))minimize(w);else openPanel(id)
+}
 function startDesk(){
  paintSky($('#space'));
  $('#launchers').innerHTML=primary.map(k=>toolButton(k,true)).join('');
@@ -69,13 +130,15 @@ function startDesk(){
  dock.innerHTML='<button data-act="home" title="Show controls">'+icon('home')+'<span>Home</span></button><hr>'+[...primary,'files','walk'].map(dockItem).join('')+'<div id="extra"></div><button data-act="more">'+icon('more')+'<span>More</span></button>';
  $('[data-act=arrange]').innerHTML=icon('arrange',19)+'<span>Arrange</span>';
  $('[data-act=arrange]').setAttribute('aria-label','Arrange workspace');
+ $('[data-act=settings]').innerHTML=icon('settings',22);
  $('[data-act=help]').innerHTML=icon('help',22);
+ initSidebar();
  deskSync();refreshStatus();
  if(localDesk){
   setInterval(()=>apiDesk('/ping').catch(()=>{}),24000);
   setInterval(()=>{if(!document.hidden&&!obs.launch&&!['starting','powering','stopping'].includes(chatState))refreshStatus()},12000)
  }
- window.addEventListener('resize',()=>{for(const w of views.values())drawPanel(w);deskSync()})
+
 }
 function activeWindow(){
  return order.slice().reverse().map(k=>views.get(k)).find(w=>w&&!w.hidden)
@@ -84,7 +147,8 @@ function deskSync(){
  const front=activeWindow();
  home.hidden=!!front;
  $('#restore').hidden=!savedGroup.length&&!views.size;
- $('#extra').innerHTML=[...views.keys()].filter(k=>![...primary,'files','walk'].includes(k)).map(dockItem).join('');
+ const extra=$('#extra'),ids=[...views.keys()].filter(k=>![...primary,'files','walk'].includes(k));
+ if(extra.dataset.tools!==ids.join(',')){extra.innerHTML=ids.map(dockItem).join('');extra.dataset.tools=ids.join(',')}
  const smallScreen=small();
  for(const [id,w] of views){
   w.el.hidden=w.hidden||(smallScreen&&front!==w);
@@ -92,7 +156,11 @@ function deskSync(){
   w.el.inert=w.el.hidden;
  }
  for(const b of $$('#dock [data-launch]')){
-  const id=b.dataset.launch;b.classList.toggle('running',views.has(id));b.setAttribute('aria-pressed',String(front?.id===id))
+  const id=b.dataset.launch,w=views.get(id),shown=shownInDesk(w);
+  b.classList.toggle('running',!!w);
+  b.setAttribute('aria-pressed',String(shown));
+  b.title=(shown?'Minimize ':w?'Restore ':'Open ')+toolsDesk[id][0];
+  b.setAttribute('aria-label',b.title)
  }
  $('#dock [data-act=home]').setAttribute('aria-pressed',String(!front))
 }
@@ -130,7 +198,8 @@ function storePanel(w){
  if(!small()){layout[w.id]={...w.rect,mode:w.mode};remember()}
 }
 function fit(w,mode,save=true){
- w.mode=mode;drawPanel(w);if(save)storePanel(w)
+ w.mode=mode;drawPanel(w);if(save)storePanel(w);
+ deskSync()
 }
 function newPanel(id){
  const [name,t]=toolsDesk[id],el=document.createElement('section');
@@ -179,7 +248,9 @@ function openPanel(id,state=null,drop=null){
  focusPanel(w);return w
 }
 function minimize(w){
- if(!w)return;w.hidden=true;post(w,'pause');deskSync()
+ if(!w)return;w.hidden=true;post(w,'pause');
+ if(!activeWindow())savedGroup=[w.id];
+ deskSync()
 }
 function closePanel(w){
  if(!w)return;
@@ -207,6 +278,16 @@ function pop(title,html){
  if(!chooser.open)chooser.showModal()
 }
 function menuDesk(name){
+ if(name==='settings'){
+  pop('Sidebar settings',`<div class="sideOptions">
+   <label><span>Collapse sidebar<small>Leave just the arrow at the edge.</small></span><input type="checkbox" role="switch" aria-label="Collapse sidebar" id="sideClosed"></label>
+   <label><span>Hover to expand<small>Move your pointer to the edge to show the tools. Move away to tuck them back.</small></span><input type="checkbox" role="switch" aria-label="Hover to expand" id="sideHover"></label>
+  </div><p class="sideHint">Click an open tool’s icon to minimize it. Click again to restore it.</p>`);
+  for(const [key,input] of [['collapsed',$('#sideClosed')],['hover',$('#sideHover')]]){
+   input.checked=side[key];input.onchange=()=>{side[key]=input.checked;saveSidebar()}
+  }
+  return
+ }
  if(name==='more')return pop('All tools','<div class="allTools">'+Object.keys(toolsDesk).map(k=>toolButton(k)).join('')+'</div>');
  if(name==='arrange')return pop('Arrange your workspace',`<div class="options">
  <button data-act="pair">${icon('arrange')}<span>Chat + Atlas<small>Talk while you follow the system.</small></span></button>
@@ -214,17 +295,17 @@ function menuDesk(name){
  <button data-act="save">${icon('check')||''}<span>Save this layout<small>Save open tools and positions on this browser.</small></span></button>
  <button data-act="load" ${!layout.set?.length?'disabled':''}>${icon('restore')}<span>Open saved layout</span></button>
  <button data-act="reset">${icon('refresh')}<span>Reset positions<small>Keep open windows and their contents.</small></span></button></div>`);
- pop('A workspace you can move',`<div class="instructions"><p><b>Open</b> a tool by clicking its icon or dragging it out of the dock.</p><p><b>Move</b> a window by its title bar. Drag the bottom-right corner to resize. Drag against the left, right or top edge to snap.</p>
+ pop('A workspace you can move',`<div class="instructions"><p><b>Open</b> a tool by clicking its icon or dragging it out of the dock. Click its sidebar icon again to minimize or restore it. The edge arrow collapses the sidebar. Use the sliders beside Arrange to turn on Hover to expand.</p><p><b>Move</b> a window by its title bar. Drag the bottom-right corner to resize. Drag against the left, right or top edge to snap.</p>
  <p><b>Arrange</b> opens two tools side by side or saves a layout. Use the window buttons for one-click positioning. Smaller screens show one tool at a time.</p>
- <p><b>Home</b> puts windows away without closing them. Select a lit icon to return. Escape minimizes the active window.</p>
- <p><b>NovaChat</b> connects to your local controller. The map listens to new events only. The Docs window shows current Orient text on the desktop. Files, Workflows and Chronicle use the reviewed snapshot.</p></div>`)
+ <p><b>Home</b> puts windows away without closing them. Select a tool with a hollow dot to return. Escape minimizes the active window.</p>
+ <p><b>Start NovaChat</b> opens the controller from the desktop. Choose <b>Start Nova</b> when you want to load the model. The map listens to new events only. The Docs window shows current Orient text on the desktop. Files, Workflows and Chronicle use the reviewed snapshot.</p></div>`)
 }
 function perform(a){
  if(chooser.open)chooser.close();
  const active=()=>order.filter(k=>!views.get(k).hidden);
  if(a==='home')goHome();
  if(a==='restore'){const ks=savedGroup.length?savedGroup:[...order];for(const k of ks)if(views.has(k))focusPanel(views.get(k))}
- if(['more','arrange','help'].includes(a))menuDesk(a);
+ if(['more','arrange','help','settings'].includes(a))menuDesk(a);
  if(a==='pair')arrange(['chat','atlas']);
  if(a==='study')arrange(['docs','files']);
  if(a==='save'){
@@ -249,7 +330,11 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  const a=b.dataset.act,id=b.dataset.launch,cmd=b.dataset.win;
  if(a)return perform(a);
- if(id){if(chooser.open)chooser.close();openPanel(id);return}
+ if(id){
+  if(chooser.open)chooser.close();
+  if(dock.contains(b))toggleDockTool(id);else openPanel(id);
+  return
+ }
  if(cmd){
   const w=views.get(b.closest('.window').dataset.window);
   if(cmd==='mini')minimize(w);else if(cmd==='close')closePanel(w);else fit(w,cmd==='max'&&w.mode==='max'?'free':cmd)
@@ -294,7 +379,7 @@ function endDrag(e){
  blockClick=true;setTimeout(()=>blockClick=false,100);
  if(e.type==='pointercancel')return;
  const w=d.panel||openPanel(d.grip.dataset.launch,null,{x:e.clientX-d.box.left,y:e.clientY-d.box.top});
- if(d.snap)fit(w,d.snap);else storePanel(w)
+ if(d.snap)fit(w,d.snap);else{storePanel(w);deskSync()}
 }
 document.addEventListener('pointerdown',beginDrag);
 document.addEventListener('pointermove',moving,{passive:false});

@@ -53,6 +53,20 @@ def controller(port=8765):
     except Exception:return 'busy'
     finally:conn.close()
 
+def power_on():
+    """Use NovaChat's normal lifecycle checks. Never start the model via the chat-only button."""
+    conn=HTTPConnection(HOST,8765,timeout=6)
+    try:
+        conn.request('POST','/api/nova/start',body=b'{}',headers={'Content-Type':'application/json'})
+        response=conn.getresponse()
+        data=json.loads(response.read(16384))
+        if response.status in (200,202) and data.get('ok') is True:
+            if data.get('state')=='on':return 'available'
+            if data.get('state')=='starting' or data.get('pending'):return 'powering'
+    except (OSError,ValueError,AttributeError):pass
+    finally:conn.close()
+    return 'power-error'
+
 def launch_chat(ws):
     entry=ws/'nova_start.py'
     if not entry.is_file():raise FileNotFoundError('Missing Nova launcher')
@@ -63,7 +77,7 @@ def launch_chat(ws):
 
 class LocalDesk(ThreadingHTTPServer):
     daemon_threads=True
-    def __init__(self,port=PORT,workspace=WS,page=HTML,check=controller,start=launch_chat,transition=launcher_transition,people=speakers):
+    def __init__(self,port=PORT,workspace=WS,page=HTML,check=controller,start=launch_chat,transition=launcher_transition,people=speakers,power=power_on):
         super().__init__((HOST,port),DeskHandler)
         self.origin='http://'+HOST+':'+str(self.server_port)
         self.token=secrets.token_urlsafe(32)
@@ -74,6 +88,7 @@ class LocalDesk(ThreadingHTTPServer):
         self.check=check
         self.transition=transition
         self.people=people
+        self.power=power
         self.start=start
         self.lock=threading.Lock()
     def status(self,launch=False):
@@ -93,6 +108,13 @@ class LocalDesk(ThreadingHTTPServer):
                 return 'starting'
             if state in ('available','controller'):self.opened=0
             return state
+
+    def start_nova(self):
+        with self.lock:
+            progress=self.transition()
+            if progress:return progress
+            state=self.check()
+            return self.power() if state=='controller' else state
 
 class DeskHandler(BaseHTTPRequestHandler):
     def log_message(self,*args):pass
@@ -139,10 +161,10 @@ class DeskHandler(BaseHTTPRequestHandler):
             except (OSError,UnicodeError):return self.send({},503)
         return self.send({},404)
     def do_POST(self):
-        if self.path!='/open-chat' or self.headers.get('Origin')!=self.server.origin or not self.authorized():
+        if self.path not in ('/open-chat','/power-on') or self.headers.get('Origin')!=self.server.origin or not self.authorized():
             return self.send({},403)
         self.server.seen=time.monotonic()
-        self.send({'state':self.server.status(True)})
+        self.send({'state':self.server.start_nova() if self.path=='/power-on' else self.server.status(True)})
 
 def already_running():
     conn=HTTPConnection(HOST,PORT,timeout=1)

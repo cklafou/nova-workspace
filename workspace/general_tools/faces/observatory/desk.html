@@ -5,8 +5,9 @@
 <body>
 <canvas id="space" aria-hidden="true"></canvas><div class="shade"></div>
 <header><button class="brand" data-act="home" aria-label="Observatory home"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M25 1C23 17 19 21 3 23C19 25 22 29 23 47C26 30 29 25 45 23C29 21 27 17 25 1Z" fill="#cfbcff"/><ellipse rx="23" ry="7" cx="24" cy="24" transform="rotate(-34 24 24)" stroke="#c4afff" stroke-width="1.8"/><path d="M38 2l1.4 5.5L45 9l-5.6 1.3L38 16l-1.4-5.7L31 9l5.6-1.5Z" fill="#77f3ed"/></svg>OBSERVATORY</button>
-<div class="topTools"><button class="state" id="state" data-launch="chat"><i></i><span>NovaChat</span></button><button data-act="arrange" class="control"></button><button data-act="help" class="control" aria-label="Workspace help"></button></div></header>
-<main><nav id="dock" aria-label="Tools"></nav>
+<div class="topTools"><button class="state" id="state" data-launch="chat"><i></i><span>NovaChat</span></button><button data-act="arrange" class="control"></button><button data-act="settings" class="control" aria-label="Sidebar settings" title="Sidebar settings"></button><button data-act="help" class="control" aria-label="Workspace help"></button></div></header>
+<main><div id="rail"><nav id="dock" aria-label="Tools"></nav>
+<button id="fold" type="button" aria-controls="dock" aria-label="Collapse sidebar" aria-expanded="true"></button></div>
 <div id="desk"><section id="welcome">
 <div class="intro"><div class="kicker"><span>✦</span> Project Nova &nbsp; / &nbsp; Mission control</div>
 <h1>Welcome back, <em>Cole.</em></h1>

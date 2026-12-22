@@ -387,7 +387,7 @@
       }
     },
     "OPERATIONS.md#Run and stop": {
-      "reviewed": "2026-12-20",
+      "reviewed": "2026-12-22",
       "watch": [
         "NovaStart.cmd",
         "StopNova.cmd",

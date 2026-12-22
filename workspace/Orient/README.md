@@ -1,7 +1,7 @@
 <!-- @nova: Introduce Project Nova and its canonical orientation documents. -->
 # Project Nova
 
-_Facts regenerated 2026-12-20T09:53:52+00:00 from source (input `6ec3f74bfdff`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-22T05:22:41+00:00 from source (input `08a32459e823`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 Nova is Cole's companion and development partner. Her long-term goal is increasing agency,
 continuity and ownership of her environment. Her broad host/VM access is intentional.
@@ -170,8 +170,8 @@ Last built 2026-11-04 09:57 UTC; as of this generation, 40 source file(s) had be
 
 **AI notes.** Claude, Codex and the other agents leave a note in [AI Notes](AI%20Notes/ReadMeBeforeNoteTaking.md) after each session: what changed, why, and what is still open. Read the rules once, then every note since your own last one. Newest first:
 
+- [2026-12-22_1422_Codex_ObservatorySidebar.md](AI%20Notes/2026-12-22_1422_Codex_ObservatorySidebar.md)
 - [2026-12-20_1853_Codex_ObservatoryLivePass.md](AI%20Notes/2026-12-20_1853_Codex_ObservatoryLivePass.md)
 - [2026-12-20_1429_Codex_ObservatoryDesk.md](AI%20Notes/2026-12-20_1429_Codex_ObservatoryDesk.md)
 - [2026-12-20_0924_Codex_AvatarConceptShare.md](AI%20Notes/2026-12-20_0924_Codex_AvatarConceptShare.md)
 - [2026-12-19_0718_Codex_Observatory.md](AI%20Notes/2026-12-19_0718_Codex_Observatory.md)
-- [2026-12-19_0458_Codex_SourceExplorer.md](AI%20Notes/2026-12-19_0458_Codex_SourceExplorer.md)

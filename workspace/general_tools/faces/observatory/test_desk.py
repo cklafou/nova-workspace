@@ -17,13 +17,18 @@ def verify_desk():
     calls=[]
     state=['offline']
     power=[None]
+    boots=[]
+    def boot():
+        boots.append(True)
+        power[0]='powering'
+        return power[0]
     with tempfile.TemporaryDirectory() as temp:
         ws=Path(temp).resolve()
         folder=ws/'Orient'
         folder.mkdir()
         for k in ('README','ARCHITECTURE','OPERATIONS'):
             (folder/(k+'.md')).write_text('# Example '+k+'\n\nA fictional guide.\n'+('\n\nA line of text.'*120),encoding='utf8')
-        with LocalDesk(0,ws,check=lambda:state[0],start=calls.append,transition=lambda:power[0],people=lambda:{'users':['A'],'active':'A'}) as service:
+        with LocalDesk(0,ws,check=lambda:state[0],start=calls.append,transition=lambda:power[0],people=lambda:{'users':['A'],'active':'A'},power=boot) as service:
             threading.Thread(target=service.serve_forever,daemon=True).start()
             try:
                 def request(path,method='GET',headers=None):
@@ -38,6 +43,10 @@ def verify_desk():
                 assert request('/docs/start')==403
                 assert request('/docs/start',headers=token)==200
                 assert request('/docs/other',headers=token)==404
+                assert request('/power-on','POST',token)==403
+                assert request('/power-on','POST',dict(token,Origin='http://example.invalid'))==403
+                assert request('/power-on','POST',{'Origin':service.origin})==403
+                assert service.start_nova()=='offline' and not boots
                 assert request('/open-chat','POST',token)==403
                 assert request('/open-chat','POST',dict(token,Origin='http://example.invalid'))==403
                 assert request('/open-chat','POST',{'Origin':service.origin})==403
@@ -69,6 +78,44 @@ def verify_desk():
                         pg.wait_for_timeout(140)
                     def geom():return find('[data-window=docs]').bounding_box()
                     assert find('.portal').count()==3
+                    side='#dock [data-launch=chat]'
+                    click(side)
+                    find('#chatTools [data-chat=start]').wait_for()
+                    click(side)
+                    assert find('#welcome').is_visible() and find('[data-window=chat]').count()==1
+                    assert find(side).get_attribute('aria-pressed')=='false'
+                    click(side)
+                    assert find('[data-window=chat]').is_visible()
+                    click('[data-window=chat] [data-win=close]')
+                    assert not find('[data-window=chat]').count()
+                    click('#fold')
+                    pg.mouse.move(3,375)
+                    pg.wait_for_timeout(230)
+                    assert not find('#dock').is_visible()
+                    click('[data-act=settings]')
+                    assert not find('#sideHover').is_checked() and find('#sideClosed').is_checked()
+                    click('#sideHover')
+                    click('[data-act=dismiss]')
+                    pg.reload()
+                    assert not find('#dock').is_visible()
+                    pg.mouse.move(4,362)
+                    find('#dock').wait_for(state='visible')
+                    click(side)
+                    pg.mouse.move(750,384)
+                    find('#dock').wait_for(state='hidden')
+                    assert find('[data-window=chat]').is_visible()
+                    pg.mouse.move(4,385)
+                    find('#dock').wait_for(state='visible')
+                    click('#fold')
+                    pg.mouse.move(750,384)
+                    pg.wait_for_timeout(280)
+                    assert find('#dock').is_visible()
+                    click('[data-act=settings]')
+                    assert find('#sideHover').is_checked() and not find('#sideClosed').is_checked()
+                    click('#sideHover')
+                    click('[data-act=dismiss]')
+                    click('[data-window=chat] [data-win=close]')
+                    print('Sidebar toggle, hover, pin, click-only and reload passed.',flush=True)
                     drag('#dock [data-launch=docs]',515,-150)
                     pg.get_by_role('heading',name='Example README').wait_for()
                     x=geom()['x']
@@ -104,6 +151,20 @@ def verify_desk():
                     click('[data-act=arrange]')
                     click('[data-act=load]')
                     assert find('.window:visible').count()==2 and geom()['width']<660
+                    files_grip='[data-window=files] .grip'
+                    pg.dblclick(files_grip)
+                    assert find('#dock [data-launch=docs]').get_attribute('aria-label')=='Restore Documentation'
+                    pg.dblclick(files_grip)
+                    assert find('#dock [data-launch=docs]').get_attribute('aria-label')=='Minimize Documentation'
+                    click('#dock [data-launch=docs]')
+                    assert find('[data-window=files]').is_visible() and find('[data-window=docs]').is_hidden()
+                    click('#dock [data-launch=docs]')
+                    assert pg.eval_on_selector('.docText','e=>e.scrollTop')==234
+                    previous=geom()['width']
+                    click('#fold')
+                    pg.wait_for_function('width=>document.querySelector("[data-window=docs]").clientWidth>width+30',arg=previous)
+                    click('#fold')
+                    pg.wait_for_function('width=>Math.abs(document.querySelector("[data-window=docs]").clientWidth-width)<4',arg=previous)
                     click('#dock [data-act=home]')
                     click('.portal[data-launch=atlas]')
                     atlas=pg.frame_locator('iframe[title="Atlas"]')
@@ -125,16 +186,18 @@ def verify_desk():
                     state[0]='controller'
                     pg.frame_locator('iframe[title="Original NovaChat controller"]').get_by_text('Test controller').wait_for()
                     click('[data-window=controller] [data-win=close]')
-                    assert find('#obsInput').is_disabled()
-                    power[0]='powering'
+                    assert find('#obsInput').is_disabled() and not boots
+                    click('#chatTools [data-chat=power]')
+                    pg.wait_for_function("chatState==='powering'&&!obs.sendingStart")
+                    assert boots==[True] and service.start_nova()=='powering' and len(boots)==1
                     state[0]='offline'
-                    click('[data-chat=retry]')
                     pg.get_by_role('heading',name='Starting Nova…').wait_for()
                     assert find('[data-chat=start]').count()==0
                     assert service.status(True)=='powering' and calls==[ws]
                     power[0]=None
                     state[0]='available'
                     find('[data-chat=connect]').wait_for()
+                    assert service.start_nova()=='available' and len(boots)==1
                     assert calls==[ws] and not errors,errors
                     print('Saved layout, code routes, workflows, chat startup, embedded controller and availability passed.',flush=True)
                     for width in (900,390,320):
@@ -144,6 +207,12 @@ def verify_desk():
                         assert pg.evaluate('document.documentElement.scrollWidth<=innerWidth')
                         assert geom()['x']>=0 and geom()['x']+geom()['width']<=width+1
                         if width<700:assert find('.window:visible').count()==1
+                        click('#fold')
+                        assert not find('#dock').is_visible()
+                        click('#fold')
+                        assert find('#dock').is_visible()
+                        click('#dock [data-launch=docs]')
+                        assert find('[data-window=docs]').is_hidden()
                     assert not errors,errors
                     chrome.close()
                     print('Compact layouts passed.')

@@ -4,27 +4,31 @@ const obs={linked:false,draft:'',epoch:0,notice:'',socket:null,speaker:'',people
 let statusRequest=0;
 async function apiDesk(path,revision=''){
  if(!localDesk)throw new Error('offline');
- const r=await fetch(path,{method:path==='/open-chat'?'POST':'GET',headers:{'X-Observatory':keyDesk,'X-Revision':revision},cache:'no-store',signal:AbortSignal.timeout(5500)});
+ const r=await fetch(path,{method:['/open-chat','/power-on'].includes(path)?'POST':'GET',headers:{'X-Observatory':keyDesk,'X-Revision':revision},cache:'no-store',signal:AbortSignal.timeout(path==='/power-on'?12000:7500)});
  if(!r.ok)throw new Error('unavailable');
  return r.json()
 }
-async function refreshStatus(start=false){
- if(!start&&obs.launch&&chatState==='starting'&&obs.sendingStart)return;
- if(start)obs.sendingStart=true;
+async function refreshStatus(action=''){
+ if(obs.sendingStart)return;
+ if(action)obs.sendingStart=true;
  const n=++statusRequest;
  if(localDesk){
   try{
-   const {state}=await apiDesk(start?'/open-chat':'/chat');
-   if(start)obs.sendingStart=false;
+   let {state}=await apiDesk(action||'/chat');
+   if(action)obs.sendingStart=false;
+   if(state==='power-error'){
+    state='controller';
+    obs.notice='Nova could not start. Open Full NovaChat and check Conversation for details.'
+   }
    if(n!==statusRequest)return;
    chatState=state;
    if(['starting','powering','stopping'].includes(state))setTimeout(()=>{if(statusRequest===n)refreshStatus()},1600);
    if(obs.launch&&['available','controller'].includes(state)){
     obs.launch=false;
-    if(views.has('chat')&&!views.get('chat').hidden)openPanel('controller')
+    if(views.has('chat')&&!views.get('chat').hidden){const full=views.get('controller');if(full?.frame){full.frame.remove();full.frame=null}openPanel('controller')}
    }
    if(state!=='starting')obs.launch=false
-  }catch{if(start)obs.sendingStart=false;if(n!==statusRequest)return;chatState='lost';obs.launch=false}
+  }catch{if(action)obs.sendingStart=false;if(n!==statusRequest)return;chatState='lost';obs.launch=false}
  }
  renderDeskChat()
 }
@@ -49,10 +53,25 @@ function fullChat(w){
   w.surface.innerHTML='<div class="panelEmpty"><h2>NovaChat needs its local server</h2><button data-launch="chat" class="pill">Open NovaChat</button></div>';
   return
  }
- w.surface.innerHTML='<div class="frameHelp"><span>Original NovaChat</span><a rel="noreferrer noopener" target="_blank" href="http://127.0.0.1:8765/">Open separately '+icon('go',16)+'</a></div>';
+ w.surface.innerHTML='<div class="frameHelp"><span>Original NovaChat</span><div class="fullPower"></div><a rel="noreferrer noopener" target="_blank" href="http://127.0.0.1:8765/">Open separately '+icon('go',16)+'</a></div>';
  const f=document.createElement('iframe');f.title='Original NovaChat controller';f.src='http://127.0.0.1:8765/';f.referrerPolicy='no-referrer';
- w.frame=f;w.surface.append(f);
+ w.frame=f;w.surface.append(f);syncPower(w);
  if(!small())fit(w,'max',false)
+}
+function syncPower(w){
+ const host=w?.surface.querySelector('.fullPower');if(!host)return;
+ if(host.dataset.mode===chatState)return;
+ host.dataset.mode=chatState;
+ host.innerHTML=localDesk&&chatState==='controller'?powerButton('power','Start Nova'):chatState==='powering'?'Starting Nova…':'';
+}
+function powerButton(action,label,pending=false){
+ return '<button type="button" class="startChat" data-chat="'+action+'" '+(pending?'disabled':'')+'>'+icon('power',18)+label+'</button>'
+}
+function launcherHelp(){
+ pop('Start NovaChat on this PC',`<div class="instructions"><p>The offline page can connect to a running chat. Windows requires the desktop launcher to start it.</p>
+ <p>Open <b>Project_Nova → workspace → Observatory.cmd</b>. Choose <b>NovaChat</b>, then <b>Start NovaChat</b>.</p>
+ <p>If NovaChat is already running, return here and choose <b>Connect to NovaChat</b>.</p></div>
+ <div class="options"><button data-act="dismiss">Got it</button></div>`)
 }
 function makeChat(w){
  w.surface.classList.add('chatPane');
@@ -75,20 +94,26 @@ function makeChat(w){
  renderDeskChat()
 }
 function renderDeskChat(){
- const {linked,socket}=obs,mode=linked?(feed.chatOnly?'controller':'connected'):socket?'connecting':chatState;
+ const {linked,socket}=obs,mode=linked?(feed.chatOnly?'controller':'connected'):socket?'connecting':localDesk?chatState:'offline';
  const labels={checking:'Checking',connected:'Connected',connecting:'Connecting',controller:'Controller only',available:'Available',lost:'Local link lost',offline:'Offline',busy:'Unavailable',starting:'Starting',powering:'Starting Nova',stopping:'Stopping Nova',error:'Start failed'};
  $('#state span').textContent='NovaChat · '+(labels[mode]||'Offline');
  $('#state').dataset.online=linked?'on':'off';
- let full=views.get('controller');if(full&&!full.frame&&(linked||['controller','available'].includes(chatState)))fullChat(full);
+ let full=views.get('controller');syncPower(full);if(full&&!full.frame&&(linked||['controller','available'].includes(chatState)))fullChat(full);
  const w=views.get('chat');if(!w)return;
  const button=(id,t,cls='pill')=>'<button data-chat="'+id+'" class="'+cls+'">'+t+'</button>';
  const tools=$('#chatTools'),lines=$('#obsLines'),box=$('#obsInput');
  const active=linked&&!feed.chatOnly&&feed.session;
  const fullBtn='<button data-launch="controller" class="subtle">Full NovaChat '+icon('go',16)+'</button>';
- const toolsHTML=(linked?button('disconnect','Disconnect','subtle'):socket?button('disconnect','Cancel','subtle'):'')+
+ let primaryAction='';
+ if(mode==='controller'&&localDesk)primaryAction=powerButton('power','Start Nova');
+ else if(['starting','powering','stopping'].includes(mode))primaryAction=powerButton('pending',mode==='starting'?'Starting NovaChat…':mode==='powering'?'Starting Nova…':'Stopping Nova…',true);
+ else if(!socket&&localDesk&&mode==='available')primaryAction=button('connect','Connect to NovaChat','startChat');
+ else if(!socket&&mode!=='available')primaryAction=powerButton(localDesk&&!['lost','busy'].includes(mode)?'start':'launcher','Start NovaChat',mode==='busy');
+ const toolsHTML=primaryAction+(linked?button('disconnect','Disconnect','subtle'):socket?button('disconnect','Cancel','subtle'):'')+
  ((linked||!localDesk||['controller','available'].includes(chatState))?fullBtn:'')+button('pair',icon('arrange',18)+' Chat + Atlas','subtle')+(!socket&&feed.events.length?button('clear','Clear trace','subtle'):'');
  if(w.tools!==toolsHTML){tools.innerHTML=toolsHTML;w.tools=toolsHTML}
  $('#chatNotice').textContent=obs.notice;
+ $('#compose').hidden=!active&&!obs.draft;
  const waiting=localDesk&&active&&!obs.speaker;
  $('.sendAs').hidden=!active;
  $('#whoDesk').hidden=!obs.speaker;$('.sendAs label').hidden=!obs.speaker;
@@ -107,18 +132,18 @@ function renderDeskChat(){
   heading=mode==='powering'?'Starting Nova…':'Stopping Nova…';
   desc='The controller is reconnecting. This window will update automatically.'
  }else if(mode==='controller'){
-  heading='Nova is switched off';desc='Open the controller for widgets and collaboration. Use the power button in Conversation to start Nova when you’re ready.';
-  action='<button data-launch="controller" class="pill">Open full controller '+icon('go',18)+'</button>'+button('retry','Check again','subtle')
+  heading='NovaChat is running';desc=localDesk?'Choose Start Nova to load her model and services. Full NovaChat opens history, widgets and Collaboration.':'Open Full NovaChat, choose Conversation, then use its power control to start Nova. Reconnect here when she’s ready.';
+  if(localDesk)action=button('retry','Check again','subtle')
  }else if(mode==='lost'){
   heading='The desktop service closed';desc='Reopen Observatory.cmd to restore local controls. You can still connect to an already running chat.';action=button('connect','Connect to NovaChat')
  }else if(localDesk&&['offline','error','busy'].includes(mode)){
   heading=mode==='busy'?'Couldn’t verify the controller':mode==='error'?'NovaChat could not start':'NovaChat is off';
-  desc=mode==='busy'?'Another service may be using the chat port. Check the existing NovaChat window.':'Start the controller here. Its own window may open too. In Conversation, use the power button when you’re ready to start Nova.';
-  action=(mode==='busy'?'':button('start','Start NovaChat '+icon('arrow',18)))+button('retry','Check again','subtle')
+  desc=mode==='busy'?'Another service may be using the chat port. Check the existing NovaChat window.':'Choose Start NovaChat above to open the controller and its widgets. You can start Nova separately when you’re ready.';
+  action=button('retry','Check again','subtle')
  }else{
   heading=linked?'No active session':'Talk to Nova';
-  desc=linked?'Select a conversation in Full NovaChat.':localDesk?'Connect to the active conversation on this PC. Earlier messages stay in Full NovaChat.':'Start NovaChat on this PC, then connect to its active conversation. Observatory.cmd also provides local launch controls.';
-  action=linked?fullBtn:button('connect','Connect to NovaChat '+icon('arrow',18))
+  desc=linked?'Select a conversation in Full NovaChat.':localDesk?'Connect to the active conversation on this PC. Earlier messages stay in Full NovaChat.':'This is the offline copy. Start NovaChat above shows how to open the desktop launcher. If chat is already running, you can connect here.';
+  action=linked||localDesk?'':button('connect','Connect to NovaChat '+icon('arrow',18))
  }
  const msg=feed.lines.map(m=>'<div class="bubble"><b>'+safe(m.author)+'</b><div>'+safe(m.content)+'</div></div>').join('');
  lines.innerHTML=(active&&msg?'':`<section class="panelEmpty"><div class="disc">${icon('chat',32)}</div><h2>${heading}</h2><p>${desc}</p><div class="actionsDesk">${action}</div></section>`)+(linked?msg:'');
@@ -175,7 +200,14 @@ document.addEventListener('click',e=>{
  if(k==='disconnect')disconnectDesk();
  if(k==='clear'&&!obs.socket){feed.reset();obs.epoch++;obs.notice='Trace cleared.';signalDesk();renderDeskChat()}
  if(k==='retry'){if(feed.chatOnly&&obs.linked)disconnectDesk('');refreshStatus()}
- if(k==='start'&&!obs.launch){obs.launch=true;chatState='starting';renderDeskChat();refreshStatus(true)}
+ if(k==='launcher')launcherHelp();
+ if(k==='start'&&localDesk&&!obs.launch&&!obs.sendingStart){
+  obs.launch=true;obs.notice='';chatState='starting';renderDeskChat();refreshStatus('/open-chat')
+ }
+ if(k==='power'&&localDesk&&!obs.sendingStart){
+  if(feed.chatOnly&&obs.linked)disconnectDesk('');
+  obs.notice='';chatState='powering';renderDeskChat();refreshStatus('/power-on')
+ }
 });
 const docsTitles={start:'Start here',architecture:'Architecture',operations:'Operations'};
 function makeDocs(w){
