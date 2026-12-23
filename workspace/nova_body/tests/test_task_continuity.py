@@ -150,7 +150,8 @@ class TaskContinuity(unittest.TestCase):
         self.assertFalse(rejected.ok)
         self.assertEqual(tasking.get(self.tid)['progress'][-1]['note'], 'Saved')
 
-    def test_workspace_context_reads_checkpoint_fresh_before_large_self_model(self):
+    def test_workspace_context_reads_checkpoint_fresh_after_unchanging_self_model(self):
+        from nova.context.messages import LIVE_SPLIT  # imported first: patch.dict below undoes later imports
         ns = extract(BODY / 'nova/context/grounding.py', {'build_nova_context_block'}, {
             '_clock_stamp': lambda: 'fixture time', '_load_self_core': lambda: ('SELF_SENTINEL' + 's' * 52000, 52013),
             'NOVA_TOTAL_MAX': 100000, 'NOVA_ONDEMAND_FILE_MAX': 15000})
@@ -164,7 +165,10 @@ class TaskContinuity(unittest.TestCase):
                 second = ns['build_nova_context_block'](fake)
         self.assertNotIn('Fresh next step', first)
         self.assertIn('Fresh next step', second)
-        self.assertLess(second.index(tasking.CONTINUITY_START), second.index('SELF_SENTINEL'))
+        # The self-model must stay in front: changing text ahead of it forces a full prompt re-read.
+        self.assertEqual(first.partition(LIVE_SPLIT)[0], second.partition(LIVE_SPLIT)[0])
+        self.assertIn('SELF_SENTINEL', second.partition(LIVE_SPLIT)[0])
+        self.assertIn(tasking.CONTINUITY_START, second.partition(LIVE_SPLIT)[2])
 
     def test_execution_prompt_contains_persisted_continuity(self):
         tasking.progress(self.tid, 'Reached checkpoint', continuity={'next_step': 'Continue exact step',

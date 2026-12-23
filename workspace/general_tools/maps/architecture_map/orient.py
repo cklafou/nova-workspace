@@ -798,6 +798,10 @@ The usual path is:
    or guarantee an exact tokenizer budget. Protected active requests cannot simply be evicted:
    if their anchors alone exceed the budget, fitting fails explicitly. Ordinary history and raw
    observations can be shortened, with omissions disclosed.
+   Text that changes with every message (clock, open tasks, mentioned files, recall) goes after
+   `LIVE_SPLIT`. `reply_loop` sends it to the local model as one body-supplied record after the
+   current request, never in the conversation list that checkpoints and cloud reviewers read.
+   Changing text placed ahead of the self-model makes llama.cpp read the whole prompt again.
 4. **Think and act.** `nova.runtime.model.model_calls.ModelClient` dispatches to the registered
    provider client. Nova's implementation is `nova.thinking.reply_loop`: it calls the local
    OpenAI-compatible provider, interprets tool proposals and dispatches them through
@@ -973,6 +977,12 @@ All ten old hashes reproduce at Git commit `237d794297`; later audio-evidence an
 changes made them obsolete. Readable synthetic golden fixtures now protect the complete
 non-budget message objects, while separate tests check budget text, prefix stability, exact
 clock placement, audio-stage distinctions, request coverage and strict verdict parsing.
+
+**December 23 prompt order.** Two-turn tests now check that changing the clock and recall
+preserves the prompt through the previous request. The provider receives live context and the
+current step together on the first call. Tool results and follow-ups remain separate. Reusable
+text is a prerequisite for cache hits. Actual tokens read and elapsed time still need a model run
+with the intervening witness calls and the configured cache.
 
 **What the follow-up actually exercised:**
 
@@ -1211,6 +1221,10 @@ results recoverable and surface any retained-storage charge. The Hugging Face ca
 disk rather than a slow network mount.
 
 ## Test meaningful behavior
+
+In `nova_body/tests/test_live_context.py`, verify what the local provider receives after fitting
+and stripping internal metadata. Also check that the changing body record stays out of cloud
+review inputs, checkpoints and frozen audits. A matching prefix alone does not measure latency.
 
 For the task continuity tests, patch the actual nova.thinking.wake_cycle and nova.checking.witness
 bindings. The old nova_cortex names can leave real package attributes unpatched. Run tests against

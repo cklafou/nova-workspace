@@ -10,7 +10,7 @@ import unittest
 from unittest.mock import patch
 BODY=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(BODY))
-from nova.context.messages import ConversationContext; from nova.context.messages import build_messages; from nova.context.messages import now_block
+from nova.context.messages import LIVE_SPLIT, detach_live_context, live_block; from nova.context.messages import ConversationContext; from nova.context.messages import build_messages; from nova.context.messages import now_block
 FACE=BODY.parent/'general_tools/faces/nova_chat/transcript.py'
 
 def face_methods():
@@ -27,7 +27,7 @@ class SharedContext(unittest.TestCase):
                   {'author':'Claude','content':'Look','images':[{'dataUrl':'data:image/png;base64,AA=='}]},
                   {'author':'Nova','content':'Still explicit.', 'response_metadata':{'audit':{'status':'INCOMPLETE'}}}]
         clock='[FROZEN CLOCK]\n\n'
-        expected=[{'role':'system','content':'STABLE\n\n'+clock+'\n\n--- WORKSPACE CONTEXT ---\ncontext\n--- END CONTEXT ---'},
+        expected=[{'role':'system','content':'STABLE\n\n--- WORKSPACE CONTEXT ---\ncontext\n--- END CONTEXT ---\n'+LIVE_SPLIT+'\n'+live_block(clock.strip())},
                   {'role':'user','content':'Cole → you: Hello'},
                   {'role':'assistant','content':'[Nova ran a command] [Nova read a file] [Nova wrote a file]'},
                   {'role':'user','content':[{'type':'text','text':'Look'},{'type':'image_url','image_url':{'url':'data:image/png;base64,AA=='}}]},

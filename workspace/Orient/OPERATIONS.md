@@ -1,7 +1,7 @@
 <!-- @nova: Explain how to run, inspect, verify and recover Project Nova. -->
 # Operations and verification
 
-_Facts regenerated 2026-12-23T13:13:19+00:00 from source (input `7f7364d26445`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-23T13:17:56+00:00 from source (input `66a12c6ec45f`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 ## Run and stop
 
@@ -198,6 +198,10 @@ results recoverable and surface any retained-storage charge. The Hugging Face ca
 disk rather than a slow network mount.
 
 ## Test meaningful behavior
+
+In `nova_body/tests/test_live_context.py`, verify what the local provider receives after fitting
+and stripping internal metadata. Also check that the changing body record stays out of cloud
+review inputs, checkpoints and frozen audits. A matching prefix alone does not measure latency.
 
 For the task continuity tests, patch the actual nova.thinking.wake_cycle and nova.checking.witness
 bindings. The old nova_cortex names can leave real package attributes unpatched. Run tests against
@@ -561,7 +565,10 @@ three-second launch wait; no personal tunables store was rewritten.
 passes its configured window/output reserve to `nova/context/budget.py`; the default window
 is 65,536 tokens and output allowance is 16,384. A 4,096-token reserve and 3.4 characters/token
 estimate determine the text budget, additionally capped at 174,000 characters. Ordinary message
-text is capped at 24,000 characters; the merged system context is instead fitted to the total budget.
+text is capped at 24,000 characters. The system message and the live record share the total budget.
+After dropping old history, fitting shortens live text toward a 12,000-character floor before
+cutting the system message. If necessary, the live record can shrink further. It is empty when
+both boundaries and a short body no longer fit.
 Active continuation exempts the original request, accepted follow-ups and compact completed-action
 facts from per-message clipping and eviction. If these protected anchors alone exceed the available
 text budget, fitting fails explicitly. Raw observations and older history can still be shortened;

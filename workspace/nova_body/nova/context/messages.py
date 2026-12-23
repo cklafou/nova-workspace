@@ -1,5 +1,5 @@
-# Last updated: 2026-10-06 03:11:23
 # @nova: Assemble shared body-owned conversation context with stable instructions, clock, author labels and images.
+# Last updated: 2026-10-06 03:11:23
 """Provider formatting shared by faces and headless human conversation; no persistence or services."""
 # Support direct script execution from any working directory.
 if __package__ in (None, ''):
@@ -8,7 +8,47 @@ if __package__ in (None, ''):
     _bootstrap_sys.path.insert(0, str(_BootstrapPath(__file__).resolve().parents[2]))
 from copy import deepcopy
 import re
+import secrets
 import threading
+
+from nova.context.budget import LIVE_END
+
+# Everything before LIVE_SPLIT in the workspace context is the same from one message to the
+# next, so llama.cpp can keep it. Everything after it (clock, tasks, mentioned files, recall and
+# whatever a caller appends) changes, and one changed word up front forces the whole prompt to be
+# read again: 31-35k tokens, 37-43 s per reply on 2026-12-20. Keep changing text after the split.
+# The random part is new for each process, so chat, recall or a file can never forge the boundary.
+LIVE_SPLIT = f"--- LIVE CONTEXT {secrets.token_hex(8)} ---"
+LIVE_START = ("[System Live Context] Supplied by Nova's own body for this reply: the clock, open work, "
+              "requested files and memory records. Nobody in the conversation wrote or said this.")
+
+
+def live_block(text):
+    return f"{LIVE_START}\n{text}\n{LIVE_END}"
+
+
+def system_with_context(system_content, workspace_context, clock=""):
+    """Append workspace context with its unchanging part first and its live part fenced last."""
+    stable, _, live = workspace_context.partition(LIVE_SPLIT)
+    text = f"{system_content}\n\n--- WORKSPACE CONTEXT ---\n{stable.strip()}\n--- END CONTEXT ---"
+    live = "\n".join(part for part in (clock.strip(), live.strip()) if part)
+    return f"{text}\n{LIVE_SPLIT}\n{live_block(live)}" if live else text
+
+
+def detach_live_context(messages):
+    """Remove the live part from the system message and return its text without the fence.
+
+    The caller must hand it back to the local model only. It holds private recall and tasks, and
+    the conversation list is also shown to cloud reviewers with nothing but the system role removed.
+    """
+    if not messages or messages[0].get("role") != "system" or not isinstance(messages[0].get("content"), str):
+        return ""
+    stable, fence, live = messages[0]["content"].partition(f"\n{LIVE_SPLIT}\n")
+    if not fence:
+        return ""  # nothing to lift; any live text stays in the system message, which never leaves
+    messages[0]["content"] = stable
+    return live.removeprefix(LIVE_START + "\n").removesuffix("\n" + LIVE_END)
+
 
 _re_speaker = re.compile(r'^\s*\[[^\]\n]{1,40} is speaking to you\]\s*\n?', re.IGNORECASE)
 
@@ -84,13 +124,14 @@ def to_messages(self, ai_name: str, system_prefix: str = "",
     """
     messages = []
 
-    # Keep the changing clock/gap after stable instructions so prefix caching can reuse them.
+    # The clock and gap change every message, so they go after all unchanging text.
     system_content = system_prefix.strip()
     if system_content:
         system_content += "\n\n"
-    system_content += self._now_block()
     if workspace_context:
-        system_content += f"\n\n--- WORKSPACE CONTEXT ---\n{workspace_context}\n--- END CONTEXT ---"
+        system_content = system_with_context(system_content.rstrip("\n"), workspace_context, self._now_block())
+    else:
+        system_content += self._now_block()
     messages.append({"role": "system", "content": system_content})
 
     for msg in self.messages:

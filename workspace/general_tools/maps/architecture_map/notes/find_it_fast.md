@@ -25,7 +25,8 @@ forwarding files until they are retired, but read, link and edit the real file n
   - It is called through `ModelClient.generate` in [nova_body/nova/runtime/model/model_calls.py](../nova_body/nova/runtime/model/model_calls.py).
   - Her prompt is built by [nova_body/nova/context/grounding.py](../nova_body/nova/context/grounding.py)
     (identity, notes, tasks) and [nova_body/nova/context/messages.py](../nova_body/nova/context/messages.py)
-    (messages, clock).
+    (messages, clock). For a slow second reply, check `test_live_context.py` and the provider's
+    token timings. Clock, recall and current tasks belong after the reusable prompt prefix.
   - Self-started work comes from `run_autonomy` in [nova_body/nova/runtime/runtime.py](../nova_body/nova/runtime/runtime.py)
     and from [nova_body/nova/thinking/wake_cycle.py](../nova_body/nova/thinking/wake_cycle.py).
 - **Data and logs:** `nova_body/logs/pipeline.jsonl` (runtime data, not in git) records each turn's stages.

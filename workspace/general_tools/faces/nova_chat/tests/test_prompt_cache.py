@@ -1,6 +1,6 @@
+# @nova: Verify cache-friendly prompt ordering retains the exact clock, evidence, audit policy and strict verdict handling.
 _NOVA_WORKSPACE_ROOT = next((_p for _p in __import__("pathlib").Path(__file__).resolve().parents if (_p / "nova_body" / "nova_paths.py").is_file()), __import__("pathlib").Path(__file__).resolve().parents[4])
 # Last updated: 2026-10-06 03:19:20
-# @nova: Verify cache-friendly prompt ordering retains the exact clock, evidence, audit policy and strict verdict handling.
 import ast
 import json
 from pathlib import Path
@@ -14,6 +14,7 @@ WORKSPACE = _NOVA_WORKSPACE_ROOT
 BODY = WORKSPACE / "nova_body"
 sys.path.insert(0, str(BODY))
 from nova.checking import witness
+from nova.context.messages import LIVE_SPLIT, live_block
 
 # The original hashes matched commit 237d794297 (2026-10-05), before the
 # audio-evidence and request-coverage policy updates. Keep those policies intact.
@@ -62,8 +63,9 @@ class PromptCacheTests(unittest.TestCase):
         clock = "[RIGHT NOW: fixture time; fixture gap.]\n\n"
         messages = self.transcript(clock)
         self.assertEqual(messages[0], {"role": "system", "content":
-            "STABLE INSTRUCTIONS\n\n" + clock + "\n\n--- WORKSPACE CONTEXT ---\nWORKSPACE FIXTURE\n--- END CONTEXT ---"})
-        self.assertEqual(messages[0]["content"].count(clock), 1)
+            "STABLE INSTRUCTIONS\n\n--- WORKSPACE CONTEXT ---\nWORKSPACE FIXTURE\n--- END CONTEXT ---\n"
+            + LIVE_SPLIT + "\n" + live_block(clock.strip())})
+        self.assertEqual(messages[0]["content"].count(clock.strip()), 1)
         self.assertEqual(messages[1], {"role": "user", "content": "Cole → you: Current fixture request"})
         self.assertEqual(messages[2], {"role": "assistant", "content": "Prior fixture reply"})
 
@@ -71,7 +73,7 @@ class PromptCacheTests(unittest.TestCase):
         prefix = "UNCHANGING POLICY\n" * 1500
         a = self.transcript("[clock A]\n\n", prefix)[0]["content"]
         b = self.transcript("[clock B]\n\n", prefix)[0]["content"]
-        stable = prefix.strip() + "\n\n"
+        stable = prefix.strip() + "\n\n--- WORKSPACE CONTEXT ---\nWORKSPACE FIXTURE\n--- END CONTEXT ---"
         self.assertTrue(a.startswith(stable))
         self.assertTrue(b.startswith(stable))
         self.assertNotEqual(a, b)

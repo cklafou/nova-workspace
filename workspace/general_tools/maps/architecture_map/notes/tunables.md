@@ -39,7 +39,10 @@ three-second launch wait; no personal tunables store was rewritten.
 passes its configured window/output reserve to `nova/context/budget.py`; the default window
 is 65,536 tokens and output allowance is 16,384. A 4,096-token reserve and 3.4 characters/token
 estimate determine the text budget, additionally capped at 174,000 characters. Ordinary message
-text is capped at 24,000 characters; the merged system context is instead fitted to the total budget.
+text is capped at 24,000 characters. The system message and the live record share the total budget.
+After dropping old history, fitting shortens live text toward a 12,000-character floor before
+cutting the system message. If necessary, the live record can shrink further. It is empty when
+both boundaries and a short body no longer fit.
 Active continuation exempts the original request, accepted follow-ups and compact completed-action
 facts from per-message clipping and eviction. If these protected anchors alone exceed the available
 text budget, fitting fails explicitly. Raw observations and older history can still be shortened;

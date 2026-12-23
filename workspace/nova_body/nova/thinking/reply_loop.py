@@ -1013,26 +1013,33 @@ async def stream_response(
         # present used to arrive nowhere at all on some paths. Position is the fix: the same
         # wire facts, placed last, outweigh the frame instead of losing to it. This is what
         # kept "he signed off twelve hours ago" beating the man actually typing at her.
+        # 2026-12-23: the card and the live workspace context travel in one provider-only record
+        # after the current request (see _generation_messages). Writing the card into the request
+        # changed that message between turns, so the saved prompt could never be reused.
+        from nova.context.messages import detach_live_context, live_block
+        from nova.runtime.conversation import BODY_RECORD
+        _live_context = detach_live_context(messages)
         try:
             if _INTEGRITY_OK:
                 _nc = _witness.now_card()
                 if _nc:
-                    for _m in reversed(messages):
-                        if _m.get("role") == "user":
-                            if isinstance(_m.get("content"), str):
-                                _m["content"] = _m["content"].rstrip() + "\n\n" + _nc
-                            elif isinstance(_m.get("content"), list):
-                                _m["content"].append({"type": "text", "text": "\n\n" + _nc})
-                            break
+                    _live_context = (_nc + "\n\n" + _live_context).strip()  # beside the clock, inside the fence
         except Exception as _nce:
             print(f"[nova] now-card skipped: {_nce}")
+        _live_record = ([{"role": "user", BODY_RECORD: "live", "content": live_block(_live_context)}]
+                        if _live_context else [])
 
         # ── Context-window guard ─────────────────────────────────────────────
         # llama.cpp hard-errors if the prompt exceeds its context size.
         # Drop oldest conversation turns (keeping system msg intact) until the
         # estimated text budget fits within the configured 64K context window.
         tok_budget_out = max_tokens if max_tokens > 0 else MAX_TOKENS_CHAT
-        messages = _truncate_to_context(messages, ctx_limit=65536, max_output=tok_budget_out)
+        # Budget for the live record too, then keep it out of the conversation list: guards,
+        # checkpoints and cloud reviewers read `messages`, and it holds private recall and tasks.
+        messages = _truncate_to_context(messages + _live_record, ctx_limit=65536, max_output=tok_budget_out)
+        if _live_record:
+            messages.pop()
+        _live_position = len(messages)
 
         # Attach images to the last user message if provided
         if images:
@@ -1251,12 +1258,14 @@ async def stream_response(
             # One provider-only tail record: refreshing work state must not rewrite
             # transcript/history, accumulate old snapshots, or alter frozen audits.
             from nova.runtime.conversation import ANCHOR
-            return messages + [{"role": "user", ANCHOR: True,
+            step = {"role": "user", ANCHOR: True, BODY_RECORD: "step",
                 "content": _step_request.render_step(
                     turn_id=_turn_id, input_revision=_candidate_revision,
                     delivered=_committed_segments, completed_tool_count=_completed_tool_count,
                     last_completed_action=_last_completed_action,
-                    attended_context=_latest_attended_context)}]
+                    attended_context=_latest_attended_context)}
+            # The live text keeps its first position all turn, so tool steps do not move it.
+            return messages[:_live_position] + _live_record + messages[_live_position:] + [step]
 
         while True:
             await _apply_steering()

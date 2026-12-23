@@ -55,8 +55,8 @@ class _TickContext:
                     workspace_context: str = "") -> list[dict]:
         sys_content = (system_prefix or "").strip()
         if workspace_context:
-            sys_content += (f"\n\n--- WORKSPACE CONTEXT ---\n{workspace_context}\n"
-                            "--- END CONTEXT ---")
+            from nova.context.messages import system_with_context
+            sys_content = system_with_context(sys_content, workspace_context)
         return [{"role": "system", "content": sys_content},
                 {"role": "user", "content": self._tick}]
 

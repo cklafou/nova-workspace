@@ -1,7 +1,7 @@
 <!-- @nova: Describe Nova faculties, ownership boundaries and execution paths. -->
 # Architecture and ownership
 
-_Facts regenerated 2026-12-23T13:13:19+00:00 from source (input `7f7364d26445`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-23T13:17:56+00:00 from source (input `66a12c6ec45f`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 ## Execution path
 
@@ -26,6 +26,10 @@ The usual path is:
    or guarantee an exact tokenizer budget. Protected active requests cannot simply be evicted:
    if their anchors alone exceed the budget, fitting fails explicitly. Ordinary history and raw
    observations can be shortened, with omissions disclosed.
+   Text that changes with every message (clock, open tasks, mentioned files, recall) goes after
+   `LIVE_SPLIT`. `reply_loop` sends it to the local model as one body-supplied record after the
+   current request, never in the conversation list that checkpoints and cloud reviewers read.
+   Changing text placed ahead of the self-model makes llama.cpp read the whole prompt again.
 4. **Think and act.** `nova.runtime.model.model_calls.ModelClient` dispatches to the registered
    provider client. Nova's implementation is `nova.thinking.reply_loop`: it calls the local
    OpenAI-compatible provider, interprets tool proposals and dispatches them through
@@ -199,6 +203,12 @@ All ten old hashes reproduce at Git commit `237d794297`; later audio-evidence an
 changes made them obsolete. Readable synthetic golden fixtures now protect the complete
 non-budget message objects, while separate tests check budget text, prefix stability, exact
 clock placement, audio-stage distinctions, request coverage and strict verdict parsing.
+
+**December 23 prompt order.** Two-turn tests now check that changing the clock and recall
+preserves the prompt through the previous request. The provider receives live context and the
+current step together on the first call. Tool results and follow-ups remain separate. Reusable
+text is a prerequisite for cache hits. Actual tokens read and elapsed time still need a model run
+with the intervening witness calls and the configured cache.
 
 **What the follow-up actually exercised:**
 

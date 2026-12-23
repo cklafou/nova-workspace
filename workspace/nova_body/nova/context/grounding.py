@@ -536,23 +536,21 @@ class WorkspaceContext:
         memory/ files (STATUS.md, JOURNAL.md, COLE.md, etc.) so Nova always has
         her full identity and grounding context, regardless of launch path.
         """
+        from nova.context.messages import LIVE_SPLIT
         parts = []
-        total = 0
-
-        # Ordered reads: time + date before any thought generates.
-        _now = _clock_stamp()  # e.g. "Sunday, August 2, 2026, 12:26 PM"
-        parts.append(f"[NOW — {_now}]")
-        total += len(parts[-1])
+        # Changing text is collected here and added after LIVE_SPLIT. Do not move any of it
+        # above the self-model: that makes the model re-read everything for every message.
+        live = [f"[NOW — {_clock_stamp()}]"]  # e.g. "Sunday, August 2, 2026, 12:26 PM"
+        total = len(live[0])
 
         # Read the canonical board on every build; no cached copy or state mutation.
-        # Place this before large identity/memory sections so resumed work is visible.
         try:
             from nova.thinking import task_board as tasking; from nova.thinking import wake_cycle as executive
             resume = tasking.render_resume_context(executive.active_focus(), max_chars=6000)
         except Exception:
             resume = "[Task continuity unavailable: could not read the canonical task board/focus; do not infer its state.]"
         if resume:
-            parts.append(resume)
+            live.append(resume)
             total += len(resume)
 
         # ── Self-model: SELF/core/ (ordered, budgeted) — single source of truth ──
@@ -593,7 +591,7 @@ class WorkspaceContext:
             if k.split("/")[-1].lower() not in _already_emitted
         }
         if _on_demand_filtered:
-            parts.append("--- FILES MENTIONED IN THIS MESSAGE ---")
+            live.append("--- FILES MENTIONED IN THIS MESSAGE ---")
             listings = {k: v for k, v in _on_demand_filtered.items() if k.startswith("__listing__/")}
             filedata = {k: v for k, v in _on_demand_filtered.items() if not k.startswith("__")}
 
@@ -602,7 +600,7 @@ class WorkspaceContext:
                 header = f"--- DIRECTORY: {dir_name}/ ---"
                 chunk = f"{header}\n{listing}\n"
                 if total + len(chunk) <= NOVA_TOTAL_MAX:
-                    parts.append(chunk)
+                    live.append(chunk)
                     total += len(chunk)
 
             for key, content in filedata.items():
@@ -610,12 +608,12 @@ class WorkspaceContext:
                 trimmed = content[:NOVA_ONDEMAND_FILE_MAX]
                 chunk = f"{header}\n{trimmed}\n"
                 if total + len(chunk) > NOVA_TOTAL_MAX:
-                    parts.append(f"{header}\n[omitted — Nova's context budget reached]\n")
+                    live.append(f"{header}\n[omitted — Nova's context budget reached]\n")
                     break
-                parts.append(chunk)
+                live.append(chunk)
                 total += len(chunk)
 
-        return "\n".join(parts)
+        return "\n".join([*parts, LIVE_SPLIT, *live])
 
 
     async def prepare_nova_context(self, query: str, **diagnostics) -> str:
@@ -633,7 +631,13 @@ class WorkspaceContext:
         started = time.perf_counter()
         grounding = self.build_nova_context_block()
         provider_diagnostics.record_phase("context_workspace", started, **diagnostics)
-        return f"{memory}\n{grounding}" if memory else grounding
+        if not memory:
+            return grounding
+        # Recall differs for every message, so it goes after the split. It leads the live text
+        # because very large mentioned files are what may be cut from the end.
+        from nova.context.messages import LIVE_SPLIT
+        stable, _, live = grounding.partition(LIVE_SPLIT)
+        return f"{stable.rstrip()}\n{LIVE_SPLIT}\n{memory}\n{live.lstrip()}"
 
     def build_nova_memory_context(self, query: str) -> str:
         """

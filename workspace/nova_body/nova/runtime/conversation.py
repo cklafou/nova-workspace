@@ -1,5 +1,5 @@
-# Last updated: 2026-10-06 03:45:19
 # @nova: Own ordered active-turn continuation and final-delivery admission independently of any chat face.
+# Last updated: 2026-10-06 03:45:19
 """One event-loop-owned turn; input appends at natural model/tool boundaries.
 
 This is transient execution state, not a second task board or personal memory store.
@@ -19,6 +19,8 @@ from uuid import uuid4
 
 ANCHOR = "_nova_request_anchor"
 RECEIPT_ANCHOR = "_nova_receipt_anchor"
+# Marks text the body itself adds for the local model: "live" (clock, tasks, recall) or "step".
+BODY_RECORD = "_nova_body_record"
 
 
 def cancellation_requested(task=None):
@@ -40,9 +42,21 @@ def observer_cancel_is_external(task=None):
 
 
 def provider_messages(messages):
-    """Remove internal ownership/anchor metadata before calling an external provider."""
-    return [{k: v for k, v in message.items() if not k.startswith("_nova_")}
-            for message in messages]
+    """Remove internal ownership/anchor metadata before calling an external provider.
+
+    Adjacent body records become one message. llama.cpp saves a resume point where the last user
+    message starts, so on the first call that point falls right after the human's own words, which
+    is exactly how far the next turn's prompt still matches. Human text is never merged.
+    """
+    sent, previous = [], None
+    for message in messages:
+        clean = {k: v for k, v in message.items() if not k.startswith("_nova_")}
+        if previous is not None and previous.get(BODY_RECORD) and message.get(BODY_RECORD):
+            sent[-1]["content"] += "\n\n" + clean["content"]
+        else:
+            sent.append(clean)
+        previous = message
+    return sent
 
 
 def completed_action_message(tool, args, observation, *, operation_id, run_id, status, ok, exit_code):

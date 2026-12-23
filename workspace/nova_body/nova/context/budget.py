@@ -7,11 +7,13 @@ if __package__ in (None, ''):
     from pathlib import Path as _BootstrapPath
     _bootstrap_sys.path.insert(0, str(_BootstrapPath(__file__).resolve().parents[2]))
 from copy import deepcopy
-from nova.runtime.conversation import ANCHOR; from nova.runtime.conversation import RECEIPT_ANCHOR
+from nova.runtime.conversation import ANCHOR; from nova.runtime.conversation import BODY_RECORD; from nova.runtime.conversation import RECEIPT_ANCHOR
 import re
 
 CONTINUITY_START = "--- TASK CONTINUITY ---"
 CONTINUITY_END = "--- END TASK CONTINUITY ---"
+LIVE_FLOOR = 12000  # live context gives way before identity text, but keeps its clock and tasks
+LIVE_END = "[End System Live Context]"
 OMITTED = "\n[context shortened; use task records or smaller file reads for omitted details]\n"
 
 
@@ -57,10 +59,20 @@ def _clip_text(text, limit, preserve_checkpoint=False):
     return text[:available] + marker
 
 
+def _is_live(message):
+    return message.get(BODY_RECORD) == "live"
+
+
 def _clip_message(message, limit):
     message = deepcopy(message)
     content = message.get("content", "")
-    if isinstance(content, str):
+    if _is_live(message):
+        # Keep both ends of the fence or send nothing: a half-open fence would blur into its neighbours.
+        opening, _, body = content.partition("\n")
+        room = int(limit) - len(opening) - len(LIVE_END) - 2
+        body = _clip_text(body.removesuffix("\n" + LIVE_END), room, True)
+        message["content"] = f"{opening}\n{body}\n{LIVE_END}" if room > len(OMITTED) else ""
+    elif isinstance(content, str):
         message["content"] = _clip_text(content, limit, message.get("role") == "system")
     elif isinstance(content, list):
         # Keep image parts unchanged; cap the combined textual parts, not each part.
@@ -107,15 +119,17 @@ def fit_messages(messages, *, max_chars=174000, per_message=24000):
     """
     budget = max(0, int(max_chars))
     cap = max(0, int(per_message))
-    fitted = [deepcopy(m) if m.get("role") == "system" or m.get(ANCHOR) or m.get(RECEIPT_ANCHOR) else _clip_message(m, cap)
+    fitted = [deepcopy(m) if m.get("role") == "system" or m.get(ANCHOR) or m.get(RECEIPT_ANCHOR) or _is_live(m)
+              else _clip_message(m, cap)
               for m in messages]
     current = _current_request(fitted)
     newest = next((i for i in range(len(fitted) - 1, -1, -1)
-                   if fitted[i].get("role") != "system"), None)
+                   if fitted[i].get("role") != "system" and not _is_live(fitted[i])), None)
     anchors = {i for i, m in enumerate(fitted) if m.get(ANCHOR) or m.get(RECEIPT_ANCHOR)}
     if sum(len(content_text(fitted[i].get("content"))) for i in anchors) > budget:
         raise ValueError("Accepted conversation requests and completed-action records exceed the context budget; none were silently discarded")
-    protected = {i for i in (current, newest) if i is not None} | anchors
+    live = [i for i, m in enumerate(fitted) if _is_live(m)]
+    protected = {i for i in (current, newest) if i is not None} | anchors | set(live)
     kept = list(range(len(fitted)))
     total = text_size(fitted)
     for index, message in enumerate(fitted):
@@ -124,6 +138,13 @@ def fit_messages(messages, *, max_chars=174000, per_message=24000):
         if message.get("role") != "system" and index not in protected:
             kept.remove(index)
             total -= len(content_text(message.get("content")))
+    for index in live:
+        if total <= budget:
+            break
+        size = len(content_text(fitted[index].get("content")))
+        shortened = _clip_message(fitted[index], min(size, max(LIVE_FLOOR, size - (total - budget))))
+        total -= size - len(content_text(shortened.get("content")))
+        fitted[index] = shortened
     # Once dispensable history is gone, shorten the system's excess grounding
     # context. Normal 64K budgets leave room for its instruction prefix/checkpoint
     # and two individually capped live turns. Multiple system messages share it.
@@ -138,7 +159,7 @@ def fit_messages(messages, *, max_chars=174000, per_message=24000):
             fitted[index] = shortened
     # Only exceptional tiny budgets reach this path. Preserve the current request
     # ahead of a newer tool receipt; never resurrect overflow to keep N turns.
-    for index in sorted(protected - anchors, key=lambda i: i == current):
+    for index in sorted(protected - anchors, key=lambda i: (i == current, i not in live)):
         if total <= budget:
             break
         size = len(content_text(fitted[index].get("content")))
