@@ -56,20 +56,27 @@ class OrientationTests(unittest.TestCase):
 
     def test_sealed_and_secret_paths_are_never_read_or_indexed(self):
         self.write('models/do-not-touch.gguf', 'sealed fixture')
+        self.write('nova_body/SELF/Avatar/hidden-art.png', 'private fixture')
+        self.write('general_tools/nova_updater/state/hidden-machine.json', '{}')
+        self.write('nova_body/nova_config.json', '{}')
+        self.write('nova_body/nova_status.json', '{}')
         self.write('nova_body/memory/.auth_token', 'secret fixture')
         self.write('nova_body/memory/COLE.md', 'private fixture')
         self.write('nova_body/logs/history.jsonl', 'private fixture')
         self.write('general_tools/example.py', 'pass\n')
         scan = os.scandir
         def guarded(path):
-            if 'models' in Path(path).parts:
+            if {'models', 'SELF', 'state'}.intersection(Path(path).parts):
                 raise AssertionError('entered sealed directory')
             return scan(path)
         with patch('os.scandir', guarded):
             refresh(self.root)
         index = (self.root / 'Orient/INDEX.md').read_text()
-        for forbidden in ['do-not-touch', '.auth_token', 'COLE.md', 'history.jsonl']:
+        manifest = self.read('Architecture/inventory.json')
+        for forbidden in ['do-not-touch', '.auth_token', 'COLE.md', 'history.jsonl',
+                          'hidden-art', 'hidden-machine', 'nova_config.json', 'nova_status.json']:
             self.assertNotIn(forbidden, index)
+            self.assertNotIn(forbidden, manifest)
         self.write('nova_body/logs/new.jsonl', 'more runtime churn')
         self.write('Orient/Architecture/graph.json', '{}')
         self.assertFalse(refresh(self.root)['changed'])

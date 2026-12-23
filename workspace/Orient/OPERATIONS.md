@@ -1,7 +1,7 @@
 <!-- @nova: Explain how to run, inspect, verify and recover Project Nova. -->
 # Operations and verification
 
-_Facts regenerated 2026-12-23T20:24:17+00:00 from source (input `9e0c51547d6a`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-23T20:51:49+00:00 from source (input `5e3be729bfd4`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 ## Run and stop
 
@@ -311,6 +311,10 @@ disposable state, include the Windows native readiness rerun, and count provider
     readiness checks do not establish the model-driven embodiment criterion in step 6.
 
 ## Files and recovery
+
+Orient omits even filenames and sizes for SELF, local updater state, private configuration
+and runtime status. The public inventory describes source and documentation. A file browser
+must check the Git index and privacy rules separately before listing or serving source.
 
 Local Python `.venv/` and `venv/` trees are dependencies, including any model assets installed inside
 them. Root/workspace Git rules exclude them; built-in filters also keep them out of watcher events,

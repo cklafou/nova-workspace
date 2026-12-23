@@ -662,10 +662,14 @@ def atomic_write(path, text):
 def inventory(workspace):
     """Prune before descent, including large model files and generated outputs excluded from documentation inventory."""
     rows = []
+    private_dirs = {"nova_body/self", "nova_body/tasking", "nova_body/memory",
+                    "nova_body/nova_created/cole_journal", "nova_body/nova_created/nova_night_notes",
+                    "general_tools/nova_updater/state", "general_tools/upkeep/nova_updater/state"}
     for current, dirs, files in os.walk(workspace, followlinks=False):
         root = Path(current)
         dirs[:] = sorted(d for d in dirs if d not in SKIP and d != 'Archive' and not d.startswith('.')
-                         and not (root / d).is_symlink() and not d.startswith('_archive'))
+                         and (root / d).relative_to(workspace).as_posix().casefold() not in private_dirs
+                       and not (root / d).is_symlink() and not d.startswith('_archive'))
         if root == workspace / "Orient":
             dirs[:] = []  # its explorer and published outputs are not generator inputs
             continue
@@ -679,6 +683,8 @@ def inventory(workspace):
             if name in {"calls.md", "Logger_Index.md", "FILE_INDEX.md", "FILE_INDEX_LINK.md", "GEMINI_INDEX.md"}:
                 continue
             # Never index personal logs, private evaluation fixtures or their contents.
+            if rel.casefold() in {"nova_body/nova_config.json", "nova_body/nova_status.json"}:
+                continue
             if rel.casefold().startswith(("nova_body/memory/", "nova_body/tasking/",
                     "nova_body/nova_created/cole_journal/", "nova_body/nova_witness/dev/",
                     "nova_body/nova_witness/controls/", "nova_body/nova_witness/holdout/",
@@ -1334,6 +1340,10 @@ disposable state, include the Windows native readiness rerun, and count provider
     readiness checks do not establish the model-driven embodiment criterion in step 6.
 
 ## Files and recovery
+
+Orient omits even filenames and sizes for SELF, local updater state, private configuration
+and runtime status. The public inventory describes source and documentation. A file browser
+must check the Git index and privacy rules separately before listing or serving source.
 
 Local Python `.venv/` and `venv/` trees are dependencies, including any model assets installed inside
 them. Root/workspace Git rules exclude them; built-in filters also keep them out of watcher events,
