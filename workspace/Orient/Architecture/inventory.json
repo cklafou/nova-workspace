@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-22T05:22:41+00:00",
-  "input_sha256": "08a32459e8239baebe05e2acdc3630ecc6e2cb3c8309599c5327c057ba9cd940",
+  "generated_at": "2026-12-23T05:07:42+00:00",
+  "input_sha256": "9ab77b588c60e460c572bedc65dd57713b719072e6047242ed81519029cd08a5",
   "files": [
     {
       "path": "NovaChatOnly.cmd",
@@ -86,7 +86,7 @@
     {
       "path": "general_tools/architecture_map/reviews.json",
       "owner": "detachable tool",
-      "bytes": 79380
+      "bytes": 80409
     },
     {
       "path": "general_tools/architecture_map/serve.py",
@@ -931,7 +931,7 @@
     {
       "path": "general_tools/maps/architecture_map/notes/security.md",
       "owner": "detachable tool",
-      "bytes": 9236
+      "bytes": 10113
     },
     {
       "path": "general_tools/maps/architecture_map/notes/shelf.md",
@@ -946,7 +946,7 @@
     {
       "path": "general_tools/maps/architecture_map/organization.py",
       "owner": "detachable tool",
-      "bytes": 2271
+      "bytes": 2472
     },
     {
       "path": "general_tools/maps/architecture_map/orient.py",
@@ -8969,6 +8969,61 @@
       "bytes": 7669
     },
     {
+      "path": "nova_body/nova/gateway/Preview.cmd",
+      "owner": "body",
+      "bytes": 209
+    },
+    {
+      "path": "nova_body/nova/gateway/README.md",
+      "owner": "body",
+      "bytes": 5694
+    },
+    {
+      "path": "nova_body/nova/gateway/__init__.py",
+      "owner": "body",
+      "bytes": 181
+    },
+    {
+      "path": "nova_body/nova/gateway/__main__.py",
+      "owner": "body",
+      "bytes": 2272
+    },
+    {
+      "path": "nova_body/nova/gateway/access.py",
+      "owner": "body",
+      "bytes": 1816
+    },
+    {
+      "path": "nova_body/nova/gateway/phone.css",
+      "owner": "body",
+      "bytes": 6804
+    },
+    {
+      "path": "nova_body/nova/gateway/phone.html",
+      "owner": "body",
+      "bytes": 5227
+    },
+    {
+      "path": "nova_body/nova/gateway/phone.js",
+      "owner": "body",
+      "bytes": 10580
+    },
+    {
+      "path": "nova_body/nova/gateway/routes.py",
+      "owner": "body",
+      "bytes": 3954
+    },
+    {
+      "path": "nova_body/nova/gateway/server.py",
+      "owner": "body",
+      "bytes": 3281
+    },
+    {
+      "path": "nova_body/nova/gateway/test_phone.py",
+      "owner": "body",
+      "bytes": 4387
+    },
+    {
       "path": "nova_body/nova/memory/__init__.py",
       "owner": "body",
       "bytes": 68
@@ -10079,6 +10134,11 @@
       "bytes": 11705
     },
     {
+      "path": "nova_body/tests/test_gateway.py",
+      "owner": "body",
+      "bytes": 8233
+    },
+    {
       "path": "nova_body/tests/test_generation_work_state.py",
       "owner": "body",
       "bytes": 13663
@@ -10341,7 +10401,7 @@
     "general_tools/maps/architecture_map/build.py": "76203db2e9c137d61a327cd12a6f382b4aefebd5949fd4f3708ff26bd8acfd28",
     "general_tools/maps/architecture_map/experience.js": "c14627f09fdc1b7449bd0447741649c66eec0393084e9a8fd35a146b2141d3a6",
     "general_tools/maps/architecture_map/migration_inventory.py": "ce45a179719e7a58a7480ed48e438af97a49c3812d99410fcd87f80a013b4d4a",
-    "general_tools/maps/architecture_map/organization.py": "bd9733a4e022259882de5a5ff6fc446df1a5b44454aac4e2e6b7b74beeec52b3",
+    "general_tools/maps/architecture_map/organization.py": "cc124c96913ac3236b196934d0983a62c816ebed7206528738bde5bed4a29194",
     "general_tools/maps/architecture_map/orient.py": "f3a929f80135ed780b95139bc1f4be9ae463471cde2bdb885953d2d08da1f416",
     "general_tools/maps/architecture_map/serve.py": "e127b7f3a8c942a895745b3b82d14d467be2e17421a0304a198c2e868a1f25e4",
     "general_tools/maps/architecture_map/test_architecture.py": "593c5ed66df703f95ffb526e6b8c11e9d353b642d0b6c4e6f7f72f81bedc8b71",
@@ -10536,6 +10596,16 @@
     "nova_body/nova/creating/imagination/__init__.py": "6f7f831738e85baa7ec72f83818ef20842f891632a9b5de2fda9f9dc3f377477",
     "nova_body/nova/creating/imagination/imagination.py": "551d99fa1bb7016e6a991c626dc2ed8f157f86b7dd5b11a6c3825418d68249cd",
     "nova_body/nova/creating/imagination/palette.py": "b37d2ebfdf5cb93138b3aa7ddf0fe8e24d97891499b5994ed1c5d63204722ce0",
+    "nova_body/nova/gateway/Preview.cmd": "f57393991a1ccc794fc015c39de7314daac89836725b4267a16ea5a3fdb25e3c",
+    "nova_body/nova/gateway/__init__.py": "41bfc9f2f34618459ac91880e9f8f1ece0e70f23334dc659cdeb24103d28d038",
+    "nova_body/nova/gateway/__main__.py": "8fe9beb0068fa44d355792165d82f334322876f6b85a0d7c52d4f80b4fca89f9",
+    "nova_body/nova/gateway/access.py": "62e2af077f93ef4e0eca845f984d963f13ac7b1f8a4689e6d287822bca34123a",
+    "nova_body/nova/gateway/phone.css": "f93044dbb3336993a759c20fb5bc2afffc96ddb8739ba3f08f8a2acc82b72aea",
+    "nova_body/nova/gateway/phone.html": "1aaa9b85102860ea779940725931401a631bf24322f8342e18ada7b8d62f2603",
+    "nova_body/nova/gateway/phone.js": "bea78d09ef225fb3f52729475055c076a80fea1df97366efcc4a14a9875f0734",
+    "nova_body/nova/gateway/routes.py": "4a0249001cec18679141bc40f4d0a9a91b6c1509cf1e4e2faa36c90861eaee1c",
+    "nova_body/nova/gateway/server.py": "b35d2b7ee4449c5ff36427198692e6bcfa2b9bd60d819706fb0c23109d32a977",
+    "nova_body/nova/gateway/test_phone.py": "dd61c0c0a9391ea619f54ba77ba4243999b25deaf1c97f954ed799442b55b849",
     "nova_body/nova/memory/__init__.py": "164be953b395cc3a119e6588453d2ca72d20cb912a2fca90bcd72cc5ff1d7316",
     "nova_body/nova/memory/embedder.py": "3626897ce880f8b4da413c2546f90ca3bae41e51f429568d71c6f6f840ccca95",
     "nova_body/nova/memory/goals.py": "7097ab6b5261a40e395637c9f4bb1f75d8d7aa08bc45640b4f60302b36178bb6",
@@ -10696,10 +10766,10 @@
     "start_llama_qwen36.cmd": "3297f9b8977d45d037c3043c9bafccd4c8f6a737a5dae5eb7f88dc171c6a2fb0"
   },
   "document_hashes": {
-    "README.md": "232ca37bd5de43cecee02d6b679cac00f890597c33a4b13ec41dc51feb7b0e31",
-    "ARCHITECTURE.md": "496e472d9f469095967a6f57f398a0875ec2814263bbb81a544ea518a35ce666",
-    "OPERATIONS.md": "c8fbabb0ba2654d926118a4cdcd1ce0d0a6c761273fc0f05f2e9bc4a5858faf0",
-    "INDEX.md": "5f08c14ca8797e2e8c5c214a60ac1d88a1288093c276a36a30e8d9f8ea18e75f"
+    "README.md": "57099169f9b82d3e313b501b3bf6e1b1f8e10d03bf70f2aa13e9d083e035c037",
+    "ARCHITECTURE.md": "430d5779a6b35cd1d9382dec5f1b4951de46766ab55568e1ad0fb7b0bc6e7236",
+    "OPERATIONS.md": "4f5f0e72643eed1ee88f2a01ec1d7213b1ea8b5b4633db3e9676ecbc7ee7281e",
+    "INDEX.md": "f4b4ff352dc0fe174cfb8c1e467a0b390ac99544393e2689e36ed53a21fe1b10"
   },
   "review_needed": [],
   "unknown_review_sections": [],

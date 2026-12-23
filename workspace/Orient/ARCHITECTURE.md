@@ -1,7 +1,7 @@
 <!-- @nova: Describe Nova faculties, ownership boundaries and execution paths. -->
 # Architecture and ownership
 
-_Facts regenerated 2026-12-22T05:22:41+00:00 from source (input `08a32459e823`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-23T05:07:42+00:00 from source (input `9ab77b588c60`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 ## Execution path
 
@@ -110,6 +110,7 @@ nor reliable autonomous judgment.
 |---|---|---:|
 | `nova_paths` | Canonical body/workspace paths; relocated state never falls back to a second copy. | 1 |
 | `nova/runtime` | Lifecycle, work ownership, conversation storage, model connections and logbook code. Historical receipts are evidence, not proof of current behavior. | 20 |
+| `nova/gateway` | Opt-in local phone and watch preview, two authenticated reads and optional Orient comparison. Internet access and device enrollment are pending. | 6 |
 | `nova/settings` | Configuration loading and tunables; personal configuration stays in its existing data home. Some paths still keep independent constants. | 3 |
 | `nova/thinking` | Reply loop, wake cycle, task board, task staging and speaker roles. | 9 |
 | `nova/context` | Conversation messages, grounding, context budget and request contracts. | 5 |

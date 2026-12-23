@@ -19,6 +19,19 @@ Nova's own launcher-started services bind `127.0.0.1`: chat 8765 (`faces/nova_ch
 from the network unless something on this machine forwards to it. This covers only those services: her VM
 desktop viewer, the avatar preview and other programs on this PC have their own bindings.
 
+### Mobile gateway preview
+
+Open `nova_body/nova/gateway/Preview.cmd` on this PC for a 15-minute phone layout and simulated
+watch. No network access from other devices is enabled. This opt-in process uses an ephemeral
+loopback port. Its temporary session reads Nova's clock and the local controller mode only.
+It checks the optional Orient inventory before reads. Documents cannot authorize new actions.
+A separate API-only development mode on loopback 8768 verifies a pre-enrolled Google account.
+Interactive sign-in, device enrollment, remote transport and remote conversations are still pending.
+See [the gateway guide](../nova_body/nova/gateway/README.md) for the local checks and limitations.
+
+Keep the preview and existing desktop services private. Future remote access needs its own
+authenticated transport, per-device revocation and permission checks on every action.
+
 ### The HTTP gate — `faces/nova_chat/server.py::_auth_gate`
 
 1. **Loopback passes untouched** (`_LOCAL_HOSTS`) — the owner, at the machine.

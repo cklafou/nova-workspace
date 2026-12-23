@@ -153,7 +153,7 @@
       }
     },
     "ARCHITECTURE.md#Body faculties": {
-      "reviewed": "2026-11-04",
+      "reviewed": "2026-12-23",
       "edit": "general_tools/maps/architecture_map/organization.py",
       "watch": [
         "nova_body/nova/acting/tool_router.py",
@@ -178,10 +178,11 @@
         "nova_body/nova/checking/evaluation/casekit.py",
         "nova_body/nova/checking/evaluation/extract_golden.py",
         "nova_body/nova/checking/evaluation/replay.py",
-        "general_tools/maps/architecture_map/organization.py"
+        "general_tools/maps/architecture_map/organization.py",
+        "nova_body/nova/gateway/routes.py"
       ],
       "baseline": {
-        "general_tools/maps/architecture_map/organization.py": "bd9733a4e022259882de5a5ff6fc446df1a5b44454aac4e2e6b7b74beeec52b3",
+        "general_tools/maps/architecture_map/organization.py": "cc124c96913ac3236b196934d0983a62c816ebed7206528738bde5bed4a29194",
         "nova_body/nova/acting/computer/__init__.py": "14b2707156e26d24fa99a53fefc4f65978e3ef9a8fe8c45ee71b82cb1ddc96c2",
         "nova_body/nova/acting/computer/backends.py": "fcabdbf0bb7f3f9420126779314eba4087fec03e6760eac8636ae76d33b3e0a8",
         "nova_body/nova/acting/computer/computer.py": "984730dc52fdebb11e7ff0c79e4e26a4a1705df9e43cc18f31fc4fb22c233ea9",
@@ -198,6 +199,7 @@
         "nova_body/nova/checking/evaluation/casekit.py": "dd380659c39b3fee581cb25a10408fd5d7fc77e5a95408159df8df6d79babaf3",
         "nova_body/nova/checking/evaluation/extract_golden.py": "24ded89e67ce7aee00c4607e378cea10025b4c1ba9b6f5236227adffdb6c10b4",
         "nova_body/nova/checking/evaluation/replay.py": "f3bed3975c523b86112d9285756270e7436e8f2bcbbf5775bc7d5a87a375af8e",
+        "nova_body/nova/gateway/routes.py": "4a0249001cec18679141bc40f4d0a9a91b6c1509cf1e4e2faa36c90861eaee1c",
         "nova_body/nova/memory/goals.py": "9adca95851f697a7756beb7ebb3e5640f6aa9d27c34c263ab85a5c8144810891",
         "nova_body/nova/memory/journal.py": "f68dbf1733668d1edf5fd324d612f04f187826a3c09f3a7e9c8c2583a20f2176",
         "nova_body/nova/memory/log_reader.py": "5c68c4305048f2a3bc89b67baaaebfa8b710911221341ea2da63000b1671d56a",
@@ -711,7 +713,7 @@
       "edit": "general_tools/maps/architecture_map/orient.py"
     },
     "OPERATIONS.md#Security model": {
-      "reviewed": "2026-11-04",
+      "reviewed": "2026-12-23",
       "edit": "general_tools/maps/architecture_map/notes/security.md",
       "watch": [
         "general_tools/faces/nova_chat/server.py::_auth_gate",
@@ -733,7 +735,9 @@
         "general_tools/faces/nova_chat/lifecycle.py",
         "general_tools/faces/nova_console/hub.py",
         "general_tools/faces/nova_chat/voice_control.py",
-        "general_tools/faces/nova_chat/server.py::_stop_request"
+        "general_tools/faces/nova_chat/server.py::_stop_request",
+        "nova_body/nova/gateway/*.py",
+        "nova_body/nova/gateway/phone.js"
       ],
       "baseline": {
         "general_tools/faces/nova_chat/collaboration.py": "4674dde6484bc03ab9b4838cfb55f7191be7338acfe7131aa47b254c96020505",
@@ -755,6 +759,13 @@
         "general_tools/launch/NovaLauncher.py": "9ea2e9903eac56bd09e6e83a0cb5fd9462154ce02bbe992e3163352a6eeef9d0",
         "general_tools/upkeep/code_health/audit_scripts.py::check_secret_exclusions": "006e27aa112840c07bf77bf34cf875161b1765457b8f6693900b4af09ddefb3d",
         "nova_body/nova/acting/tool_router.py::_catastrophic": "5fc5fada82bcb7683b15da7f910f637e4f14864ced23289cd1e2f40b84c795a3",
+        "nova_body/nova/gateway/__init__.py": "41bfc9f2f34618459ac91880e9f8f1ece0e70f23334dc659cdeb24103d28d038",
+        "nova_body/nova/gateway/__main__.py": "8fe9beb0068fa44d355792165d82f334322876f6b85a0d7c52d4f80b4fca89f9",
+        "nova_body/nova/gateway/access.py": "62e2af077f93ef4e0eca845f984d963f13ac7b1f8a4689e6d287822bca34123a",
+        "nova_body/nova/gateway/phone.js": "bea78d09ef225fb3f52729475055c076a80fea1df97366efcc4a14a9875f0734",
+        "nova_body/nova/gateway/routes.py": "4a0249001cec18679141bc40f4d0a9a91b6c1509cf1e4e2faa36c90861eaee1c",
+        "nova_body/nova/gateway/server.py": "b35d2b7ee4449c5ff36427198692e6bcfa2b9bd60d819706fb0c23109d32a977",
+        "nova_body/nova/gateway/test_phone.py": "dd61c0c0a9391ea619f54ba77ba4243999b25deaf1c97f954ed799442b55b849",
         "nova_body/nova/thinking/principals.py": "03c28f0c0b8475550c46245fe36bac506ced5330c2193ec3ec77951e490c716c"
       }
     },

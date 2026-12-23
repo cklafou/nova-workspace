@@ -1,7 +1,7 @@
 <!-- @nova: Inventory project source and documentation without exposing personal records or secrets. -->
 # Project file index
 
-_Facts regenerated 2026-12-22T05:22:41+00:00 from source (input `08a32459e823`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-23T05:07:42+00:00 from source (input `9ab77b588c60`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 Canonical inventory owned by Orient. Secrets, personal history, stores, caches, archives and large model weights are omitted from the documentation inventory. The ownership table in Architecture describes those stores. Links are local; sync transports this output.
 
@@ -453,6 +453,17 @@ Canonical inventory owned by Orient. Secrets, personal history, stores, caches, 
 - [nova_body/nova/creating/imagination/__init__.py](../nova_body/nova/creating/imagination/__init__.py) — Nova's imagination — her visual-creation faculty; drives a local ComfyUI server to turn intent into images (self-expression, sketches,…
 - [nova_body/nova/creating/imagination/imagination.py](../nova_body/nova/creating/imagination/imagination.py) — Nova module at nova_body/nova/creating/imagination/imagination.py.
 - [nova_body/nova/creating/imagination/palette.py](../nova_body/nova/creating/imagination/palette.py) — Her palette — the mediums she can paint in, and what each one is FOR.
+- [nova_body/nova/gateway/__init__.py](../nova_body/nova/gateway/__init__.py) — Provide an opt-in read-only gateway for phone and watch clients without starting Nova.
+- [nova_body/nova/gateway/__main__.py](../nova_body/nova/gateway/__main__.py) — Start a temporary, loopback-only Observatory phone preview without changing any Nova service.
+- [nova_body/nova/gateway/access.py](../nova_body/nova/gateway/access.py) — Authenticate read-only gateway requests using one configured Google account or an isolated local preview.
+- [nova_body/nova/gateway/phone.css](../nova_body/nova/gateway/phone.css) — Give the local phone and watch preview large touch controls and a compact Observatory layout.
+- [nova_body/nova/gateway/phone.html](../nova_body/nova/gateway/phone.html) — Show a touch-first Observatory home, live route map and simulated watch using only read-only gateway data.
+- [nova_body/nova/gateway/phone.js](../nova_body/nova/gateway/phone.js) — Refresh a least-privilege phone view and simulated watch from the local gateway manifest.
+- [nova_body/nova/gateway/Preview.cmd](../nova_body/nova/gateway/Preview.cmd) — Open the Observatory mobile preview from any relocated Nova Body on Windows.
+- [nova_body/nova/gateway/README.md](../nova_body/nova/gateway/README.md) — Run the local Observatory phone and watch preview, understand its trust boundary and plan remote access.
+- [nova_body/nova/gateway/routes.py](../nova_body/nova/gateway/routes.py) — Project approved body capabilities into a small versioned manifest and dispatch exact read-only actions.
+- [nova_body/nova/gateway/server.py](../nova_body/nova/gateway/server.py) — Serve the mobile preview and two protected read-only API operations on an explicit local origin.
+- [nova_body/nova/gateway/test_phone.py](../nova_body/nova/gateway/test_phone.py) — Exercise gateway discovery, phone layouts, the watch preview and session expiry with a disposable browser.
 - [nova_body/nova/memory/__init__.py](../nova_body/nova/memory/__init__.py) — memory code namespace; faculties load only when requested.
 - [nova_body/nova/memory/embedder.py](../nova_body/nova/memory/embedder.py) — Load cached semantic-memory embedders once per process and encode text/images without fabricating failed vectors.
 - [nova_body/nova/memory/goals.py](../nova_body/nova/memory/goals.py) — Nova module at nova_body/nova/memory/goals.py.
@@ -2120,6 +2131,7 @@ Canonical inventory owned by Orient. Secrets, personal history, stores, caches, 
 - [nova_body/tests/test_conversation_context.py](../nova_body/tests/test_conversation_context.py) — Verify body-owned and face-delegated conversation formatting preserve frozen clock, labels, images and provider payloads without services.
 - [nova_body/tests/test_conversation_pending.py](../nova_body/tests/test_conversation_pending.py) — Verify pending-input inspection cannot mutate, consume or acknowledge a body conversation queue.
 - [nova_body/tests/test_conversation_segments.py](../nova_body/tests/test_conversation_segments.py) — Verify useful body-owned output segments, frozen audits, total budgets, and explicit Stop without provider cancellation on input.
+- [nova_body/tests/test_gateway.py](../nova_body/tests/test_gateway.py) — Verify the phone gateway with isolated credentials, optional Orient data and no personal records.
 - [nova_body/tests/test_generation_work_state.py](../nova_body/tests/test_generation_work_state.py) — Verify current body work snapshots at real generation boundaries without providers or personal state.
 - [nova_body/tests/test_koels_launcher.py](../nova_body/tests/test_koels_launcher.py) — Prove KoELS preload arguments survive the real Windows launcher and current llama parser without loading models.
 - [nova_body/tests/test_lancedb_init.py](../nova_body/tests/test_lancedb_init.py) — Verify cached embedder initialization and singleton concurrency without loading models, querying memory or accessing Nova state.
