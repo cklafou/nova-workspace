@@ -980,9 +980,9 @@ clock placement, audio-stage distinctions, request coverage and strict verdict p
 
 **December 23 prompt order.** Two-turn tests now check that changing the clock and recall
 preserves the prompt through the previous request. The provider receives live context and the
-current step together on the first call. Tool results and follow-ups remain separate. Reusable
-text is a prerequisite for cache hits. Actual tokens read and elapsed time still need a model run
-with the intervening witness calls and the configured cache.
+current step together on the first call. Tool results and follow-ups remain separate. Two local
+model-only replays with intervening audits restored 28,803 tokens and read 1,315 on the second
+reply. Mean prompt evaluation fell from 21.79 to 1.65 seconds. Full reply latency remains unmeasured.
 
 **What the follow-up actually exercised:**
 
@@ -1372,7 +1372,8 @@ a removal commit on another PC. A checkout can remove formerly tracked files the
 
 The existing Watcher backup pass now includes memory documents and task records in local session
 snapshots. The weekly source zip also covers the extensionless task file and Witness images.
-Local archives are recovery copies on this PC. Arrange a separate approved off-site backup.
+Local archives are recovery copies on this PC. A separate Drive pass keeps approved records under
+`Private_Backup/`. See Working away from this PC for the scope, destination checks and manual command.
 
 Temporary diagnostics belong in `Temp/` beside their owner. Retired files go to
 `_admin/Trash/<change>_<date>/` with a manifest and `WHY.md`; preserve original relative paths,

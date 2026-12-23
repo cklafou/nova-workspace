@@ -1,5 +1,6 @@
 # @nova: Verify scoped Drive uploads, single-writer coordination and recovery without contacting Google.
 import hashlib
+import json
 from pathlib import Path
 import runpy
 import sys
@@ -9,6 +10,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
+from general_tools.upkeep import privacy_guard
 from general_tools.upkeep.nova_sync import drive, watcher
 
 
@@ -168,6 +170,137 @@ class PublicationTests(unittest.TestCase):
         listing = b"\0".join(n.encode() for n in names)
         with patch.object(drive.subprocess, "check_output", side_effect=[listing, b"excluded.py\0"]):
             self.assertEqual(drive._project_paths(), [self.root / "public.py"])
+
+    def private_fixture(self):
+        """A nested workspace, so repository-level records stay inside the temporary folder."""
+        workspace = self.root / "repo" / "workspace"
+        override = patch.object(drive, "WORKSPACE_DIR", workspace)
+        override.start()
+        self.addCleanup(override.stop)
+        body = "workspace/nova_body/"
+        kept = ["logs/test.jsonl", "logs/llama/bad_requests.jsonl", body + "memory/profile.md", body + "memory/audit_queue.json",
+                body + "memory/reports/PASSOVER_1.md", body + "Tasking/tasks", body + "Tasking/tasks.json",
+                body + "Nova_Created/Cole_journal/a.json", body + "nova_witness/golden_seed.jsonl",
+                body + "nova_witness/dev/images/a.png"]
+        kept += [body + f"nova_witness/{name}/a.jsonl" for name in ("cases", "controls", "holdout", "reports")]
+        left = [body + "memory/Design_Principles.md", body + "memory/reports/engineering.md",
+                body + "nova_witness/replay.py", body + "logs/pipeline.jsonl", body + "memory/state.sqlite3",
+                body + "memory/secrets/a.json", body + "memory/nova_users.json", body + "memory/.auth_token", body + "memory/x_token.json",
+                body + "memory/client_secret_1.json", body + "nova_witness/holdout/h.tar.gz", "workspace/public.py"]
+        for name in kept + left:
+            path = workspace.parent / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b"fixture")
+        (self.root / "private-backup.json").write_text(json.dumps({
+            "project_folder_id": "project", "paths": kept}), encoding="utf-8")
+        self.api.get.return_value.execute.return_value.update(shared=False, ownedByMe=True, trashed=False)
+        return kept
+
+    def test_private_backup_covers_protected_records_without_credentials(self):
+        kept = self.private_fixture()
+        self.assertEqual({relative.as_posix() for _, relative in drive._private_paths()}, set(kept))
+        roots = [root.casefold() for root in drive.PRIVATE_ROOTS]
+        for entry in (*privacy_guard.PRIVATE, privacy_guard.MEMORY.rstrip("/")):
+            if entry != privacy_guard.BODY + "logs":  # runtime churn, deliberately local
+                self.assertTrue(any(entry == root or entry.startswith(root + "/") for root in roots), entry)
+
+    def test_private_backup_requires_an_unshared_folder_and_exact_bytes(self):
+        kept = self.private_fixture()
+        root = dict(self.api.get.return_value.execute.return_value)
+        del root["shared"]
+        self.api.create.return_value.execute.return_value = {"id": "f", "name": "x", "mimeType": drive.FOLDER}
+        with patch.object(drive, "_connect", return_value=self.service), \
+                patch.object(drive.DriveFolder, "publish", return_value=True) as publish:
+            for shared in ({"shared": True}, {}, {"shared": None}, {"shared": False, "ownedByMe": False}):
+                self.api.get.return_value.execute.return_value = {**root, **shared}
+                self.assertFalse(drive.sync_to_drive(private_only=True, root_id="project"))
+                publish.assert_not_called()
+            self.api.get.return_value.execute.return_value = {**root, "shared": False}
+            self.assertTrue(drive.sync_to_drive(private_only=True, root_id="project"))
+            sent = {call.args[0].as_posix(): call.args[1:] for call in publish.call_args_list}
+            self.assertEqual(set(sent), {drive.PRIVATE_FOLDER + "/" + name for name in kept})
+            self.assertTrue(all(data == b"fixture" and mime in ("text/plain", "image/png") for data, mime in sent.values()))
+            publish.side_effect = IOError("temporary")
+            self.assertFalse(drive.sync_to_drive(private_only=True, root_id="project"))
+        self.api.delete.assert_not_called()
+
+    def test_private_plan_rejects_destination_change_and_unapproved_new_paths(self):
+        kept = self.private_fixture()
+        extra = drive.WORKSPACE_DIR / "nova_body/memory/new.md"
+        extra.write_bytes(b"pending")
+        with patch.object(drive, "_connect", return_value=self.service), \
+                patch.object(drive.DriveFolder, "publish", return_value=True) as publish:
+            self.assertFalse(drive.sync_to_drive(private_only=True, root_id="other"))
+            publish.assert_not_called()
+            with patch("builtins.print") as output:
+                self.assertTrue(drive.sync_to_drive(private_only=True, root_id="project"))
+                self.assertTrue(any("need review" in str(call) for call in output.call_args_list))
+            self.assertEqual(publish.call_count, len(kept))
+            publish.reset_mock()
+            (drive.WORKSPACE_DIR.parent / kept[0]).unlink()
+            self.assertFalse(drive.sync_to_drive(private_only=True, root_id="project"))
+            self.assertEqual(publish.call_count, len(kept) - 1)
+            (self.root / "private-backup.json").unlink()
+            self.assertFalse(drive.sync_to_drive(private_only=True, root_id="project"))
+        self.api.delete.assert_not_called()
+
+    def test_shared_or_unknown_backup_directory_nested_folder_and_existing_file_block_writes(self):
+        self.private_fixture()
+        (self.root / "private-backup.json").write_text(json.dumps({
+            "project_folder_id": "project", "paths": ["logs/test.jsonl"]}), encoding="utf-8")
+        parts = [drive.PRIVATE_FOLDER, "logs", "test.jsonl"]
+        with patch.object(drive, "_connect", return_value=self.service):
+            for unsafe in range(3):
+                for missing in (False, True):
+                    pages = []
+                    for i, part in enumerate(parts[:unsafe + 1]):
+                        info = dict(id=str(i), name=part, ownedByMe=True, shared=(i == unsafe),
+                                    trashed=False, mimeType=drive.FOLDER if i < 2 else "text/plain")
+                        if missing and i == unsafe:
+                            del info["shared"]
+                        pages.append({"files": [info]})
+                    self.api.list.return_value.execute.side_effect = pages
+                    with self.subTest(depth=unsafe, missing=missing):
+                        self.assertFalse(drive.sync_to_drive(private_only=True, root_id="project"))
+                        self.assertEqual(self.api.list.return_value.execute.call_count, unsafe + 1)
+                        self.api.list.return_value.execute.reset_mock()
+            self.api.create.assert_not_called()
+            self.api.update.assert_not_called()
+
+    def test_private_copy_then_matching_pass_uses_raw_media_only(self):
+        self.private_fixture()
+        (self.root / "private-backup.json").write_text(json.dumps({
+            "project_folder_id": "project", "paths": ["logs/test.jsonl"]}), encoding="utf-8")
+        def entry(i, name, mime):
+            return dict(id=i, name=name, mimeType=mime, ownedByMe=True, shared=False, trashed=False)
+        one = entry("1", drive.PRIVATE_FOLDER, drive.FOLDER)
+        two = entry("2", "logs", drive.FOLDER)
+        obj = dict(entry("3", "test.jsonl", "text/plain"), md5Checksum=hashlib.md5(b"fixture").hexdigest())
+        self.api.list.return_value.execute.side_effect = [{"files": items}
+            for items in ([], [], [], [one], [two], [obj])]
+        self.api.create.return_value.execute.side_effect = [one, two, obj]
+        with patch.object(drive, "_connect", return_value=self.service), \
+                patch.object(drive, "MediaIoBaseUpload", create=True, side_effect=lambda f, **kw: f.read()), \
+                patch.object(drive, "_publish_pass", side_effect=AssertionError("Private only")):
+            for _ in range(2):
+                self.assertTrue(drive.sync_to_drive(private_only=True, root_id="project"))
+        self.assertEqual(self.api.create.call_count, 3)
+        self.assertEqual(self.api.create.call_args.kwargs["media_body"], b"fixture")
+        self.api.update.assert_not_called()
+        self.api.delete.assert_not_called()
+
+    def test_project_pass_reports_a_refused_private_backup(self):
+        self.private_fixture()
+        with patch.object(drive, "_connect", return_value=self.service), \
+                patch.object(drive, "_project_paths", return_value=[]), \
+                patch.object(drive, "_backup_private", side_effect=RuntimeError("shared")) as backup:
+            self.assertFalse(drive.sync_to_drive(root_id="project"))
+            backup.side_effect = None
+            backup.return_value = (1, 0, 0)
+            self.assertTrue(drive.sync_to_drive(root_id="project"))
+            backup.reset_mock()
+            drive.sync_to_drive(gallery_only=True, root_id="project")
+            backup.assert_not_called()
 
 
 if __name__ == "__main__":

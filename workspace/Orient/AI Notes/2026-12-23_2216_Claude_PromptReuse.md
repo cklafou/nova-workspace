@@ -1,7 +1,7 @@
 <!-- @nova: Record why changing prompt text now goes last, how it stays private, and what is still untimed. -->
 # Prompt reuse: changing text now goes last (Claude)
 
-**Summary:** Her model can now reuse most of its prompt between messages. The change is installed, tested and reviewed by Codex. **Not yet timed on the live model.**
+**Summary:** Her model can now reuse most of its prompt between messages. The change is installed, tested and reviewed by Codex. Timed on the live model the same evening: prompt reading for a second message fell from 21.8 s to 1.65 s.
 
 ## Why
 On December 20 a reply took 66-76 s, and about 40 s of that was her model re-reading its whole
@@ -33,9 +33,19 @@ after it unusable to the cache.
 - Codex ran version 2 on Windows: 313 body tests, no failures, four known skips. The final version
   adds one small fix it suggested (a fence that cannot fit both ends is sent empty).
 
+## Live timing (2026-12-23, run by Codex, model server alone, two runs)
+| Second message | Tokens read | Tokens reused | Reading time, average |
+|---|---|---|---|
+| Old order | 30,074 | 0 | 21.8 s |
+| New order | 1,315 | 28,803 | 1.65 s |
+
+The saved prompt came back after a Witness audit had used the only slot in between, which is the real
+order of work. The first message after a model start still reads everything, about 22 s. This measures
+prompt reading, not a whole reply. Raw results: `Temp/claude-review/speed_timing/`.
+
 ## Not done
-- Live timing. `Temp/claude-review/speed_timing_v2.zip` needs only the model server, and needs
-  Cole's yes first. My estimate of ~2 s instead of ~41 s of reading is not proven until then.
 - Once a long chat passes the character budget, dropping the oldest message still forces one full
   re-read per reply. Dropping history in larger steps would fix that.
-- December 20 also showed slower raw model speed than October 6. Cause unknown.
+- December 20 showed slower raw model speed (815 tokens/s reading, 12 writing). This run was back to about
+  1,390 and 23, so the slowdown is not permanent. Its cause is still unknown: other programs that day,
+  or a full Nova start itself, which has not been timed yet.

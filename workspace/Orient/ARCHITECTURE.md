@@ -1,7 +1,7 @@
 <!-- @nova: Describe Nova faculties, ownership boundaries and execution paths. -->
 # Architecture and ownership
 
-_Facts regenerated 2026-12-23T13:17:56+00:00 from source (input `66a12c6ec45f`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-23T13:56:54+00:00 from source (input `4ea77fe5f24f`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 ## Execution path
 
@@ -206,9 +206,9 @@ clock placement, audio-stage distinctions, request coverage and strict verdict p
 
 **December 23 prompt order.** Two-turn tests now check that changing the clock and recall
 preserves the prompt through the previous request. The provider receives live context and the
-current step together on the first call. Tool results and follow-ups remain separate. Reusable
-text is a prerequisite for cache hits. Actual tokens read and elapsed time still need a model run
-with the intervening witness calls and the configured cache.
+current step together on the first call. Tool results and follow-ups remain separate. Two local
+model-only replays with intervening audits restored 28,803 tokens and read 1,315 on the second
+reply. Mean prompt evaluation fell from 21.79 to 1.65 seconds. Full reply latency remains unmeasured.
 
 **What the follow-up actually exercised:**
 

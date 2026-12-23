@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-23T13:17:56+00:00",
-  "input_sha256": "66a12c6ec45f5280759891d34b31ea0f72d29d7181e335ccd75405554f955cfa",
+  "generated_at": "2026-12-23T13:56:54+00:00",
+  "input_sha256": "4ea77fe5f24fb2963a466102c96a85e401661b4ff38d5943fd9d40365c627878",
   "files": [
     {
       "path": "NovaChatOnly.cmd",
@@ -86,7 +86,7 @@
     {
       "path": "general_tools/architecture_map/reviews.json",
       "owner": "detachable tool",
-      "bytes": 82127
+      "bytes": 83949
     },
     {
       "path": "general_tools/architecture_map/serve.py",
@@ -901,7 +901,7 @@
     {
       "path": "general_tools/maps/architecture_map/notes/away.md",
       "owner": "detachable tool",
-      "bytes": 4010
+      "bytes": 5106
     },
     {
       "path": "general_tools/maps/architecture_map/notes/controller_layouts.md",
@@ -951,7 +951,7 @@
     {
       "path": "general_tools/maps/architecture_map/orient.py",
       "owner": "detachable tool",
-      "bytes": 102809
+      "bytes": 102957
     },
     {
       "path": "general_tools/maps/architecture_map/serve.py",
@@ -1351,7 +1351,7 @@
     {
       "path": "general_tools/upkeep/nova_sync/drive.py",
       "owner": "detachable tool",
-      "bytes": 29690
+      "bytes": 35897
     },
     {
       "path": "general_tools/upkeep/nova_sync/drive_copy.py",
@@ -1371,7 +1371,7 @@
     {
       "path": "general_tools/upkeep/nova_sync/tests/test_drive_publication.py",
       "owner": "detachable tool",
-      "bytes": 9347
+      "bytes": 18126
     },
     {
       "path": "general_tools/upkeep/nova_sync/tests/test_exclusions.py",
@@ -10092,7 +10092,7 @@
     "general_tools/maps/architecture_map/experience.js": "c14627f09fdc1b7449bd0447741649c66eec0393084e9a8fd35a146b2141d3a6",
     "general_tools/maps/architecture_map/migration_inventory.py": "ce45a179719e7a58a7480ed48e438af97a49c3812d99410fcd87f80a013b4d4a",
     "general_tools/maps/architecture_map/organization.py": "cc124c96913ac3236b196934d0983a62c816ebed7206528738bde5bed4a29194",
-    "general_tools/maps/architecture_map/orient.py": "cedeb01aea4020a32e2151399922395966b8f877bbfa244f7f0ccf9f734eb129",
+    "general_tools/maps/architecture_map/orient.py": "96061f10f26c3d6d8796d2828a27ec2fd1cf6b84cb87d0a793efde0071a4b623",
     "general_tools/maps/architecture_map/serve.py": "e127b7f3a8c942a895745b3b82d14d467be2e17421a0304a198c2e868a1f25e4",
     "general_tools/maps/architecture_map/test_architecture.py": "593c5ed66df703f95ffb526e6b8c11e9d353b642d0b6c4e6f7f72f81bedc8b71",
     "general_tools/maps/architecture_map/test_history.py": "f4e5f865909cf21fe863ca92b1b81aa83d1d0e1abb110b5be39297344fc84e2c",
@@ -10168,10 +10168,10 @@
     "general_tools/upkeep/nova_sync/__init__.py": "396bbce33716c5e18311a141175579026427843b4df17ce5af9984e5392bc150",
     "general_tools/upkeep/nova_sync/backup.py": "2e079f84a3002af652cc18363f952ee7b51c161dc0ba2aa7ef2f5e044241f0c0",
     "general_tools/upkeep/nova_sync/dir_patch.py": "2e13154adc0819dce827b80555cbe2604bd5bbca480b9f4556349b296a0baf2c",
-    "general_tools/upkeep/nova_sync/drive.py": "c831a994b4fa8754863d3a347e9aad4124f4d19670881348ae8562ce28599dbb",
+    "general_tools/upkeep/nova_sync/drive.py": "a5eebea2ee73c8ea24c5a5a4a87bee7aaf4ac166634f2e067a8e41a3ed16eff6",
     "general_tools/upkeep/nova_sync/drive_copy.py": "8f000e1812f81febe9d565036ed77b13f28191c376993df1a4ae0dd10abbe4d5",
     "general_tools/upkeep/nova_sync/tests/test_collaboration_privacy.py": "6df194f3a55cce21444129cdaee1735212a461aacb7fbae74e15d98127b3d564",
-    "general_tools/upkeep/nova_sync/tests/test_drive_publication.py": "d8365657b7508bf13e2b67722c1570f783f1f600e00056af4dbe000460e83f43",
+    "general_tools/upkeep/nova_sync/tests/test_drive_publication.py": "78d4e813b52741d0dc4e80648f2510cc88cf8b91034b895c04aa29cada6d42ce",
     "general_tools/upkeep/nova_sync/tests/test_exclusions.py": "1a658675b01f2406a4b6a1d39955a30a13dc6acec04fa3d7891ef58646a99559",
     "general_tools/upkeep/nova_sync/tests/test_frozen_training.py": "e9f0927b1cf760b49f620f3096ec773717b46f230f08086d90f896f1e9cfea23",
     "general_tools/upkeep/nova_sync/tests/test_gemini_index.py": "9d091d99afd08c84df077a207e0838add9b0bbb4980c38daa5c60e8da4af1252",
@@ -10456,10 +10456,10 @@
     "start_llama_qwen36.cmd": "3297f9b8977d45d037c3043c9bafccd4c8f6a737a5dae5eb7f88dc171c6a2fb0"
   },
   "document_hashes": {
-    "README.md": "871e72aba744ae9378f7f0c08420ba9af54e30a35726573f3eea1786401a4fa2",
-    "ARCHITECTURE.md": "840cd8653299bbdad8ddf4dd3f0196ffaa128f492bd4bbec926459291b36861f",
-    "OPERATIONS.md": "0fc49b2c016808efda667d2bb9e5fbe365fbb4ea4a88410c5a97f973b7fab4c5",
-    "INDEX.md": "06b0e19c9ff9173af07d50d76629da75904aca21eaa6c7cf44f89794fa9d1912"
+    "README.md": "9da67e4d233541123e25a05da730b88e94dbb5ad4eb0aab666e0b4886b7ba9e7",
+    "ARCHITECTURE.md": "bfc316e1f5de9854555205461bf72c216f06fe393ff2c7c9ac0ee686120f4105",
+    "OPERATIONS.md": "d9d12e5b3e118b3b0bc0416f6b3a8b36bafa7d5551c19f238e08319c9f874e14",
+    "INDEX.md": "d5b62d80036a5ab63800af9819dbca07140803ef4736139e26a5c244acb811d4"
   },
   "review_needed": [],
   "unknown_review_sections": [],

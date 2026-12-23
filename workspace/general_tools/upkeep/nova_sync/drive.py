@@ -1,4 +1,4 @@
-# @nova: Publish filtered project text and playable avatar voice samples to the selected Google Drive folder.
+# @nova: Publish project files and gallery media, plus approved private records to their owner-only Drive backup.
 """Drive uploads are additive. Remote-only files survive local renames and deletions."""
 _NOVA_WORKSPACE_ROOT = next((_p for _p in __import__("pathlib").Path(__file__).resolve().parents if (_p / "nova_body" / "nova_paths.py").is_file()), __import__("pathlib").Path(__file__).resolve().parents[3])
 
@@ -8,6 +8,7 @@ import tempfile
 import json
 import hashlib
 import subprocess
+import sys
 from contextlib import contextmanager
 from pathlib import Path
 from datetime import datetime
@@ -95,6 +96,13 @@ SECRET_SUFFIXES  = (".pem", ".key", ".p12", ".pfx", ".keystore",
 # (Cole, 2026-05-26). They're also worthless to Gemini. Skip any path part starting
 # with one of these prefixes.
 EXCLUDE_DIR_PREFIXES = (".nova_app_profile",)
+
+# Personal records that Git ignores on purpose (upkeep/privacy_guard.py decides which). They have
+# no other off-site copy, so the project pass also keeps exact copies under this Drive folder.
+PRIVATE_FOLDER = "Private_Backup"
+PRIVATE_ROOTS = ("logs", "workspace/nova_body/memory", "workspace/nova_body/Tasking",
+                 "workspace/nova_body/Nova_Created/Cole_journal", "workspace/nova_body/nova_witness")
+PRIVATE_IMAGES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp"}
 
 
 # -- Auth ---------------------------------------------------------------------
@@ -200,6 +208,89 @@ def _scan_local_files(allowed=None):
     return files
 
 
+def _is_credential(name):
+    lower = name.casefold()
+    return (lower in EXCLUDE_FILES - {"audit_queue.json", ".drive_sync_cache.json"}
+            or lower.startswith(("client_secret", ".env", ".nova-"))
+            or lower.endswith(SECRET_SUFFIXES + (".secret.json", "_credentials.json")))
+
+
+def _private_paths():
+    """Yield (path, repository-relative path) for protected records. Never credentials or databases."""
+    sys.path.insert(0, str(_NOVA_WORKSPACE_ROOT))
+    try:
+        from general_tools.upkeep.privacy_guard import protected_path
+    finally:
+        sys.path.pop(0)
+    repo = WORKSPACE_DIR.parent
+    for root in PRIVATE_ROOTS:
+        base = repo / root
+        if base.resolve() != base:
+            continue
+        for folder, dirs, names in os.walk(base):
+            here = Path(folder)
+            # Not EXCLUDE_DIRS: it skips every folder named "llama", and logs/llama holds conversations.
+            dirs[:] = sorted(d for d in dirs if d.casefold() not in {"__pycache__", ".ssh", "secrets", "credentials"}
+                             and (here / d).resolve() == here / d)
+            for name in sorted(names):
+                path = here / name
+                relative = path.relative_to(repo)
+                if (protected_path(relative.as_posix()) and not _is_credential(name)
+                        and path.suffix.lower() in INCLUDE_EXTENSIONS | set(PRIVATE_IMAGES) | {""}
+                        and path.resolve() == path and path.is_file() and path.stat().st_nlink == 1):
+                    yield path, relative
+
+
+def _require_private(item):
+    """Drive omits shared on some items. Never interpret a missing field as private."""
+    if (item.get("ownedByMe") is not True or item.get("shared") is not False
+            or item.get("trashed") is not False or item.get("driveId")):
+        raise RuntimeError("Private backup blocked. Check ownership, sharing and trash on Drive.")
+
+
+def _backup_private(remote):
+    """Sync only reviewed paths to their original destination. Do not enroll new files silently."""
+    plan = ROOT_CONFIG.with_name("private-backup.json")
+    if not plan.is_file():
+        raise RuntimeError("Private backup is not configured. Review the local folder and path list.")
+    config = json.loads(plan.read_text(encoding="utf-8"))
+    approved = config.get("paths")
+    if (remote.root_id != config.get("project_folder_id") or not isinstance(approved, list)
+            or not approved or not all(isinstance(k, str) and k for k in approved)
+            or len(set(approved)) != len(approved)):
+        raise RuntimeError("Private backup scope or destination changed. Review the local plan.")
+    # Values come from a fresh filtered walk. Never read a path supplied by the plan directly.
+    local = {rel.as_posix(): path for path, rel in _private_paths()}
+    additions = len(local.keys() - set(approved))
+    if additions:
+        print(f"[drive] Private backup: {additions} new local records need review. Not uploaded.", flush=True)
+    remote.begin_private()
+    uploaded = unchanged = 0
+    failed = len(set(approved) - local.keys())
+    if failed:
+        print(f"[drive] Private backup: {failed} approved records missing or excluded.", flush=True)
+    for key in approved:
+        if key not in local:
+            continue
+        path = local[key]
+        try:
+            if path.resolve() != path or path.stat().st_nlink != 1:
+                raise RuntimeError("File changed during selection.")
+            mime = PRIVATE_IMAGES.get(path.suffix.lower(), "text/plain")
+            if remote.publish(Path(PRIVATE_FOLDER) / key, path.read_bytes(), mime):
+                uploaded += 1
+            else:
+                unchanged += 1
+        except RuntimeError:
+            # A failed ownership/sharing check must halt the pass. Omit personal paths from logs.
+            raise RuntimeError("Private backup stopped. Check Drive privacy, duplicates and checksums.") from None
+        except Exception as exc:
+            failed += 1
+            print(f"[drive] Private backup failed for one record: {_error(exc)}", flush=True)
+    print(f"[drive] Private backup: {uploaded} uploaded, {unchanged} matching, {failed} failed.", flush=True)
+    return uploaded, unchanged, failed
+
+
 def _gallery_paths():
     """Only review assets, including files intentionally ignored by Git."""
     base = WORKSPACE_DIR / GALLERY
@@ -250,6 +341,18 @@ class DriveFolder:
         if root.get("trashed") or root.get("mimeType") != FOLDER or not root.get("capabilities", {}).get("canAddChildren"):
             raise RuntimeError("Selected Drive root is missing, trashed or not writable.")
         self.listings = {}
+        self.private = False
+
+    def begin_private(self):
+        """Recheck the root now and fetch fresh private listings even after a long project pass."""
+        root = self.api.get(fileId=self.root_id, fields="shared,ownedByMe,trashed,driveId").execute(
+            num_retries=API_RETRIES)
+        _require_private(root)
+        self.listings.clear()
+        self.private = True
+
+    def _fields(self, fields):
+        return fields + ",shared,ownedByMe,trashed,driveId" if self.private else fields
 
     def lookup(self, parent, name):
         if parent not in self.listings:
@@ -258,7 +361,7 @@ class DriveFolder:
             while True:
                 page = self.api.list(
                     q=f"'{parent}' in parents and trashed=false", pageSize=1000, pageToken=token,
-                    fields="nextPageToken,files(id,name,mimeType,md5Checksum,appProperties)"
+                    fields="nextPageToken,files(" + self._fields("id,name,mimeType,md5Checksum,appProperties") + ")"
                 ).execute(num_retries=API_RETRIES)
                 for item in page.get("files", []):
                     children.setdefault(item["name"], []).append(item)
@@ -269,6 +372,8 @@ class DriveFolder:
         found = self.listings[parent].get(name, [])
         if len(found) > 1:
             raise RuntimeError(f"Multiple Drive entries named {name!r}. Resolve the duplicate before retrying.")
+        if found and self.private:
+            _require_private(found[0])
         return found[0] if found else None
 
     def folder(self, parent, name):
@@ -276,7 +381,9 @@ class DriveFolder:
         if item is None:
             # A timed-out create may already have succeeded. Re-list next pass before retrying.
             item = self.api.create(body={"name": name, "parents": [parent], "mimeType": FOLDER},
-                                   fields="id,name,mimeType").execute(num_retries=0)
+                                   fields=self._fields("id,name,mimeType")).execute(num_retries=0)
+            if self.private:
+                _require_private(item)
             self.listings[parent][name] = [item]
         if item["mimeType"] != FOLDER:
             raise RuntimeError(f"Expected a Drive directory at {name!r}.")
@@ -307,13 +414,15 @@ class DriveFolder:
                 return False
             body = {"mimeType": content_type}
         media = MediaIoBaseUpload(io.BytesIO(data), mimetype=content_type, resumable=False)
-        fields = "id,name,mimeType,md5Checksum,appProperties"
+        fields = self._fields("id,name,mimeType,md5Checksum,appProperties")
         if old:
             item = self.api.update(fileId=old["id"], body=body, media_body=media,
                                    fields=fields).execute(num_retries=API_RETRIES)
         else:
             body.update(name=name, parents=[parent])
             item = self.api.create(body=body, media_body=media, fields=fields).execute(num_retries=0)
+        if self.private:
+            _require_private(item)
         self.listings[parent][name] = [item]
         if item.get("mimeType") != body["mimeType"]:
             raise RuntimeError(f"Drive returned the wrong media type for {relative}.")
@@ -348,7 +457,7 @@ FILE_DESCRIPTIONS = {
     "manifest.json":   "Generated body manifest -- parts, refs, drift flags",
     # general_tools/nova_sync
     "watcher.py":      "GitHub push + Drive sync + backup. Modes: --push, --pup, --full",
-    "drive.py":        "Filtered project text and playable avatar voice uploads to Google Drive",
+    "drive.py":        "Project, gallery and approved private backup uploads to Drive",
     "backup.py":       "Session snapshots on boot, weekly full backups",
     "dir_patch.py":    "Import-path auditor -- scans .py/.md for stale references",
     "build_manifest.py": "Regenerates SELF/ body manifest from the live tree",
@@ -539,9 +648,11 @@ def _publisher_lock():
         yield
 
 
-def sync_to_drive(*, gallery_only=False, root_id=None):
+def sync_to_drive(*, gallery_only=False, private_only=False, root_id=None):
     try:
         with _publisher_lock():
+            if private_only:
+                return _backup_private(DriveFolder(_connect(), _root_id(root_id)))[2] == 0
             return _publish_pass(gallery_only=gallery_only, root_id=root_id)
     except Exception as exc:
         print(f"[drive] Could not start pass: {_error(exc)}", flush=True)
@@ -580,6 +691,12 @@ def _publish_pass(*, gallery_only=False, root_id=None):
                 print(f"[drive] Failed {relative}: {_error(exc)}", flush=True)
         if not gallery_only and project and not failed:
             remote.publish(Path("GEMINI_INDEX.md"), _index_bytes(project))
+        if not gallery_only and ROOT_CONFIG.with_name("private-backup.json").exists():
+            try:
+                failed += _backup_private(remote)[2]
+            except Exception as exc:
+                failed += 1
+                print(f"[drive] Private backup skipped: {_error(exc)}", flush=True)
         print(f"[drive] {uploaded} uploaded, {unchanged} matching, {failed} failed.", flush=True)
         return failed == 0
     except Exception as exc:
@@ -593,6 +710,8 @@ if __name__ == "__main__":
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--full", action="store_true", help="Reconcile all eligible files without deleting remote content (also the default).")
     modes.add_argument("--reauthorize", action="store_true", help="Renew Google login in the browser without syncing.")
+    modes.add_argument("--private-backup", action="store_true",
+                       help=f"Only copy approved Git-ignored personal records to the unshared {PRIVATE_FOLDER} folder.")
     parser.add_argument("--drive-root", help="Writable project folder ID. Remembered locally after validation.")
     args = parser.parse_args()
     if args.reauthorize:
@@ -604,6 +723,6 @@ if __name__ == "__main__":
             raise SystemExit(1)
         print("[drive] Google authorization saved. No mirror files changed.")
         raise SystemExit(0)
-    success = sync_to_drive(root_id=args.drive_root)
+    success = sync_to_drive(private_only=args.private_backup, root_id=args.drive_root)
     print("Success!" if success else "Failed -- check errors above.")
     raise SystemExit(0 if success else 1)
