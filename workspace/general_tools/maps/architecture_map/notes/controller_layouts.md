@@ -6,6 +6,9 @@ order: 40
 ---
 ## Controller menus and layouts
 
+The Console widget reads streams and log lines through NovaChat. Its Window button uses the
+same route group to raise the native console. Only the server reads the launcher credential.
+
 Nova Chat has one workspace. The top application bar contains expandable menus; opening Services,
 Advanced or Appearance leaves the dock arrangement alone. Widgets opens the widget choices, including
 Voice, Collaboration and Model updates. The optional Services and Generation widgets mirror the original menu

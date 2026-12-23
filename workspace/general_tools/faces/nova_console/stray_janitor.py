@@ -1,5 +1,5 @@
-# Last updated: 2026-10-06 03:19:20
 # @nova: Stray-console janitor — the safety net under the Nova Console.
+# Last updated: 2026-10-06 03:19:20
 #
 # WHAT IT CAN DO:  find console windows that belong to Nova's process tree, HIDE them, and report
 #                  that they appeared — into ONE deduped "Strays" tab.
@@ -22,6 +22,10 @@ import sys
 import threading
 import time
 import urllib.request
+from pathlib import Path
+
+sys.path.append(str(Path(__file__).resolve().parents[3]))
+from general_tools.faces import local_session
 
 HUB = "http://127.0.0.1:8799"
 SW_HIDE = 0
@@ -75,7 +79,7 @@ def _post(stream: str, text: str):
         req = urllib.request.Request(
             HUB + "/api/write", method="POST",
             data=json.dumps({"stream": stream, "text": text}).encode(),
-            headers={"Content-Type": "application/json"})
+            headers={"Content-Type": "application/json", **local_session.headers("launcher")})
         urllib.request.urlopen(req, timeout=1.5)
     except Exception:
         pass
@@ -83,7 +87,8 @@ def _post(stream: str, text: str):
 
 def _nova_pids() -> set:
     try:
-        with urllib.request.urlopen(HUB + "/api/pids", timeout=1.5) as r:
+        request = urllib.request.Request(HUB + "/api/pids", headers=local_session.headers("launcher"))
+        with urllib.request.urlopen(request, timeout=1.5) as r:
             return set(json.loads(r.read().decode()).get("pids", []))
     except Exception:
         return set()

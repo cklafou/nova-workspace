@@ -140,6 +140,7 @@ def _chat_only_rejection():
 
 
 from general_tools.faces.nova_chat.collaboration import create_router
+from general_tools.faces.nova_chat.chat_access import ChatAccess
 
 app = FastAPI()
 app.include_router(create_router())
@@ -161,9 +162,8 @@ app.include_router(create_router())
 #    A route written next month is protected the day it is written. The audit queue's whole
 #    failure was that safety depended on someone remembering; that is not repeated here.
 #
-# 2. LOOPBACK IS EXEMPT. Nothing changes for Cole at his desk, for the Nova app window, or for
-#    Nova's own calls to herself. Security that adds friction to the owner gets disabled by
-#    the owner.
+# 2. ChatAccess checks Host, Origin and forwarding metadata before this HTTP gate.
+#    Local programs are trusted. Every WebSocket must also offer the current worker credential.
 #
 # 3. A REMOTE DENY-LIST ON TOP OF THE TOKEN. Even holding a VALID token, a remote caller
 #    cannot reach shell, file-write, lora-equip, eyes or restart. A stolen phone must not be
@@ -197,7 +197,7 @@ _LOCAL_HOSTS = {"127.0.0.1", "::1", "localhost", "::ffff:127.0.0.1"}
 # Reachable remotely WITH a token. Everything not here is loopback-only, so the default for a
 # newly added endpoint is the safe one.
 _REMOTE_ALLOWED_PREFIXES = (
-    "/", "/ws", "/static", "/favicon.ico",
+    "/", "/static", "/favicon.ico",
     "/sessions", "/status", "/export",
     "/api/nova/status", "/api/queue", "/api/version", "/api/users",
     "/api/avatars", "/api/layout", "/api/llama/status", "/api/logs/list",
@@ -324,6 +324,10 @@ async def _auth_gate(request: Request, call_next):
 
     _log_access(client_ip, path, "ALLOWED")
     return await call_next(request)
+
+
+# Outermost middleware covers HTTP and WebSocket upgrades before any route or history.
+app.add_middleware(ChatAccess)
 
 
 @app.on_event("shutdown")
@@ -808,6 +812,8 @@ from general_tools.faces.nova_chat.lifecycle import NovaLifecycle
 _nova_lifecycle = NovaLifecycle(chat_only=CHAT_ONLY, before_stop=lambda: _prepare_nova_off(),
                                 quiesce=lambda: _quiesce_nova_worker())
 app.include_router(_nova_lifecycle.router)
+from general_tools.faces.nova_chat.console_proxy import create_router as create_console_router
+app.include_router(create_console_router())
 from general_tools.faces.nova_chat.voice_control import VoiceController
 _voice_controller = VoiceController(_ws_root(), nova_enabled=lambda: not CHAT_ONLY and not _nova_lifecycle.pending)
 app.include_router(_voice_controller.router)
@@ -924,6 +930,10 @@ _CODE_FILES = ("general_tools/faces/nova_chat/server.py",
                "general_tools/faces/nova_chat/static/collaboration.js",
                "general_tools/faces/nova_chat/static/collaboration.css",
                "general_tools/faces/nova_chat/lifecycle.py",
+               "general_tools/faces/nova_chat/chat_access.py",
+               "general_tools/faces/nova_chat/console_proxy.py",
+               "general_tools/faces/local_session.py",
+               "general_tools/faces/voice_gateway/nova_link.py",
                "general_tools/upkeep/nova_updater/api.py",
                "general_tools/upkeep/nova_updater/catalog.py",
                "general_tools/upkeep/nova_updater/check.py",
@@ -4085,9 +4095,10 @@ async def _launcher_action(action: str):
     """Only the owning launcher can coordinate app, guardian and service teardown."""
     import urllib.request
     import urllib.error
+    from general_tools.faces import local_session
     def request():
-        req = urllib.request.Request(f"http://127.0.0.1:8799/api/{action}", data=b"{}",
-                                     headers={"Content-Type": "application/json"}, method="POST")
+        req = urllib.request.Request(f"http://127.0.0.1:8799/api/{action}", data=b"{}", method="POST",
+                                     headers={"Content-Type": "application/json", **local_session.headers("launcher")})
         try:
             with urllib.request.urlopen(req, timeout=5) as response:
                 return json.loads(response.read()), response.status

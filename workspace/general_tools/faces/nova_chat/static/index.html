@@ -2131,8 +2131,18 @@ document.addEventListener('click', e => {
 /* ══════════════════════════════════════════════════
    WEBSOCKET
 ══════════════════════════════════════════════════ */
-function connect() {
-  ws = new WebSocket(`ws://${location.host}/ws`);
+async function connect() {
+  try {
+    const r = await fetch('/api/local/ws-ticket', {
+      headers: {'X-Nova-Socket':'1'}, cache:'no-store', redirect:'error', signal:AbortSignal.timeout(4500)
+    });
+    if (!r.ok) throw Error('Chat unavailable');
+    const {protocol} = await r.json();
+    ws = new WebSocket('ws://' + location.host + '/ws', ['nova-chat', protocol]);
+  } catch {
+    setSbStatus('Reconnecting.', 'var(--red)'); setConnDot(false);
+    setTimeout(connect, 3000); return;
+  }
   ws.onopen  = () => { setSbStatus('Connected','var(--green)'); setConnDot(true); };
   ws.onclose = () => { setSbStatus('Reconnecting…','var(--red)'); setConnDot(false); setProcessing(false); setTimeout(connect,3000); };
   ws.onerror = () => setSbStatus('Error','var(--red)');
@@ -5584,8 +5594,8 @@ switchPanel('thoughts');
 </script>
 
 <!-- ── Nova Console widget (2026-07-13) ───────────────────────────────────────
-     Mirrors the desktop Nova Console. Both read the SAME hub API (127.0.0.1:8799), so the
-     widget and the app can never show different data. Replaces the 4+ popup cmd windows that
+     Mirrors the desktop Nova Console. Both read the SAME hub, so the widget and the app can
+     never show different data. The page asks Nova Chat, which holds the launcher's credential. Replaces the 4+ popup cmd windows that
      NovaStart used to spawn. -->
 <style>
 #novaConsole{display:flex;flex-direction:column;height:100%;min-height:160px;
@@ -5624,7 +5634,7 @@ switchPanel('thoughts');
 </div>
 <script>
 (function(){
-  const HUB='http://127.0.0.1:8799';
+  const HUB='/api/console';
   const tabsEl=document.getElementById('ncTabs');
   const bodyEl=document.getElementById('ncBody');
   const state={active:null,since:{},alive:{},first:true,rows:{},plain:true};
@@ -5676,7 +5686,7 @@ switchPanel('thoughts');
   async function pump(){
     if(!state.active) return;
     const n=state.active;
-    const d=await get('/api/log?stream='+n+'&since='+(state.since[n]||0));
+    const d=await get('/log?stream='+encodeURIComponent(n)+'&since='+(state.since[n]||0));
     if(d&&d.lines&&d.lines.length){
       state.rows[n]=(state.rows[n]||[]).concat(d.lines).slice(-1200);
       if(state.active===n)append(d.lines);
@@ -5685,7 +5695,7 @@ switchPanel('thoughts');
   }
 
   async function tick(){
-    const s=await get('/api/streams');
+    const s=await get('/streams');
     if(!s){
       if(state.first) bodyEl.innerHTML='<div class="nc-off">Console hub offline — start Nova via NovaStart.cmd.</div>';
       return;
@@ -5703,7 +5713,7 @@ switchPanel('thoughts');
     plainBtn.classList.toggle('on', state.plain);
     rerender();
   };
-  document.getElementById('ncOpen').onclick=()=>fetch(HUB+'/api/show',{method:'POST'}).catch(()=>{});
+  document.getElementById('ncOpen').onclick=()=>fetch(HUB+'/show',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).catch(()=>{});
   document.getElementById('ncClear').onclick=()=>{
     bodyEl.innerHTML='';
     if(state.active){ state.rows[state.active]=[]; }

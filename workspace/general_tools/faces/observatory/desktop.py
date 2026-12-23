@@ -10,6 +10,11 @@ def workspace_id(root):
 
 HERE=Path(__file__).resolve().parent
 WS=HERE.parents[2]
+sys.path.insert(0,str(WS))
+try:
+    from general_tools.faces.nova_chat.chat_access import socket_protocol
+finally:
+    sys.path.pop(0)
 PORT=8767
 HOST='127.0.0.1'
 DOCS={'architecture':'ARCHITECTURE.md','operations':'OPERATIONS.md','start':'README.md'}
@@ -146,6 +151,9 @@ class DeskHandler(BaseHTTPRequestHandler):
         self.server.seen=time.monotonic()
         if self.path=='/ping':return self.send({'ok':True})
         if self.path=='/chat':return self.send({'state':self.server.status()})
+        if self.path=='/chat-ticket':
+            try:return self.send({'protocol':socket_protocol()})
+            except (OSError,ValueError,AttributeError):return self.send({},503)
         if self.path=='/speakers':
             result=self.server.people()
             return self.send(result or {},200 if result else 503)

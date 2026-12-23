@@ -10,7 +10,8 @@ REM  nothing — so StopNova appeared to "do nothing" and the watcher kept firin
 REM  forever.
 REM
 REM  Two phases:
-REM    1. ASK NICELY  — POST :8799/api/shutdown. nova_start.py then runs its normal teardown,
+REM    1. ASK NICELY  — POST :8799/api/shutdown with the launcher's private token (a web page must
+REM       not be able to stop Nova). nova_start.py then runs its normal teardown,
 REM       which sends CTRL_BREAK to the watcher so it finishes its git push instead of leaving
 REM       a stale .git\index.lock behind. A taskkill CANNOT do that.
 REM    2. FORCE       — sweep ports 8080/8765/8799, llama-server.exe, and any python/pythonw
@@ -41,7 +42,7 @@ powershell -NoProfile -NonInteractive -Command ^
 REM ── Phase 1: graceful (lets the watcher release git cleanly) ────────────────
 echo   [1/2] asking Nova to shut down cleanly...
 powershell -NoProfile -NonInteractive -Command ^
-  "try { Invoke-WebRequest -Uri 'http://127.0.0.1:8799/api/shutdown' -Method POST -TimeoutSec 3 -UseBasicParsing | Out-Null; Write-Host '        console hub acknowledged.' } catch { Write-Host '        (hub not running - going straight to force)' }" 2>nul
+  "try { $h = @{}; $f = Join-Path $env:LOCALAPPDATA 'Project_Nova\sessions\launcher.json'; if (Test-Path -LiteralPath $f) { $h.Authorization = 'Bearer ' + (Get-Content -Raw -LiteralPath $f | ConvertFrom-Json).token }; Invoke-WebRequest -Uri 'http://127.0.0.1:8799/api/shutdown' -Method POST -Headers $h -TimeoutSec 3 -UseBasicParsing | Out-Null; Write-Host '        console hub acknowledged.' } catch { Write-Host '        (hub did not accept a clean stop - going straight to force)' }" 2>nul
 
 REM give the teardown a moment: watcher CTRL_BREAK -> git push -> nova -> llama
 timeout /t 6 /nobreak >nul

@@ -788,7 +788,10 @@ The usual path is:
 
 1. **Start and connect.** `nova_start.py` manages the local model, chat worker and supporting
    processes. `general_tools/faces/nova_chat/server.py` hosts HTTP/WebSocket input and the desktop
-   controller. `--chat-only` keeps the controller and Collaboration available while Nova's model,
+   controller. ChatAccess checks local requests before any handler can read a message or send
+   history. The desktop obtains a worker credential on each new socket. The console widget calls
+   the same chat origin, which contacts the launcher using a separate local credential.
+   `--chat-only` keeps the controller and Collaboration available while Nova's model,
    body runtime and autonomous background work are off. Conversation power replaces the owned
    worker as it changes modes; closing a conversation, stopping a reply and stopping Nova are
    different actions. See Operations, Run and stop.
@@ -964,6 +967,12 @@ Drives/wants and the hormone design are not evidence of online weight learning. 
 
 ## Runtime evidence and open modernization work
 
+**December 24 desktop access checks.** An isolated Windows build passed 656 Python tests with
+four skips and 33 JavaScript tests. A separate 96-test run covered the final peer check, local
+clients and lifecycle. Disposable services exercised the framed and standalone chat page, Atlas,
+a hidden Tk console, fresh launcher credentials after restart and both PowerShell stop requests.
+These checks did not restart a running stack, load a model or activate phone access.
+
 **December 19 source baseline.** Commit 8ad6ea8b64 records the migrated code and excludes local
 archives. The isolated baseline ran 295 body cases, 634 external cases (four initially skipped)
 and 33 browser-interface cases. The installed voice environment covered the native readiness skip.
@@ -1041,7 +1050,7 @@ claim about the processes running now. Use Operations, Test meaningful behavior,
 | Start/stop Nova; keep controller open | Conversation widget power button; POST `/api/nova/start` or `/api/nova/stop` | `/api/nova/lifecycle` reaches `on` or `off`; verify service ports and generation separately |
 | Local model only | `start_llama_qwen36.cmd` | `http://127.0.0.1:8080/health` plus a bounded inference probe |
 | Standalone body | `python -m nova.runtime` from `nova_body/` (what `RUN_PLUCK.cmd` runs) | Relocate first to test true portability |
-| Graceful stack shutdown | POST `http://127.0.0.1:8799/api/shutdown` | Confirm owned processes/ports exit |
+| Graceful stack shutdown | POST `http://127.0.0.1:8799/api/shutdown` with the launcher's token | Confirm owned processes/ports exit |
 | Shutdown fallback | `StopNova.cmd` | Inspect its process matching before use on a shared machine |
 | Stop current activity | POST `http://127.0.0.1:8765/stop` | `stopped` and `remaining` report supervised cleanup; partial effects can remain |
 | Pause/resume autonomy | Control widget or POST `/api/runtime/pause` / `/api/runtime/resume` | Persistent autonomy setting; resume rejects pending cleanup |
@@ -1102,6 +1111,11 @@ the body transcript. Explicitly stopped inputs stay cancelled. An uncertain prio
 observation/reconciliation before further mutations; inspect the runtime recovery status if it waits.
 
 ## Configuration and evidence
+
+The launcher publishes a fresh local credential after binding its port. NovaChat keeps a distinct
+socket credential in memory. Neither credential belongs in a URL, generated page or log. Keep
+the launcher and chat worker on matching versions. Close the old stack before updating the page
+and restart both services together. A browser reload alone cannot update the running worker.
 
 Collaboration is a detachable controller service (`general_tools/faces/nova_chat/collaboration.py`). Its
 SQLite history and per-agent credentials live outside the repository at
@@ -1171,13 +1185,12 @@ details. A hash or retained status is not independent verification or a copy of 
 
 ## Access and practical debugging
 
-Nova's host access is intentional. The chat server has loopback exemptions, bearer authentication
-for remote HTTP clients, and restrictions on remote routes. Speaker capability checks are a separate
-layer: an unknown display name resolves to untrusted. A name added in the UI is not automatically
-an owner principal. Inspect the current middleware and principal registry before changing exposure;
-these source observations are not a fresh penetration test. The separate Collaboration routes
-add a local Host/Origin/forwarding gate; this does not repair older HTTP or WebSocket gaps.
-Secrets stay out of Git and Drive.
+The chat worker checks loopback, Host, browser context and forwarding metadata before any route.
+A connection to the live socket also needs the current worker credential. The launcher uses a
+different credential for controls and logs. In the browser, inspect the same-origin console routes
+and the connection status. Use Observatory.cmd for live chat. An offline file cannot join directly.
+Collaboration checks its own identities. Speaker names alone grant no new owner permissions.
+Keep tokens and private requests out of diagnostics. Never tunnel the desktop ports.
 
 Conversation power uses a separate local lifecycle gate and launcher status. If it reports that a
 restart is needed, inspect both the chat worker and launcher versions; a fresh static page can still
@@ -1261,7 +1274,9 @@ disposable state, include the Windows native readiness rerun, and count provider
    Behavioral A/B evaluation and runtime activation remain separate from training completion.
 9. For the controller, verify menu opening does not rearrange widgets, layout changes survive reload,
    old popouts close before switching layouts, and small windows keep controls reachable.
-10. For Conversation power, run `test_lifecycle.py`, `test_launcher_mode.py` and
+10. For local access, run the NovaChat test modules test_chat_access.py, test_local_access.py
+    and test_hub_http_body.py with synthetic data. Use the Observatory browser fixtures to check
+    the live and offline interfaces. For Conversation power, run `test_lifecycle.py`, `test_launcher_mode.py` and
     `node general_tools/faces/nova_chat/tests/test_conversation_power.cjs`. Fixtures cover draining,
     updater conflicts, inherited transition guards, failed startup, app-quit cancellation and draft
     restoration. A browser fixture can prove buttons/reconnection with simulated services; the

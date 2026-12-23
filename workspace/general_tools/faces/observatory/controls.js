@@ -31,10 +31,10 @@ function chatObs(){
 function sideLiveObs(){
  if(!obs.linked){
   return `<div class="obsInside"><div class="eyebrowObs">Local NovaChat</div><h2>${obs.status==='Connecting'?'Connecting…':'Bring Atlas online'}</h2>
-  <p>Start Nova normally on Cole-PC, then connect here. This uses the active conversation at <code>127.0.0.1:8765</code>.</p>
+  <p>Open Observatory.cmd on this PC for live chat. Replay and Explore work offline.</p>
   <p>Atlas shows new activity only. Messages you send go to the real conversation. Playback never sends anything.</p>
   ${obs.notice?'<p role="status" class="obsWarning">'+esc(obs.notice)+'</p>':''}
-  <div class="row">${obs.status==='Connecting'?obsButton('Cancel','disconnect'):obsButton('Connect to NovaChat','connect','btn mainBtn')}${obsButton('Play offline','demo')}</div>
+  <div class="row">${obsButton('Play offline','demo')}</div>
   ${signalsObs.events.length?'<div class="row obsPath">'+obsButton('Replay last session '+tiny,'captured','link')+obsButton('Clear session','clearAll','link')+'</div>':''}</div>`
  }
  const set=itemsObs();
@@ -117,37 +117,7 @@ function disconnectObs(reason='Disconnected. You can replay receipts until you c
  reportObs(reason)
 }
 function connectObs(){
- if(obs.socket)return;
- if(!['file:','http:','https:'].includes(location.protocol)||location.protocol!=='file:'&&!['127.0.0.1','localhost','[::1]'].includes(location.hostname)){
-  reportObs('Open the downloaded HTML on Cole-PC to connect. Remote pages cannot connect.');return
- }
- obs.status='Connecting';reportObs();
- let ws;
- try{ws=new WebSocket('ws://127.0.0.1:8765/ws')}catch{disconnectObs('The browser blocked this connection. Open the downloaded copy locally.');return}
- obs.socket=ws;
- ws.watchdog=setTimeout(()=>{if(obs.socket===ws&&!obs.linked)disconnectObs('No NovaChat handshake. Check the local server, then retry.')},8800);
- ws.onclose=()=>{if(ws===obs.socket)disconnectObs('Local chat is unavailable. Start Nova on Cole-PC, then reconnect. Messages are never resent automatically.')};
- ws.onerror=()=>{if(ws===obs.socket)disconnectObs('Could not reach NovaChat. Check that it is running locally and that your browser permits local connections.')};
- ws.onmessage=e=>{
-  if(obs.socket!==ws||typeof e.data!=='string')return;
-  let d;try{d=JSON.parse(e.data)}catch{return}
-  if(!d||typeof d!=='object')return;
-  if(d.type==='sessions_init'||(d.type==='session_switched'&&obs.linked)){
-   clearTimeout(ws.watchdog);signalsObs.accept(d);
-   obs.linked=true;obs.status=signalsObs.chatOnly?'Chat only':'Connected';
-   obs.frozen=null;obs.replay=[];obs.pin='';obs.draft='';if(obs.mode==='live')stopObs();
-   if($('#obsInput'))$('#obsInput').value='';
-   if($('#obsLines'))delete $('#obsLines').dataset.counter;
-   if(!obs.sample){obs.sample=true;obs.pos=0;stopObs();if(cur==='atlas'&&obs.mode==='replay')paintObs()}
-   reportObs(d.type==='session_switched'?'Conversation changed. The previous trace and draft were cleared.':'');return
-  }
-  if(d.type==='error'&&d.chat_only){disconnectObs('The controller is changing state. Reconnect when ready.');return}
-  if(!obs.linked||!signalsObs.accept(d))return;
-  clearTimeout(obs.fade);obs.fade=setTimeout(()=>$$('.echoObs').forEach(b=>b.classList.remove('echoObs')),2700);
-  if(obs.mode==='live'&&cur==='atlas'){
-   if(obs.frozen){renderChatObs();orbitObs()}else paintObs()
-  }else orbitObs()
- }
+ reportObs('Open Observatory.cmd on this PC for live chat.')
 }
 function mountObs(){
  if(cur==='atlas'&&obs.mode==='explore')obs.pin='';

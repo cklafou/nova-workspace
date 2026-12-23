@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# @nova: Check Nova service health and request a coordinated launcher shutdown before recovery.
 # Last updated: 2026-10-04 13:36:42
 """
 nova_guardian.py — deterministic self-healing life-support. NO LLM. NO TOKENS.
@@ -276,8 +277,9 @@ def _stop_stack_sparing_self(attempt_log: Path) -> None:
     reading, 2026-07-26, before it ever fired live). The guardian therefore stops the
     stack ITSELF, mirroring StopNova phase by phase, sparing only its own pid."""
     # Phase 1: ask nicely — the hub teardown lets the watcher finish its git push.
-    _ps("try { Invoke-WebRequest -Uri 'http://127.0.0.1:8799/api/shutdown' -Method POST "
-        "-TimeoutSec 3 -UseBasicParsing | Out-Null } catch {}", attempt_log)
+    _ps("try { $f = Join-Path $env:LOCALAPPDATA 'Project_Nova\\sessions\\launcher.json'; "
+        "$s = Get-Content -Raw -LiteralPath $f -ErrorAction Stop | ConvertFrom-Json; Invoke-WebRequest -Uri 'http://127.0.0.1:8799/api/shutdown' -Method POST "
+        "-Headers @{Authorization = 'Bearer ' + $s.token} -TimeoutSec 3 -UseBasicParsing | Out-Null } catch {}", attempt_log)
     time.sleep(6)
     # Phase 2: ports, llama by name, then Nova's python crew — sparing this very process.
     _ps("foreach ($p in 8080,8765,8799) { Get-NetTCPConnection -LocalPort $p -State Listen "

@@ -1,3 +1,4 @@
+<!-- @nova: Run the local console and connect its log, control and window clients. -->
 # Nova Console — one window instead of cmd-window confetti
 _Last updated: 2026-10-05 21:49:04_
 
@@ -23,9 +24,17 @@ Nova-themed window that tucks into the system tray once Nova Chat is up._
     equip / Full Restart), so a pipe we opened would go dead. Tailing `logs/llama/` survives that.
 - **`console_app.py`** — the desktop window (tkinter, dark Nova palette, a tab per stream) + tray
   icon. Runs as its own `pythonw` process, so a GUI hiccup cannot take the stack down.
-- **Nova Chat "Console" widget** — `index.html`. Reads the **same** hub API, so the app and the
-  widget can never show different data. Its `⬈ Window` button POSTs `/api/show` to summon the
-  desktop window out of the tray.
+- **Nova Chat "Console" widget** — `index.html`. Reads the **same** hub, so the app and the
+  widget can never show different data. The page asks Nova Chat (`nova_chat/console_proxy.py`),
+  never port 8799 itself. Its `⬈ Window` button summons the desktop window out of the tray.
+
+## Who may use port 8799
+
+The logs hold conversations and the controls stop or start services, so only Nova's own local
+programs get an answer. `hub.py` makes a random token for each launch and saves it with
+`faces/local_session.py` in `%LOCALAPPDATA%\Project_Nova\sessions\launcher.json`. The console
+window, Nova Chat's server and `StopNova.cmd` read it there. Requests that come from a web page or
+a proxy are refused even with the token. Only `/health` and `GET /api/nova/status` work without it.
 
 ## Behaviour
 
@@ -84,7 +93,7 @@ The old one only killed whatever LISTENED on 8080/8765. The orchestrator, the co
 **watcher** listen on nothing — so StopNova appeared to do nothing and the watcher kept firing git
 commands forever. Now it's two phases:
 
-1. **Ask nicely** — `POST :8799/api/shutdown`. `nova_start.py` runs its normal teardown, which
+1. **Ask nicely** — `POST :8799/api/shutdown` with the launcher's token. `nova_start.py` runs its normal teardown, which
    sends **CTRL_BREAK** to the watcher so it finishes its git push instead of leaving a stale
    `.git\index.lock`. A `taskkill` *cannot* do that.
 2. **Force** — sweep ports 8080/8765/8799, `llama-server.exe`, and any python/pythonw whose

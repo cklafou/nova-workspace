@@ -14,10 +14,13 @@
 #                              Full Restart), so a pipe we opened would go dead. Tailing the
 #                              log file survives those restarts.
 #
-# The HTTP API is consumed by BOTH the standalone console app and the Nova Chat widget, so the
-# two can never show different data.
+# The HTTP API is consumed by BOTH the standalone console app and the Nova Chat widget (through
+# Nova Chat's own /api/console routes), so the two can never show different data. No web page may
+# call this port directly: the logs hold conversations and the controls stop or start services.
 
 import json
+import os
+import sys
 import threading
 import time
 from collections import deque
@@ -30,11 +33,16 @@ try:
     from . import plainspeak
 except ImportError:                    # run as a loose script, not a package
     import plainspeak
+_WORKSPACE = str(Path(__file__).resolve().parents[3])
+if _WORKSPACE not in sys.path:
+    sys.path.append(_WORKSPACE)
+from general_tools.faces import local_session
 
 HUB_PORT = 8799
 MAX_LINES = 4000          # per stream ring buffer
 _CONTROL_BODY_LIMIT = 4096
 _CONTROL_BODY_TIMEOUT = 2.0
+_OPEN_READS = {"/health", "/api/nova/status"}   # up/down and on/off only; everything else needs the token
 
 
 class _Stream:
@@ -94,6 +102,8 @@ class LogHub:
         # so it can tell "a console owned by Nova" from "Cole's own terminal" — we must never hide
         # a window that isn't ours.
         self.pids: list[int] = []
+        self.token = local_session.new_token()
+        self._published = False
 
     def request_lifecycle(self, action: str):
         """Acknowledge one pending action; repeated clicks cannot race shutdown/restart."""
@@ -231,9 +241,14 @@ class LogHub:
 
         threading.Thread(target=_tail, name=f"hub-tail-{name}", daemon=True).start()
 
-    # ── HTTP API (consumed by the console app AND the Nova Chat widget) ───────
+    # ── HTTP API (consumed by the console app AND Nova Chat's server) ─────────
     def serve(self, port: int = HUB_PORT) -> None:
         hub = self
+
+        class Server(ThreadingHTTPServer):
+            # On Windows this option lets a second launcher share the port, so requests and the
+            # published token could belong to different launchers. Let the second bind fail.
+            allow_reuse_address = os.name == "posix"
 
         class Handler(BaseHTTPRequestHandler):
             def log_message(self, *a):        # silence stdlib access logging
@@ -244,19 +259,47 @@ class LogHub:
                 self.send_response(code)
                 self.send_header("Content-Type", "application/json")
                 self.send_header("Content-Length", str(len(body)))
-                # CORS: the Nova Chat page is served from :8765, this API is :8799.
-                self.send_header("Access-Control-Allow-Origin", "*")
+                self.send_header("Cache-Control", "no-store")
+                self.send_header("X-Content-Type-Options", "nosniff")
                 self.end_headers()
                 self.wfile.write(body)
 
-            def do_OPTIONS(self):
-                self.send_response(204)
-                self.send_header("Access-Control-Allow-Origin", "*")
-                self.send_header("Access-Control-Allow-Headers", "*")
-                self.end_headers()
+            def _admitted(self, path):
+                """Answer Nova's own local programs only. Sends the refusal and returns False otherwise.
+
+                A browser names the page behind a request (Origin, Sec-Fetch-Site), and a page that
+                points its own domain at this PC still sends that domain as Host.
+                """
+                port = self.server.server_port
+                hosts = self.headers.get_all("Host", [])
+                if (self.client_address[0] != "127.0.0.1" or len(hosts) != 1
+                        or hosts[0].strip().lower() not in {f"127.0.0.1:{port}", f"localhost:{port}"}
+                        or self.headers.get("Origin") is not None
+                        or self.headers.get("Sec-Fetch-Site", "none").strip().lower() != "none"
+                        or any(self.headers.get(key) is not None
+                               for key in ("Forwarded", "X-Forwarded-For", "X-Forwarded-Host", "X-Real-IP"))):
+                    code, message = 403, "This port only answers Nova's own local programs."
+                elif ((self.command == "GET" and path in _OPEN_READS)
+                        or local_session.accepts(hub.token, self.headers.get_all("Authorization", []))):
+                    return True
+                else:
+                    code, message = 401, "This launcher did not issue that credential."
+                self._discard_body()
+                self._send({"ok": False, "error": message}, code)
+                return False
+
+            def _discard_body(self):
+                """Read a small refused body, or Windows can reset the connection before the answer."""
+                length = self.headers.get("Content-Length", "")
+                if length.isascii() and length.isdecimal() and len(length) < 5 and int(length) <= _CONTROL_BODY_LIMIT:
+                    try:
+                        self.connection.settimeout(_CONTROL_BODY_TIMEOUT)
+                        self.rfile.read(int(length))
+                    except OSError:
+                        pass
 
             def _read_control_body(self):
-                """Consume one bounded JSON object before acknowledging a control action.
+                """Return one bounded JSON object, or None after sending the rejection.
 
                 HTTP/1.0 closes after the response. Leaving the POST body unread can
                 reset that connection on Windows, even after the action was accepted.
@@ -264,7 +307,7 @@ class LogHub:
                 """
                 def reject(code, message):
                     self._send({"ok": False, "error": message}, code)
-                    return False
+                    return None
 
                 lengths = self.headers.get_all("Content-Length", [])
                 if self.headers.get("Transfer-Encoding"):
@@ -282,35 +325,30 @@ class LogHub:
                 except TimeoutError:
                     return reject(408, "Control request body timed out; no action was accepted.")
                 except OSError:
-                    return False  # Disconnected peer; never dispatch a partial request.
+                    return None  # Disconnected peer; never dispatch a partial request.
                 finally:
                     self.connection.settimeout(previous_timeout)
                 if len(body) != length:
                     return reject(400, "Control request body is incomplete; no action was accepted.")
-                if body:
-                    def invalid_constant(value):
-                        raise ValueError("Nonstandard JSON constant")
-                    try:
-                        value = json.loads(body.decode("utf-8"), parse_constant=invalid_constant)
-                    except (UnicodeDecodeError, ValueError):
-                        return reject(400, "Control request body must be a JSON object.")
-                    if not isinstance(value, dict):
-                        return reject(400, "Control request body must be a JSON object.")
-                return True
+                if not body:
+                    return {}
+                def invalid_constant(value):
+                    raise ValueError("Nonstandard JSON constant")
+                try:
+                    value = json.loads(body.decode("utf-8"), parse_constant=invalid_constant)
+                except (UnicodeDecodeError, ValueError):
+                    value = None
+                return value if isinstance(value, dict) else reject(400, "Control request body must be a JSON object.")
 
             def do_POST(self):
                 u = urlparse(self.path)
-                if u.path in ("/api/nova/start", "/api/nova/stop", "/api/shutdown", "/api/restart"):
-                    if not self._read_control_body():
-                        return
+                if not self._admitted(u.path):
+                    return
+                body = self._read_control_body()
+                if body is None:
+                    return
                 if u.path in ("/api/nova/start", "/api/nova/stop"):
-                    # The same-origin Nova Chat proxy is the public entry point. Do not
-                    # expose a cross-site form/JavaScript path that starts GPU services.
-                    host = self.headers.get("Host", "").lower()
-                    allowed = {f"127.0.0.1:{self.server.server_port}", f"localhost:{self.server.server_port}"}
-                    if self.client_address[0] != "127.0.0.1" or host not in allowed or self.headers.get("Origin")\
-                            or any(self.headers.get(key) for key in ("Forwarded", "X-Forwarded-For", "X-Forwarded-Host"))\
-                            or self.headers.get("Content-Type", "").split(";", 1)[0].strip().lower() != "application/json":
+                    if self.headers.get("Content-Type", "").split(";", 1)[0].strip().lower() != "application/json":
                         return self._send({"ok": False, "error": "Use Nova Chat's local lifecycle controls."}, 403)
                     result, code = hub.request_nova(u.path.rsplit("/", 1)[-1])
                     return self._send(result, code)
@@ -323,17 +361,17 @@ class LogHub:
                 if u.path == "/api/write":
                     # The console app's janitor reports stray windows here, so they land in the
                     # SAME stream set the widget reads. One source of truth, as everywhere else.
-                    try:
-                        n = int(self.headers.get("Content-Length", 0))
-                        d = json.loads(self.rfile.read(n) or b"{}")
-                        hub.write(d.get("stream", "strays"), d.get("text", ""))
-                        return self._send({"ok": True})
-                    except Exception as e:
-                        return self._send({"error": str(e)}, 400)
+                    stream, text = body.get("stream", "strays"), body.get("text", "")
+                    if not isinstance(stream, str) or not isinstance(text, str):
+                        return self._send({"error": "stream and text must be strings"}, 400)
+                    hub.write(stream, text)
+                    return self._send({"ok": True})
                 return self._send({"error": "not found"}, 404)
 
             def do_GET(self):
                 u = urlparse(self.path)
+                if not self._admitted(u.path):
+                    return
                 q = parse_qs(u.query)
                 if u.path == "/api/nova/status":
                     return self._send(hub.nova_status(), 200 if hub._nova_mode is not None else 503)
@@ -351,21 +389,30 @@ class LogHub:
                     ]})
                 if u.path == "/api/log":
                     name = (q.get("stream") or [""])[0]
-                    since = int((q.get("since") or ["0"])[0])
+                    since = (q.get("since") or ["0"])[0]
+                    if not since.isascii() or not since.isdecimal() or len(since) > 15:
+                        return self._send({"error": "since must be a line number"}, 400)
                     st = hub.streams.get(name)
                     if st is None:
                         return self._send({"error": "no such stream"}, 404)
-                    lines, seq = st.since(since)
+                    lines, seq = st.since(int(since))
                     return self._send({"stream": name, "lines": lines, "seq": seq,
                                        "alive": st.alive})
                 return self._send({"error": "not found"}, 404)
 
-        self._httpd = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+        self._httpd = Server(("127.0.0.1", port), Handler)
         threading.Thread(target=self._httpd.serve_forever,
                          name="hub-http", daemon=True).start()
 
+    def publish(self) -> None:
+        """Let Nova's local programs find this launcher's token. Only the real launcher calls this."""
+        local_session.publish("launcher", self._httpd.server_port, self.token)
+        self._published = True
+
     def shutdown(self) -> None:
         self._stop.set()
+        if self._published:
+            local_session.clear("launcher", self.token)
         if self._httpd:
             try:
                 self._httpd.shutdown()

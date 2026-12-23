@@ -1,7 +1,7 @@
 <!-- @nova: Inventory project source and documentation without exposing personal records or secrets. -->
 # Project file index
 
-_Facts regenerated 2026-12-23T20:51:49+00:00 from source (input `5e3be729bfd4`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-23T20:52:46+00:00 from source (input `b451ee409a69`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 Canonical inventory owned by Orient. Secrets, personal history, stores, caches, archives and large model weights are omitted from the documentation inventory. The ownership table in Architecture describes those stores. Links are local; sync transports this output.
 
@@ -48,8 +48,11 @@ Canonical inventory owned by Orient. Secrets, personal history, stores, caches, 
 ## general_tools/faces
 
 - [general_tools/faces/__init__.py](../general_tools/faces/__init__.py) — general_tools.faces namespace; nothing loads until a tool is requested.
+- [general_tools/faces/local_session.py](../general_tools/faces/local_session.py) — Share one per-launch credential between Nova's own local programs, out of reach of web pages.
 - [general_tools/faces/nova_chat/build_desktop.py](../general_tools/faces/nova_chat/build_desktop.py) — Build the controller executable without bundling Nova's body, state or models.
+- [general_tools/faces/nova_chat/chat_access.py](../general_tools/faces/nova_chat/chat_access.py) — Require the local controller origin for browser calls and a per-worker credential before WebSocket admission.
 - [general_tools/faces/nova_chat/collaboration.py](../general_tools/faces/nova_chat/collaboration.py) — Local collaboration broker isolated from Nova conversation, memory and autonomy ingestion.
+- [general_tools/faces/nova_chat/console_proxy.py](../general_tools/faces/nova_chat/console_proxy.py) — Give the Nova Chat page its console logs without handing the launcher's credential to a browser.
 - [general_tools/faces/nova_chat/context_export.py](../general_tools/faces/nova_chat/context_export.py) — nova_chat/context_export.py -- Chat Context Exporter
 - [general_tools/faces/nova_chat/CONTROLLER.md](../general_tools/faces/nova_chat/CONTROLLER.md) — Documents the Nova desktop controller and its verified behavior.
 - [general_tools/faces/nova_chat/desktop.py](../general_tools/faces/nova_chat/desktop.py) — Host Nova Chat in persistent native windows with a stable renderer profile and saved window geometry.
@@ -77,6 +80,7 @@ Canonical inventory owned by Orient. Secrets, personal history, stores, caches, 
 - [general_tools/faces/nova_chat/static/workspace.js](../general_tools/faces/nova_chat/static/workspace.js) — Mount Nova's dockable controller widgets while preserving their handlers and state.
 - [general_tools/faces/nova_chat/tests/fixtures/README.md](../general_tools/faces/nova_chat/tests/fixtures/README.md) — Witness prompt policy fixture
 - [general_tools/faces/nova_chat/tests/fixtures/witness_prompt_policy.json](../general_tools/faces/nova_chat/tests/fixtures/witness_prompt_policy.json)
+- [general_tools/faces/nova_chat/tests/test_chat_access.py](../general_tools/faces/nova_chat/tests/test_chat_access.py) — Check local HTTP and WebSocket admission using an in-memory worker with fictional data only.
 - [general_tools/faces/nova_chat/tests/test_chat_only.py](../general_tools/faces/nova_chat/tests/test_chat_only.py) — Verify model-off controller launch and prevent chat-only messages from reaching Nova's body.
 - [general_tools/faces/nova_chat/tests/test_collaboration.py](../general_tools/faces/nova_chat/tests/test_collaboration.py) — Verify collaboration isolation, authentication, durable replay and concurrent delivery without starting Nova.
 - [general_tools/faces/nova_chat/tests/test_collaboration_bridge.py](../general_tools/faces/nova_chat/tests/test_collaboration_bridge.py) — Verify private collaboration connector identity, cursor handling, bounds, failures and MCP framing without contacting Nova.
@@ -92,6 +96,7 @@ Canonical inventory owned by Orient. Secrets, personal history, stores, caches, 
 - [general_tools/faces/nova_chat/tests/test_layout_save.cjs](../general_tools/faces/nova_chat/tests/test_layout_save.cjs)
 - [general_tools/faces/nova_chat/tests/test_lifecycle.py](../general_tools/faces/nova_chat/tests/test_lifecycle.py) — Exercise real Nova lifecycle HTTP routes with a fake launcher and isolated updater job manager.
 - [general_tools/faces/nova_chat/tests/test_lifecycle_ack.py](../general_tools/faces/nova_chat/tests/test_lifecycle_ack.py) — Preserve lifecycle HTTP acknowledgement before fast controller teardown without extending grace on retries.
+- [general_tools/faces/nova_chat/tests/test_local_access.py](../general_tools/faces/nova_chat/tests/test_local_access.py) — Prove web pages and strangers cannot read Nova's logs or control her launcher, while her own programs can.
 - [general_tools/faces/nova_chat/tests/test_pipeline_ui.cjs](../general_tools/faces/nova_chat/tests/test_pipeline_ui.cjs)
 - [general_tools/faces/nova_chat/tests/test_prompt_cache.py](../general_tools/faces/nova_chat/tests/test_prompt_cache.py) — Verify cache-friendly prompt ordering retains the exact clock, evidence, audit policy and strict verdict handling.
 - [general_tools/faces/nova_chat/tests/test_queue_badge.cjs](../general_tools/faces/nova_chat/tests/test_queue_badge.cjs)
@@ -116,7 +121,7 @@ Canonical inventory owned by Orient. Secrets, personal history, stores, caches, 
 - [general_tools/faces/nova_console/hub.py](../general_tools/faces/nova_console/hub.py) — Nova Console — the log hub. Captures every child process's output into in-memory
 - [general_tools/faces/nova_console/lifecycle.py](../general_tools/faces/nova_console/lifecycle.py) — Queue acknowledged Nova mode changes and replace owned services while keeping the controller window and console alive.
 - [general_tools/faces/nova_console/plainspeak.py](../general_tools/faces/nova_console/plainspeak.py) — Plain-speak — turns machine log spew into a sentence a human can read.
-- [general_tools/faces/nova_console/README.md](../general_tools/faces/nova_console/README.md) — Nova Console — one window instead of cmd-window confetti
+- [general_tools/faces/nova_console/README.md](../general_tools/faces/nova_console/README.md) — Run the local console and connect its log, control and window clients.
 - [general_tools/faces/nova_console/stray_janitor.py](../general_tools/faces/nova_console/stray_janitor.py) — Stray-console janitor — the safety net under the Nova Console.
 - [general_tools/faces/observatory/build.py](../general_tools/faces/observatory/build.py) — Assemble Observatory offline from a checked guide and its reviewed source inventory.
 - [general_tools/faces/observatory/catalogue.py](../general_tools/faces/observatory/catalogue.py) — Attach explanations, relationships and verified line anchors for Observatory's own files.

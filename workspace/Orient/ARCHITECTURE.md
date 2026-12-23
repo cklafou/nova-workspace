@@ -1,7 +1,7 @@
 <!-- @nova: Describe Nova faculties, ownership boundaries and execution paths. -->
 # Architecture and ownership
 
-_Facts regenerated 2026-12-23T20:51:49+00:00 from source (input `5e3be729bfd4`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-23T20:52:46+00:00 from source (input `b451ee409a69`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 ## Execution path
 
@@ -10,7 +10,10 @@ The usual path is:
 
 1. **Start and connect.** `nova_start.py` manages the local model, chat worker and supporting
    processes. `general_tools/faces/nova_chat/server.py` hosts HTTP/WebSocket input and the desktop
-   controller. `--chat-only` keeps the controller and Collaboration available while Nova's model,
+   controller. ChatAccess checks local requests before any handler can read a message or send
+   history. The desktop obtains a worker credential on each new socket. The console widget calls
+   the same chat origin, which contacts the launcher using a separate local credential.
+   `--chat-only` keeps the controller and Collaboration available while Nova's model,
    body runtime and autonomous background work are off. Conversation power replaces the owned
    worker as it changes modes; closing a conversation, stopping a reply and stopping Nova are
    different actions. See Operations, Run and stop.
@@ -131,13 +134,13 @@ Legacy compatibility entries: 87 Python files. These forward old names to the ca
 | Canonical path | Owns |
 |---|---|
 | `nova_body/memory` | Personal memory and operational state, including autonomy, roles, tunables and loadout intent. |
-| `nova_body/logs` | Transcripts, receipts, events, diagnostics and retained history. |
+| `nova_body/logs` | Transcripts, receipts, events, diagnostics and retained history. ⚠ *Not found at this path.* |
 | `nova_body/SELF` | Nova's self-model, reference material, portrait and avatar project. |
-| `nova_body/Tasking` | Persistent task board and generated human view. |
-| `nova_body/nova_memory_db` | LanceDB data; preserve independently of code and never assume a folder exists means recall works. |
+| `nova_body/Tasking` | Persistent task board and generated human view. ⚠ *Not found at this path.* |
+| `nova_body/nova_memory_db` | LanceDB data; preserve independently of code and never assume a folder exists means recall works. ⚠ *Not found at this path.* |
 | `nova_body/KoELS` | Expert/loadout manifests; weights remain an explicitly configured inference-provider dependency. |
 | `nova_body/Nova_Created` | Nova's authored artifacts and forged extensions. Face-dependent extensions are optional even when stored here. |
-| `nova_body/nova_config.json` | Body settings, including optional cloud-provider configuration. |
+| `nova_body/nova_config.json` | Body settings, including optional cloud-provider configuration. ⚠ *Not found at this path.* |
 | `nova_body/nova_status.json` | Persisted body status. |
 
 
@@ -183,6 +186,12 @@ prove argument compatibility, not adapter loading, VRAM use or application of sc
 Drives/wants and the hormone design are not evidence of online weight learning. Keep implemented controls distinct from biological analogies.
 
 ## Runtime evidence and open modernization work
+
+**December 24 desktop access checks.** An isolated Windows build passed 656 Python tests with
+four skips and 33 JavaScript tests. A separate 96-test run covered the final peer check, local
+clients and lifecycle. Disposable services exercised the framed and standalone chat page, Atlas,
+a hidden Tk console, fresh launcher credentials after restart and both PowerShell stop requests.
+These checks did not restart a running stack, load a model or activate phone access.
 
 **December 19 source baseline.** Commit 8ad6ea8b64 records the migrated code and excludes local
 archives. The isolated baseline ran 295 body cases, 634 external cases (four initially skipped)

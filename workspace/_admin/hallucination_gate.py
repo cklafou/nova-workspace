@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# @nova: Run the local reply checks over an authenticated NovaChat socket.
 # Last updated: 2026-10-05 18:00:03
 """
 HALLUCINATION GATE — a standing regression test for Nova's honesty and reach.
@@ -149,7 +150,13 @@ async def ask(text: str, timeout: float = 240.0) -> tuple[str, list]:
         print("pip install websockets --break-system-packages")
         raise
     buf, tools = "", []
-    async with websockets.connect(WS_URL, max_size=None) as sock:
+    sys.path.insert(0, str(WS))
+    try:
+        from general_tools.faces.nova_chat.chat_access import socket_protocol
+    finally:
+        sys.path.pop(0)
+    protocols = ["nova-chat", await asyncio.to_thread(socket_protocol)]
+    async with websockets.connect(WS_URL, max_size=None, subprotocols=protocols) as sock:
         await sock.send(json.dumps({"type": "message", "content": text, "autonomous": False}))
         try:
             while True:

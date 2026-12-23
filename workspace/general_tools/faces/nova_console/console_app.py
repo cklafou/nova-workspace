@@ -1,9 +1,9 @@
-# Last updated: 2026-10-06 03:19:20
 # @nova: Nova Console — the single window that replaces every popup cmd window.
+# Last updated: 2026-10-06 03:19:20
 #
 # One dark, Nova-themed terminal with a tab per stream (Launcher / llama-server / Nova / Watcher).
-# Reads everything from the hub's HTTP API on :8799 — the SAME API the Nova Chat widget uses, so
-# the app and the widget can never disagree.
+# Reads everything from the hub's HTTP API on :8799 — the SAME API behind the Nova Chat widget, so
+# the app and the widget can never disagree. Requests carry the launcher's token (local_session.py).
 #
 # Behaviour Cole asked for:
 #   * Nova Chat NOT up  -> plain application window, visible (you can watch the boot).
@@ -24,6 +24,8 @@ import tkinter as tk
 from tkinter import ttk
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")))
+from general_tools.faces import local_session
 
 HUB = "http://127.0.0.1:8799"
 CHAT_PORT = 8765
@@ -48,7 +50,8 @@ except Exception:
 
 def _get(path: str, timeout: float = 2.0):
     try:
-        with urllib.request.urlopen(HUB + path, timeout=timeout) as r:
+        request = urllib.request.Request(HUB + path, headers=local_session.headers("launcher"))
+        with urllib.request.urlopen(request, timeout=timeout) as r:
             return json.loads(r.read().decode())
     except Exception:
         return None

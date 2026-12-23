@@ -50,7 +50,8 @@ class ControllerRepairTests(unittest.TestCase):
         hub.serve(0)
         port = hub._httpd.server_address[1]
         try:
-            with urllib.request.urlopen(urllib.request.Request(f'http://127.0.0.1:{port}/api/restart', data=b'{}')) as response:
+            with urllib.request.urlopen(urllib.request.Request(f'http://127.0.0.1:{port}/api/restart', data=b'{}',
+                    headers={'Authorization': 'Bearer ' + hub.token})) as response:
                 self.assertEqual(response.status, 202)
                 self.assertEqual(json.load(response)['action'], 'restart')
         finally:

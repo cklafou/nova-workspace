@@ -105,7 +105,18 @@ class NovaLink:
         self._stop_waiters = {}
 
     async def __aenter__(self):
-        self._ws = await websockets.connect(self.url, max_size=8 * 1024 * 1024)
+        options = {}
+        if self.url in ("ws://127.0.0.1:8765/ws", "ws://localhost:8765/ws", "ws://[::1]:8765/ws"):
+            # The standalone voice environment may only have its own directory on sys.path.
+            import sys
+            from pathlib import Path
+            sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+            try:
+                from general_tools.faces.nova_chat.chat_access import socket_protocol
+            finally:
+                sys.path.pop(0)
+            options["subprotocols"] = ["nova-chat", await asyncio.to_thread(socket_protocol)]
+        self._ws = await websockets.connect(self.url, max_size=8 * 1024 * 1024, **options)
         return self
 
     async def __aexit__(self, *exc):

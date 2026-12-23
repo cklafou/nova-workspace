@@ -90,7 +90,7 @@ def build(guide,repo,out,in_desktop=True):
     patch('<div class="actions"><button id="focus"', '<div class="actions"><button id="obsLink" data-ob="connection">Offline</button><button id="focus"')
     patch('<main id="main"', '<div id="orbit"></div><main id="main"')
     patch('This guide runs offline and has no connection to a live Nova.',
-          'The reference is frozen at the reviewed commit. Only Connect opens a local NovaChat link. Live receipts never modify this snapshot.')
+          'The reference is frozen at the reviewed commit. Open Observatory.cmd on this PC to connect NovaChat. Live receipts never modify this snapshot.')
     patch("chapters={home:'Overview',walk:'Workflows',map:'Files',baseline:'Readiness',past:'Timeline',future:'Next moves',team:'The trio',...(media?{studio:'Studio'}:{})}",
           "chapters={home:'Home',atlas:'Atlas',walk:'Workflows',map:'Files',past:'Chronicle',team:'Workshop'}")
     patch(".map(([k,v])=>go(k,v,'tab')).join('');",".map(([k,v])=>go(k,v,'tab')).join('')+btn('More '+ic('down',14),'data-ob=\"more\"','tab moreObs');")

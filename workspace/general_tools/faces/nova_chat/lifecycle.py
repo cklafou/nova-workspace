@@ -1,5 +1,5 @@
-# Last updated: 2026-10-06 03:19:20
 # @nova: Coordinate Nova on/off with its owning launcher and hold updater work during transitions.
+# Last updated: 2026-10-06 03:19:20
 from __future__ import annotations
 _NOVA_WORKSPACE_ROOT = next((_p for _p in __import__("pathlib").Path(__file__).resolve().parents if (_p / "nova_body" / "nova_paths.py").is_file()), __import__("pathlib").Path(__file__).resolve().parents[3])
 __import__("sys").path.append(str(_NOVA_WORKSPACE_ROOT)) if str(_NOVA_WORKSPACE_ROOT) not in __import__("sys").path else None
@@ -11,6 +11,7 @@ import urllib.request
 
 from fastapi import APIRouter, Depends
 from fastapi.responses import JSONResponse
+from general_tools.faces import local_session
 from general_tools.upkeep.nova_updater import jobs
 from general_tools.upkeep.nova_updater.api import make_guard, LOOPBACK_CLIENTS
 
@@ -19,7 +20,7 @@ def launcher_request(method, action):
     request = urllib.request.Request(
         'http://127.0.0.1:8799/api/nova/' + action,
         data=b'{}' if method == 'POST' else None,
-        headers={'Content-Type': 'application/json'}, method=method)
+        headers={'Content-Type': 'application/json', **local_session.headers('launcher')}, method=method)
     try:
         with urllib.request.urlopen(request, timeout=5) as response:
             return json.load(response), response.status

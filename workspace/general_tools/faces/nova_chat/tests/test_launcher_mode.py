@@ -1,7 +1,7 @@
+# @nova: Test launcher mode switching, window preservation and chat-only recovery using fake processes only.
 _NOVA_WORKSPACE_ROOT = next((_p for _p in __import__("pathlib").Path(__file__).resolve().parents if (_p / "nova_body" / "nova_paths.py").is_file()), __import__("pathlib").Path(__file__).resolve().parents[4])
 __import__("sys").path.append(str(_NOVA_WORKSPACE_ROOT)) if str(_NOVA_WORKSPACE_ROOT) not in __import__("sys").path else None
 # Last updated: 2026-10-06 03:19:20
-# @nova: Test launcher mode switching, window preservation and chat-only recovery using fake processes only.
 import ast
 import io
 import json
@@ -242,12 +242,12 @@ class HubRoutes(unittest.TestCase):
             for headers in ({"Origin":"https://example.invalid"},{"X-Forwarded-Host":"example.invalid"},
                             {"Host":"example.invalid"},{"Content-Type":"text/plain"}):
                 request=urllib.request.Request(url+"/api/nova/start",data=b"{}",method="POST",
-                    headers={"Content-Type":"application/json",**headers})
+                    headers={"Content-Type":"application/json","Authorization":"Bearer "+hub.token,**headers})
                 with self.assertRaises(urllib.error.HTTPError) as error:opener.open(request,timeout=2)
                 self.assertEqual(error.exception.code,403)
                 self.assertFalse(hub.nova_status()["pending"])
             request=urllib.request.Request(url+"/api/nova/start",data=b"{}",method="POST",
-                headers={"Content-Type":"application/json"})
+                headers={"Content-Type":"application/json","Authorization":"Bearer "+hub.token})
             with opener.open(request,timeout=2) as response:
                 self.assertEqual(response.status,202)
                 result=json.load(response)

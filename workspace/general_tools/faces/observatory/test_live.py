@@ -8,26 +8,27 @@ if __name__=='__main__':
     face=Path(sys.argv[1])/'workspace/general_tools/faces/nova_chat' if len(sys.argv)>1 else here.parent/'nova_chat'
     spec=importlib.util.spec_from_file_location('response_events',face/'response_events.py')
     module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
-async def main():
+async def main(stack):
     testfile=here/'Temp'/'Observatory.html'
     sent=asyncio.Queue()
     outgoing=[]
     async def handler(ws):
         assert ws.request.path=='/ws'
+        assert ws.request.headers['Sec-WebSocket-Protocol']=='nova-chat, nova-session.fixture'
         outgoing.append(ws)
         for event in [{'type':'sessions_init','active_id':'fiction','sessions':[],'chat_only':False},{'type':'history','content':'do not show'}]:
             await ws.send(json.dumps(event))
         async for txt in ws:
             await sent.put(json.loads(txt))
-    async with serve(handler,'127.0.0.1',0) as listener, async_playwright() as pw:
+    async with serve(handler,'127.0.0.1',0,subprotocols=['nova-chat']) as listener, async_playwright() as pw:
         port=listener.sockets[0].getsockname()[1]
         chrome=await pw.chromium.launch(channel='chrome',headless=True)
         page=await chrome.new_page(viewport={'width':1320,'height':970})
         page.set_default_timeout(3800)
         # Only the test page sees the ephemeral server. No connection to port 8765.
-        await page.add_init_script("""window.WebSocket=class extends WebSocket{constructor(address){
+        await page.add_init_script("""window.WebSocket=class extends WebSocket{constructor(address,protocols){
           if(address!=='ws://127.0.0.1:8765/ws')throw Error('Unrecognized address');
-          super('ws://127.0.0.1:%d/ws')}}"""%port)
+          super('ws://127.0.0.1:%d/ws',protocols)}}"""%port)
         errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
         await page.goto(testfile.as_uri())
@@ -35,6 +36,21 @@ async def main():
         await page.locator('[data-chat=launcher]').click()
         assert 'Observatory.cmd' in await page.inner_text('#choices') and not outgoing
         await page.get_by_role('button',name='Got it').click()
+        assert not await page.locator('[data-chat=connect]').count()
+        # Use an ephemeral loopback origin with all real controller hooks replaced.
+        import desktop,threading
+        from unittest.mock import patch
+        mode=['available']
+        desk=desktop.LocalDesk(0,workspace=here/'Temp',page=testfile,check=lambda:mode[0],
+            start=lambda:False,transition=lambda:False,power=lambda:'offline',
+            people=lambda:{'users':['Example','Codex'],'active':'Example'})
+        stack.enter_context(desk)
+        stack.enter_context(patch.object(desktop,'socket_protocol',return_value='nova-session.fixture'))
+        threading.Thread(target=desk.serve_forever,daemon=True).start()
+        stack.callback(desk.shutdown)
+        await page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(desk.origin+'/') else r.abort())
+        await page.goto(desk.origin+'/')
+        await page.locator('.portal[data-launch=chat]').click()
         await page.locator('[data-chat=pair]').click()
         await page.frame_locator('iframe[title="Atlas"]').locator('.atlasHead').wait_for()
         atlas=next(f for f in page.frames if f.parent_frame is page.main_frame)
@@ -109,14 +125,17 @@ async def main():
         await wait("!obs.replay.length")
         assert await ev("!obs.draft&&!signalsObs.lines.length&&!signalsObs.events.length")
         assert sent.empty()
+        mode[0]='controller'
         await send(dict(type='sessions_init',active_id=None,chat_only=True))
         await wait("signalsObs.chatOnly")
         assert await page.is_disabled('#obsInput')
-        assert 'Open Full NovaChat, choose Conversation' in await page.inner_text('#obsLines')
+        assert 'Choose Start Nova' in await page.inner_text('#obsLines')
         await a('disconnect');assert not await ev('obs.linked')
-        assert await page.locator('[data-chat=connect]').is_visible()
+        await page.locator('[data-chat=power]:visible').first.wait_for()
         assert sent.empty() and not errors,errors
         print('Loopback passed. Two explicit messages, eight receipts, no duplicates, paused view, replay, switch, chat-only and disconnect.')
         await chrome.close()
 if __name__=='__main__':
-    asyncio.run(main())
+    from contextlib import ExitStack
+    with ExitStack() as stack:
+        asyncio.run(main(stack))

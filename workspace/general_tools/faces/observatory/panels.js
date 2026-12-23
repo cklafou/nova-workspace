@@ -49,7 +49,10 @@ function signalDesk(){
 }
 function fullChat(w){
  w.surface.classList.add('fullCtrl');
- if(localDesk&&!['controller','available'].includes(chatState)&&!obs.linked){
+ if(!localDesk){
+  w.surface.innerHTML='<div class="panelEmpty"><h2>Live chat is on the desktop</h2><p>Open Observatory.cmd on this PC to use NovaChat.</p></div>';return
+ }
+ if(!['controller','available'].includes(chatState)&&!obs.linked){
   w.surface.innerHTML='<div class="panelEmpty"><h2>NovaChat needs its local server</h2><button data-launch="chat" class="pill">Open NovaChat</button></div>';
   return
  }
@@ -68,9 +71,9 @@ function powerButton(action,label,pending=false){
  return '<button type="button" class="startChat" data-chat="'+action+'" '+(pending?'disabled':'')+'>'+icon('power',18)+label+'</button>'
 }
 function launcherHelp(){
- pop('Start NovaChat on this PC',`<div class="instructions"><p>The offline page can connect to a running chat. Windows requires the desktop launcher to start it.</p>
+ pop('Start NovaChat on this PC',`<div class="instructions"><p>This copy works offline. Use the desktop launcher for live chat.</p>
  <p>Open <b>Project_Nova → workspace → Observatory.cmd</b>. Choose <b>NovaChat</b>, then <b>Start NovaChat</b>.</p>
- <p>If NovaChat is already running, return here and choose <b>Connect to NovaChat</b>.</p></div>
+ <p>If NovaChat is already running, use the launcher and choose <b>Connect to NovaChat</b>.</p></div>
  <div class="options"><button data-act="dismiss">Got it</button></div>`)
 }
 function makeChat(w){
@@ -135,15 +138,15 @@ function renderDeskChat(){
   heading='NovaChat is running';desc=localDesk?'Choose Start Nova to load her model and services. Full NovaChat opens history, widgets and Collaboration.':'Open Full NovaChat, choose Conversation, then use its power control to start Nova. Reconnect here when she’s ready.';
   if(localDesk)action=button('retry','Check again','subtle')
  }else if(mode==='lost'){
-  heading='The desktop service closed';desc='Reopen Observatory.cmd to restore local controls. You can still connect to an already running chat.';action=button('connect','Connect to NovaChat')
+  heading='The desktop service closed';desc='Reopen Observatory.cmd to restore local controls.';action=button('launcher','How to open')
  }else if(localDesk&&['offline','error','busy'].includes(mode)){
   heading=mode==='busy'?'Couldn’t verify the controller':mode==='error'?'NovaChat could not start':'NovaChat is off';
   desc=mode==='busy'?'Another service may be using the chat port. Check the existing NovaChat window.':'Choose Start NovaChat above to open the controller and its widgets. You can start Nova separately when you’re ready.';
   action=button('retry','Check again','subtle')
  }else{
   heading=linked?'No active session':'Talk to Nova';
-  desc=linked?'Select a conversation in Full NovaChat.':localDesk?'Connect to the active conversation on this PC. Earlier messages stay in Full NovaChat.':'This is the offline copy. Start NovaChat above shows how to open the desktop launcher. If chat is already running, you can connect here.';
-  action=linked||localDesk?'':button('connect','Connect to NovaChat '+icon('arrow',18))
+  desc=linked?'Select a conversation in Full NovaChat.':localDesk?'Connect to the active conversation on this PC. Earlier messages stay in Full NovaChat.':'This copy is offline. Use Observatory.cmd on this PC for live chat.';
+  action=''
  }
  const msg=feed.lines.map(m=>'<div class="bubble"><b>'+safe(m.author)+'</b><div>'+safe(m.content)+'</div></div>').join('');
  lines.innerHTML=(active&&msg?'':`<section class="panelEmpty"><div class="disc">${icon('chat',32)}</div><h2>${heading}</h2><p>${desc}</p><div class="actionsDesk">${action}</div></section>`)+(linked?msg:'');
@@ -154,11 +157,19 @@ function disconnectDesk(notice='Disconnected.'){
  if(ws){clearTimeout(ws.timer);ws.close()}
  signalDesk();renderDeskChat()
 }
-function connectDesk(){
- if(obs.socket)return;
- if(!localDesk&&location.protocol!=='file:'){obs.notice='Connect from the local launcher or the downloaded file.';renderDeskChat();return}
+async function connectDesk(){
+ if(obs.socket||!localDesk)return;
+ const pending={close(){}};
+ obs.socket=pending;obs.notice='';renderDeskChat();
  let ws;
- try{ws=new WebSocket('ws://127.0.0.1:8765/ws')}catch{disconnectDesk('The browser blocked the local connection.');return}
+ try{
+  const {protocol}=await apiDesk('/chat-ticket');
+  if(obs.socket!==pending)return;
+  ws=new WebSocket('ws://127.0.0.1:8765/ws',['nova-chat',protocol])
+ }catch{
+  if(obs.socket===pending)disconnectDesk('Could not open a local chat session. Reopen Observatory.cmd and try again.');
+  return
+ }
  obs.socket=ws;obs.notice='';renderDeskChat();
  ws.timer=setTimeout(()=>{if(obs.socket===ws&&!obs.linked)disconnectDesk('No response from NovaChat.')},8400);
  ws.onerror=ws.onclose=()=>{if(obs.socket===ws){disconnectDesk('Connection lost. Check the active conversation before retrying.');refreshStatus()}};

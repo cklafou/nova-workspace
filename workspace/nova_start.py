@@ -871,6 +871,10 @@ def start_console() -> subprocess.Popen | None:
     except Exception as e:
         log(f"Console hub failed to start: {e}", "WARN")
         return None
+    try:
+        HUB.publish()      # after the bind, so a second launch never replaces a live credential
+    except Exception as e:
+        log(f"Console and Nova on/off controls are unavailable; their credential was not saved: {e}", "WARN")
 
     if not CONSOLE_APP.exists():
         log("console_app.py missing — running headless (logs still in logs/).", "WARN")

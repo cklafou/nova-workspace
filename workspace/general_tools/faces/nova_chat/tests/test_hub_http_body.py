@@ -1,6 +1,6 @@
+# @nova: Verify control-POST acknowledgement waits for bounded complete JSON using disposable HTTP hubs only.
 _NOVA_WORKSPACE_ROOT = next((_p for _p in __import__("pathlib").Path(__file__).resolve().parents if (_p / "nova_body" / "nova_paths.py").is_file()), __import__("pathlib").Path(__file__).resolve().parents[4])
 __import__("sys").path.append(str(_NOVA_WORKSPACE_ROOT)) if str(_NOVA_WORKSPACE_ROOT) not in __import__("sys").path else None
-# @nova: Verify control-POST acknowledgement waits for bounded complete JSON using disposable HTTP hubs only.
 from contextlib import contextmanager
 import http.client
 import json
@@ -38,6 +38,7 @@ class HubBodyTests(unittest.TestCase):
         for path in ('/api/nova/start', '/api/nova/stop', '/api/shutdown', '/api/restart'):
             with self.subTest(path=path), fixture(chat_only=path != '/api/nova/stop') as (hub, conn):
                 conn.putrequest('POST', path)
+                conn.putheader('Authorization', 'Bearer ' + hub.token)
                 conn.putheader('Content-Type', 'application/json')
                 conn.putheader('Content-Length', '2')
                 conn.endheaders()
@@ -55,7 +56,7 @@ class HubBodyTests(unittest.TestCase):
                         {'Host':'example.invalid'}, {'Content-Type':'text/plain'}):
             with self.subTest(headers=headers), fixture() as (hub, conn):
                 conn.request('POST', '/api/nova/start', body=b'{}',
-                             headers={'Content-Type':'application/json', **headers})
+                             headers={'Content-Type':'application/json', 'Authorization':'Bearer '+hub.token, **headers})
                 response = conn.getresponse()
                 self.assertEqual(response.status, 403)
                 self.assertFalse(json.loads(response.read())['ok'])
@@ -65,7 +66,7 @@ class HubBodyTests(unittest.TestCase):
         for path in ('/api/nova/start', '/api/shutdown'):
             for body in (b'{', b'[]', b'null', b'\xff', b'{"value":NaN}'):
                 with self.subTest(path=path, body=body), fixture() as (hub, conn):
-                    conn.request('POST', path, body=body, headers={'Content-Type':'application/json'})
+                    conn.request('POST', path, body=body, headers={'Content-Type':'application/json', 'Authorization':'Bearer '+hub.token})
                     response = conn.getresponse()
                     self.assertEqual(response.status, 400)
                     self.assertFalse(json.loads(response.read())['ok'])
@@ -77,7 +78,7 @@ class HubBodyTests(unittest.TestCase):
                                   ([('Content-Length','2'),('Content-Length','2')],400),
                                   ([('Transfer-Encoding','chunked')],400)):
             with self.subTest(headers=headers), fixture() as (hub, conn):
-                conn.putrequest('POST','/api/restart')
+                conn.putrequest('POST','/api/restart');conn.putheader('Authorization','Bearer '+hub.token)
                 for name,value in headers:conn.putheader(name,value)
                 conn.endheaders()
                 response = conn.getresponse()
@@ -87,13 +88,13 @@ class HubBodyTests(unittest.TestCase):
 
     def test_incomplete_body_and_timeout_never_admit_action(self):
         with fixture() as (hub,conn):
-            conn.putrequest('POST','/api/shutdown');conn.putheader('Content-Length','2');conn.endheaders()
+            conn.putrequest('POST','/api/shutdown');conn.putheader('Authorization','Bearer '+hub.token);conn.putheader('Content-Length','2');conn.endheaders()
             conn.send(b'{');conn.sock.shutdown(socket.SHUT_WR)
             response=conn.getresponse()
             self.assertEqual(response.status,400);self.assertFalse(json.loads(response.read())['ok'])
             self.assertTrue(unchanged(hub))
         with patch.object(hub_module,'_CONTROL_BODY_TIMEOUT',.05), fixture() as (hub,conn):
-            conn.putrequest('POST','/api/restart');conn.putheader('Content-Length','2');conn.endheaders()
+            conn.putrequest('POST','/api/restart');conn.putheader('Authorization','Bearer '+hub.token);conn.putheader('Content-Length','2');conn.endheaders()
             conn.send(b'{')
             response=conn.getresponse()
             self.assertEqual(response.status,408);self.assertFalse(json.loads(response.read())['ok'])
@@ -104,7 +105,7 @@ class HubBodyTests(unittest.TestCase):
             conn.request('GET','/health')
             response=conn.getresponse()
             self.assertEqual(response.status,200);self.assertTrue(json.loads(response.read())['ok'])
-            conn.request('POST','/api/shutdown')
+            conn.request('POST','/api/shutdown',headers={'Authorization':'Bearer '+hub.token})
             response=conn.getresponse()
             self.assertEqual(response.status,202);self.assertTrue(json.loads(response.read())['accepted'])
             self.assertTrue(hub._shutdown_req)

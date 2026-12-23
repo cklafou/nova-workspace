@@ -32,9 +32,27 @@ See [the gateway guide](../nova_body/nova/gateway/README.md) for the local check
 Keep the preview and existing desktop services private. Future remote access needs its own
 authenticated transport, per-device revocation and permission checks on every action.
 
-### The HTTP gate — `faces/nova_chat/server.py::_auth_gate`
+### The chat port, 8765 — `faces/nova_chat/chat_access.py::ChatAccess`
 
-1. **Loopback passes untouched** (`_LOCAL_HOSTS`) — the owner, at the machine.
+Loopback alone does not keep web pages out: a page open in a browser on this PC can call local ports.
+`ChatAccess` runs before every route, for HTTP and WebSocket alike.
+
+1. **Known addresses only.** One exact local `Host` on port 8765, a browser `Origin` equal to that
+   address, and no cross-site fetch header or forwarding header → 403. Observatory (8767) may show the
+   chat page in a frame and open the socket; it cannot call other routes.
+2. **`/ws` needs a credential** that is new for each worker. The page, Observatory's server and local
+   programs fetch it from `/api/local/ws-ticket`; no history is sent without it.
+
+Local programs without an `Origin` are trusted, so the limits above stop web pages, not software running
+as Cole. Omitting the speaker name on `/ws` still means the active user, normally Cole.
+
+### Behind it: the remote gate — `faces/nova_chat/server.py::_auth_gate`
+
+`ChatAccess` refuses remote addresses and forwarded requests first, so these rules are a second line.
+The worker counts rejected nonlocal peers in memory without saving request content.
+Phones need the separate mobile gateway.
+
+1. **Loopback passes** (`_LOCAL_HOSTS`) — the owner, at the machine.
 2. **Machine-level routes are loopback-only, token or not** (`_LOOPBACK_ONLY`: terminal, file
    inject/read/tree, bridge, LoRA, restart, eyes, sight, llama start/stop, voice, `/nova-message`) → 403.
    A stolen phone must not be a shell on the desktop.
@@ -42,26 +60,30 @@ authenticated transport, per-device revocation and permission checks on every ac
    `?token=` for `<img>`/EventSource (URL tokens leak into history and logs — prefer the header) → 401.
 4. **Deny-by-default allow-list** (`_REMOTE_ALLOWED_PREFIXES`). `_REMOTE_READONLY` areas accept
    GET/HEAD only, and `..` or `//` are rejected before matching (`_remote_path_allowed`) → 403.
-5. **Every remote request is logged** to `nova_body/logs/access.jsonl`.
+5. **Every remote request that gets this far is logged** to `nova_body/logs/access.jsonl`.
 
 The gate's own tests caught three bugs worth never reintroducing: `"/"` on the allow-list matched every
 path; `/api/queue` as a prefix also granted add/complete/cancel/delete; `/api/users/../etc` walked past
 the list. Keep those regression cases.
 
-### Two gaps that open the day a tunnel exists
+### The launcher port, 8799 — `faces/nova_console/hub.py::_admitted`
 
-The phone/watch tunnel is on the roadmap. Close both **before** it ships:
+1. **Nova's own programs only.** An exact local `Host`, and no `Origin`, cross-site fetch header or
+   proxy header → 403. No browser page may call 8799; Nova Chat's page uses `/api/console` instead.
+2. **A token for each launch** on logs, process IDs, shutdown, restart and Nova on/off → 401 without it.
+   `faces/local_session.py` saves it outside the repository and Drive. Only `/health` and
+   `GET /api/nova/status` work without it.
 
-1. **A local tunnel or proxy turns the loopback exemption into an internet exemption.** `cloudflared`,
-   `tailscale serve`, a voice gateway or any reverse proxy on this machine connects to `127.0.0.1`, so
-   every forwarded request arrives as loopback — the owner — and never meets the token. Terminate the
-   tunnel at something that authenticates, or stop treating forwarded requests as local.
-2. **`/ws` is outside the gate.** `@app.middleware("http")` never sees WebSocket handshakes.
-   `websocket_endpoint` accepts any connection and immediately sends the last 100 messages and the
-   session list (both withheld in chat-only mode); `_resolve_speaker` accepts a claimed registered name. An explicitly unknown name now
-   stays unknown/untrusted, but omitting the name still defaults to the active user, normally Cole.
-   Whoever reaches the socket can still claim that identity; fixing fallback attribution is not authentication.
-   Authenticate it (a token in the first frame, as originally designed) or require loopback.
+This does not protect against a program already running as Cole on this PC.
+
+### The gap that opens the day a tunnel exists
+
+The phone/watch tunnel is on the roadmap. Close this **before** it ships.
+
+**A tunnel that rewrites the request looks like Cole.** `ChatAccess` refuses a forwarded `Host` or a
+forwarding header. A reverse proxy on this PC that sets `Host: 127.0.0.1:8765` and strips those headers
+arrives as a trusted local program. Never point `cloudflared`, `tailscale serve` or another proxy at 8765
+or 8799. Terminate remote traffic at the mobile gateway, which must authenticate each device.
 
 ### Collaboration room boundary
 
@@ -78,7 +100,7 @@ The Cowork mounted-file adapter uses `Temp/collaboration` requests/replies, with
 automatic-context exclusions. The existing mount capability is its authority; local filesystem
 writers can impersonate that adapter, just as they could use local credentials. It always labels
 its posts as Claude and cannot accept a payload claiming Cole or Codex. It does not copy tokens.
-This route-specific gate does not close the older HTTP/WebSocket gaps described above.
+The outer chat gate runs first. The room checks its own participants separately.
 
 ### Conversation lifecycle boundary
 
@@ -86,13 +108,11 @@ This route-specific gate does not close the older HTTP/WebSocket gaps described 
 JSON-write checks. It proxies mode requests to the launcher hub. The hub's new mode POST routes
 require direct loopback JSON requests without browser Origin or forwarding headers; browser clients
 use the guarded chat route. Pending transitions reject new body operations over HTTP and WebSocket
-and block updater mutations. This is lifecycle coordination, not a repair of the older transport
-identity gaps. Quiesce is accepted only during a pending transition and must acknowledge drained
+and block updater mutations. The transport checks run separately. Quiesce is accepted only during a pending transition and must acknowledge drained
 operations and saved session state before the owned worker is terminated.
 
 Voice request IDs, reply links and run IDs are correlation fields, not authentication. They let
-clients reject unrelated or stale output; they do not close the WebSocket exposure described
-above. Chat-only and lifecycle rejections may complete a correlated request without storing its
+clients reject unrelated or stale output. ChatAccess checks the socket before delivery. Chat-only and lifecycle rejections may complete a correlated request without storing its
 text in Nova's body. Request-scoped `stop` additionally matches the request ID to the exact originating
 WebSocket; stale, invalid or another socket's IDs cannot select its work and never fall back to global
 Stop. When several inputs have joined the same active body turn, an owned incorporated request ID
