@@ -3,7 +3,7 @@
   "about": "Hand-written sections of Orient and the sources each one describes. The generator flags a section whose sources changed since 'reviewed'. Edit 'watch' by hand (paths, globs, or path::symbol); never edit 'baseline' - run orient.py --mark-reviewed \"<DOC>#<Heading>\" after re-reading a section. A baseline value of \"unknown\" means the section's reviewed state could not be reconstructed: on 2026-10-01 these files were edited between auto-commits, so no commit holds the bytes that generation read. Such entries stay flagged until the next review.",
   "sections": {
     "README.md": {
-      "reviewed": "2026-12-20",
+      "reviewed": "2026-12-23",
       "edit": "general_tools/maps/architecture_map/orient.py",
       "watch": [
         "NovaStart.cmd",
@@ -16,7 +16,7 @@
         "NovaChatOnly.cmd": "e8878ef307d2def577292f29a32840068df9b3b25cbfe13271eb11014c37e742",
         "NovaStart.cmd": "4a2f2669149dfcfbeae4de8dbe06720bf981aeaae8aceb2dda8f418895c84a09",
         "general_tools/faces/nova_chat/server.py::api_version": "3aa9f862c5db3cbddce6ce94373a2836557e8a3d19f7230af368378a079312e3",
-        "general_tools/maps/architecture_map/hooks/pre-commit": "9455be11a091b530d778d8602bf03ab23ccc7190f80d0a8bc6d633300446264f",
+        "general_tools/maps/architecture_map/hooks/pre-commit": "49472e0556b5231725bf33f0931b0453fac0894b152cc23c92a75720f5b8c2c3",
         "general_tools/maps/architecture_map/orient.py::refresh": "dce14e920ba504c20f9400682b641bfc2dc722ea2cacc0af0cd16f5629c37b41"
       }
     },
@@ -253,7 +253,7 @@
       "edit": "general_tools/maps/architecture_map/orient.py"
     },
     "ARCHITECTURE.md#Runtime evidence and open modernization work": {
-      "reviewed": "2026-12-18",
+      "reviewed": "2026-12-23",
       "edit": "general_tools/maps/architecture_map/orient.py",
       "watch": [
         "nova_body/nova/thinking/wake_cycle.py",
@@ -332,7 +332,7 @@
         "general_tools/faces/voice_gateway/test_voice_segments.py": "4cd3933c7d69d762b02e2771725307d35a58fde33150d3d5236b7c78e12317e1",
         "general_tools/faces/voice_gateway/turns.py": "787ecaf9e4db129f3cf65596b70731232960ed56228bd4618b08eafe4a1e0ae3",
         "general_tools/launch/NovaLauncher.py": "9ea2e9903eac56bd09e6e83a0cb5fd9462154ce02bbe992e3163352a6eeef9d0",
-        "general_tools/upkeep/nova_sync/tests/test_virtualenv_exclusions.py": "2bf7c225a0e4cd028d861ff25ef18a9b3e4a9445472f91ce60a6173a864b9c1c",
+        "general_tools/upkeep/nova_sync/tests/test_virtualenv_exclusions.py": "72b6e9423dccd7fa52938571f59f78e19767fe9a0dfefae5a6812411727f5123",
         "nova_body/nova/acting/computer/__init__.py": "14b2707156e26d24fa99a53fefc4f65978e3ef9a8fe8c45ee71b82cb1ddc96c2",
         "nova_body/nova/acting/computer/backends.py": "fcabdbf0bb7f3f9420126779314eba4087fec03e6760eac8636ae76d33b3e0a8",
         "nova_body/nova/acting/computer/computer.py": "984730dc52fdebb11e7ff0c79e4e26a4a1705df9e43cc18f31fc4fb22c233ea9",
@@ -507,7 +507,7 @@
       "edit": "general_tools/maps/architecture_map/orient.py"
     },
     "OPERATIONS.md#Test meaningful behavior": {
-      "reviewed": "2026-12-18",
+      "reviewed": "2026-12-23",
       "edit": "general_tools/maps/architecture_map/orient.py",
       "watch": [
         "general_tools/faces/nova_chat/tests/test_collaboration.py",
@@ -620,7 +620,7 @@
         "general_tools/upkeep/code_health/audit_scripts.py::_audit_paths": "31e3b3f9cd5e82e34ebbdd92e5b0ee400a29796de5dbd86ec32ab7e6e2d3db54",
         "general_tools/upkeep/code_health/audit_scripts.py::_entrypoint_scripts": "912c35a09c2480307cf3af0c903b6259c2a1177061f1a04da9ac0074439ceae6",
         "general_tools/upkeep/code_health/audit_scripts.py::collect_files": "a3cc21c5a4ecb9413a898c6563f4878200f431e6588af4957fdc97178236d2e8",
-        "general_tools/upkeep/nova_sync/tests/test_virtualenv_exclusions.py": "2bf7c225a0e4cd028d861ff25ef18a9b3e4a9445472f91ce60a6173a864b9c1c",
+        "general_tools/upkeep/nova_sync/tests/test_virtualenv_exclusions.py": "72b6e9423dccd7fa52938571f59f78e19767fe9a0dfefae5a6812411727f5123",
         "general_tools/upkeep/nova_updater/tests/test_launcher.py": "dc8615366513c6d869f9177daee200f772304d2a5d4e5978949b324b980d87b2",
         "general_tools/upkeep/nova_updater/tests/test_pod_compat.py": "b6c0987a1b5e6be4da2cd9a75bae4f75a0cee4a6ff0b88b6d2a13c8419d76ea5",
         "general_tools/upkeep/nova_updater/tests/test_pod_venv.py": "b044f1d59e28593b7c2deb44fb0d4f68c1f3ff6f6c950afcd7eaf024bb87e027",
@@ -651,7 +651,7 @@
       }
     },
     "OPERATIONS.md#Files and recovery": {
-      "reviewed": "2026-12-18",
+      "reviewed": "2026-12-23",
       "watch": [
         "general_tools/upkeep/nova_sync/hooks/pre-push",
         "general_tools/upkeep/nova_sync/watcher.py::_is_frozen_file",
@@ -679,18 +679,26 @@
         "general_tools/upkeep/nova_sync/tests/test_virtualenv_exclusions.py",
         "general_tools/upkeep/code_health/audit_scripts.py::_audit_paths",
         "general_tools/upkeep/code_health/audit_scripts.py::collect_files",
-        "general_tools/upkeep/code_health/audit_scripts.py::_entrypoint_scripts"
+        "general_tools/upkeep/code_health/audit_scripts.py::_entrypoint_scripts",
+        "general_tools/upkeep/privacy_guard.py",
+        "general_tools/upkeep/nova_sync/watcher.py::git_push",
+        "general_tools/upkeep/nova_sync/backup.py::session_records",
+        "general_tools/upkeep/nova_sync/backup.py::session_snapshot",
+        "general_tools/maps/architecture_map/orient.py::inventory"
       ],
       "baseline": {
         "../.aignore": "c8d6c8e09d19b6baa2aea2a280c754da742477715783f81f6675f8017f0e8f2a",
-        "../.gitignore": "b27e7b7d4da171b0b2b31b14f618e229d9bd8cbc8c516009c3cbebb1df9a4458",
+        "../.gitignore": "45822e308ece61b8cf5e31b582946d27f319e37bcbfae70d067a07c117c4934c",
         ".aignore": "b1178cb51e6f3562dd9112e2d37e5dff397a234af7464b21870272c3646348b3",
-        ".gitignore": "6a9ac9c07b6876ff0b4c936409e91ffa74b62cc5bf0f5d966c1a0dab1e5358ed",
+        ".gitignore": "f2df2f5b057fe167907ab7523eb7021a7fe44062f937c819703cf86b3f232075",
+        "general_tools/maps/architecture_map/orient.py::inventory": "bf373ed7433ac965fd05d2af02797136139c0aeaf082d2e213c0b8ef7b3b5f2d",
         "general_tools/upkeep/code_health/audit_scripts.py::_audit_paths": "31e3b3f9cd5e82e34ebbdd92e5b0ee400a29796de5dbd86ec32ab7e6e2d3db54",
         "general_tools/upkeep/code_health/audit_scripts.py::_entrypoint_scripts": "912c35a09c2480307cf3af0c903b6259c2a1177061f1a04da9ac0074439ceae6",
         "general_tools/upkeep/code_health/audit_scripts.py::collect_files": "a3cc21c5a4ecb9413a898c6563f4878200f431e6588af4957fdc97178236d2e8",
         "general_tools/upkeep/nova_sync/backup.py::EXCLUDE_DIRS": "ac8fa9580e472d163fdabebd8196fe26b4d878d033e1431708e44e2fe1cd783b",
-        "general_tools/upkeep/nova_sync/backup.py::weekly_backup": "9647d772fccda456470bef34a80c1cf017d73501cb7b5c15463f07962a98d122",
+        "general_tools/upkeep/nova_sync/backup.py::session_records": "15d20232b03a3f400d0dfbcb94814fbf0f0fa6c735170fe5fb45fdbb517b454c",
+        "general_tools/upkeep/nova_sync/backup.py::session_snapshot": "c66b217c1f2eebea37a8b5b8943732bc7ead5136477867f2429a2c9c5679220d",
+        "general_tools/upkeep/nova_sync/backup.py::weekly_backup": "cd1330597d210b0d19fdb4bb45e6b721b5ea5321b7b09fd1920fcb103986f9c0",
         "general_tools/upkeep/nova_sync/dir_patch.py::SKIP_DIRS": "d5b541e5635555027803ec037316a6d414b47321f5f6823e3e57c5f8a834fb7e",
         "general_tools/upkeep/nova_sync/dir_patch.py::run_audit": "16d0c13c633df2df28944fe8258168ca4628500c52110c719e31c0fbacf58c6f",
         "general_tools/upkeep/nova_sync/drive.py::EXCLUDE_DIRS": "074c3ac22e40004ee7c2fd282cc07b75a6255e6e54f673fd0090051cd3f4a96e",
@@ -698,14 +706,16 @@
         "general_tools/upkeep/nova_sync/drive.py::_scan_local_files": "2031c38f32a766c98962ed314ae70fbe4fb4c9bd23544032213f594e20f2c88d",
         "general_tools/upkeep/nova_sync/drive_copy.py::SKIP_PARTS": "9e3ee554bd76c9c24c0c837a65235e3561d7fb900d6c284647bafc10a1be9d74",
         "general_tools/upkeep/nova_sync/drive_copy.py::wanted": "b187bc08f7d1bd00f7e8eda42e9de92bac02e904a22cc79197714dcd5f5f1e7f",
-        "general_tools/upkeep/nova_sync/hooks/pre-push": "6f0bc16ea4feff57199166ce6411f97a0cd5756f84b799ee301e223f856e57c0",
-        "general_tools/upkeep/nova_sync/tests/test_virtualenv_exclusions.py": "2bf7c225a0e4cd028d861ff25ef18a9b3e4a9445472f91ce60a6173a864b9c1c",
+        "general_tools/upkeep/nova_sync/hooks/pre-push": "19bb8def8cc0118f9a6354103e70d07d18ea828e423669fe7b1f3e60f0c5f801",
+        "general_tools/upkeep/nova_sync/tests/test_virtualenv_exclusions.py": "72b6e9423dccd7fa52938571f59f78e19767fe9a0dfefae5a6812411727f5123",
         "general_tools/upkeep/nova_sync/watcher.py::EXCLUDE_DIRS": "c94c89173ad457cdae64475f6bc51d9a6b4008bfcb36575162b1136cbd995ffd",
         "general_tools/upkeep/nova_sync/watcher.py::_audit_should_skip": "2a38a64c823da095b9aebf81acde9e0b91a83ff623776c471ed5c0953b5fedd9",
         "general_tools/upkeep/nova_sync/watcher.py::_handle": "8b5f2ab15e5c1e21780351420df7668b305affb600ebc227c92aff598f34c490",
         "general_tools/upkeep/nova_sync/watcher.py::_is_frozen_file": "6189ff1e237ebefa5455cf0fd651a028f38c75004c536a75a97ec5897b11d6b7",
+        "general_tools/upkeep/nova_sync/watcher.py::git_push": "f87f1c37fd4026540dee0a12b5a5037458d0efc69f5d3b7c769a7b022a3a155b",
         "general_tools/upkeep/nova_sync/watcher.py::run_pup_cycle": "0d9a2b3aa9f3078a393a3b73293bd2f078a6d4d5747307aa22cd83364026ebcd",
         "general_tools/upkeep/nova_sync/watcher.py::update_timestamp_in_file": "f65ccd4beb3bf379a193698153ab47054650ff7c41171114c977291a8ed834f1",
+        "general_tools/upkeep/privacy_guard.py": "df0d7e95f3bf9a721320794f31f27901c0063c42cddfbabcac8b6ca01cf2ea15",
         "nova_body/nova/context/grounding.py::SKIP_DIRS": "67dc0f1a84d8e6fbd603eb85054b014c7bab0939bd8502af3ffc44b493f1b86a",
         "nova_body/nova/context/grounding.py::_context_paths": "f78e97ae43524a6a1e385d001f9c0c1bc0fb0833c69302fefd6fbc3de13409a0",
         "nova_body/nova/context/grounding.py::_inject_file": "b6fc17872589166656e1c70a73639264c6a001abe36b563b3f8e17841543c75e"
@@ -848,7 +858,7 @@
         "general_tools/upkeep/nova_sync/watcher.py::EXCLUDE_DIRS"
       ],
       "edit": "general_tools/maps/architecture_map/notes/away.md",
-      "reviewed": "2026-12-13",
+      "reviewed": "2026-12-23",
       "baseline": {
         "general_tools/upkeep/nova_sync/drive.py::DriveFolder": "48ec7af3e23c7bb81cb2fe40a57af10115a1fda5d1c93e1d1573820ada1b4bc6",
         "general_tools/upkeep/nova_sync/drive.py::_connect": "1c3aad7ff2e2bff40df33cb1a677d47348542b73c7603b191fdbfd0945a64624",

@@ -551,6 +551,8 @@ def git_push(watch_dir):
         subprocess.run(["git", "add", "."], cwd=watch_dir, check=True,
                        capture_output=True, text=True)
         _drop_oversized_from_index(watch_dir)     # never try to push what the remote refuses
+        guard = Path(watch_dir) / "workspace/general_tools/upkeep/privacy_guard.py"
+        subprocess.run([sys.executable, "-B", str(guard), "index"], cwd=watch_dir, check=True)
         result = subprocess.run(
             ["git", "diff", "--cached", "--quiet"], cwd=watch_dir
         )
@@ -559,6 +561,18 @@ def git_push(watch_dir):
                 ["git", "commit", "-m", f"auto-commit {time.strftime('%Y-%m-%d %H:%M:%S')}"],
                 cwd=watch_dir, check=True, capture_output=True, text=True
             )
+            # A clone without hooks still checks unpublished commits, including intermediate blobs.
+            def oid(ref):
+                return subprocess.check_output(["git", "rev-parse", "--verify", ref],
+                                               cwd=watch_dir, text=True).strip()
+            local = oid("HEAD")
+            branch = subprocess.check_output(
+                ["git", "symbolic-ref", "--short", "HEAD"], cwd=watch_dir, text=True).strip()
+            remote = "refs/remotes/origin/" + branch
+            found = subprocess.run(["git", "show-ref", "--verify", "--quiet", remote], cwd=watch_dir)
+            previous = oid(remote) if found.returncode == 0 else "0" * len(local)
+            subprocess.run([sys.executable, "-B", str(guard), "push", local, previous],
+                           cwd=watch_dir, check=True)
             # Push with explicit upstream so it works even on a fresh branch.
             push_result = subprocess.run(
                 ["git", "push", "--set-upstream", "origin", "HEAD"],

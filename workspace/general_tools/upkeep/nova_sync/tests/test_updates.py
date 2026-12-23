@@ -1,7 +1,7 @@
+# @nova: Test Drive export, Git hooks and collaborator roles in disposable repositories.
 _NOVA_WORKSPACE_ROOT = next((_p for _p in __import__("pathlib").Path(__file__).resolve().parents if (_p / "nova_body" / "nova_paths.py").is_file()), __import__("pathlib").Path(__file__).resolve().parents[4])
 __import__("sys").path.append(str(_NOVA_WORKSPACE_ROOT)) if str(_NOVA_WORKSPACE_ROOT) not in __import__("sys").path else None
 # Last updated: 2026-10-06 03:19:20
-# @nova: Tests Drive export, git hooks and collaborator roles in disposable repositories.
 import importlib.util
 import json
 import os
@@ -64,6 +64,8 @@ class UpdatesTests(unittest.TestCase):
         for name in ['README.md','ARCHITECTURE.md','OPERATIONS.md','INDEX.md','Architecture/inventory.json']:
             self.put('workspace/Orient/'+name,'generated')
         self.commit()
+        self.put('workspace/general_tools/upkeep/privacy_guard.py',
+                 (ROOT / 'general_tools/upkeep/privacy_guard.py').read_text(encoding='utf-8'))
         self.put('workspace/Orient/AI Notes/draft.md','unfinished collaborator draft')
         self.put('workspace/Orient/README.md','regenerated')
         subprocess.run([SH,str(ROOT / 'general_tools/maps/architecture_map/hooks/pre-commit')],cwd=self.repo,check=True)
@@ -72,6 +74,8 @@ class UpdatesTests(unittest.TestCase):
         self.assertNotIn('workspace/Orient/AI Notes/draft.md',staged)
     def test_prepush_checks_large_history_without_uploading(self):
         self.put('workspace/a.txt','x'*100);self.commit();head=self.git('rev-parse','HEAD')
+        self.put('workspace/general_tools/upkeep/privacy_guard.py',
+                 (ROOT / 'general_tools/upkeep/privacy_guard.py').read_text(encoding='utf-8'))
         line=f'refs/heads/main {head} refs/heads/main '+('0'*40)+'\n'
         for limit,expected in [('50',1),('200',0)]:
             result=subprocess.run([SH,str(ROOT / 'general_tools/upkeep/nova_sync/hooks/pre-push')],cwd=self.repo,input=line,text=True,capture_output=True,env=dict(os.environ,NOVA_PUSH_LIMIT=limit))

@@ -23,6 +23,10 @@ its temp folder stopped autosave (lesson 7 above).
 
 `Nova_Drive/` is ignored by git and by the watcher, and Orient does not index it.
 
+Personal records excluded from Git no longer refresh through either the committed reading copy
+or the Git-filtered project publisher. Previously uploaded items can remain in Drive. Verify the
+local backup before relying on any remote copy.
+
 ### Watcher uploads
 
 Watcher also publishes directly through Google's API. This works independently of Drive for Desktop.

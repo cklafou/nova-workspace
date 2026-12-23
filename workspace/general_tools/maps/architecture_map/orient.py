@@ -678,8 +678,12 @@ def inventory(workspace):
             rel = path.relative_to(workspace).as_posix()
             if name in {"calls.md", "Logger_Index.md", "FILE_INDEX.md", "FILE_INDEX_LINK.md", "GEMINI_INDEX.md"}:
                 continue
-            # Personal histories remain in their own store; the ownership table describes them.
-            if rel.startswith("nova_body/memory/"):
+            # Never index personal logs, private evaluation fixtures or their contents.
+            if rel.casefold().startswith(("nova_body/memory/", "nova_body/tasking/",
+                    "nova_body/nova_created/cole_journal/", "nova_body/nova_witness/dev/",
+                    "nova_body/nova_witness/controls/", "nova_body/nova_witness/holdout/",
+                    "nova_body/nova_witness/reports/", "nova_body/nova_witness/cases/",
+                    "nova_body/nova_witness/golden_seed.jsonl")):
                 continue
             owner = "body" if rel.startswith("nova_body/") else "detachable tool" if rel.startswith("general_tools/") else "project"
             rows.append({"path": rel, "owner": owner, "bytes": path.stat().st_size})
@@ -744,7 +748,7 @@ efficiency rule, not a permission restriction.
         explorer_note = "Not built yet."
     intro += f"""
 **How these stay current.** Facts — inventory, routes, tools, faculty counts, tunables, Nova's
-shelf and link health — regenerate from source on every git commit (a fail-open pre-commit hook,
+shelf and link health — regenerate from source on each Git commit (the pre-commit hook requires a privacy check before its optional documentation refresh,
 `general_tools/maps/architecture_map/hooks/pre-commit`), every 30 seconds while Nova Chat runs (after the
 generator itself changes, from its next restart), and on
 demand with `python general_tools/maps/architecture_map/orient.py`. The sync adapter may request a
@@ -1337,6 +1341,24 @@ Git excludes `_admin/Trash/`, nested `Temp/` directories, Python and test caches
 and common temporary file suffixes. The old Drive checksum cache filename is also ignored. The October archives were removed from the index only in the
 December baseline. New archives remain local. Preserve the prior source commit and verify a recovery
 copy before retiring anything that Git never held. Ignore rules leave previously tracked files tracked.
+
+The repository stays public. Personal memory, Tasking, Cole's journal, root logs and local Witness
+fixtures stay on disk outside Git. The design principles and general memory reports stay in source,
+except PASSOVER and JOURNAL_AUDIT reports. Keep personal content out of public reports and generated
+guides. The path checks cannot recognize a private excerpt copied elsewhere. Existing Git history
+still contains earlier versions. Untracking does not erase them.
+
+Install the tracked hooks from `general_tools/maps/architecture_map/hooks/pre-commit` and
+`general_tools/upkeep/nova_sync/hooks/pre-push` in the repository's `.git/hooks/`.
+The first checks the entire index. The second checks the outgoing tree and new path additions and
+changes across the outgoing range. An unknown destination history is checked from the beginning.
+Watcher calls the same checks before committing and pushing, even without installed hooks.
+Never use an older checkout to autosave. Copy private files to a safe location before pulling
+a removal commit on another PC. A checkout can remove formerly tracked files there.
+
+The existing Watcher backup pass now includes memory documents and task records in local session
+snapshots. The weekly source zip also covers the extensionless task file and Witness images.
+Local archives are recovery copies on this PC. Arrange a separate approved off-site backup.
 
 Temporary diagnostics belong in `Temp/` beside their owner. Retired files go to
 `_admin/Trash/<change>_<date>/` with a manifest and `WHY.md`; preserve original relative paths,

@@ -1,7 +1,7 @@
 <!-- @nova: Describe Nova faculties, ownership boundaries and execution paths. -->
 # Architecture and ownership
 
-_Facts regenerated 2026-12-23T05:07:42+00:00 from source (input `9ab77b588c60`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-23T13:13:19+00:00 from source (input `7f7364d26445`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 ## Execution path
 
@@ -120,7 +120,7 @@ nor reliable autonomous judgment.
 | `nova/acting` | Tool routing, execution receipts and computer interaction; host and VM targets remain distinct. Explicit human handoff pauses computer actions. | 17 |
 | `nova/creating` | Forge, imagination and curiosity; authored artifacts remain in Nova_Created. Imagination uses optional external ComfyUI services. | 6 |
 
-Legacy compatibility entries: 89 Python files. These forward old names to the canonical areas above; they are not additional faculties. Edit canonical code.
+Legacy compatibility entries: 87 Python files. These forward old names to the canonical areas above; they are not additional faculties. Edit canonical code.
 
 ## Persistent ownership
 

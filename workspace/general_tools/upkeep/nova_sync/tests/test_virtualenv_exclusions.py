@@ -1,7 +1,8 @@
+# @nova: Keep local Python environments out of Git, sync, backup, audits and automatic context using disposable fixtures.
 _NOVA_WORKSPACE_ROOT = next((_p for _p in __import__("pathlib").Path(__file__).resolve().parents if (_p / "nova_body" / "nova_paths.py").is_file()), __import__("pathlib").Path(__file__).resolve().parents[4])
 # Last updated: 2026-10-06 03:19:20
-# @nova: Keep local Python environments out of Git, sync, backup, audits and automatic context using disposable fixtures.
 import ast
+from contextlib import contextmanager
 from datetime import datetime
 import os
 from pathlib import Path
@@ -121,9 +122,10 @@ class VirtualenvExclusions(unittest.TestCase):
 
     def test_weekly_backup_zip_contains_source_but_no_environment(self):
         out = self.root / 'backups'
-        ns = load_parts(SYNC / 'backup.py', {'weekly_backup'},
+        ns = load_parts(SYNC / 'backup.py', {'weekly_backup', '_write_archive'},
             {'EXCLUDE_DIRS', 'EXCLUDE_SUBPATHS', 'INCLUDE_EXTENSIONS', 'MAX_WEEKLY_BACKUPS'},
             {'WORKSPACE_DIR': self.workspace, 'WEEKLY_BACKUP_DIR': out, 'datetime': datetime,
+             'contextmanager': contextmanager, 'tempfile': tempfile, 'Path': Path,
              'zipfile': zipfile, 'traceback': traceback, '_prune_backups': Mock()})
         self.assertTrue(ns['weekly_backup'](force=True))
         with zipfile.ZipFile(next(out.glob('*.zip'))) as archive:

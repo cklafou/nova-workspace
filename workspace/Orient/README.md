@@ -1,7 +1,7 @@
 <!-- @nova: Introduce Project Nova and its canonical orientation documents. -->
 # Project Nova
 
-_Facts regenerated 2026-12-23T05:07:42+00:00 from source (input `9ab77b588c60`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-23T13:13:19+00:00 from source (input `7f7364d26445`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 Nova is Cole's companion and development partner. Her long-term goal is increasing agency,
 continuity and ownership of her environment. Her broad host/VM access is intentional.
@@ -149,7 +149,7 @@ efficiency rule, not a permission restriction.
 
 
 **How these stay current.** Facts — inventory, routes, tools, faculty counts, tunables, Nova's
-shelf and link health — regenerate from source on every git commit (a fail-open pre-commit hook,
+shelf and link health — regenerate from source on each Git commit (the pre-commit hook requires a privacy check before its optional documentation refresh,
 `general_tools/maps/architecture_map/hooks/pre-commit`), every 30 seconds while Nova Chat runs (after the
 generator itself changes, from its next restart), and on
 demand with `python general_tools/maps/architecture_map/orient.py`. The sync adapter may request a
@@ -166,12 +166,12 @@ watcher reports that error and continues autosave; documentation failure must no
 
 The [interactive explorer](Architecture/index.html) and the call-order pages under `Architecture/`
 are rebuilt on demand (`Architecture/REBUILD_MAP.cmd`, `python general_tools/maps/calls_order.py`).
-Last built 2026-11-04 09:57 UTC; as of this generation, 51 source file(s) had been modified since.
+Last built 2026-11-04 09:57 UTC; as of this generation, 56 source file(s) had been modified since.
 
 **AI notes.** Claude, Codex and the other agents leave a note in [AI Notes](AI%20Notes/ReadMeBeforeNoteTaking.md) after each session: what changed, why, and what is still open. Read the rules once, then every note since your own last one. Newest first:
 
+- [2026-12-23_2212_Codex_PublicRecords.md](AI%20Notes/2026-12-23_2212_Codex_PublicRecords.md)
+- [2026-12-23_2144_Claude_DecemberReview.md](AI%20Notes/2026-12-23_2144_Claude_DecemberReview.md)
 - [2026-12-23_1407_Codex_MobileGateway.md](AI%20Notes/2026-12-23_1407_Codex_MobileGateway.md)
 - [2026-12-22_1422_Codex_ObservatorySidebar.md](AI%20Notes/2026-12-22_1422_Codex_ObservatorySidebar.md)
 - [2026-12-20_1853_Codex_ObservatoryLivePass.md](AI%20Notes/2026-12-20_1853_Codex_ObservatoryLivePass.md)
-- [2026-12-20_1429_Codex_ObservatoryDesk.md](AI%20Notes/2026-12-20_1429_Codex_ObservatoryDesk.md)
-- [2026-12-20_0924_Codex_AvatarConceptShare.md](AI%20Notes/2026-12-20_0924_Codex_AvatarConceptShare.md)

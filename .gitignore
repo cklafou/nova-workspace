@@ -52,3 +52,6 @@ NovaDrop/
 # Local Python environments are reproducible dependencies, never source.
 .venv/
 venv/
+
+# Root-level diagnostic logs can contain real conversations.
+/logs/

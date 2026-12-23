@@ -1,14 +1,21 @@
 #!/bin/sh
-# @nova: Refuses a push GitHub would reject anyway (any file over 100 MB) before uploading anything.
+# @nova: Reject protected records in outgoing commits and oversized GitHub objects before uploading.
 #
 # Install: copy this file to .git/hooks/pre-push in the repository root; retain executable permissions.
 # Why (2026-10-02): a 1 GB VM export sat in unpushed history for weeks. Every watcher push uploaded
-# all of it, GitHub refused it at the end, and the next cycle started over. Checking sizes locally
-# takes seconds and uploads nothing. FAIL-OPEN: if this check itself errors, the push proceeds.
+# all of it, GitHub refused it at the end, and the next cycle started over. The advisory size
+# check is separate from the required private-record check below.
+root="$(git rev-parse --show-toplevel)" || exit 1
+guard="$root/workspace/general_tools/upkeep/privacy_guard.py"
+if command -v py >/dev/null 2>&1; then PY="py -3"
+elif command -v python >/dev/null 2>&1; then PY="python"
+elif command -v python3 >/dev/null 2>&1; then PY="python3"
+else echo "[privacy] Python required for the Git privacy check." >&2; exit 1; fi
 limit="${NOVA_PUSH_LIMIT:-104857600}"     # GitHub's hard per-file limit (100 MiB)
 big=""
 while read -r lref lsha rref rsha; do
     case "$lsha" in *[!0]*) ;; *) continue ;; esac          # deleting a branch uploads nothing
+    $PY -B "$guard" push "$lsha" "$rsha" </dev/null || exit 1
     found=$(git rev-list --objects "$lsha" --not --remotes 2>/dev/null |
             git cat-file --batch-check='%(objecttype) %(objectsize) %(rest)' 2>/dev/null |
             awk -v L="$limit" '$1 == "blob" && $2 + 0 > L + 0 {

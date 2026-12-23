@@ -1,7 +1,7 @@
 <!-- @nova: Explain how to run, inspect, verify and recover Project Nova. -->
 # Operations and verification
 
-_Facts regenerated 2026-12-23T05:07:42+00:00 from source (input `9ab77b588c60`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-23T13:13:19+00:00 from source (input `7f7364d26445`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 ## Run and stop
 
@@ -328,6 +328,24 @@ Git excludes `_admin/Trash/`, nested `Temp/` directories, Python and test caches
 and common temporary file suffixes. The old Drive checksum cache filename is also ignored. The October archives were removed from the index only in the
 December baseline. New archives remain local. Preserve the prior source commit and verify a recovery
 copy before retiring anything that Git never held. Ignore rules leave previously tracked files tracked.
+
+The repository stays public. Personal memory, Tasking, Cole's journal, root logs and local Witness
+fixtures stay on disk outside Git. The design principles and general memory reports stay in source,
+except PASSOVER and JOURNAL_AUDIT reports. Keep personal content out of public reports and generated
+guides. The path checks cannot recognize a private excerpt copied elsewhere. Existing Git history
+still contains earlier versions. Untracking does not erase them.
+
+Install the tracked hooks from `general_tools/maps/architecture_map/hooks/pre-commit` and
+`general_tools/upkeep/nova_sync/hooks/pre-push` in the repository's `.git/hooks/`.
+The first checks the entire index. The second checks the outgoing tree and new path additions and
+changes across the outgoing range. An unknown destination history is checked from the beginning.
+Watcher calls the same checks before committing and pushing, even without installed hooks.
+Never use an older checkout to autosave. Copy private files to a safe location before pulling
+a removal commit on another PC. A checkout can remove formerly tracked files there.
+
+The existing Watcher backup pass now includes memory documents and task records in local session
+snapshots. The weekly source zip also covers the extensionless task file and Witness images.
+Local archives are recovery copies on this PC. Arrange a separate approved off-site backup.
 
 Temporary diagnostics belong in `Temp/` beside their owner. Retired files go to
 `_admin/Trash/<change>_<date>/` with a manifest and `WHY.md`; preserve original relative paths,
@@ -675,6 +693,10 @@ its temp folder stopped autosave (lesson 7 above).
   deletes it automatically; agents read it when he mentions it.
 
 `Nova_Drive/` is ignored by git and by the watcher, and Orient does not index it.
+
+Personal records excluded from Git no longer refresh through either the committed reading copy
+or the Git-filtered project publisher. Previously uploaded items can remain in Drive. Verify the
+local backup before relying on any remote copy.
 
 ### Watcher uploads
 
@@ -1039,6 +1061,6 @@ Derived on every regeneration. `python general_tools/maps/architecture_map/orien
 
 **Dangling references:** none.
 
-**Files without a purpose line:** 83, listed at the end of [INDEX.md](INDEX.md#files-without-a-purpose-line).
+**Files without a purpose line:** 81, listed at the end of [INDEX.md](INDEX.md#files-without-a-purpose-line).
 
 **Sections awaiting review:** none.

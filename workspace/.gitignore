@@ -93,3 +93,18 @@ node_modules/
 *~
 .coverage
 htmlcov/
+
+# Personal records stay on the host. Keep only the reviewed design and general reports.
+/nova_body/memory/*
+!/nova_body/memory/Design_Principles.md
+!/nova_body/memory/reports/
+/nova_body/memory/reports/PASSOVER_*
+/nova_body/memory/reports/JOURNAL_AUDIT_*
+/nova_body/Tasking/
+/nova_body/Nova_Created/Cole_journal/
+/nova_body/nova_witness/controls/
+/nova_body/nova_witness/dev/
+/nova_body/nova_witness/cases/
+/nova_body/nova_witness/holdout/
+/nova_body/nova_witness/reports/
+/nova_body/nova_witness/golden_seed.jsonl

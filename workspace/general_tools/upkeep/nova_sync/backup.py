@@ -6,10 +6,10 @@ nova_backup.py -- Automated Workspace Backup System
 Two backup types:
 
 1. SESSION SNAPSHOT (runs on every nova_watcher boot)
-   - Zips critical memory files only (STATUS, JOURNAL, COLE, HEARTBEAT, FILE_INDEX)
+   - Includes ordinary memory documents, the task board and Orient indexes.
    - Stored in logs/backups/sessions/YYYY-MM-DD_HH-MM_session.zip
    - Keeps last 30 session snapshots, auto-prunes older ones
-   - Fast -- only a few KB per snapshot
+   - Local recovery only. No Git or cloud transfer.
 
 2. WEEKLY FULL BACKUP (runs every Sunday automatically)
    - Zips entire workspace excluding noise (node_modules, __pycache__, screenshots etc)
@@ -36,6 +36,8 @@ _nova_path_sys.path.insert(0, str((_NOVA_WORKSPACE_ROOT / 'nova_body')))
 from nova_paths import body_path
 
 import sys
+from contextlib import contextmanager
+import tempfile
 import zipfile
 import traceback
 from pathlib import Path
@@ -50,10 +52,8 @@ WEEKLY_BACKUP_DIR = BACKUP_DIR / "weekly"
 
 # Critical files for session snapshots
 SESSION_SNAPSHOT_FILES = [
-    "nova_body/memory/STATUS.md",
-    "nova_body/memory/JOURNAL.md",
-    "nova_body/memory/COLE.md",
-    "nova_body/memory/session_start.json",
+    "nova_body/Tasking/tasks",
+    "nova_body/Tasking/tasks.json",
     "Orient/INDEX.md",
     "Orient/Architecture/inventory.json",
 ]
@@ -76,6 +76,36 @@ MAX_SESSION_BACKUPS = 30
 MAX_WEEKLY_BACKUPS = 4
 
 
+@contextmanager
+def _write_archive(destination):
+    """Publish a complete archive or leave the previous backup in place."""
+    with tempfile.NamedTemporaryFile(dir=destination.parent, delete=False, suffix=".tmp") as tmp:
+        pending = Path(tmp.name)
+    try:
+        with zipfile.ZipFile(pending, "w", zipfile.ZIP_DEFLATED) as archive:
+            yield archive
+        pending.replace(destination)
+    finally:
+        pending.unlink(missing_ok=True)
+
+
+def session_records():
+    """Capture ordinary memory documents and task records independently of Git. No credential stores."""
+    yield from SESSION_SNAPSHOT_FILES
+    for folder in ("nova_body/memory", "nova_body/Tasking"):
+        root = WORKSPACE_DIR / folder
+        for path in sorted(root.rglob("*")):
+            relative = path.relative_to(WORKSPACE_DIR)
+            if (not path.is_file() or path.resolve() != path or relative.as_posix() in SESSION_SNAPSHOT_FILES
+                    or any(part.startswith(".") or part in EXCLUDE_DIRS for part in relative.parts)
+                    or path.suffix.lower() not in INCLUDE_EXTENSIONS
+                    or path.name.casefold() in {"nova_users.json", "credentials.json", "token.json", "secrets.json"}
+                    or path.name.casefold().endswith(("_token.json", "_secret.json", "_secrets.json",
+                                                     ".secret.json", ".credentials.json"))):
+                continue
+            yield relative.as_posix()
+
+
 def session_snapshot():
     SESSION_BACKUP_DIR.mkdir(parents=True, exist_ok=True)
     timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M")
@@ -83,10 +113,10 @@ def session_snapshot():
 
     backed_up = 0
     try:
-        with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
-            for rel_str in SESSION_SNAPSHOT_FILES:
+        with _write_archive(zip_path) as zf:
+            for rel_str in session_records():
                 path = WORKSPACE_DIR / Path(rel_str)
-                if path.exists():
+                if path.is_file() and path.resolve() == path:
                     zf.write(path, rel_str)
                     backed_up += 1
             today = datetime.now().strftime("%Y-%m-%d")
@@ -125,7 +155,7 @@ def weekly_backup(force=False):
     skipped = 0
 
     try:
-        with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
+        with _write_archive(zip_path) as zf:
             for path in sorted(WORKSPACE_DIR.rglob("*")):
                 if not path.is_file():
                     continue
@@ -142,7 +172,9 @@ def weekly_backup(force=False):
                 if any(rel_str.startswith(sub) for sub in EXCLUDE_SUBPATHS):
                     skipped += 1
                     continue
-                if path.suffix.lower() not in INCLUDE_EXTENSIONS:
+                board = rel_str == "nova_body/Tasking/tasks"
+                image = rel_str.startswith("nova_body/nova_witness/") and path.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}
+                if path.suffix.lower() not in INCLUDE_EXTENSIONS and not (board or image):
                     skipped += 1
                     continue
 

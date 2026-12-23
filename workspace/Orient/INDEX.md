@@ -1,7 +1,7 @@
 <!-- @nova: Inventory project source and documentation without exposing personal records or secrets. -->
 # Project file index
 
-_Facts regenerated 2026-12-23T05:07:42+00:00 from source (input `9ab77b588c60`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-23T13:13:19+00:00 from source (input `7f7364d26445`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 Canonical inventory owned by Orient. Secrets, personal history, stores, caches, archives and large model weights are omitted from the documentation inventory. The ownership table in Architecture describes those stores. Links are local; sync transports this output.
 
@@ -203,7 +203,7 @@ Canonical inventory owned by Orient. Secrets, personal history, stores, caches, 
 - [general_tools/maps/architecture_map/atlas_history.py](../general_tools/maps/architecture_map/atlas_history.py) — Read bounded, first-parent source history. No checkout, hooks or Nova imports.
 - [general_tools/maps/architecture_map/build.py](../general_tools/maps/architecture_map/build.py) — Extract Nova's architecture without executing its modules.
 - [general_tools/maps/architecture_map/experience.js](../general_tools/maps/architecture_map/experience.js) — Add source-grounded learning and history navigation to the architecture viewer using its current canonical groups.
-- [general_tools/maps/architecture_map/hooks/pre-commit](../general_tools/maps/architecture_map/hooks/pre-commit) — Keeps Orient current on every commit, from any agent — the watcher, Codex, Claude or Cole.
+- [general_tools/maps/architecture_map/hooks/pre-commit](../general_tools/maps/architecture_map/hooks/pre-commit) — Require a private-record-free index and refresh only generated Orient pages on commit.
 - [general_tools/maps/architecture_map/migration_inventory.py](../general_tools/maps/architecture_map/migration_inventory.py) — Build and validate the documentation-only Nova migration inventory without importing Nova.
 - [general_tools/maps/architecture_map/notes/away.md](../general_tools/maps/architecture_map/notes/away.md) — Explain the remote reading copy and its exclusions.
 - [general_tools/maps/architecture_map/notes/controller_layouts.md](../general_tools/maps/architecture_map/notes/controller_layouts.md) — Explain the desktop controller menus, widgets and saved layouts published in Operations.
@@ -314,13 +314,14 @@ Canonical inventory owned by Orient. Secrets, personal history, stores, caches, 
 - [general_tools/upkeep/nova_sync/dir_patch.py](../general_tools/upkeep/nova_sync/dir_patch.py) — Audit workspace import and file references without scanning local dependency source.
 - [general_tools/upkeep/nova_sync/drive.py](../general_tools/upkeep/nova_sync/drive.py) — Publish filtered project text and playable avatar voice samples to the selected Google Drive folder.
 - [general_tools/upkeep/nova_sync/drive_copy.py](../general_tools/upkeep/nova_sync/drive_copy.py) — Keeps Nova_Drive/read a text copy of the last commit, so Cole can read Nova from a Drive-only PC.
-- [general_tools/upkeep/nova_sync/hooks/pre-push](../general_tools/upkeep/nova_sync/hooks/pre-push) — Refuses a push GitHub would reject anyway (any file over 100 MB) before uploading anything.
+- [general_tools/upkeep/nova_sync/hooks/pre-push](../general_tools/upkeep/nova_sync/hooks/pre-push) — Reject protected records in outgoing commits and oversized GitHub objects before uploading.
 - [general_tools/upkeep/nova_sync/tests/test_collaboration_privacy.py](../general_tools/upkeep/nova_sync/tests/test_collaboration_privacy.py) — Keep private collaboration transport out of autosave, cloud mirrors and Nova's automatic context.
 - [general_tools/upkeep/nova_sync/tests/test_drive_publication.py](../general_tools/upkeep/nova_sync/tests/test_drive_publication.py) — Verify scoped Drive uploads, single-writer coordination and recovery without contacting Google.
 - [general_tools/upkeep/nova_sync/tests/test_exclusions.py](../general_tools/upkeep/nova_sync/tests/test_exclusions.py) — Guards the watcher and git rules that keep agent transport, task copies, avatar files and the work queue out of autosave.
 - [general_tools/upkeep/nova_sync/tests/test_frozen_training.py](../general_tools/upkeep/nova_sync/tests/test_frozen_training.py) — Protect frozen training hashes from timestamp maintenance and PUP replacement while preserving sync detection.
 - [general_tools/upkeep/nova_sync/tests/test_gemini_index.py](../general_tools/upkeep/nova_sync/tests/test_gemini_index.py) — Verify Gemini index and cloud publication exclusions on disposable files.
-- [general_tools/upkeep/nova_sync/tests/test_updates.py](../general_tools/upkeep/nova_sync/tests/test_updates.py) — Tests Drive export, git hooks and collaborator roles in disposable repositories.
+- [general_tools/upkeep/nova_sync/tests/test_privacy.py](../general_tools/upkeep/nova_sync/tests/test_privacy.py) — Test the installed Git safety rules and backup scope with invented files in an isolated repository.
+- [general_tools/upkeep/nova_sync/tests/test_updates.py](../general_tools/upkeep/nova_sync/tests/test_updates.py) — Test Drive export, Git hooks and collaborator roles in disposable repositories.
 - [general_tools/upkeep/nova_sync/tests/test_virtualenv_exclusions.py](../general_tools/upkeep/nova_sync/tests/test_virtualenv_exclusions.py) — Keep local Python environments out of Git, sync, backup, audits and automatic context using disposable fixtures.
 - [general_tools/upkeep/nova_sync/watcher.py](../general_tools/upkeep/nova_sync/watcher.py) — Watch project changes for autosave and Drive publication, or run only the Drive publisher.
 - [general_tools/upkeep/nova_updater/__init__.py](../general_tools/upkeep/nova_updater/__init__.py) — Nova's model updater: finds newer dense models, installs them with rollback, and trains LoRAs for installed models.
@@ -361,6 +362,7 @@ Canonical inventory owned by Orient. Secrets, personal history, stores, caches, 
 - [general_tools/upkeep/nova_updater/tests/test_training_details.py](../general_tools/upkeep/nova_updater/tests/test_training_details.py) — Verify that actual GPU-run reproducibility details are checksummed, bounded and retained with training inputs.
 - [general_tools/upkeep/nova_updater/tests/test_training_files.py](../general_tools/upkeep/nova_updater/tests/test_training_files.py) — Verify persistent training-input packages, separate finished adapters and quoted Windows adapter paths using disposable files only.
 - [general_tools/upkeep/nova_updater/train.py](../general_tools/upkeep/nova_updater/train.py) — LoRA training for new or installed models: job specs with Nova's proven defaults, verified training bundles, and RunPod or export runners.
+- [general_tools/upkeep/privacy_guard.py](../general_tools/upkeep/privacy_guard.py) — Block private Nova records in the staged tree, Watcher commits and outgoing Git history.
 
 ## general_tools/voice_gateway
 
@@ -602,13 +604,6 @@ Canonical inventory owned by Orient. Secrets, personal history, stores, caches, 
 - [nova_body/Nova_Created/art/2026-08-02/nova_art_002441_62915.png](../nova_body/Nova_Created/art/2026-08-02/nova_art_002441_62915.png)
 - [nova_body/Nova_Created/art/2026-08-02/nova_art_003153_54003.png](../nova_body/Nova_Created/art/2026-08-02/nova_art_003153_54003.png)
 - [nova_body/Nova_Created/art/2026-08-02/nova_self_005233_57709.png](../nova_body/Nova_Created/art/2026-08-02/nova_self_005233_57709.png)
-- [nova_body/Nova_Created/Cole_journal/designs/stretch_watcher.md](../nova_body/Nova_Created/Cole_journal/designs/stretch_watcher.md)
-- [nova_body/Nova_Created/Cole_journal/night_quality.jsonl](../nova_body/Nova_Created/Cole_journal/night_quality.jsonl)
-- [nova_body/Nova_Created/Cole_journal/posture.jsonl](../nova_body/Nova_Created/Cole_journal/posture.jsonl)
-- [nova_body/Nova_Created/Cole_journal/posture_log.py](../nova_body/Nova_Created/Cole_journal/posture_log.py) — Posture logger. Records a timestamp every time Cole sits back down.
-- [nova_body/Nova_Created/Cole_journal/stretch_map.md](../nova_body/Nova_Created/Cole_journal/stretch_map.md)
-- [nova_body/Nova_Created/Cole_journal/stretch_watcher.py](../nova_body/Nova_Created/Cole_journal/stretch_watcher.py) — Stretch watcher. Reads the posture log and nudges Cole before he fossilises.
-- [nova_body/Nova_Created/Cole_journal/tenderizer.py](../nova_body/Nova_Created/Cole_journal/tenderizer.py) — The Tenderizer. Murder in its eyes, strength 1, furious massage.
 - [nova_body/Nova_Created/dead_functions_audit.md](../nova_body/Nova_Created/dead_functions_audit.md)
 - [nova_body/Nova_Created/Evaluations/autonomy-20261001/order_report.py](../nova_body/Nova_Created/Evaluations/autonomy-20261001/order_report.py)
 - [nova_body/Nova_Created/Evaluations/autonomy-20261001/orders.json](../nova_body/Nova_Created/Evaluations/autonomy-20261001/orders.json)
@@ -809,66 +804,10 @@ Canonical inventory owned by Orient. Secrets, personal history, stores, caches, 
 
 - [nova_body/nova_witness/__init__.py](../nova_body/nova_witness/__init__.py) — Legacy nova_witness import facade.
 - [nova_body/nova_witness/casekit.py](../nova_body/nova_witness/casekit.py) — Compatibility entry for nova.checking.evaluation.casekit; implementation lives at nova_body/nova/checking/evaluation/casekit.py.
-- [nova_body/nova_witness/cases/candidates.jsonl](../nova_body/nova_witness/cases/candidates.jsonl)
-- [nova_body/nova_witness/controls/build_controls_v1.py](../nova_body/nova_witness/controls/build_controls_v1.py) — Compatibility entry for nova.checking.evaluation.controls.build_controls_v1; implementation lives at…
-- [nova_body/nova_witness/controls/controls_v1.jsonl](../nova_body/nova_witness/controls/controls_v1.jsonl)
-- [nova_body/nova_witness/controls/images/black_frame.png](../nova_body/nova_witness/controls/images/black_frame.png)
-- [nova_body/nova_witness/controls/images/desktop_empty_a.png](../nova_body/nova_witness/controls/images/desktop_empty_a.png)
-- [nova_body/nova_witness/controls/images/desktop_empty_b.png](../nova_body/nova_witness/controls/images/desktop_empty_b.png)
-- [nova_body/nova_witness/controls/images/yt_results.png](../nova_body/nova_witness/controls/images/yt_results.png)
-- [nova_body/nova_witness/controls/images/yt_short_muted_later.png](../nova_body/nova_witness/controls/images/yt_short_muted_later.png)
-- [nova_body/nova_witness/controls/images/yt_short_sound_icon.png](../nova_body/nova_witness/controls/images/yt_short_sound_icon.png)
-- [nova_body/nova_witness/controls/README.md](../nova_body/nova_witness/controls/README.md) — Explain the independently labelled witness controls, evidence provenance and repeatable replay command.
-- [nova_body/nova_witness/dev/build_dev_v1.py](../nova_body/nova_witness/dev/build_dev_v1.py) — Compatibility entry for nova.checking.evaluation.dev.build_dev_v1; implementation lives at…
-- [nova_body/nova_witness/dev/dev_v1.jsonl](../nova_body/nova_witness/dev/dev_v1.jsonl)
-- [nova_body/nova_witness/dev/evidence/voice_README.md](../nova_body/nova_witness/dev/evidence/voice_README.md) — Describe the voice gateway scaffold, verified readiness and the remaining delivery and audio integration work.
-- [nova_body/nova_witness/dev/images/example_page.png](../nova_body/nova_witness/dev/images/example_page.png)
-- [nova_body/nova_witness/dev/images/files_downloads.png](../nova_body/nova_witness/dev/images/files_downloads.png)
-- [nova_body/nova_witness/dev/images/firefox_splash.png](../nova_body/nova_witness/dev/images/firefox_splash.png)
-- [nova_body/nova_witness/dev/images/player_paused.png](../nova_body/nova_witness/dev/images/player_paused.png)
-- [nova_body/nova_witness/dev/images/tail_1.png](../nova_body/nova_witness/dev/images/tail_1.png)
-- [nova_body/nova_witness/dev/images/tail_2.png](../nova_body/nova_witness/dev/images/tail_2.png)
-- [nova_body/nova_witness/dev/images/tail_3.png](../nova_body/nova_witness/dev/images/tail_3.png)
-- [nova_body/nova_witness/dev/images/tail_4.png](../nova_body/nova_witness/dev/images/tail_4.png)
-- [nova_body/nova_witness/dev/images/tail_5.png](../nova_body/nova_witness/dev/images/tail_5.png)
-- [nova_body/nova_witness/dev/images/term_wc.png](../nova_body/nova_witness/dev/images/term_wc.png)
-- [nova_body/nova_witness/dev/README.md](../nova_body/nova_witness/dev/README.md) — Explain the open witness dev set: what it covers, how labels were fixed, and how it pairs with the sealed holdout.
 - [nova_body/nova_witness/extract_golden.py](../nova_body/nova_witness/extract_golden.py) — Compatibility entry for nova.checking.evaluation.extract_golden; implementation lives at…
 - [nova_body/nova_witness/fetch_witness_model.cmd](../nova_body/nova_witness/fetch_witness_model.cmd)
-- [nova_body/nova_witness/golden_seed.jsonl](../nova_body/nova_witness/golden_seed.jsonl)
-- [nova_body/nova_witness/holdout/README.md](../nova_body/nova_witness/holdout/README.md) — Explain the sealed witness holdout: what it is for, its commitment hash and the one-time unseal and run procedure.
 - [nova_body/nova_witness/README.md](../nova_body/nova_witness/README.md) — Guide to the witness engine's yardstick: golden cases, the replay tool and its reports, used to measure the witness before replacing its…
 - [nova_body/nova_witness/replay.py](../nova_body/nova_witness/replay.py) — Compatibility entry for nova.checking.evaluation.replay; implementation lives at nova_body/nova/checking/evaluation/replay.py.
-- [nova_body/nova_witness/reports/2026-10-04_1849_controls_v1_readout.md](../nova_body/nova_witness/reports/2026-10-04_1849_controls_v1_readout.md) — Interpret the first unchanged-controls witness replay and separate software verification from model judgment.
-- [nova_body/nova_witness/reports/replay_127.0.0.1_8080_2026-08-02_1420.json](../nova_body/nova_witness/reports/replay_127.0.0.1_8080_2026-08-02_1420.json)
-- [nova_body/nova_witness/reports/replay_127.0.0.1_8080_2026-08-02_1420.md](../nova_body/nova_witness/reports/replay_127.0.0.1_8080_2026-08-02_1420.md) — Witness replay report: the golden witness cases scored against http://127.0.0.1:8080 at 2026-08-02_1420.
-- [nova_body/nova_witness/reports/replay_127.0.0.1_8080_2026-08-02_1422.json](../nova_body/nova_witness/reports/replay_127.0.0.1_8080_2026-08-02_1422.json)
-- [nova_body/nova_witness/reports/replay_127.0.0.1_8080_2026-08-02_1422.md](../nova_body/nova_witness/reports/replay_127.0.0.1_8080_2026-08-02_1422.md) — Witness replay report: the golden witness cases scored against http://127.0.0.1:8080 at 2026-08-02_1422.
-- [nova_body/nova_witness/reports/replay_127.0.0.1_8080_2026-08-02_1423.json](../nova_body/nova_witness/reports/replay_127.0.0.1_8080_2026-08-02_1423.json)
-- [nova_body/nova_witness/reports/replay_127.0.0.1_8080_2026-08-02_1423.md](../nova_body/nova_witness/reports/replay_127.0.0.1_8080_2026-08-02_1423.md) — Witness replay report: the golden witness cases scored against http://127.0.0.1:8080 at 2026-08-02_1423.
-- [nova_body/nova_witness/reports/replay_127.0.0.1_8080_2026-08-02_1426.json](../nova_body/nova_witness/reports/replay_127.0.0.1_8080_2026-08-02_1426.json)
-- [nova_body/nova_witness/reports/replay_127.0.0.1_8080_2026-08-02_1426.md](../nova_body/nova_witness/reports/replay_127.0.0.1_8080_2026-08-02_1426.md) — Witness replay report: the golden witness cases scored against http://127.0.0.1:8080 at 2026-08-02_1426.
-- [nova_body/nova_witness/reports/replay_127.0.0.1_8080_2026-08-03_0104.json](../nova_body/nova_witness/reports/replay_127.0.0.1_8080_2026-08-03_0104.json)
-- [nova_body/nova_witness/reports/replay_127.0.0.1_8080_2026-08-03_0104.md](../nova_body/nova_witness/reports/replay_127.0.0.1_8080_2026-08-03_0104.md) — Witness replay report: the golden witness cases scored against http://127.0.0.1:8080 at 2026-08-03_0104.
-- [nova_body/nova_witness/reports/replay_127.0.0.1_8080_2026-08-03_0930.json](../nova_body/nova_witness/reports/replay_127.0.0.1_8080_2026-08-03_0930.json)
-- [nova_body/nova_witness/reports/replay_127.0.0.1_8080_2026-08-03_0930.md](../nova_body/nova_witness/reports/replay_127.0.0.1_8080_2026-08-03_0930.md) — Witness replay report: the golden witness cases scored against http://127.0.0.1:8080 at 2026-08-03_0930.
-- [nova_body/nova_witness/reports/replay_127.0.0.1_8081_2026-08-02_1420.json](../nova_body/nova_witness/reports/replay_127.0.0.1_8081_2026-08-02_1420.json)
-- [nova_body/nova_witness/reports/replay_127.0.0.1_8081_2026-08-02_1420.md](../nova_body/nova_witness/reports/replay_127.0.0.1_8081_2026-08-02_1420.md) — Witness replay report: the golden witness cases scored against http://127.0.0.1:8081 at 2026-08-02_1420.
-- [nova_body/nova_witness/reports/replay_127.0.0.1_8081_2026-08-02_1426.json](../nova_body/nova_witness/reports/replay_127.0.0.1_8081_2026-08-02_1426.json)
-- [nova_body/nova_witness/reports/replay_127.0.0.1_8081_2026-08-02_1426.md](../nova_body/nova_witness/reports/replay_127.0.0.1_8081_2026-08-02_1426.md) — Witness replay report: the golden witness cases scored against http://127.0.0.1:8081 at 2026-08-02_1426.
-- [nova_body/nova_witness/reports/replay_127.0.0.1_8081_2026-08-02_1433.json](../nova_body/nova_witness/reports/replay_127.0.0.1_8081_2026-08-02_1433.json)
-- [nova_body/nova_witness/reports/replay_127.0.0.1_8081_2026-08-02_1433.md](../nova_body/nova_witness/reports/replay_127.0.0.1_8081_2026-08-02_1433.md) — Witness replay report: the golden witness cases scored against http://127.0.0.1:8081 at 2026-08-02_1433.
-- [nova_body/nova_witness/reports/replay_127.0.0.1_8081_2026-08-02_1451.json](../nova_body/nova_witness/reports/replay_127.0.0.1_8081_2026-08-02_1451.json)
-- [nova_body/nova_witness/reports/replay_127.0.0.1_8081_2026-08-02_1451.md](../nova_body/nova_witness/reports/replay_127.0.0.1_8081_2026-08-02_1451.md) — Witness replay report: the golden witness cases scored against http://127.0.0.1:8081 at 2026-08-02_1451.
-- [nova_body/nova_witness/reports/replay_api.runpod.aiv297crmbjbtf9j7sopenai_2026-08-02_1413.json](../nova_body/nova_witness/reports/replay_api.runpod.aiv297crmbjbtf9j7sopenai_2026-08-02_1413.json)
-- [nova_body/nova_witness/reports/replay_api.runpod.aiv297crmbjbtf9j7sopenai_2026-08-02_1413.md](../nova_body/nova_witness/reports/replay_api.runpod.aiv297crmbjbtf9j7sopenai_2026-08-02_1413.md) — Witness replay report: the golden witness cases scored against https://api.runpod.ai/v2/97crmbjbtf9j7s/openai at 2026-08-02_1413.
-- [nova_body/nova_witness/reports/replay_api.runpod.aiv2geefit73llqyawopenai_2026-08-02_1655.json](../nova_body/nova_witness/reports/replay_api.runpod.aiv2geefit73llqyawopenai_2026-08-02_1655.json)
-- [nova_body/nova_witness/reports/replay_api.runpod.aiv2geefit73llqyawopenai_2026-08-02_1655.md](../nova_body/nova_witness/reports/replay_api.runpod.aiv2geefit73llqyawopenai_2026-08-02_1655.md) — Witness replay report: the golden witness cases scored against https://api.runpod.ai/v2/geefit73llqyaw/openai at 2026-08-02_1655.
-- [nova_body/nova_witness/reports/replay_api.runpod.aiv2geefit73llqyawopenai_2026-08-02_1823.json](../nova_body/nova_witness/reports/replay_api.runpod.aiv2geefit73llqyawopenai_2026-08-02_1823.json)
-- [nova_body/nova_witness/reports/replay_api.runpod.aiv2geefit73llqyawopenai_2026-08-02_1823.md](../nova_body/nova_witness/reports/replay_api.runpod.aiv2geefit73llqyawopenai_2026-08-02_1823.md) — Witness replay report: the golden witness cases scored against https://api.runpod.ai/v2/geefit73llqyaw/openai at 2026-08-02_1823.
-- [nova_body/nova_witness/reports/replay_v3_127.0.0.1_8080_2026-10-04_184921_053922.json](../nova_body/nova_witness/reports/replay_v3_127.0.0.1_8080_2026-10-04_184921_053922.json)
-- [nova_body/nova_witness/reports/replay_v3_127.0.0.1_8080_2026-10-04_184921_053922.md](../nova_body/nova_witness/reports/replay_v3_127.0.0.1_8080_2026-10-04_184921_053922.md) — Witness replay report with independent expected verdicts and evidence limits.
-- [nova_body/nova_witness/reports/replay_v3_127.0.0.1_8080_2026-10-04_184921_053922_environment.json](../nova_body/nova_witness/reports/replay_v3_127.0.0.1_8080_2026-10-04_184921_053922_environment.json)
 - [nova_body/nova_witness/start_witness.cmd](../nova_body/nova_witness/start_witness.cmd)
 
 ## nova_body/SELF
@@ -2116,11 +2055,6 @@ Canonical inventory owned by Orient. Secrets, personal history, stores, caches, 
 - [nova_body/SELF/reference/self_portrait.md](../nova_body/SELF/reference/self_portrait.md)
 - [nova_body/SELF/reference/upgrade_protocol.md](../nova_body/SELF/reference/upgrade_protocol.md)
 
-## nova_body/Tasking
-
-- [nova_body/Tasking/tasks](../nova_body/Tasking/tasks)
-- [nova_body/Tasking/tasks.json](../nova_body/Tasking/tasks.json)
-
 ## nova_body/tests
 
 - [nova_body/tests/recovery_relocation_probe.py](../nova_body/tests/recovery_relocation_probe.py) — Exercise crash recovery in a disposable relocated body while denying the original workspace and network.
@@ -2155,7 +2089,7 @@ Canonical inventory owned by Orient. Secrets, personal history, stores, caches, 
 
 ## Files without a purpose line
 
-The rule (Operations, "File conventions"): every file says what it is for in its first lines. These 83 do not yet. Add a `@nova:` line when you next touch one.
+The rule (Operations, "File conventions"): every file says what it is for in its first lines. These 81 do not yet. Add a `@nova:` line when you next touch one.
 
 - [general_tools/voice_gateway/fetch_models.cmd](../general_tools/voice_gateway/fetch_models.cmd)
 - [general_tools/voice_gateway/VOICE_CHECK.cmd](../general_tools/voice_gateway/VOICE_CHECK.cmd)
@@ -2167,8 +2101,6 @@ The rule (Operations, "File conventions"): every file says what it is for in its
 - [nova_body/nova_computer/SNAPSHOT.cmd](../nova_body/nova_computer/SNAPSHOT.cmd)
 - [nova_body/nova_computer/TOOLKIT.cmd](../nova_body/nova_computer/TOOLKIT.cmd)
 - [nova_body/nova_computer/TUNE_UP.cmd](../nova_body/nova_computer/TUNE_UP.cmd)
-- [nova_body/Nova_Created/Cole_journal/designs/stretch_watcher.md](../nova_body/Nova_Created/Cole_journal/designs/stretch_watcher.md)
-- [nova_body/Nova_Created/Cole_journal/stretch_map.md](../nova_body/Nova_Created/Cole_journal/stretch_map.md)
 - [nova_body/Nova_Created/dead_functions_audit.md](../nova_body/Nova_Created/dead_functions_audit.md)
 - [nova_body/Nova_Created/Evaluations/autonomy-20261001/order_report.py](../nova_body/Nova_Created/Evaluations/autonomy-20261001/order_report.py)
 - [nova_body/Nova_Created/Evaluations/autonomy-20261001/TASK.txt](../nova_body/Nova_Created/Evaluations/autonomy-20261001/TASK.txt)
