@@ -1,7 +1,7 @@
 <!-- @nova: Inventory project source and documentation without exposing personal records or secrets. -->
 # Project file index
 
-_Facts regenerated 2026-12-23T14:03:13+00:00 from source (input `a1d5595394d8`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-23T20:24:17+00:00 from source (input `9e0c51547d6a`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 Canonical inventory owned by Orient. Secrets, personal history, stores, caches, archives and large model weights are omitted from the documentation inventory. The ownership table in Architecture describes those stores. Links are local; sync transports this output.
 
@@ -312,7 +312,7 @@ Canonical inventory owned by Orient. Secrets, personal history, stores, caches, 
 - [general_tools/upkeep/nova_sync/__init__.py](../general_tools/upkeep/nova_sync/__init__.py) — Nova's file-sync layer — watchdog file watcher (auto-indexing), GitHub push, Google Drive mirror for Gemini (drive.py), and local backups.
 - [general_tools/upkeep/nova_sync/backup.py](../general_tools/upkeep/nova_sync/backup.py) — Back up Nova workspace source and records while excluding local dependency environments.
 - [general_tools/upkeep/nova_sync/dir_patch.py](../general_tools/upkeep/nova_sync/dir_patch.py) — Audit workspace import and file references without scanning local dependency source.
-- [general_tools/upkeep/nova_sync/drive.py](../general_tools/upkeep/nova_sync/drive.py) — Publish project files and gallery media, plus approved private records to their owner-only Drive backup.
+- [general_tools/upkeep/nova_sync/drive.py](../general_tools/upkeep/nova_sync/drive.py) — Publish project files and gallery media, plus eligible private records to their owner-only Drive backup.
 - [general_tools/upkeep/nova_sync/drive_copy.py](../general_tools/upkeep/nova_sync/drive_copy.py) — Keeps Nova_Drive/read a text copy of the last commit, so Cole can read Nova from a Drive-only PC.
 - [general_tools/upkeep/nova_sync/hooks/pre-push](../general_tools/upkeep/nova_sync/hooks/pre-push) — Reject protected records in outgoing commits and oversized GitHub objects before uploading.
 - [general_tools/upkeep/nova_sync/tests/test_collaboration_privacy.py](../general_tools/upkeep/nova_sync/tests/test_collaboration_privacy.py) — Keep private collaboration transport out of autosave, cloud mirrors and Nova's automatic context.

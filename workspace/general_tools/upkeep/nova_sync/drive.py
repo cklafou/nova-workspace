@@ -1,4 +1,4 @@
-# @nova: Publish project files and gallery media, plus approved private records to their owner-only Drive backup.
+# @nova: Publish project files and gallery media, plus eligible private records to their owner-only Drive backup.
 """Drive uploads are additive. Remote-only files survive local renames and deletions."""
 _NOVA_WORKSPACE_ROOT = next((_p for _p in __import__("pathlib").Path(__file__).resolve().parents if (_p / "nova_body" / "nova_paths.py").is_file()), __import__("pathlib").Path(__file__).resolve().parents[3])
 
@@ -194,6 +194,8 @@ def _scan_local_files(allowed=None):
             lower = name.casefold()
             if (path.suffix.lower() not in INCLUDE_EXTENSIONS or lower in EXCLUDE_FILES
                     or lower.startswith(("client_secret", ".env", ".nova-"))
+            or (lower.startswith(".") and lower != ".drive_sync_cache.json")
+            or lower in {"id_rsa", "id_ed25519", "api_key", "passwords.txt", "password.txt", "api_key.txt", "token.txt"}
                     or lower.endswith(SECRET_SUFFIXES) or lower == "gemini_index.md"
                     or path.is_symlink() or not path.is_file()):
                 continue
@@ -212,6 +214,8 @@ def _is_credential(name):
     lower = name.casefold()
     return (lower in EXCLUDE_FILES - {"audit_queue.json", ".drive_sync_cache.json"}
             or lower.startswith(("client_secret", ".env", ".nova-"))
+            or (lower.startswith(".") and lower != ".drive_sync_cache.json")
+            or lower in {"id_rsa", "id_ed25519", "api_key", "passwords.txt", "password.txt", "api_key.txt", "token.txt"}
             or lower.endswith(SECRET_SUFFIXES + (".secret.json", "_credentials.json")))
 
 
@@ -230,13 +234,14 @@ def _private_paths():
         for folder, dirs, names in os.walk(base):
             here = Path(folder)
             # Not EXCLUDE_DIRS: it skips every folder named "llama", and logs/llama holds conversations.
-            dirs[:] = sorted(d for d in dirs if d.casefold() not in {"__pycache__", ".ssh", "secrets", "credentials"}
+            dirs[:] = sorted(d for d in dirs if not d.startswith(".") and d.casefold() not in {"__pycache__", "secrets", "credentials", "venv", "node_modules"}
                              and (here / d).resolve() == here / d)
             for name in sorted(names):
                 path = here / name
                 relative = path.relative_to(repo)
                 if (protected_path(relative.as_posix()) and not _is_credential(name)
-                        and path.suffix.lower() in INCLUDE_EXTENSIONS | set(PRIVATE_IMAGES) | {""}
+                        and (path.suffix.lower() in INCLUDE_EXTENSIONS | set(PRIVATE_IMAGES)
+                             or relative.as_posix() == "workspace/nova_body/Tasking/tasks")
                         and path.resolve() == path and path.is_file() and path.stat().st_nlink == 1):
                     yield path, relative
 
@@ -249,35 +254,49 @@ def _require_private(item):
 
 
 def _backup_private(remote):
-    """Sync only reviewed paths to their original destination. Do not enroll new files silently."""
+    """Refresh protected records under the pinned Drive root. Preserve older restricted plans."""
     plan = ROOT_CONFIG.with_name("private-backup.json")
     if not plan.is_file():
-        raise RuntimeError("Private backup is not configured. Review the local folder and path list.")
+        raise RuntimeError("Private backup is not configured.")
     config = json.loads(plan.read_text(encoding="utf-8"))
+    if not remote.root_id or remote.root_id != config.get("project_folder_id"):
+        raise RuntimeError("Private backup destination changed. Check the local plan.")
+    mode = config.get("scope", "paths")
     approved = config.get("paths")
-    if (remote.root_id != config.get("project_folder_id") or not isinstance(approved, list)
-            or not approved or not all(isinstance(k, str) and k for k in approved)
-            or len(set(approved)) != len(approved)):
-        raise RuntimeError("Private backup scope or destination changed. Review the local plan.")
-    # Values come from a fresh filtered walk. Never read a path supplied by the plan directly.
-    local = {rel.as_posix(): path for path, rel in _private_paths()}
-    additions = len(local.keys() - set(approved))
-    if additions:
-        print(f"[drive] Private backup: {additions} new local records need review. Not uploaded.", flush=True)
+    if mode == "paths":
+        if (not isinstance(approved, list) or not approved
+                or not all(isinstance(k, str) and k for k in approved) or len(set(approved)) != len(approved)):
+            raise RuntimeError("Invalid private backup path list.")
+    elif mode != "protected_records":
+        raise RuntimeError("Unknown private backup scope.")
     remote.begin_private()
-    uploaded = unchanged = 0
-    failed = len(set(approved) - local.keys())
-    if failed:
-        print(f"[drive] Private backup: {failed} approved records missing or excluded.", flush=True)
-    for key in approved:
-        if key not in local:
-            continue
-        path = local[key]
+    # Only paths found by the filtered local scan can be read, even in restricted mode.
+    local = {rel.as_posix(): path for path, rel in _private_paths()}
+    if mode == "paths":
+        additions = len(local.keys() - set(approved))
+        if additions:
+            print(f"[drive] Private backup: {additions} new local records need review. Not uploaded.", flush=True)
+        missing = len(set(approved) - local.keys())
+        if missing:
+            print(f"[drive] Private backup: {missing} local records absent. Remote copies retained.", flush=True)
+        local = {key: local[key] for key in approved if key in local}
+    uploaded = unchanged = failed = 0
+    for key, path in sorted(local.items()):
         try:
             if path.resolve() != path or path.stat().st_nlink != 1:
                 raise RuntimeError("File changed during selection.")
             mime = PRIVATE_IMAGES.get(path.suffix.lower(), "text/plain")
-            if remote.publish(Path(PRIVATE_FOLDER) / key, path.read_bytes(), mime):
+            data = path.read_bytes()
+        except FileNotFoundError:
+            # Short-lived inbox and task files can disappear between listing and reading.
+            print("[drive] Local record disappeared. Remote copy retained.", flush=True)
+            continue
+        except OSError as exc:
+            failed += 1
+            print(f"[drive] Private record read failed: {_error(exc)}", flush=True)
+            continue
+        try:
+            if remote.publish(Path(PRIVATE_FOLDER) / key, data, mime):
                 uploaded += 1
             else:
                 unchanged += 1
@@ -711,7 +730,7 @@ if __name__ == "__main__":
     modes.add_argument("--full", action="store_true", help="Reconcile all eligible files without deleting remote content (also the default).")
     modes.add_argument("--reauthorize", action="store_true", help="Renew Google login in the browser without syncing.")
     modes.add_argument("--private-backup", action="store_true",
-                       help=f"Only copy approved Git-ignored personal records to the unshared {PRIVATE_FOLDER} folder.")
+                       help=f"Only copy eligible Git-ignored personal records to the unshared {PRIVATE_FOLDER} folder.")
     parser.add_argument("--drive-root", help="Writable project folder ID. Remembered locally after validation.")
     args = parser.parse_args()
     if args.reauthorize:

@@ -186,7 +186,8 @@ class PublicationTests(unittest.TestCase):
         left = [body + "memory/Design_Principles.md", body + "memory/reports/engineering.md",
                 body + "nova_witness/replay.py", body + "logs/pipeline.jsonl", body + "memory/state.sqlite3",
                 body + "memory/secrets/a.json", body + "memory/nova_users.json", body + "memory/.auth_token", body + "memory/x_token.json",
-                body + "memory/client_secret_1.json", body + "nova_witness/holdout/h.tar.gz", "workspace/public.py"]
+                body + "memory/.git/config", body + "memory/.aws/config", body + "memory/id_rsa",
+                body + "memory/token.txt", body + "memory/.private.json", body + "memory/client_secret_1.json", body + "nova_witness/holdout/h.tar.gz", "workspace/public.py"]
         for name in kept + left:
             path = workspace.parent / name
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -238,10 +239,38 @@ class PublicationTests(unittest.TestCase):
             self.assertEqual(publish.call_count, len(kept))
             publish.reset_mock()
             (drive.WORKSPACE_DIR.parent / kept[0]).unlink()
-            self.assertFalse(drive.sync_to_drive(private_only=True, root_id="project"))
+            self.assertTrue(drive.sync_to_drive(private_only=True, root_id="project"))
             self.assertEqual(publish.call_count, len(kept) - 1)
             (self.root / "private-backup.json").unlink()
             self.assertFalse(drive.sync_to_drive(private_only=True, root_id="project"))
+        self.api.delete.assert_not_called()
+
+    def test_automatic_records_follow_new_files_and_retain_disappearing_copies(self):
+        kept = self.private_fixture()
+        plan = self.root / "private-backup.json"
+        plan.write_text(json.dumps({"project_folder_id": "project", "scope": "protected_records"}))
+        extra = drive.WORKSPACE_DIR / "nova_body/memory/next.md"
+        with patch.object(drive, "_connect", return_value=self.service), \
+                patch.object(drive.DriveFolder, "publish", return_value=True) as publish:
+            self.assertFalse(drive.sync_to_drive(private_only=True, root_id="other"))
+            publish.assert_not_called()
+            self.assertTrue(drive.sync_to_drive(private_only=True, root_id="project"))
+            self.assertEqual(publish.call_count, len(kept))
+            publish.reset_mock()
+            extra.write_bytes(b"new")
+            (drive.WORKSPACE_DIR.parent / kept[0]).unlink()
+            self.assertTrue(drive.sync_to_drive(private_only=True, root_id="project"))
+            expected = {drive.PRIVATE_FOLDER + "/" + name for name in kept[1:]}
+            expected.add(drive.PRIVATE_FOLDER + "/workspace/nova_body/memory/next.md")
+            self.assertEqual({c.args[0].as_posix() for c in publish.call_args_list}, expected)
+            with patch.object(drive, "_private_paths", return_value=[(extra, Path("next.md"))]):
+                extra.unlink()
+                publish.reset_mock()
+                self.assertTrue(drive.sync_to_drive(private_only=True, root_id="project"))
+                publish.assert_not_called()
+            plan.write_text(json.dumps({"project_folder_id": "project", "scope": "bad"}))
+            self.assertFalse(drive.sync_to_drive(private_only=True, root_id="project"))
+            publish.assert_not_called()
         self.api.delete.assert_not_called()
 
     def test_shared_or_unknown_backup_directory_nested_folder_and_existing_file_block_writes(self):

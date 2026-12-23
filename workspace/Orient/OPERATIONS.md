@@ -1,7 +1,7 @@
 <!-- @nova: Explain how to run, inspect, verify and recover Project Nova. -->
 # Operations and verification
 
-_Facts regenerated 2026-12-23T14:03:13+00:00 from source (input `a1d5595394d8`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-23T20:24:17+00:00 from source (input `9e0c51547d6a`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 ## Run and stop
 
@@ -349,7 +349,7 @@ a removal commit on another PC. A checkout can remove formerly tracked files the
 
 The existing Watcher backup pass now includes memory documents and task records in local session
 snapshots. The weekly source zip also covers the extensionless task file and Witness images.
-Local archives are recovery copies on this PC. A separate Drive pass keeps approved records under
+Local archives are recovery copies on this PC. The Drive project pass automatically backs up eligible personal records under
 `Private_Backup/`. See Working away from this PC for the scope, destination checks and manual command.
 
 Temporary diagnostics belong in `Temp/` beside their owner. Retired files go to
@@ -705,17 +705,18 @@ its temp folder stopped autosave (lesson 7 above).
 ### Private records
 
 The Git reading copy and Gemini index omit personal records. The Drive project pass separately
-refreshes the approved 132 files as original bytes under `Project_Nova/Private_Backup/`, preserving
+refreshes eligible personal records as original bytes under `Project_Nova/Private_Backup/`, preserving
 repository-relative paths. It skips local credentials, databases, archives and body runtime logs.
 To run only this backup from `workspace/`, use
 `py -3 -B general_tools/upkeep/nova_sync/drive.py --private-backup`. No Watcher or Git operation
 is involved. A second pass should report matching files and no uploads when nothing has changed.
 
-The host keeps the approved `project_folder_id` and repository-relative `paths` list outside Git
-in `%LOCALAPPDATA%/Project_Nova/private-backup.json`. A fresh installation needs its own reviewed
-plan to enable backup. Keep this file private. New eligible paths are counted for review and
-stay local until approved. Missing approved files count as failures. Remote copies remain after
-local deletion. Verify the path and checksum before restoring an original.
+The host pins the destination in `%LOCALAPPDATA%/Project_Nova/private-backup.json`. With
+`scope` set to `protected_records`, the publisher discovers new and changed records on every
+project pass. It uses the Git privacy rules for memory, tasks, the journal, Witness records
+and root logs, then filters for supported text files, images and the extensionless task board.
+A missing local record leaves its Drive copy in place. Older plans with only a `paths` list
+remain restricted to that list. Keep this configuration outside the repository.
 
 Keep the entire destination private. The publisher checks ownership and sharing of the root,
 each visited folder and each target file. A shared item or unknown sharing state blocks the

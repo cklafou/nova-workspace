@@ -1372,7 +1372,7 @@ a removal commit on another PC. A checkout can remove formerly tracked files the
 
 The existing Watcher backup pass now includes memory documents and task records in local session
 snapshots. The weekly source zip also covers the extensionless task file and Witness images.
-Local archives are recovery copies on this PC. A separate Drive pass keeps approved records under
+Local archives are recovery copies on this PC. The Drive project pass automatically backs up eligible personal records under
 `Private_Backup/`. See Working away from this PC for the scope, destination checks and manual command.
 
 Temporary diagnostics belong in `Temp/` beside their owner. Retired files go to
