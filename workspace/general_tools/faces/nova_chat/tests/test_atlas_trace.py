@@ -1,8 +1,11 @@
 # @nova: Check Atlas caller identity, observer isolation, event lifetime and local-only access with synthetic calls.
 import asyncio
 import json
+import os
 from pathlib import Path
+import subprocess
 import sys
+import tempfile
 import threading
 import time
 import unittest
@@ -24,6 +27,15 @@ def parent(value):
 
 def generated():
     return any(leaf(x) for x in [1])
+
+
+class _TeeStream:
+    def write(self):
+        pass
+
+
+def write():
+    pass
 
 
 async def scheduled():
@@ -77,6 +89,37 @@ class TraceTest(unittest.TestCase):
     def test_callback_failure_has_no_effect(self):
         with patch.object(trace.time, "time", side_effect=ValueError):
             self.assertEqual(parent(42), 42)
+
+    def test_log_transport_skipped_but_regular_writes_remain(self):
+        self.assertEqual(list(trace._codes(_TeeStream.write.__code__)), [])
+        self.assertEqual(list(trace._codes(write.__code__)), [write.__code__])
+
+    def test_logger_created_after_application_import(self):
+        # Importing the real ASGI app installs stream wrappers. Keep them in a child
+        # with disposable state and no application startup, sockets or lifespan.
+        script = """
+import logging, sys
+from general_tools.faces.nova_chat import server, atlas_trace
+assert isinstance(sys.stderr, server._TeeStream)
+logger = logging.getLogger("atlas-fixture")
+logger.addHandler(logging.StreamHandler())
+window = atlas_trace.CallWindow()
+try:
+    first = window.poll()
+    assert first["state"] == "online" and first["functions"] > 0
+    logger.warning("synthetic request")
+    rows = window.poll(first["cursor"], first["epoch"])["events"]
+    assert not any(row["symbol"].startswith("_TeeStream.") for row in rows)
+finally:
+    window.close()
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            workspace = Path(__file__).resolve().parents[4]
+            env = dict(os.environ, NOVA_CHAT_ONLY="1", NOVA_NO_WATCHER="1",
+                       LOCALAPPDATA=tmp, NOVA_BODY=str(Path(tmp)/"nova_body"), NOVA_WORKSPACE=tmp)
+            result = subprocess.run([sys.executable, "-B", "-c", script],cwd=workspace,
+                                    capture_output=True,timeout=25,env=env)
+            self.assertEqual(result.returncode,0,result.stderr[-400:])
 
     def test_late_function_and_background(self):
         def newer():

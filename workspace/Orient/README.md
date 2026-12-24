@@ -1,7 +1,7 @@
 <!-- @nova: Introduce Project Nova and its canonical orientation documents. -->
 # Project Nova
 
-_Facts regenerated 2026-12-24T04:11:28+00:00 from source (input `60edca45fd8c`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-24T04:15:22+00:00 from source (input `b6dbca3ec378`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 Nova is Cole's companion and development partner. Her long-term goal is increasing agency,
 continuity and ownership of her environment. Her broad host/VM access is intentional.
@@ -180,8 +180,8 @@ Last built 2026-11-04 09:57 UTC; as of this generation, 93 source file(s) had be
 
 **AI notes.** Claude, Codex and the other agents leave a note in [AI Notes](AI%20Notes/ReadMeBeforeNoteTaking.md) after each session: what changed, why, and what is still open. Read the rules once, then every note since your own last one. Newest first:
 
+- [2026-12-24_1315_Codex_AtlasStableLinks.md](AI%20Notes/2026-12-24_1315_Codex_AtlasStableLinks.md)
 - [2026-12-24_1311_Codex_LiveAtlas.md](AI%20Notes/2026-12-24_1311_Codex_LiveAtlas.md)
 - [2026-12-24_1228_Codex_ObservatoryLiveCheck.md](AI%20Notes/2026-12-24_1228_Codex_ObservatoryLiveCheck.md)
 - [2026-12-24_1226_Codex_LiveFilesAndRestart.md](AI%20Notes/2026-12-24_1226_Codex_LiveFilesAndRestart.md)
 - [2026-12-24_0551_Codex_PublicInventory.md](AI%20Notes/2026-12-24_0551_Codex_PublicInventory.md)
-- [2026-12-24_0550_Claude_LocalAccessAndLiveFiles.md](AI%20Notes/2026-12-24_0550_Claude_LocalAccessAndLiveFiles.md)

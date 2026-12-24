@@ -79,7 +79,9 @@ function makeAtlas(w){
     <text text-anchor="middle" y="43">${s}</text></g>`).join('')}</svg>`
   highlight(latest())
  }
+ let pinned=null,pinUntil=0,pendingPaint=false;
  function latest(){
+  if(pinned&&Date.now()<pinUntil&&log.includes(pinned))return pinned;
   return log.find(e=>ui('background').checked||!e.background)
  }
  function highlight(row){
@@ -156,13 +158,20 @@ function makeAtlas(w){
   q('.atDetail').textContent=paused?'Paused · resume to follow new calls.':
    [info.functions?info.functions+' functions monitored':'Local actions only',muted?muted+' hidden':'',limited?limited+' sampled out':'',dropped?dropped+' missed':''].filter(Boolean).join(' · ')
  }
- function activity(){
+ const recent=q('.atRecent');
+ function interaction(){
+  return [recent,stream].some(area=>area.matches(':focus-within')||area.querySelector('button:hover'))
+ }
+ function activity(force=false){
   detail();
+  // Don't move a source link under the pointer or replace a focused keyboard target.
+  if(!force&&interaction()){pendingPaint=true;return}
+  pendingPaint=false;
   const rows=log.filter(e=>ui('background').checked||!e.background);
-  const top=rows[0],recent=q('.atRecent');
+  const top=latest();
   highlight(top);
   recent.hidden=!top;
-  recent.innerHTML=top?`<span>Last · ${top.from?safe(label(top.from))+' → ':''}${safe(label(top.to))} · ${safe(top.symbol)}</span>${source(top.to,top.line,top.match)}`:'';
+  recent.innerHTML=top?`<span>${top.kind==='http'?'Check':'Last'} · ${top.from?safe(label(top.from))+' → ':''}${safe(label(top.to))} · ${safe(top.symbol)}</span>${source(top.to,top.line,top.match)}`:'';
   stream.innerHTML=rows.map(e=>`<article>
     <small><time>${fmt(e.at)}</time> · ${e.kind==='call'?'Python':e.kind==='http'?'HTTP '+Number(e.status):'Files & docs'}${e.background?' · background':''}</small>
     <div class="atTrail">${e.from?safe(label(e.from))+' → ':''}${safe(label(e.to))}</div>
@@ -183,7 +192,7 @@ function makeAtlas(w){
   q('.atState').classList.toggle('online',!guide&&!paused&&!failed&&info.state==='online')
  }
  function clear(){
-  log=[];limited=dropped=0;activity()
+  log=[];pinned=null;limited=dropped=0;activity(true)
  }
  async function tick(){
   if(loading||paused||!visible())return;
@@ -200,7 +209,7 @@ function makeAtlas(w){
       if(e.hash!==nodes.get(e.to)?.hash)e.match=false;
       if(e.from&&e.originHash!==nodes.get(e.from)?.hash)e.callerMatch=false
      }
-     draw();inspect();activity()
+     draw();inspect();activity(true)
     }
     failed=false;until=Date.now()+9000;
     if(w.atlasTarget)reveal()
@@ -223,8 +232,11 @@ function makeAtlas(w){
    let foreground=0,background=0;
    log=rows.reverse().concat(log).filter(e=>e.background?++background<=40:++foreground<=80);
    const active=rows.filter(e=>!e.background||ui('background').checked);
+   const check=active.find(e=>e.kind==='http');
+   if(check){pinned=check;pinUntil=Date.now()+4500}
+   if(pinned&&Date.now()>=pinUntil){pinned=null;pendingPaint=true}
    if(active.length)light(active);
-   if(changed||active.length)activity();else detail();
+   if(changed||active.length||pendingPaint)activity();else detail();
   }catch{
    if(!graph||Date.now()>=until){
     failed=true;graph=null;nodes.clear();rev='';space.textContent='Map unavailable. Retrying…';links.textContent='';clear()
@@ -250,7 +262,7 @@ function makeAtlas(w){
   const d=b.dataset;
   if(d.star)select(d.star);
   if(d.focus)select(nodes.get(d.focus)?.group,d.focus);
-  if(d.open)openPanel('files',{key:d.open,line:Number(d.line),hash:d.hash});
+  if(d.open){b.blur();openPanel('files',{key:d.open,line:Number(d.line),hash:d.hash})}
   if(d.groupBack)select(group);
   switch(d.atlas){
    case 'map':case 'guide':switchView(d.atlas==='guide');break;

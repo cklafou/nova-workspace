@@ -23,12 +23,14 @@ def verify_atlas():
             file.write_text(text, encoding="utf-8")
         for cmd in [["init","-q"],["add","--",CHAT,DESK,BODY]]:
             subprocess.run(["git",*cmd],cwd=root,check=True,capture_output=True)
-        polls, errors, state = [], [], ["online"]
+        polls, errors, state, queue = [], [], ["online"], []
         def feed(after,epoch):
             polls.append(after)
             if state[0]!="online":
                 return {"state":state[0]}
-            return {"state":"online","chatOnly":True,"cursor":0,"epoch":"sample","functions":1,"events":[]}
+            rows=list(queue)
+            queue.clear()
+            return {"state":"online","chatOnly":True,"cursor":0,"epoch":"sample","functions":1,"events":rows}
         with LocalDesk(0,root/"workspace",check=lambda:"controller",transition=lambda:None,
                        people=lambda:None, power=lambda:"offline", start=lambda _:None, atlas_source=feed) as desk:
             threading.Thread(target=desk.serve_forever,daemon=True).start()
@@ -45,7 +47,12 @@ def verify_atlas():
                 assert loc(".atStar").count()==3
                 click("[data-atlas=probe]")
                 loc(".atStar.lit").first.wait_for()
-                loc(".atStream .atSource").first.click()
+                last = loc(".atRecent button")
+                last.hover()
+                queue.append({"kind":"call","from":"","to":BODY,"symbol":"other_call","at":1,"line":1})
+                page.wait_for_timeout(5200)
+                assert not queue and "server.py" in last.inner_text()
+                last.click()
                 loc(".atTarget[data-n='51']").wait_for()
                 assert "api_version" in loc(".atTarget").inner_text()
                 click("[data-src=atlas]")

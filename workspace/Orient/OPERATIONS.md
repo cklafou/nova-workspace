@@ -1,7 +1,7 @@
 <!-- @nova: Explain how to run, inspect, verify and recover Project Nova. -->
 # Operations and verification
 
-_Facts regenerated 2026-12-24T04:11:28+00:00 from source (input `60edca45fd8c`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-24T04:15:22+00:00 from source (input `b6dbca3ec378`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 ## Run and stop
 
@@ -460,6 +460,8 @@ explicit Atlas header. It tracks selected function entries on Python 3.12+ only 
 is polling, with a seven-second grace period. The in-memory worker buffer holds up to 384
 entries and expires with the observer. A second reader starts from the current position.
 Atlas stores no call arguments, returns, file contents or conversation text in its history.
+The worker excludes the log stream wrapper. HTTP access logs would otherwise generate their
+own activity as Atlas and other local clients poll.
 The desktop groups successful version checks and local reads by operation. Clear removes the
 visible history. Other local programs on this PC are inside the trust boundary.
 

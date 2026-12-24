@@ -54,7 +54,8 @@ def _functions(module):
 
 
 def _codes(code):
-    if code.co_name in SKIP:
+    # Access logs run outside request context. They are transport noise, even for Atlas polls.
+    if code.co_name in SKIP or code.co_qualname.startswith("_TeeStream."):
         return
     yield code
     for value in code.co_consts:

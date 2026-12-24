@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-24T04:11:28+00:00",
-  "input_sha256": "60edca45fd8c0d502a6d1f521855066596e1fdb0c40656715c797503f1c101d2",
+  "generated_at": "2026-12-24T04:15:22+00:00",
+  "input_sha256": "b6dbca3ec378c8a1c61b8e4fc9f0625663174257b4431db58460715f00b1dddd",
   "files": [
     {
       "path": "NovaChatOnly.cmd",
@@ -146,7 +146,7 @@
     {
       "path": "general_tools/faces/nova_chat/atlas_trace.py",
       "owner": "detachable tool",
-      "bytes": 9161
+      "bytes": 9302
     },
     {
       "path": "general_tools/faces/nova_chat/build_desktop.py",
@@ -301,7 +301,7 @@
     {
       "path": "general_tools/faces/nova_chat/tests/test_atlas_trace.py",
       "owner": "detachable tool",
-      "bytes": 3808
+      "bytes": 5485
     },
     {
       "path": "general_tools/faces/nova_chat/tests/test_chat_access.py",
@@ -531,7 +531,7 @@
     {
       "path": "general_tools/faces/observatory/atlas-live.js",
       "owner": "detachable tool",
-      "bytes": 15825
+      "bytes": 16498
     },
     {
       "path": "general_tools/faces/observatory/atlas_graph.py",
@@ -626,7 +626,7 @@
     {
       "path": "general_tools/faces/observatory/test_atlas_browser.py",
       "owner": "detachable tool",
-      "bytes": 4269
+      "bytes": 4603
     },
     {
       "path": "general_tools/faces/observatory/test_desk.py",
@@ -1016,7 +1016,7 @@
     {
       "path": "general_tools/maps/architecture_map/notes/security.md",
       "owner": "detachable tool",
-      "bytes": 12689
+      "bytes": 12835
     },
     {
       "path": "general_tools/maps/architecture_map/notes/shelf.md",
@@ -3807,7 +3807,7 @@
     "general_tools/cloud_call.py": "242fd26121a3a212c0290e1c0550fb5b3bececf1bac414eeac690e88f98c48e1",
     "general_tools/faces/__init__.py": "3227b1685f630e8b7f21a5f5774466881a360ab97582d9560eaf4b5a7e38f699",
     "general_tools/faces/local_session.py": "069929cef731ffdb11e7ac7dca8b091685a4b29b6e0397eb8313f7d7cf64f92a",
-    "general_tools/faces/nova_chat/atlas_trace.py": "aa415013f527c0b8059f05c78a6d8e7a4fa577c6b907655ca0f2ae459ef795cb",
+    "general_tools/faces/nova_chat/atlas_trace.py": "f8c43b0b1a5f023770105bc5cf2469bf488172392318c17daa83cf80e5a107dd",
     "general_tools/faces/nova_chat/build_desktop.py": "e644b8d0afb2336cbd64886d9176ac6d022a9a4890390df8ea1a23d454d4443c",
     "general_tools/faces/nova_chat/chat_access.py": "58646e68734886539d037559a532446c08c0f2e028d0a5f09b6237ffc873b42a",
     "general_tools/faces/nova_chat/collaboration.py": "0ef1fdbdac1727b881954904e2a9904e8117f78775658dbe8a951e363cf8ebb2",
@@ -3836,7 +3836,7 @@
     "general_tools/faces/nova_chat/static/voice.js": "5f7ed8cd8f45707cd537991ebfa588c64dd20f2430ccaf8587827b2fdab5ed31",
     "general_tools/faces/nova_chat/static/workspace.css": "d10b63e243f72059267ab0e0f5c16214188a7780b8d3c0bbc7d18e41327d7c1d",
     "general_tools/faces/nova_chat/static/workspace.js": "020229e13ef63207c6ee2905884e25198b9368c69e54b05ac6a753c3ce1fce44",
-    "general_tools/faces/nova_chat/tests/test_atlas_trace.py": "3003031a7e64df606f04d5f9220173cabfb7ebd0e5076bfdfc2246793a58fbac",
+    "general_tools/faces/nova_chat/tests/test_atlas_trace.py": "a81f05bc9f8f8ca2e1c1bca262c937c385a1e13bcb466d58c9a0bada1e581c71",
     "general_tools/faces/nova_chat/tests/test_chat_access.py": "7d4b0ee460e1637062ddeae5a1a1b0cff518997d1bad701870dbfc31693e3c55",
     "general_tools/faces/nova_chat/tests/test_chat_only.py": "e75c6b23b8b3fda3f7b1502161c575cca064bfa0dbdc92f086571db115646c95",
     "general_tools/faces/nova_chat/tests/test_collaboration.py": "e46881a8eb53829ae25cec05174d07bf1f0ed5b50725ae5ca71d949b8e52e1f3",
@@ -3870,7 +3870,7 @@
     "general_tools/faces/nova_console/plainspeak.py": "7b680baa534551b637a16d90d79da2547246b5e7c341a7fbb48b3e2d7d0bab7a",
     "general_tools/faces/nova_console/stray_janitor.py": "26bc5cb7ec4143f5aad822f23cd17907d3c7fd1f1aa909efe35e6ac0ef4fc5f4",
     "general_tools/faces/observatory/atlas-live.css": "23e65436692b19317da925c090cbe9a1479846c6cb11444cf7f7bdbb791a938a",
-    "general_tools/faces/observatory/atlas-live.js": "a3bf42477e9b596d0f6f9be149e9a829974e76aacdd8251e7c5e9aa17fd5d29e",
+    "general_tools/faces/observatory/atlas-live.js": "1658e6dca83be3d2e302cea4edbc44695a8967317a4ba701fea743ebe2bc2d6d",
     "general_tools/faces/observatory/atlas_graph.py": "3ba327ee20dd2d6f9dd715ddd03d30b484a24e001a670c725f5cf0eb12151b8b",
     "general_tools/faces/observatory/build.py": "3e3229dc8f1a9a167c81b26c4ac4859b4e7d7e8f59011d5152f4ab60fbcb2daf",
     "general_tools/faces/observatory/catalogue.py": "f2cee4a013ab752438845ddabbf5288d0a5a8dbc6d4a0b91cae5a2d73aa9da70",
@@ -3889,7 +3889,7 @@
     "general_tools/faces/observatory/source-panel.css": "93247032e57689c04f2892dc52057cca000cc01ec61b99b924ba0677262339da",
     "general_tools/faces/observatory/source-panel.js": "48d3ba0b680567afc68f2134b98484d0205772ea39f6ed7b2c4d1683f45d1aa7",
     "general_tools/faces/observatory/test_atlas.py": "6ed7c9511882e4f78b22c14b69e1ea8a85aa07518840d8c929c169097b79b570",
-    "general_tools/faces/observatory/test_atlas_browser.py": "141058b6aa335baeeaa9a6b345f0de84beb2c66bae553bcfa89407e9de521a1e",
+    "general_tools/faces/observatory/test_atlas_browser.py": "acde6a9c09714ac5bbe7cc71efb4e7b8c43d8cd45b96d28676a06720ca1c9a48",
     "general_tools/faces/observatory/test_desk.py": "7300bb629b0b9876d21d70ac572733f454558bbd2f61ad4ca9299afd1d729698",
     "general_tools/faces/observatory/test_live.py": "651981eeaaccbb8788d7b4c77faeb38eb12f711b6e1ab73a9802b5c8212b4fd4",
     "general_tools/faces/observatory/test_live_files.py": "1ad2a78ea39c8e8eeb28a1a2aaec17d773a955f9a26ca53c175a2a0b7f1e7b4b",
@@ -4318,10 +4318,10 @@
     "start_llama_qwen36.cmd": "3297f9b8977d45d037c3043c9bafccd4c8f6a737a5dae5eb7f88dc171c6a2fb0"
   },
   "document_hashes": {
-    "README.md": "adb69fde68032adb0c88a01f0d4c8b1df30d802a219ef62f8ab1223eaec2f9a5",
-    "ARCHITECTURE.md": "01217658ed7bd3730b5a67281e7211e4812e19fbc98bcb5678707b6adfd5b70d",
-    "OPERATIONS.md": "ac9c4f5263722965847c12262b931780aa856f6daa8060867975896cb3b34962",
-    "INDEX.md": "1322f8de633f28accc60a0653c4d4b625ac6fcd8512939a29d9bb05a21d289a1"
+    "README.md": "d2fae82fc89d93051e1c281f2108631b4096943405b4aaa1ac7509aa6a5f14cc",
+    "ARCHITECTURE.md": "493127470980ed5ccb7fc77a0cbff805fc617f176369874619deae17ad9343f7",
+    "OPERATIONS.md": "296d8c56b55c608da6c11c1f948d6ccadc1d6516b06f53e5020b3155e5997697",
+    "INDEX.md": "8a2c119db749c3e8d02d477a649a30416dd3950567b3975102bbb080e5aff590"
   },
   "review_needed": [],
   "unknown_review_sections": [],

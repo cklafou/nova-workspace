@@ -48,6 +48,8 @@ explicit Atlas header. It tracks selected function entries on Python 3.12+ only 
 is polling, with a seven-second grace period. The in-memory worker buffer holds up to 384
 entries and expires with the observer. A second reader starts from the current position.
 Atlas stores no call arguments, returns, file contents or conversation text in its history.
+The worker excludes the log stream wrapper. HTTP access logs would otherwise generate their
+own activity as Atlas and other local clients poll.
 The desktop groups successful version checks and local reads by operation. Clear removes the
 visible history. Other local programs on this PC are inside the trust boundary.
 
