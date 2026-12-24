@@ -1,7 +1,7 @@
 <!-- @nova: Introduce Project Nova and its canonical orientation documents. -->
 # Project Nova
 
-_Facts regenerated 2026-12-24T03:28:15+00:00 from source (input `eafd537e28cc`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-24T04:11:28+00:00 from source (input `60edca45fd8c`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 Nova is Cole's companion and development partner. Her long-term goal is increasing agency,
 continuity and ownership of her environment. Her broad host/VM access is intentional.
@@ -11,7 +11,9 @@ Choose NovaChat on the home screen for conversation and the full controller. Arr
 shows both together. Documentation follows three local Orient guides. On the desktop, Files reads
 eligible tracked source directly from disk and highlights saved edits. Guided map and Workflows
 use the dated reference. An offline copy keeps the guide without local file access.
-Opening the desk leaves Nova and her services alone.
+Open Atlas for the current Python map. Trace a check requests NovaChat's version and lights the
+observed route. Select a source link to read the implementation. The local desk never starts
+the model just to display the map.
 
 Start with these four documents:
 
@@ -21,6 +23,11 @@ Start with these four documents:
 - [Interactive architecture explorer](Architecture/index.html): source connections, history and detailed traces.
 
 ## Find it fast
+
+Open **Observatory → Atlas → System map** on the host. Select a star to follow imports in
+either direction or search for a Python filename. Under Activity, use **Trace a check** with
+NovaChat running to see a real read-only request. Select the mint file link to open Files.
+For chat receipts and guided examples, switch to **Chat & replay**.
 
 **Jump to:** [Replies](#1-where-does-nova-decide-what-to-say) | [Memory](#2-where-are-her-memories-stored-and-searched) | [Witness](#3-why-did-the-witness-pass-or-block-a-reply) | [Chat](#4-how-does-a-chat-message-reach-her) | [Commands](#5-where-does-she-run-commands-her-vm-or-coles-pc) | [Voice](#6-where-does-voice-run-and-where-are-its-logs)
 
@@ -169,12 +176,12 @@ watcher reports that error and continues autosave; documentation failure must no
 
 The [interactive explorer](Architecture/index.html) and the call-order pages under `Architecture/`
 are rebuilt on demand (`Architecture/REBUILD_MAP.cmd`, `python general_tools/maps/calls_order.py`).
-Last built 2026-11-04 09:57 UTC; as of this generation, 86 source file(s) had been modified since.
+Last built 2026-11-04 09:57 UTC; as of this generation, 93 source file(s) had been modified since.
 
 **AI notes.** Claude, Codex and the other agents leave a note in [AI Notes](AI%20Notes/ReadMeBeforeNoteTaking.md) after each session: what changed, why, and what is still open. Read the rules once, then every note since your own last one. Newest first:
 
+- [2026-12-24_1311_Codex_LiveAtlas.md](AI%20Notes/2026-12-24_1311_Codex_LiveAtlas.md)
 - [2026-12-24_1228_Codex_ObservatoryLiveCheck.md](AI%20Notes/2026-12-24_1228_Codex_ObservatoryLiveCheck.md)
 - [2026-12-24_1226_Codex_LiveFilesAndRestart.md](AI%20Notes/2026-12-24_1226_Codex_LiveFilesAndRestart.md)
 - [2026-12-24_0551_Codex_PublicInventory.md](AI%20Notes/2026-12-24_0551_Codex_PublicInventory.md)
 - [2026-12-24_0550_Claude_LocalAccessAndLiveFiles.md](AI%20Notes/2026-12-24_0550_Claude_LocalAccessAndLiveFiles.md)
-- [2026-12-24_0524_Codex_AutoPrivateDrive.md](AI%20Notes/2026-12-24_0524_Codex_AutoPrivateDrive.md)

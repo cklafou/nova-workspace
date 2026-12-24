@@ -141,6 +141,7 @@ def _chat_only_rejection():
 
 from general_tools.faces.nova_chat.collaboration import create_router
 from general_tools.faces.nova_chat.chat_access import ChatAccess
+from general_tools.faces.nova_chat import atlas_trace
 
 app = FastAPI()
 app.include_router(create_router())
@@ -205,6 +206,7 @@ _REMOTE_ALLOWED_PREFIXES = (
 
 # NEVER reachable remotely, token or not. These are the machine, not the conversation.
 _LOOPBACK_ONLY = (
+    "/api/local/atlas",
     "/api/terminal/run", "/api/files/inject", "/api/files/read", "/api/files/tree",
     "/api/nova/bridge", "/api/lora", "/api/restart", "/api/eyes",
     "/api/sight", "/api/llama/start", "/api/llama/stop", "/nova-message", "/api/voice",
@@ -294,6 +296,9 @@ async def _auth_gate(request: Request, call_next):
     client_ip = (request.client.host if request.client else "") or ""
     path = request.url.path
 
+    # The desktop's explicit version check is the only foreground GET.
+    probe = path == "/api/version" and request.headers.get("x-nova-atlas-probe") == "1"
+    atlas_trace.background.set(request.method == "GET" and not probe)
     if _chat_only_blocks(path, request.method):
         return _chat_only_rejection()
     if (getattr(globals().get("_nova_lifecycle"), "pending", False)
@@ -332,6 +337,7 @@ app.add_middleware(ChatAccess)
 
 @app.on_event("shutdown")
 async def shutdown_event():
+    atlas_trace.calls.close()
     await _voice_controller.close()
     await _stop_updater_check()
     if CHAT_ONLY:
@@ -931,6 +937,7 @@ _CODE_FILES = ("general_tools/faces/nova_chat/server.py",
                "general_tools/faces/nova_chat/static/collaboration.css",
                "general_tools/faces/nova_chat/lifecycle.py",
                "general_tools/faces/nova_chat/chat_access.py",
+               "general_tools/faces/nova_chat/atlas_trace.py",
                "general_tools/faces/nova_chat/console_proxy.py",
                "general_tools/faces/local_session.py",
                "general_tools/faces/voice_gateway/nova_link.py",
@@ -3956,6 +3963,11 @@ _PS_CLOSE_APP_WINDOW = ('powershell -Command "Get-CimInstance Win32_Process | '
                         '-ErrorAction SilentlyContinue }"')
 
 
+@app.get("/api/local/atlas", include_in_schema=False)
+async def atlas_events(request: Request):
+    return atlas_trace.snapshot(request, _BOOT_FINGERPRINT, CHAT_ONLY)
+
+
 @app.get("/api/version")
 async def api_version():
     """Fingerprint of the code THIS PROCESS is actually running.
@@ -4456,7 +4468,11 @@ async def websocket_endpoint(ws: WebSocket):
                 continue
 
             if data.get("type") == "ping":
-                status = await get_status()
+                marker = atlas_trace.background.set(True)
+                try:
+                    status = await get_status()
+                finally:
+                    atlas_trace.background.reset(marker)
                 await ws.send_text(json.dumps({"type": "status", "participants": status}))
                 continue
 

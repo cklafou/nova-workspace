@@ -1,7 +1,7 @@
 <!-- @nova: Explain how to run, inspect, verify and recover Project Nova. -->
 # Operations and verification
 
-_Facts regenerated 2026-12-24T03:28:15+00:00 from source (input `eafd537e28cc`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-24T04:11:28+00:00 from source (input `60edca45fd8c`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 ## Run and stop
 
@@ -18,7 +18,7 @@ _Facts regenerated 2026-12-24T03:28:15+00:00 from source (input `eafd537e28cc`).
 | Pause/resume autonomy | Control widget or POST `/api/runtime/pause` / `/api/runtime/resume` | Persistent autonomy setting; resume rejects pending cleanup |
 | Inspect runtime | GET `/api/runtime/state` | Focus, operations, task checks, queue failures and VM handoff |
 | Architecture explorer | `Orient/Architecture/RUN_MAP.cmd` | Source-derived map; current runtime evidence is separate |
-| Observatory | `Observatory.cmd` | Opens the local desk on 8767. NovaChat can start the chat-only controller on 8765. Choose Start Nova to power up separately, then Connect to NovaChat for the active conversation. Files follows local source independently of chat. |
+| Observatory | `Observatory.cmd` | Opens the local desk on 8767. NovaChat can start the chat-only controller on 8765. Choose Start Nova to power up separately, then Connect to NovaChat for the active conversation. Files follows local source independently of chat. Atlas maps eligible Python and can observe the running worker. |
 | Refresh these docs | `python general_tools/maps/architecture_map/orient.py` | Changed inputs regenerate; stable inputs do not rewrite timestamps |
 
 Default services: model 8080, witness 8081, chat 8765, console/control hub 8799. VM display and
@@ -73,6 +73,10 @@ the body transcript. Explicitly stopped inputs stay cancelled. An uncertain prio
 observation/reconciliation before further mutations; inspect the runtime recovery status if it waits.
 
 ## Configuration and evidence
+
+The Atlas recorder is included in the worker startup fingerprint. Atlas compares available
+worker hashes to the current Python map before offering runtime line links. Unknown versions
+are labeled. Files checks the current source hash again before highlighting a line.
 
 The launcher publishes a fresh local credential after binding its port. NovaChat keeps a distinct
 socket credential in memory. Neither credential belongs in a URL, generated page or log. Keep
@@ -146,6 +150,10 @@ IDs/status and hashes when ordinary observations are shortened; inspect the actu
 details. A hash or retained status is not independent verification or a copy of the full observation.
 
 ## Access and practical debugging
+
+If Atlas can draw a map but cannot follow calls, check that the local worker is running the
+current code on Python 3.12 or later. The desktop handles the private relay. Opening its worker
+URL directly in a browser is expected to fail. Use Trace a check in the System map instead.
 
 The chat worker checks loopback, Host, browser context and forwarding metadata before any route.
 A connection to the live socket also needs the current worker credential. The launcher uses a
@@ -239,6 +247,9 @@ disposable state, include the Windows native readiness rerun, and count provider
 10. For local access, run the NovaChat test modules test_chat_access.py, test_local_access.py
     and test_hub_http_body.py with synthetic data. In Observatory, test_live_files.py checks the read
     boundary and test_source_panel.py exercises live edits, revocation, search and guide navigation.
+    Use test_atlas.py for dependency resolution, filtering and stale version handling. Run
+    test_atlas_browser.py for the live source round trip, pause, reconnection and narrow view.
+    In NovaChat, tests/test_atlas_trace.py checks synthetic callers, privacy, sampling and expiry.
     Use the Observatory browser fixtures to check
     the live and offline interfaces. For Conversation power, run `test_lifecycle.py`, `test_launcher_mode.py` and
     `node general_tools/faces/nova_chat/tests/test_conversation_power.cjs`. Fixtures cover draining,
@@ -442,6 +453,15 @@ ordinary UTF-8 text up to 600,000 bytes is eligible. A missing Git index cannot 
 Live source includes uncommitted edits. Keep the desk on this PC and out of tunnels.
 The reference HTML contains the dated guide and Observatory build sources. It never captures
 the live list or newly read source.
+
+Atlas uses the same page key and eligible tracked source boundary. Its desktop relay reads
+only the fixed loopback worker. The worker checks for a local non-browser request with an
+explicit Atlas header. It tracks selected function entries on Python 3.12+ only while a reader
+is polling, with a seven-second grace period. The in-memory worker buffer holds up to 384
+entries and expires with the observer. A second reader starts from the current position.
+Atlas stores no call arguments, returns, file contents or conversation text in its history.
+The desktop groups successful version checks and local reads by operation. Clear removes the
+visible history. Other local programs on this PC are inside the trust boundary.
 
 ### The chat port, 8765 — `faces/nova_chat/chat_access.py::ChatAccess`
 
@@ -1039,6 +1059,7 @@ Generated from decorators; authentication and behavior must be read/tested separ
 | GET | `/api/git/branch` | `git_branch` |
 | GET | `/api/layout` | `layout_get` |
 | GET | `/api/llama/status` | `llama_status` |
+| GET | `/api/local/atlas` | `atlas_events` |
 | GET | `/api/logs/list` | `logs_list` |
 | GET | `/api/logs/stream` | `logs_stream` |
 | GET | `/api/lora` | `api_lora_get` |

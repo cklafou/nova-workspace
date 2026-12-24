@@ -8,6 +8,9 @@ Open `workspace/Observatory.cmd` on this PC. It rebuilds the page and opens the 
 - **NovaChat** opens the conversation window. Choose **Start NovaChat** at the top to open the chat controller and its widgets. A separate NovaChat app window may open too. Once the controller is ready, **Start Nova** starts the model and services through that controller. Wait for **Connect to NovaChat**. The offline copy shows desktop launch instructions when you choose **Start NovaChat**. Open the desktop desk to connect.
 - **Sidebar** icons open, minimize and restore each tool. A hollow dot marks a minimized tool. Its draft, scroll position and connection survive. Use the edge arrow to tuck the sidebar away. The sliders button beside **Arrange** opens **Sidebar settings**. **Hover to expand** is off by default. When enabled, move the pointer to the collapsed edge to see your tools without moving the windows. Move away to hide them or click the arrow to pin them. This browser remembers both settings. On narrow screens the tools sit along the bottom.
 - **Connect to NovaChat** attaches to the active conversation on this PC. The desktop shows **Send as** above the composer. It starts with the active NovaChat speaker. Choosing a name here affects this window only. Use **Full NovaChat → Conversation → Options → + User** to register a missing display name. A speaker change in Full NovaChat also updates this window. Check the name before sending. Enter sends a real message. Shift + Enter adds a line. Use **Full NovaChat** for session history, Collaboration, services and the original widgets. Use **Open separately** if the embedded controller needs more room.
+- **Atlas → System map** opens the current dependency view on this PC. Select a star or search Connections for a Python file. Select its name to see both directions. The green source links open Files at the import or call. **Atlas** in the reader takes you back to that file’s connections. Enable **Tests** for the verification layer.
+- **Trace a check** sends one read-only version request to NovaChat. Follow the glow and open the caller or function in Activity. Chat-only mode is enough. Routine reads are under **Background**. Pause holds the view, and Clear empties the displayed events. After a long pause the worker starts a fresh observation window.
+- **Chat & replay** keeps the original guided map and chat receipts. The standalone HTML has the guided view only.
 - **Arrange → Chat + Atlas** places the map alongside the composer. When connected, new NovaChat events light the map. Explore and Replay work offline. The example illustrates a mid-reply correction with three possible outcomes. Pausing the map leaves the conversation running. A delivered message and a matching Witness verdict are separate facts. The trace cannot show unreported model or tool calls.
 - **Documentation** reads the local Orient start guide, Architecture and Operations. Jump to a section, search or choose **Arrange → Documentation + files**. The desk checks the open document every six seconds while visible. Editing documents elsewhere updates this view. The offline fallback is labeled. **Guided map**, **Workflows** and **Chronicle** keep the Dec 19 guide at Git revision 8edc2c3746, with Observatory sources captured at build time. Find the original tour under **More → Field guide**.
 - **Files** opens **Live source** on the desktop. Search names, paths or purpose lines. Choose **Recent**, **Tests** or **Gateway** to narrow the list. Select a file to read it, find a line, wrap long lines or copy its text. On a narrow screen, **Browse files** returns to the list.
@@ -23,6 +26,21 @@ The read-only Files routes require the desk key. Each request verifies Git's ind
 
 The local desk server exposes the generated page, fixed Orient routes and separate actions to open the controller and start Nova. Only the local desk can request these actions. It normally exits after ten minutes without contact. Reopen the launcher if a sleeping PC or frozen tab loses the local connection. Never publish a generated source bundle or expose the server on the network.
 
+## What Atlas observes
+
+Arrows group local Python imports, including imports inside functions. Special links identify selected
+desktop HTTP requests and the cloud helper loaded by path. Only the first site per file pair and kind
+is shown. The current Files boundary, including the Git index, controls membership. Old compatibility
+shims are hidden. Atlas reparses changed files about every ten seconds. Invalid Python stays visible
+while you edit. External libraries, JavaScript dependencies and arbitrary dynamic loads are outside the map.
+
+Glow represents actual function entries in selected loaded NovaChat and Nova body modules in the worker
+on Python 3.12+, plus successful desk version checks and selected local reads. It cannot observe a separate
+model process, an uninstrumented caller or every function imported between polls. The call feed uses only
+the immediate parent, so scheduled work may have no caller. A burst is sampled after twelve entries per
+function per polling interval. Read the retained history as a sample, never a complete audit log. Unknown
+versions are labeled. A known worker version mismatch offers a file link without a runtime line jump.
+
 ## Rebuild and test
 
 From `workspace/general_tools/faces/observatory/` run `python -B build.py`. Python 3 and Git must be available. The builder checks the guide hash and source anchors before atomically replacing `Temp/Observatory.html`. Launch with `python -B desktop.py`. The downloaded guide is optional and separate from this installation.
@@ -35,6 +53,9 @@ node test_signals.cjs
 python -B test_desk.py
 python -B test_live.py
 python -B test_live_files.py
+python -B test_atlas.py
+python -B test_atlas_browser.py
+python -B ../nova_chat/tests/test_atlas_trace.py
 python -B test_source_panel.py
 python -B build.py --guide-only --output Temp/legacy/Observatory.html
 python -B test_ui.py

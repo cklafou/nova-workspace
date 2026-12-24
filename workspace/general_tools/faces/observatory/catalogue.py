@@ -5,6 +5,21 @@ W='workspace/Observatory.cmd'
 EVENTS='workspace/general_tools/faces/nova_chat/response_events.py'
 # Each step must still resolve to a line in the shipping file.
 PARTS={
+ 'test_atlas.py':('Test','Verify the map, source versions and removal of private paths.',
+ 'A temporary Git index simulates newly added, modified and untracked files. The worker is replaced with synthetic data.',
+ [('Resolve','def test_imports'),('Revoke','def test_topology'),('Compare','def test_drop')],['atlas_graph.py','test_live_files.py']),
+ 'test_atlas_browser.py':('Test','Exercise Atlas in a disposable desktop and narrow browser window.',
+ 'The fixture follows a call into source, checks the return link and proves the reader can pause, reconnect and stop when hidden.',
+ [('Prepare','def verify_atlas('),('Serve','with LocalDesk('),('Read','.atTarget[data-n'),('Resize','page.set_viewport_size')],['atlas-live.js','test_atlas.py']),
+ 'atlas-live.js':('Code','Watch real calls and explore current Python connections.',
+ 'Stars group tracked modules by responsibility. Arrows come from current code. Only recorded entries and successful local actions make them light up. Open the caller or the function in Files.',
+ [('Open','function makeAtlas('),('Map','function draw('),('Observe','async function tick('),('Pulse','function light('),('Read source','function source(')],['atlas_graph.py','atlas-live.css','source-panel.js']),
+ 'atlas-live.css':('Style','Keep the sky and activity readable in wide and narrow windows.',
+ 'Two panes stack when docked. Reduced motion retains the observed state without the travelling light.',
+ [('Structure','.atBody{'),('Stars','.atStar{'),('Stack','@container'),('Motion','prefers-reduced-motion')],['atlas-live.js']),
+ 'atlas_graph.py':('Code','Connect the live Files index to the NovaChat call feed.',
+ 'Parses tracked Python without running it. Separates imports, selected HTTP requests and a known file loader. Filters both ends of an observed call against that same source index.',
+ [('Parse','def parse_module('),('Connect','def connections('),('Refresh','def topology('),('Relay','def events(')],['desktop.py','live_files.py','atlas-live.js']),
  'Observatory.cmd':('Launch','Open Observatory without starting the model.',
  'The launcher changes into the application folder, builds a local page and opens it only on success. Its output is ignored by Git and Drive.',
  [('Choose folder','pushd '),('Build','python -B'),('Open','python -B desktop.py')],['build.py','desktop.py']),

@@ -50,8 +50,8 @@ def compose_desk(page,code,snaps):
     data=json.JSONDecoder().raw_decode(page.split(',blobs3=',1)[1])[0]
     docs={k:data['workspace/Orient/'+name+'.md']['raw'] for k,name in [('start','README'),('architecture','ARCHITECTURE'),('operations','OPERATIONS')]}
     library=json.dumps({'html':page,'docs':docs,'paths':[*data,*json.loads(snaps)],'studio':',media=true;' in page},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
-    scripts='\n'.join(code(k) for k in ['sky.js','signals.js','desk.js','source-panel.js','panels.js'])
-    return code('desk.html').replace('@@DESKSTYLE@@',code('desk.css')+'\n'+code('source-panel.css')).replace('@@DESKCODE@@',scripts).replace('@@SOURCE@@',library)
+    scripts='\n'.join(code(k) for k in ['sky.js','signals.js','desk.js','source-panel.js','atlas-live.js','panels.js'])
+    return code('desk.html').replace('@@DESKSTYLE@@',code('desk.css')+'\n'+code('source-panel.css')+'\n'+code('atlas-live.css')).replace('@@DESKCODE@@',scripts).replace('@@SOURCE@@',library)
 
 def build(guide,repo,out,in_desktop=True):
     src=guide.read_bytes().replace(b'\r\n',b'\n')

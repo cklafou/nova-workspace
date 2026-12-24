@@ -1,0 +1,93 @@
+/* @nova: Give the live dependency sky and its keyboard-accessible source inspector a responsive layout. */
+.liveAtlas{display:flex;flex-direction:column;background:#0c0e22;--ice:#89f4dd;font-size:14px}
+.liveAtlas button,.liveAtlas input{font:inherit}
+.liveAtlas button,.liveAtlas label{min-height:38px;padding:6px 12px;display:inline-flex;align-items:center;gap:7px;border-radius:11px;color:#cecde4;cursor:pointer;font-weight:550}
+.liveAtlas input{accent-color:var(--ice)}
+.liveAtlas button:hover,.liveAtlas label:hover{background:#dad7ff14;color:white}
+.liveAtlas button:disabled{opacity:.48;cursor:default}
+.liveAtlas [aria-pressed=true]:is(button){color:#f8f6ff;background:#b59aff25;box-shadow:inset 0 0 0 1px #d1bfff47}
+.atBar,.atRow,.atTabs,.atIntro,.atLegend,.atPick{display:flex;align-items:center;gap:5px;flex:none;flex-wrap:wrap}
+.atBar{background:#17172d;border-bottom:1px solid var(--line);padding:9px 12px}
+.atState{margin-left:auto;font-size:12px;color:var(--muted);padding:0 7px}
+.atState.online{color:var(--ice)}
+.atState.online:before{content:"";display:inline-block;width:7px;height:7px;background:currentColor;box-shadow:0 0 12px #4bffd5;border-radius:50%;margin:0 8px 1px 0}
+.liveAtlas iframe{flex:1}
+.atBody{flex:1;display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,32%,414px);min-height:0}
+.atStage{min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse at 36% 36%,#2b325d88,transparent 54%),radial-gradient(ellipse at 74% 74%,#3b275a69,transparent 52%),#0b0f22}
+.atIntro,.atLegend{justify-content:space-between;gap:8px;padding:16px 21px 0}
+.atIntro b{font-size:21px;letter-spacing:-.6px}
+.liveAtlas small,.atList p,.atLegend,.atRow,.atDetail{display:block;color:#bdbedb;font-size:13px}
+.liveAtlas [data-atlas=probe]{border:1px solid #89f4dd63;background:#77eada13;color:var(--ice);border-radius:22px;padding:9px 15px}
+.liveAtlas [data-atlas=probe]:enabled:hover{background:#77eada2e}
+.atSpace{min-height:0;flex:1;display:grid;place-items:center;overflow:hidden}
+.atSpace svg{height:100%;width:100%;min-height:0;overflow:visible}
+.atOrbits{fill:none;stroke:#cabad71d;stroke-dasharray:2 6}
+.atRoute{fill:none;stroke:#bbb9fc;stroke-width:1.2;opacity:.32}
+.atRoute.dim{opacity:.09}.atRoute.active{opacity:.98;stroke-width:1.8}
+.atStar{cursor:pointer;outline:none;transition:opacity .25s}
+.atStar.far{opacity:.5}
+.atStar text{font-size:17px;font-weight:600;fill:#f6f5ff;stroke:#101129;stroke-width:5px;paint-order:stroke;stroke-linejoin:round}
+.atHalo{fill:#171a35;stroke:var(--star);stroke-opacity:.5}
+.atPlanet{fill:var(--star);filter:drop-shadow(0 0 8px var(--star))}
+.atStar:is(:hover,:focus-visible,[aria-pressed=true],.lit){opacity:1}
+.atStar:is(:hover,:focus-visible,[aria-pressed=true],.lit) .atHalo{stroke-opacity:1;stroke-width:3px}
+.atStar:is(:hover,:focus-visible,[aria-pressed=true]) text{fill:var(--star)}
+.atRays path,.atWave{pointer-events:none;stroke:var(--ice);fill:none;stroke-width:3;filter:drop-shadow(0 0 6px #3cffe5)}
+.atRays path{stroke-dasharray:700;animation:atFlash 1.42s ease both}
+.atWave{opacity:0}.atStar.lit .atWave{animation:atGlow .78s ease-out 2}
+.atLast path{stroke:var(--ice);stroke-width:2.6;fill:none;opacity:.8}
+.atStar.observed{opacity:1}.atStar.observed .atHalo{stroke:var(--ice);stroke-opacity:1;stroke-width:2.5}
+.atRecent{display:flex;align-items:center;justify-content:center;margin:0 12px;gap:7px;font-size:12px;color:var(--ice)}
+.atRecent span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.atRecent button{padding:4px 6px;min-height:32px;color:inherit;white-space:nowrap;background:#7eebff0f}
+.atRecent small{display:none}
+@keyframes atFlash{0%{stroke-dashoffset:700}62%{stroke-dashoffset:0;opacity:1}100%{opacity:0}}
+@keyframes atGlow{0%{r:12;opacity:1}100%{r:42;opacity:0}}
+.atLegend{display:flex;justify-content:center;gap:19px;padding:0 12px 9px}
+.atLegend span+span{color:var(--ice)}
+.atSide{border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;min-width:0;background:linear-gradient(#17182f,#101122)}
+.atTabs{padding:13px 13px 3px}
+.atTabs button{flex:1;justify-content:center}
+.atFlow,.atLens{display:flex;flex-direction:column;min-height:0;flex:1}
+.atRow,.atPick{display:flex;justify-content:space-between;gap:1px;padding:5px 11px}
+.atRow label,.atRow button{padding:5px 8px}
+.atPick input{min-width:0;flex:1;padding:10px;border:1px solid var(--line);background:#0d0e22;border-radius:10px}
+.atDetail{padding:0 18px 12px;color:#aeb2d1;font-size:12px}
+.atList{overflow:auto;min-height:0;flex:1;scrollbar-width:thin;padding:10px 17px;overflow-wrap:anywhere;border-top:1px solid var(--line)}
+.atList h3,.atList p{margin:8px 0}
+.atList article{margin:0 0 10px;border-radius:15px;padding:13px;background:#ffffff06;border:1px solid #cac9ff20}
+.atList article:first-child{background:linear-gradient(115deg,#7467b32e,#84faed08);border-color:#a09cdf55}
+.atList time{color:var(--ice);font-variant-numeric:tabular-nums}
+.atList b{display:block;margin:5px 0;font:600 14px/1.45 Consolas,monospace}
+.atTrail{font-size:13px;color:#dad2ff;margin-top:7px}
+.atList .atSource,.atList .atFile{padding:5px 0;min-height:34px;text-align:left;display:block;color:var(--ice);overflow-wrap:anywhere;max-width:100%}
+.atList .atFile{color:var(--ink);font-size:16px}
+.atFile small{font-size:12px;font-weight:400}
+.atWait{padding:16% 10px 12px;max-width:320px;margin:auto;line-height:1.58}
+.atWait svg{color:var(--ice)}
+.sourceLine.atTarget{background:#95e6f526;box-shadow:inset 3px 0 #86efdf}
+@container (max-width:835px){
+ .atBody{display:flex;flex-direction:column;min-height:590px}
+ .atStage{flex:0 0 clamp(335px,55%,510px)}
+ .atSide{border:0;border-top:1px solid var(--line);flex:1}
+ .atIntro,.atTabs,.atBar{padding:7px 10px}
+ .atIntro b{font-size:17px}.atIntro small{font-size:12px}
+ .atLegend{padding-bottom:2px}
+ .atWait{padding:6px 0}.atWait svg{display:none}
+ .atWait h3{margin:0}
+ .atDetail{padding-bottom:5px}
+ .atRow,.atPick{padding:0 11px 5px}
+}
+@container (max-width:500px){
+ .atBar button,.liveAtlas [data-atlas=probe]{font-size:13px;padding:6px 9px}
+ .atBar{gap:4px}
+ .atState{font-size:11px;padding:0 2px}
+ .atStar text{font-size:21px}
+ .atLegend{gap:10px;font-size:12px}
+ .atTabs{padding-bottom:1px}
+ .atBar svg{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .atRays path,.atStar.lit .atWave{animation:none;opacity:1}
+ .atStar{transition:none}
+}

@@ -167,6 +167,7 @@ def verify_desk():
                     pg.wait_for_function('width=>Math.abs(document.querySelector("[data-window=docs]").clientWidth-width)<4',arg=previous)
                     click('#dock [data-act=home]')
                     click('.portal[data-launch=atlas]')
+                    if find('[data-atlas=guide]').count():click('[data-atlas=guide]')
                     atlas=pg.frame_locator('iframe[title="Atlas"]')
                     atlas.locator('[data-ob=node-turn]:visible').first.click()
                     atlas.locator('#obsSide .obsFile').first.click()

@@ -1,9 +1,15 @@
 <!-- @nova: Describe Nova faculties, ownership boundaries and execution paths. -->
 # Architecture and ownership
 
-_Facts regenerated 2026-12-24T03:28:15+00:00 from source (input `eafd537e28cc`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-24T04:11:28+00:00 from source (input `60edca45fd8c`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 ## Execution path
+
+In Observatory, Atlas shows the current Python import graph and a small set of identified HTTP
+and path loads. A link shows what code references. The Activity view records actual entries in
+selected loaded functions of this NovaChat worker, alongside successful local desk actions.
+It cannot see into other processes. Background hides routine GET requests and socket pings by
+default. Async work with no known immediate caller lights only the destination.
 
 Nova's body owns thinking and work. The chat window and voice gateway are interfaces to it.
 The usual path is:

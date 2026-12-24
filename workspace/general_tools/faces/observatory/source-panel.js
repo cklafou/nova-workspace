@@ -30,6 +30,7 @@ function makeSourcePanel(w){
      <button data-src="previous" title="Previous match" aria-label="Previous match">↑</button>
      <button data-src="next" title="Next match" aria-label="Next match">↓</button>
      <button data-src="wrap" title="Wrap long lines" aria-pressed="false">Wrap</button>
+     <button data-src="atlas" title="See connections in Atlas" hidden>Atlas</button>
      <button data-src="copy" title="Copy file contents">Copy</button>
     </div>
     <pre class="sourceCode" tabindex="0" aria-label="Source code"></pre>
@@ -132,6 +133,7 @@ function makeSourcePanel(w){
   const y=code.scrollTop,x=code.scrollLeft;
   state.text=r.text;state.rev=r.rev;state.rows=rows;state.edited='Edited '+clock(r.mtime);
   q('.sourceBlank').hidden=true;q('.sourceDetails').hidden=false;
+  tab('atlas').hidden=!r.path.endsWith('.py');
   const f=state.index.get(r.path);
   q('.sourcePath').textContent=r.path.slice(0,r.path.lastIndexOf('/')+1)||'Project root';
   q('.sourceHeading h2').textContent=fileName(r.path);
@@ -154,6 +156,20 @@ function makeSourcePanel(w){
   }).join('');
   findInSource(0,false);code.scrollTop=old===null?0:y;code.scrollLeft=old===null?0:x
  }
+ async function revealLine(){
+  const anchor=state.anchor;
+  if(!anchor||anchor.path!==state.path||!state.text)return;
+  state.anchor=null;
+  code.querySelector('.atTarget')?.classList.remove('atTarget');
+  if(!anchor.line)return;
+  const text=state.text.replace(/\r\n/g,'\n').split('\n').filter((s,i)=>i>=8||!s.startsWith('# Last updated:')).join('\n');
+  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+  const hash=Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('');
+  if(anchor.path!==state.path||!visible())return;
+  const row=code.children[anchor.line-1];
+  if(!row||hash!==anchor.hash){noteDesk('Source changed. Refresh Atlas for the current line.');return}
+  row.classList.add('atTarget');moveTo(anchor.line-1)
+ }
  async function readSource(){
   if(!visible()||state.reading||!state.path||!state.index.has(state.path))return;
   const seq=++state.load,path=state.path;state.reading=true;
@@ -164,7 +180,7 @@ function makeSourcePanel(w){
     if(r.path!==path||typeof r.text!=='string')throw Error();
     paintSource(r)
    }
-   state.error=''
+   state.error='';await revealLine()
   }catch{
    if(seq===state.load&&visible()){
     blank('File unavailable. It may have moved or left the tracked source list.');
@@ -185,6 +201,7 @@ function makeSourcePanel(w){
  function routeFile(path){
   if(!state.listRev){state.pending=path;return}
   if(!state.index.has(path)){
+   if(state.anchor){state.anchor=null;noteDesk('This file is no longer in the live index.');return}
    if(path){guideFor(path);noteDesk('Showing the guide. This path has no live source.')}
    return
   }
@@ -249,7 +266,12 @@ function makeSourcePanel(w){
   if(b.dataset.path)choose(b.dataset.path);
   if(b.dataset.group)selectGroup(b.dataset.group)
  });
- w.routeSource=path=>{if(!state.listRev&&state.guide)guideFor(path);else routeFile(path)};
+ tab('atlas').onclick=()=>openPanel('atlas',{path:state.path});
+ w.routeSource=(path,line,hash)=>{
+  state.anchor=hash?{path,line,hash}:null;
+  if(hash)mode(false);
+  if(!state.listRev&&state.guide)guideFor(path);else routeFile(path)
+ };
  w.resumeSource=()=>{if(visible()){listSource();readSource()}};
  w.timer=setInterval(()=>{if(visible()){listSource();readSource()}},3000);
  const resume=()=>w.resumeSource();

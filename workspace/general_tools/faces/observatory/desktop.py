@@ -15,6 +15,7 @@ sys.path.insert(0,str(WS))
 try:
     from general_tools.faces.nova_chat.chat_access import socket_protocol
     from general_tools.faces.observatory.live_files import LiveFiles,Unavailable
+    from general_tools.faces.observatory.atlas_graph import Atlas,worker_events
 finally:
     sys.path.pop(0)
 PORT=8767
@@ -45,12 +46,12 @@ def speakers():
     except Exception:pass
     finally:conn.close()
 
-def controller(port=8765):
+def controller(port=8765, *, probe=False):
     # A closed Windows loopback port can take just over two seconds to refuse.
     # Keep a timeout distinct from refusal so we never launch over a slow listener.
     conn=HTTPConnection(HOST,port,timeout=3.5)
     try:
-        conn.request('GET','/api/version')
+        conn.request('GET','/api/version',headers={'X-Nova-Atlas-Probe':'1'} if probe else {})
         response=conn.getresponse()
         obj=json.loads(response.read(131072))
         if response.status==200 and isinstance(obj.get('chat_only'),bool) and 'loaded_at_boot' in obj:
@@ -84,12 +85,13 @@ def launch_chat(ws):
 
 class LocalDesk(ThreadingHTTPServer):
     daemon_threads=True
-    def __init__(self,port=PORT,workspace=WS,page=HTML,check=controller,start=launch_chat,transition=launcher_transition,people=speakers,power=power_on):
+    def __init__(self,port=PORT,workspace=WS,page=HTML,check=controller,start=launch_chat,transition=launcher_transition,people=speakers,power=power_on,atlas_source=None):
         super().__init__((HOST,port),DeskHandler)
         self.origin='http://'+HOST+':'+str(self.server_port)
         self.token=secrets.token_urlsafe(32)
         self.workspace=workspace
         self.files=LiveFiles(workspace)
+        self.atlas=Atlas(self.files, atlas_source)
         self.page=page
         self.seen=time.monotonic()
         self.opened=0
@@ -163,6 +165,27 @@ class DeskHandler(BaseHTTPRequestHandler):
             except (OSError,ValueError,AttributeError):return self.send({},503)
         try:route=urlsplit(self.path)
         except ValueError:return self.send({},400)
+        if route.path=='/atlas':
+            if self.path!='/atlas':return self.send({},400)
+            try:return self.send(self.server.atlas.topology(self.headers.get('X-Revision','')))
+            except (OSError,Unavailable):return self.send({},503)
+        if route.path=='/atlas/events':
+            try:
+                query=parse_qs(route.query,keep_blank_values=True,strict_parsing=True,max_num_fields=3)
+                if set(query)!={'after','epoch','desk'} or any(len(v)!=1 for v in query.values()):
+                    raise ValueError
+                after,epoch,since=(query[k][0] for k in ('after','epoch','desk'))
+                if not (after.isdecimal() and (since=='-1' or since.isdecimal()) and
+                        len(after)<=18 and len(since)<=18 and len(epoch)<=32 and
+                        (not epoch or epoch.isascii() and epoch.isalnum())):raise ValueError
+            except (TypeError,ValueError,KeyError):return self.send({},400)
+            try:return self.send(self.server.atlas.events(int(after),epoch,int(since)))
+            except (RuntimeError,TypeError,ValueError,AttributeError,KeyError):return self.send({},503)
+        if self.path=='/atlas/probe':
+            state=controller(probe=True) if self.server.check is controller else self.server.check()
+            if state not in ('controller','available'):return self.send({},503)
+            self.server.atlas.observed('probe')
+            return self.send({'state':state})
         if route.path in ('/files','/source'):
             try:query=parse_qs(route.query,keep_blank_values=True,strict_parsing=True,max_num_fields=1,errors="strict")
             except ValueError:return self.send({},400)
@@ -170,6 +193,7 @@ class DeskHandler(BaseHTTPRequestHandler):
             revision=self.headers.get('X-Revision','')
             try:result=self.server.files.read(query['path'][0],revision) if query else self.server.files.listing(revision)
             except (OSError,Unavailable):return self.send({},503)
+            if result and not result.get('same'):self.server.atlas.observed(route.path[1:])
             return self.send(result or {},200 if result else 403)
         if self.path=='/speakers':
             result=self.server.people()
@@ -182,7 +206,9 @@ class DeskHandler(BaseHTTPRequestHandler):
                     stat=os.fstat(f.fileno())
                     stamp=str(stat.st_mtime_ns)+'-'+str(stat.st_size)
                     if self.headers.get('X-Revision')==stamp:return self.send({'same':True})
-                    return self.send({'rev':stamp,'text':f.read().decode('utf-8-sig'),'mtime':stat.st_mtime})
+                    text=f.read().decode('utf-8-sig')
+                    self.server.atlas.observed('docs')
+                    return self.send({'rev':stamp,'text':text,'mtime':stat.st_mtime})
             except (OSError,UnicodeError):return self.send({},503)
         return self.send({},404)
     def do_POST(self):
@@ -214,7 +240,7 @@ def open_desk():
 
 if __name__=='__main__':
     if sys.argv[1:]==['--serve']:
-        with LocalDesk() as desk:
+        with LocalDesk(atlas_source=worker_events) as desk:
             desk.timeout=3
             while time.monotonic()-desk.seen<600:desk.handle_request()
     else:

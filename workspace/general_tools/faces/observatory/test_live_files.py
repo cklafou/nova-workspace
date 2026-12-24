@@ -1,6 +1,7 @@
 # @nova: Prove Observatory shows current tracked source and never lists or returns a private, ignored or linked file.
 from http.client import HTTPConnection
 import json
+from contextlib import ExitStack
 import os
 from pathlib import Path
 import shutil
@@ -126,9 +127,10 @@ class LiveFilesTests(unittest.TestCase):
         self.assertRaises(Unavailable, nested.listing)
 
     def test_desk_routes_need_the_page_key_and_exact_queries(self):
-        with desktop.LocalDesk(0, self.repo / "workspace") as desk:
+        with desktop.LocalDesk(0, self.repo / "workspace") as desk, ExitStack() as teardown:
+            # Stop the serving loop before the server context closes its socket.
             threading.Thread(target=desk.serve_forever, daemon=True).start()
-            self.addCleanup(desk.shutdown)
+            teardown.callback(desk.shutdown)
             def ask(path, headers=None, key=True):
                 connection = HTTPConnection("127.0.0.1", desk.server_port, timeout=20)
                 try:
@@ -142,7 +144,7 @@ class LiveFilesTests(unittest.TestCase):
             self.assertEqual((status, {f["path"] for f in listing["files"]} >= self.shown), (200, True))
             self.assertEqual(ask("/files", {"X-Revision": listing["rev"]}), (200, {"same": True}))
             self.assertIn("SECRET-", ask(good)[1]["text"])
-            for path in ("/files", good):
+            for path in ("/files", good, "/atlas", "/atlas/events?after=0&epoch=&desk=-1", "/atlas/probe"):
                 self.assertEqual(ask(path, key=False), (403, {}))
                 self.assertEqual(ask(path, {"Origin": "https://example.invalid"}), (403, {}))
                 self.assertEqual(ask(path, {"Host": "rebound.example"}), (403, {}))

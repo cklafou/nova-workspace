@@ -42,6 +42,15 @@ Live source includes uncommitted edits. Keep the desk on this PC and out of tunn
 The reference HTML contains the dated guide and Observatory build sources. It never captures
 the live list or newly read source.
 
+Atlas uses the same page key and eligible tracked source boundary. Its desktop relay reads
+only the fixed loopback worker. The worker checks for a local non-browser request with an
+explicit Atlas header. It tracks selected function entries on Python 3.12+ only while a reader
+is polling, with a seven-second grace period. The in-memory worker buffer holds up to 384
+entries and expires with the observer. A second reader starts from the current position.
+Atlas stores no call arguments, returns, file contents or conversation text in its history.
+The desktop groups successful version checks and local reads by operation. Clear removes the
+visible history. Other local programs on this PC are inside the trust boundary.
+
 ### The chat port, 8765 — `faces/nova_chat/chat_access.py::ChatAccess`
 
 Loopback alone does not keep web pages out: a page open in a browser on this PC can call local ports.

@@ -1,7 +1,7 @@
 <!-- @nova: Inventory project source and documentation without exposing personal records or secrets. -->
 # Project file index
 
-_Facts regenerated 2026-12-24T03:28:15+00:00 from source (input `eafd537e28cc`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-24T04:11:28+00:00 from source (input `60edca45fd8c`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 Canonical inventory owned by Orient. Secrets, personal history, stores, caches, archives and large model weights are omitted from the documentation inventory. The ownership table in Architecture describes those stores. Links are local; sync transports this output.
 
@@ -49,6 +49,7 @@ Canonical inventory owned by Orient. Secrets, personal history, stores, caches, 
 
 - [general_tools/faces/__init__.py](../general_tools/faces/__init__.py) — general_tools.faces namespace; nothing loads until a tool is requested.
 - [general_tools/faces/local_session.py](../general_tools/faces/local_session.py) — Share one per-launch credential between Nova's own local programs, out of reach of web pages.
+- [general_tools/faces/nova_chat/atlas_trace.py](../general_tools/faces/nova_chat/atlas_trace.py) — Observe selected in-process Nova function entries for the local Atlas without capturing call data.
 - [general_tools/faces/nova_chat/build_desktop.py](../general_tools/faces/nova_chat/build_desktop.py) — Build the controller executable without bundling Nova's body, state or models.
 - [general_tools/faces/nova_chat/chat_access.py](../general_tools/faces/nova_chat/chat_access.py) — Require the local controller origin for browser calls and a per-worker credential before WebSocket admission.
 - [general_tools/faces/nova_chat/collaboration.py](../general_tools/faces/nova_chat/collaboration.py) — Local collaboration broker isolated from Nova conversation, memory and autonomy ingestion.
@@ -80,6 +81,7 @@ Canonical inventory owned by Orient. Secrets, personal history, stores, caches, 
 - [general_tools/faces/nova_chat/static/workspace.js](../general_tools/faces/nova_chat/static/workspace.js) — Mount Nova's dockable controller widgets while preserving their handlers and state.
 - [general_tools/faces/nova_chat/tests/fixtures/README.md](../general_tools/faces/nova_chat/tests/fixtures/README.md) — Witness prompt policy fixture
 - [general_tools/faces/nova_chat/tests/fixtures/witness_prompt_policy.json](../general_tools/faces/nova_chat/tests/fixtures/witness_prompt_policy.json)
+- [general_tools/faces/nova_chat/tests/test_atlas_trace.py](../general_tools/faces/nova_chat/tests/test_atlas_trace.py) — Check Atlas caller identity, observer isolation, event lifetime and local-only access with synthetic calls.
 - [general_tools/faces/nova_chat/tests/test_chat_access.py](../general_tools/faces/nova_chat/tests/test_chat_access.py) — Check local HTTP and WebSocket admission using an in-memory worker with fictional data only.
 - [general_tools/faces/nova_chat/tests/test_chat_only.py](../general_tools/faces/nova_chat/tests/test_chat_only.py) — Verify model-off controller launch and prevent chat-only messages from reaching Nova's body.
 - [general_tools/faces/nova_chat/tests/test_collaboration.py](../general_tools/faces/nova_chat/tests/test_collaboration.py) — Verify collaboration isolation, authentication, durable replay and concurrent delivery without starting Nova.
@@ -123,6 +125,9 @@ Canonical inventory owned by Orient. Secrets, personal history, stores, caches, 
 - [general_tools/faces/nova_console/plainspeak.py](../general_tools/faces/nova_console/plainspeak.py) — Plain-speak — turns machine log spew into a sentence a human can read.
 - [general_tools/faces/nova_console/README.md](../general_tools/faces/nova_console/README.md) — Run the local console and connect its log, control and window clients.
 - [general_tools/faces/nova_console/stray_janitor.py](../general_tools/faces/nova_console/stray_janitor.py) — Stray-console janitor — the safety net under the Nova Console.
+- [general_tools/faces/observatory/atlas-live.css](../general_tools/faces/observatory/atlas-live.css) — Give the live dependency sky and its keyboard-accessible source inspector a responsive layout.
+- [general_tools/faces/observatory/atlas-live.js](../general_tools/faces/observatory/atlas-live.js) — Explore current Python dependencies, follow observed calls and open their verified live source.
+- [general_tools/faces/observatory/atlas_graph.py](../general_tools/faces/observatory/atlas_graph.py) — Resolve the current Python import map from the read-only Files boundary and relay filtered worker events.
 - [general_tools/faces/observatory/build.py](../general_tools/faces/observatory/build.py) — Assemble Observatory offline from a checked guide and its reviewed source inventory.
 - [general_tools/faces/observatory/catalogue.py](../general_tools/faces/observatory/catalogue.py) — Attach explanations, relationships and verified line anchors for Observatory's own files.
 - [general_tools/faces/observatory/controls.js](../general_tools/faces/observatory/controls.js) — Keep chat, playback, static exploration and their evidence visibly separate.
@@ -140,6 +145,8 @@ Canonical inventory owned by Orient. Secrets, personal history, stores, caches, 
 - [general_tools/faces/observatory/sky.js](../general_tools/faces/observatory/sky.js) — Draw Observatory's original planetary horizon, dust lanes and stellar plates without network assets.
 - [general_tools/faces/observatory/source-panel.css](../general_tools/faces/observatory/source-panel.css) — Lay out the live source shelf, read-only code view and dated guide labels in Observatory.
 - [general_tools/faces/observatory/source-panel.js](../general_tools/faces/observatory/source-panel.js) — Browse the live Git-tracked workspace, follow edits and revisit the guided source snapshot.
+- [general_tools/faces/observatory/test_atlas.py](../general_tools/faces/observatory/test_atlas.py) — Verify Atlas static import edges and its filtered, version-aware live relay with disposable sources.
+- [general_tools/faces/observatory/test_atlas_browser.py](../general_tools/faces/observatory/test_atlas_browser.py) — Follow an observed action into a live source line and back using an isolated desk and mock worker.
 - [general_tools/faces/observatory/test_desk.py](../general_tools/faces/observatory/test_desk.py) — Verify the local desk with disposable documents and an inert NovaChat controller.
 - [general_tools/faces/observatory/test_live.py](../general_tools/faces/observatory/test_live.py) — Exercise the real ResponseEvents contract over a disposable loopback socket with invented messages only.
 - [general_tools/faces/observatory/test_live_files.py](../general_tools/faces/observatory/test_live_files.py) — Prove Observatory shows current tracked source and never lists or returns a private, ignored or linked file.

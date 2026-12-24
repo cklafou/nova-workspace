@@ -34,7 +34,7 @@ const glyphs={
 const icon=(k,n=22)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="${glyphs[k]}"/></svg>`;
 const toolsDesk={
  chat:['NovaChat','#74efdc','Talk to Nova and follow her replies.'],
- atlas:['Atlas','#cbb0ff','Explore the system or replay a turn.'],
+ atlas:['Atlas','#cbb0ff','Follow calls, explore source or replay a turn.'],
  docs:['Documentation','#ffca96','Read the current project guides.'],
  files:['Source files','#99baff',localDesk?'Browse live code and tests.':'Inspect the guided snapshot.'],
  walk:['Workflows','#c8adff','Step through six code paths.'],
@@ -169,7 +169,7 @@ function focusPanel(w){
  const idx=order.indexOf(w.id);if(idx>=0)order.splice(idx,1);
  order.push(w.id);w.hidden=false;w.el.style.zIndex=++serial;deskSync();
  if(w.id==='docs')updateDocs(w);
- w.resumeSource?.();
+ w.resumeSource?.();w.resumeAtlas?.();
  if(w.id==='chat'&&localDesk&&!obs.launch)refreshStatus()
 }
 const clamp=(n,low,high)=>Math.max(low,Math.min(n,high));
@@ -214,7 +214,7 @@ function newPanel(id){
  ${win('left','Dock left')}${win('right','Dock right')}${win('mini','Minimize')}${win('max','Maximize')}${win('close','Close')}</div>
  <div class="surface"></div><div class="handle" title="Drag to resize">${icon('resize',19)}</div>`;
  w.surface=el.querySelector('.surface');
- if(['walk','atlas','past','baseline','future','team','guide'].includes(id)||id==='files'&&!localDesk){
+ if(['walk','past','baseline','future','team','guide'].includes(id)||['files','atlas'].includes(id)&&!localDesk){
   const tag=document.createElement('small');tag.className='guideStamp';
   tag.textContent=id==='atlas'?'Map · Dec 19':'Snapshot · Dec 19';
   tag.title='Dec 19, 2026 reference. Live Atlas events and build-time Observatory files are separate.';
@@ -237,7 +237,7 @@ function openPanel(id,state=null,drop=null){
  if(!known(id))return;
  const old=activeWindow();
  let w=views.get(id);
- if(id==='atlas'&&!state&&obs.linked&&!w)state={mode:'live'};
+ if(id==='atlas'&&!localDesk&&!state&&obs.linked&&!w)state={mode:'live'};
  if(!w){
   w=newPanel(id);
   if(old&&!drop&&!small()&&!layout[id]&&((id==='chat')!==(old.id==='chat'))&&old.mode!=='right'&&old.mode!=='max'){
@@ -246,14 +246,16 @@ function openPanel(id,state=null,drop=null){
   if(id==='chat')makeChat(w);
   else if(id==='docs')makeDocs(w);
   else if(id==='files'&&localDesk)makeSourcePanel(w);
+  else if(id==='atlas'&&localDesk)makeAtlas(w);
   else if(id==='controller')fullChat(w);
   else guidePanel(w)
  }
  if(drop&&!small()){
   const r=rectFor(w);assign(w,{x:drop.x-Math.min(190,r.w*.4),y:drop.y-25,w:Math.min(r.w,desk.clientWidth*.75),h:Math.min(r.h,desk.clientHeight*.86)});storePanel(w)
  }
- if(w.routeSource&&state?.key)w.routeSource(state.key);
- else if(state){if(w.ready)post(w,'route',{state});else w.pending=state}
+ if(w.routeAtlas&&state)w.routeAtlas(state);
+ if(w.routeSource&&state?.key)w.routeSource(state.key,state.line,state.hash);
+ else if(state&&!(w.routeAtlas&&state.path)){if(w.ready)post(w,'route',{state});else w.pending=state}
  focusPanel(w);return w
 }
 function minimize(w){
@@ -267,7 +269,7 @@ function closePanel(w){
  if(w.id==='chat'&&obs.socket)disconnectDesk();
  if(w.id==='chat')obs.launch=false;
  if(w.timer)clearInterval(w.timer);
- w.closeSource?.();
+ w.closeSource?.();w.closeAtlas?.();
  if(w.id==='controller')w.frame?.remove();
  w.el.remove();views.delete(w.id);order.splice(order.indexOf(w.id),1);savedGroup=savedGroup.filter(i=>i!==w.id);deskSync()
 }
@@ -280,7 +282,7 @@ function goHome(){
 function arrange(ids){
  if(!ids.length)return;
  goHome();
- ids.forEach((id,i)=>{const w=openPanel(id,id==='atlas'&&obs.linked?{mode:'live'}:null);fit(w,ids.length===1?'max':i?'right':'left')});
+ ids.forEach((id,i)=>{const w=openPanel(id,id==='atlas'&&(obs.linked||ids.includes('chat'))?{mode:'live'}:null);fit(w,ids.length===1?'max':i?'right':'left')});
  if(small())focusPanel(views.get(ids[0]))
 }
 function pop(title,html){

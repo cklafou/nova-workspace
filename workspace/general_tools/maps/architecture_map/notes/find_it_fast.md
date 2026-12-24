@@ -5,6 +5,11 @@ order: 10
 ---
 ## Find it fast
 
+Open **Observatory → Atlas → System map** on the host. Select a star to follow imports in
+either direction or search for a Python filename. Under Activity, use **Trace a check** with
+NovaChat running to see a real read-only request. Select the mint file link to open Files.
+For chat receipts and guided examples, switch to **Chat & replay**.
+
 **Jump to:** [Replies](#1-where-does-nova-decide-what-to-say) | [Memory](#2-where-are-her-memories-stored-and-searched) | [Witness](#3-why-did-the-witness-pass-or-block-a-reply) | [Chat](#4-how-does-a-chat-message-reach-her) | [Commands](#5-where-does-she-run-commands-her-vm-or-coles-pc) | [Voice](#6-where-does-voice-run-and-where-are-its-logs)
 
 Paths below are the homes after the code migration. The old paths still work through small
