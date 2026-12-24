@@ -32,6 +32,16 @@ See [the gateway guide](../nova_body/nova/gateway/README.md) for the local check
 Keep the preview and existing desktop services private. Future remote access needs its own
 authenticated transport, per-device revocation and permission checks on every action.
 
+### Observatory files on 8767
+
+The desk checks the local Host, Origin, forwarding headers and its per-process key before
+serving the file list or source. The reader checks Git membership on every request and applies
+the privacy guard, source directory and extension lists, file identity and size checks. Only
+ordinary UTF-8 text up to 600,000 bytes is eligible. A missing Git index cannot authorize a read.
+Live source includes uncommitted edits. Keep the desk on this PC and out of tunnels.
+The reference HTML contains the dated guide and Observatory build sources. It never captures
+the live list or newly read source.
+
 ### The chat port, 8765 — `faces/nova_chat/chat_access.py::ChatAccess`
 
 Loopback alone does not keep web pages out: a page open in a browser on this PC can call local ports.

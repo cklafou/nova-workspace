@@ -34,7 +34,7 @@ def inventory_source(doc,repo):
         git.stdin.close()
     return json.dumps(bundle,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 
-def compose_desk(page,code):
+def compose_desk(page,code,snaps):
     """Use isolated guide documents to keep each panel's scroll, decisions and unsent text intact."""
     page=page.replace('function navigate(page,reset=true){','function navigate(page,reset=true){\nif(deskTarget(page))return;')
     page=page.replace('function orbitObs(){',"function orbitObs(){\n if(cur!=='atlas')tellDesk('context',{node:contextObs()[0]});")
@@ -49,9 +49,9 @@ def compose_desk(page,code):
     page=page.replace('</style>','header,#orbit,footer{display:none!important}#main.shell{padding-block:16px 64px;width:min(1190px,94%)}.atlasHead .eyebrowObs{display:none}.atlasHead h1{font-size:34px}.rightObs>.mainBtn{margin:14px}.home .heroObs{min-height:0}html{scroll-padding-top:16px}</style>',1)
     data=json.JSONDecoder().raw_decode(page.split(',blobs3=',1)[1])[0]
     docs={k:data['workspace/Orient/'+name+'.md']['raw'] for k,name in [('start','README'),('architecture','ARCHITECTURE'),('operations','OPERATIONS')]}
-    library=json.dumps({'html':page,'docs':docs,'studio':',media=true;' in page},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
-    scripts='\n'.join(code(k) for k in ['sky.js','signals.js','desk.js','panels.js'])
-    return code('desk.html').replace('@@DESKSTYLE@@',code('desk.css')).replace('@@DESKCODE@@',scripts).replace('@@SOURCE@@',library)
+    library=json.dumps({'html':page,'docs':docs,'paths':[*data,*json.loads(snaps)],'studio':',media=true;' in page},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+    scripts='\n'.join(code(k) for k in ['sky.js','signals.js','desk.js','source-panel.js','panels.js'])
+    return code('desk.html').replace('@@DESKSTYLE@@',code('desk.css')+'\n'+code('source-panel.css')).replace('@@DESKCODE@@',scripts).replace('@@SOURCE@@',library)
 
 def build(guide,repo,out,in_desktop=True):
     src=guide.read_bytes().replace(b'\r\n',b'\n')
@@ -105,7 +105,7 @@ def build(guide,repo,out,in_desktop=True):
     page=page.replace("navigate('home');\n</script>",code('sky.js')+'\n'+code('signals.js')+'\n'+code('observatory.js')+'\n'+code('controls.js')+"\nnavigate('home');\n</script>")
     if 'function atlasView(' not in page:raise ValueError('Missing app')
     if in_desktop:
-        page=compose_desk(page,code)
+        page=compose_desk(page,code,snaps)
     out.parent.mkdir(exist_ok=True,parents=True)
     with tempfile.NamedTemporaryFile('wb',dir=out.parent,delete=False,suffix='.tmp') as f:
         f.write(page.encode('utf8'))

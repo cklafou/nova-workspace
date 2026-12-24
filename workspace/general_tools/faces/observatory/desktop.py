@@ -1,9 +1,10 @@
-# @nova: Serve the local control surface, three read-only Orient guides and an explicit chat-only launch button.
+# @nova: Serve Observatory, current project source, Orient guides and explicit local controller actions.
 import json,os,secrets,subprocess,sys,threading,time,webbrowser
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from http.client import HTTPConnection
 from hashlib import sha256
+from urllib.parse import parse_qs,urlsplit
 
 def workspace_id(root):
     return sha256(str(root).encode()).hexdigest()[:16]
@@ -13,6 +14,7 @@ WS=HERE.parents[2]
 sys.path.insert(0,str(WS))
 try:
     from general_tools.faces.nova_chat.chat_access import socket_protocol
+    from general_tools.faces.observatory.live_files import LiveFiles,Unavailable
 finally:
     sys.path.pop(0)
 PORT=8767
@@ -87,6 +89,7 @@ class LocalDesk(ThreadingHTTPServer):
         self.origin='http://'+HOST+':'+str(self.server_port)
         self.token=secrets.token_urlsafe(32)
         self.workspace=workspace
+        self.files=LiveFiles(workspace)
         self.page=page
         self.seen=time.monotonic()
         self.opened=0
@@ -136,11 +139,15 @@ class DeskHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(value)
     def valid(self):
-        return (self.headers.get('Host')==self.server.origin[7:] and
-                self.headers.get('Origin',self.server.origin)==self.server.origin and
-                self.headers.get('Sec-Fetch-Site','none') in ('same-origin','none'))
+        return (self.headers.get_all('Host',[])==[self.server.origin[7:]] and
+                self.headers.get_all('Origin',[]) in ([],[self.server.origin]) and
+                self.headers.get_all('Sec-Fetch-Site',[]) in ([],['same-origin'],['none']) and
+                not any(h.lower() in ('forwarded','x-real-ip') or h.lower().startswith('x-forwarded-')
+                        for h in self.headers))
     def authorized(self):
-        return self.valid() and secrets.compare_digest(self.headers.get('X-Observatory',''),self.server.token)
+        tokens=self.headers.get_all('X-Observatory',[])
+        return (self.valid() and len(tokens)==1 and tokens[0].isascii()
+                and secrets.compare_digest(tokens[0],self.server.token))
     def do_GET(self):
         if not self.valid():return self.send({},403)
         if self.path=='/ready':return self.send({'app':'observatory-desk-1','root':workspace_id(self.server.workspace)})
@@ -154,6 +161,16 @@ class DeskHandler(BaseHTTPRequestHandler):
         if self.path=='/chat-ticket':
             try:return self.send({'protocol':socket_protocol()})
             except (OSError,ValueError,AttributeError):return self.send({},503)
+        try:route=urlsplit(self.path)
+        except ValueError:return self.send({},400)
+        if route.path in ('/files','/source'):
+            try:query=parse_qs(route.query,keep_blank_values=True,strict_parsing=True,max_num_fields=1,errors="strict")
+            except ValueError:return self.send({},400)
+            if list(query)!=(['path'] if route.path=='/source' else []) or any(len(v)!=1 for v in query.values()):return self.send({},400)
+            revision=self.headers.get('X-Revision','')
+            try:result=self.server.files.read(query['path'][0],revision) if query else self.server.files.listing(revision)
+            except (OSError,Unavailable):return self.send({},503)
+            return self.send(result or {},200 if result else 403)
         if self.path=='/speakers':
             result=self.server.people()
             return self.send(result or {},200 if result else 503)

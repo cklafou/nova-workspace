@@ -393,7 +393,7 @@
       }
     },
     "OPERATIONS.md#Run and stop": {
-      "reviewed": "2026-12-23",
+      "reviewed": "2026-12-24",
       "watch": [
         "NovaStart.cmd",
         "StopNova.cmd",
@@ -409,7 +409,8 @@
         "general_tools/faces/nova_chat/lifecycle.py",
         "general_tools/faces/nova_chat/server.py::_prepare_nova_off",
         "general_tools/faces/nova_chat/server.py::_quiesce_nova_worker",
-        "general_tools/faces/nova_chat/tests/test_hub_http_body.py"
+        "general_tools/faces/nova_chat/tests/test_hub_http_body.py",
+        "general_tools/faces/observatory/source-panel.js"
       ],
       "baseline": {
         "NovaChatOnly.cmd": "e8878ef307d2def577292f29a32840068df9b3b25cbfe13271eb11014c37e742",
@@ -424,6 +425,7 @@
         "general_tools/faces/nova_chat/tests/test_hub_http_body.py": "07932e873a696b9ce70b830b4d0ea6963c9996e76d79bbe6637e3eb386f60b96",
         "general_tools/faces/nova_console/hub.py": "631b3c62f3e5ebd0ef0013d040ad951dcfc9d4b4557cf762c1cf8e13be555b41",
         "general_tools/faces/nova_console/lifecycle.py": "6be4dc5a7814a74cdfa7e26e6f416024c43a722d538c30628718cde78d72cd68",
+        "general_tools/faces/observatory/source-panel.js": "94686aba5923d85848c4432ffa8a9acb05dc6b26836476f9b172e00e8008db0b",
         "general_tools/launch/NovaLauncher.py": "9ea2e9903eac56bd09e6e83a0cb5fd9462154ce02bbe992e3163352a6eeef9d0",
         "nova_start.py": "97796c33d5101380b09dea5dabe920c8844f8db84110e769096fb9aa74dabb21",
         "start_llama_qwen36.cmd": "6ac38a32f20f3e28104d510e9a347c1ed046945b76210979d1b731caf41ccf6b"
@@ -511,7 +513,7 @@
       "edit": "general_tools/maps/architecture_map/orient.py"
     },
     "OPERATIONS.md#Test meaningful behavior": {
-      "reviewed": "2026-12-23",
+      "reviewed": "2026-12-24",
       "edit": "general_tools/maps/architecture_map/orient.py",
       "watch": [
         "general_tools/faces/nova_chat/tests/test_collaboration.py",
@@ -583,7 +585,9 @@
         "general_tools/faces/nova_console/hub.py",
         "general_tools/faces/nova_chat/tests/test_hub_http_body.py",
         "nova_body/tests/test_live_context.py",
-        "general_tools/faces/nova_chat/server.py::HeartbeatContext"
+        "general_tools/faces/nova_chat/server.py::HeartbeatContext",
+        "general_tools/faces/observatory/test_source_panel.py",
+        "general_tools/faces/observatory/test_live_files.py"
       ],
       "baseline": {
         "general_tools/cloud_call.py": "b57c156c5e7816dbb30d5b5651450daf9f2f8033e925ba2ec7ec91ed6e7b01d6",
@@ -615,6 +619,8 @@
         "general_tools/faces/nova_chat/tests/test_voice_ui.cjs": "b6006d900ab9bb4c63f8f6def732c119eb6dbd2427fae3c2f106bb033c257ea2",
         "general_tools/faces/nova_chat/transcript.py": "91a9fc87888bb565a1b12254f6d6db91ef6b155221f502212195b0e9d1132ce5",
         "general_tools/faces/nova_console/hub.py": "631b3c62f3e5ebd0ef0013d040ad951dcfc9d4b4557cf762c1cf8e13be555b41",
+        "general_tools/faces/observatory/test_live_files.py": "165ac11e416f36b569f1226f7a1c0a3ac50ac012bf36098169a27d0c2d3a72f5",
+        "general_tools/faces/observatory/test_source_panel.py": "89d4c30b7155953a449bfcc575a99ce3e39385d132bf7a1799d45b60101f94c5",
         "general_tools/faces/voice_gateway/test_capture_output_gate.py": "099cb08639fe28472a4adfed88da24daf74a19c062e31492c3475bd91c9dcb45",
         "general_tools/faces/voice_gateway/test_link_socket.py": "d03fb4c438d5d206521addf44e7521ea1e0fe15d65532ef9e47a88d3c47e1ca9",
         "general_tools/faces/voice_gateway/test_native_voice.py": "7655371fb8879817ed3581e19979ba9a89140b24e08f63c3309262bb13a5b5cd",
@@ -735,7 +741,7 @@
       "edit": "general_tools/maps/architecture_map/orient.py"
     },
     "OPERATIONS.md#Security model": {
-      "reviewed": "2026-12-23",
+      "reviewed": "2026-12-24",
       "edit": "general_tools/maps/architecture_map/notes/security.md",
       "watch": [
         "general_tools/faces/nova_chat/server.py::_auth_gate",
@@ -763,7 +769,8 @@
         "general_tools/faces/nova_chat/chat_access.py",
         "general_tools/faces/nova_chat/console_proxy.py",
         "general_tools/faces/local_session.py",
-        "general_tools/faces/observatory/desktop.py"
+        "general_tools/faces/observatory/desktop.py",
+        "general_tools/faces/observatory/live_files.py"
       ],
       "baseline": {
         "general_tools/faces/local_session.py": "09cf5b0ce4bd7eaa5e9b295aa88b8380de5d19b8b3428ce776dde800b43939e1",
@@ -785,7 +792,8 @@
         "general_tools/faces/nova_chat/server_runner.py": "2b3cde3ceccb2de8c8d6f3917b210c38a5699ac0d7c1e39209e474df8e104aee",
         "general_tools/faces/nova_chat/voice_control.py": "34bc5ce81b423b1d4e6b86a5872675feeeed525141b3989f2bc2d2b738af8989",
         "general_tools/faces/nova_console/hub.py": "631b3c62f3e5ebd0ef0013d040ad951dcfc9d4b4557cf762c1cf8e13be555b41",
-        "general_tools/faces/observatory/desktop.py": "d6c6902b63ec8c023c54196b9853c043c2675d0c578423a3de8fa1136595fe2f",
+        "general_tools/faces/observatory/desktop.py": "58d260737a6495f10ceb6e8df2d0c5f1da6c8439e1e09c9d1a4b1b81a90b3c77",
+        "general_tools/faces/observatory/live_files.py": "71c5453a11c0be38cadbb7d82092ecb9c48dd4edd04403fed714b835777ee479",
         "general_tools/launch/NovaLauncher.py": "9ea2e9903eac56bd09e6e83a0cb5fd9462154ce02bbe992e3163352a6eeef9d0",
         "general_tools/upkeep/code_health/audit_scripts.py::check_secret_exclusions": "006e27aa112840c07bf77bf34cf875161b1765457b8f6693900b4af09ddefb3d",
         "nova_body/nova/acting/tool_router.py::_catastrophic": "5fc5fada82bcb7683b15da7f910f637e4f14864ced23289cd1e2f40b84c795a3",

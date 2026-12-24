@@ -1,7 +1,7 @@
 <!-- @nova: Explain how to run, inspect, verify and recover Project Nova. -->
 # Operations and verification
 
-_Facts regenerated 2026-12-23T20:52:46+00:00 from source (input `b451ee409a69`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-24T03:26:01+00:00 from source (input `40bba70b7f66`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 ## Run and stop
 
@@ -18,7 +18,7 @@ _Facts regenerated 2026-12-23T20:52:46+00:00 from source (input `b451ee409a69`).
 | Pause/resume autonomy | Control widget or POST `/api/runtime/pause` / `/api/runtime/resume` | Persistent autonomy setting; resume rejects pending cleanup |
 | Inspect runtime | GET `/api/runtime/state` | Focus, operations, task checks, queue failures and VM handoff |
 | Architecture explorer | `Orient/Architecture/RUN_MAP.cmd` | Source-derived map; current runtime evidence is separate |
-| Observatory | `Observatory.cmd` | Opens the local desk on 8767. NovaChat can start the chat-only controller on 8765. Choose Start Nova to power up separately, then Connect to NovaChat for the active conversation. |
+| Observatory | `Observatory.cmd` | Opens the local desk on 8767. NovaChat can start the chat-only controller on 8765. Choose Start Nova to power up separately, then Connect to NovaChat for the active conversation. Files follows local source independently of chat. |
 | Refresh these docs | `python general_tools/maps/architecture_map/orient.py` | Changed inputs regenerate; stable inputs do not rewrite timestamps |
 
 Default services: model 8080, witness 8081, chat 8765, console/control hub 8799. VM display and
@@ -237,7 +237,9 @@ disposable state, include the Windows native readiness rerun, and count provider
 9. For the controller, verify menu opening does not rearrange widgets, layout changes survive reload,
    old popouts close before switching layouts, and small windows keep controls reachable.
 10. For local access, run the NovaChat test modules test_chat_access.py, test_local_access.py
-    and test_hub_http_body.py with synthetic data. Use the Observatory browser fixtures to check
+    and test_hub_http_body.py with synthetic data. In Observatory, test_live_files.py checks the read
+    boundary and test_source_panel.py exercises live edits, revocation, search and guide navigation.
+    Use the Observatory browser fixtures to check
     the live and offline interfaces. For Conversation power, run `test_lifecycle.py`, `test_launcher_mode.py` and
     `node general_tools/faces/nova_chat/tests/test_conversation_power.cjs`. Fixtures cover draining,
     updater conflicts, inherited transition guards, failed startup, app-quit cancellation and draft
@@ -430,6 +432,16 @@ See [the gateway guide](../nova_body/nova/gateway/README.md) for the local check
 
 Keep the preview and existing desktop services private. Future remote access needs its own
 authenticated transport, per-device revocation and permission checks on every action.
+
+### Observatory files on 8767
+
+The desk checks the local Host, Origin, forwarding headers and its per-process key before
+serving the file list or source. The reader checks Git membership on every request and applies
+the privacy guard, source directory and extension lists, file identity and size checks. Only
+ordinary UTF-8 text up to 600,000 bytes is eligible. A missing Git index cannot authorize a read.
+Live source includes uncommitted edits. Keep the desk on this PC and out of tunnels.
+The reference HTML contains the dated guide and Observatory build sources. It never captures
+the live list or newly read source.
 
 ### The chat port, 8765 — `faces/nova_chat/chat_access.py::ChatAccess`
 

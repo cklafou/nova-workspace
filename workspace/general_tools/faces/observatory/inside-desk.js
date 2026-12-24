@@ -39,6 +39,7 @@ let lastSessionDesk=null;
 window.addEventListener('message',e=>{
  if(e.source!==parent||!e.data?.toGuide)return;
  const d=e.data;
+ if(d.action==='selectSource'&&deskId==='files')return tellDesk('selectSource',{key:focusPath});
  if(d.action==='route')return deskRoute(d.state);
  if(d.action==='pause'){stopWalk();stopObs();stopMedia();if(cur==='atlas')paintObs();return}
  if(d.action==='context'&&deskId==='atlas'&&obs.mode==='explore'&&Object.hasOwn(obsNodes,d.node)){obs.selected=d.node;paintObs()}

@@ -36,7 +36,7 @@ const toolsDesk={
  chat:['NovaChat','#74efdc','Talk to Nova and follow her replies.'],
  atlas:['Atlas','#cbb0ff','Explore the system or replay a turn.'],
  docs:['Documentation','#ffca96','Read the current project guides.'],
- files:['Source files','#99baff','Inspect files and tests.'],
+ files:['Source files','#99baff',localDesk?'Browse live code and tests.':'Inspect the guided snapshot.'],
  walk:['Workflows','#c8adff','Step through six code paths.'],
  past:['Chronicle','#ffbf9e','Revisit the project timeline.'],
  team:['Workshop','#b0e3c9','Prepare a development brief.'],
@@ -169,6 +169,7 @@ function focusPanel(w){
  const idx=order.indexOf(w.id);if(idx>=0)order.splice(idx,1);
  order.push(w.id);w.hidden=false;w.el.style.zIndex=++serial;deskSync();
  if(w.id==='docs')updateDocs(w);
+ w.resumeSource?.();
  if(w.id==='chat'&&localDesk&&!obs.launch)refreshStatus()
 }
 const clamp=(n,low,high)=>Math.max(low,Math.min(n,high));
@@ -213,6 +214,12 @@ function newPanel(id){
  ${win('left','Dock left')}${win('right','Dock right')}${win('mini','Minimize')}${win('max','Maximize')}${win('close','Close')}</div>
  <div class="surface"></div><div class="handle" title="Drag to resize">${icon('resize',19)}</div>`;
  w.surface=el.querySelector('.surface');
+ if(['walk','atlas','past','baseline','future','team','guide'].includes(id)||id==='files'&&!localDesk){
+  const tag=document.createElement('small');tag.className='guideStamp';
+  tag.textContent=id==='atlas'?'Map · Dec 19':'Snapshot · Dec 19';
+  tag.title='Dec 19, 2026 reference. Live Atlas events and build-time Observatory files are separate.';
+  el.querySelector('.grip strong').after(tag)
+ }
  desk.append(el);views.set(id,w);drawPanel(w);
  for(const event of ['pointerdown','focusin'])el.addEventListener(event,()=>{if(activeWindow()!==w&&!w.hidden)focusPanel(w)},true);
  el.querySelector('.grip').ondblclick=()=>fit(w,w.mode==='max'?'free':'max');
@@ -238,13 +245,15 @@ function openPanel(id,state=null,drop=null){
   }
   if(id==='chat')makeChat(w);
   else if(id==='docs')makeDocs(w);
+  else if(id==='files'&&localDesk)makeSourcePanel(w);
   else if(id==='controller')fullChat(w);
   else guidePanel(w)
  }
  if(drop&&!small()){
   const r=rectFor(w);assign(w,{x:drop.x-Math.min(190,r.w*.4),y:drop.y-25,w:Math.min(r.w,desk.clientWidth*.75),h:Math.min(r.h,desk.clientHeight*.86)});storePanel(w)
  }
- if(state){if(w.ready)post(w,'route',{state});else w.pending=state}
+ if(w.routeSource&&state?.key)w.routeSource(state.key);
+ else if(state){if(w.ready)post(w,'route',{state});else w.pending=state}
  focusPanel(w);return w
 }
 function minimize(w){
@@ -258,6 +267,7 @@ function closePanel(w){
  if(w.id==='chat'&&obs.socket)disconnectDesk();
  if(w.id==='chat')obs.launch=false;
  if(w.timer)clearInterval(w.timer);
+ w.closeSource?.();
  if(w.id==='controller')w.frame?.remove();
  w.el.remove();views.delete(w.id);order.splice(order.indexOf(w.id),1);savedGroup=savedGroup.filter(i=>i!==w.id);deskSync()
 }
@@ -391,6 +401,7 @@ window.addEventListener('message',e=>{
  const w=[...views.values()].find(v=>v.id!=='controller'&&v.frame&&e.source===v.frame.contentWindow);
  if(!w)return;
  const d=e.data;
+ if(d.action==='selectSource'&&w.id==='files'&&typeof d.key==='string')w.fromGuide?.(d.key);
  if(d.action==='ready'){
   w.ready=true;
   if(w.id==='atlas')signalDesk();

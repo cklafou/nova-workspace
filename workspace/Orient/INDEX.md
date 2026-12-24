@@ -1,7 +1,7 @@
 <!-- @nova: Inventory project source and documentation without exposing personal records or secrets. -->
 # Project file index
 
-_Facts regenerated 2026-12-23T20:52:46+00:00 from source (input `b451ee409a69`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-24T03:26:01+00:00 from source (input `40bba70b7f66`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 Canonical inventory owned by Orient. Secrets, personal history, stores, caches, archives and large model weights are omitted from the documentation inventory. The ownership table in Architecture describes those stores. Links are local; sync transports this output.
 
@@ -129,17 +129,22 @@ Canonical inventory owned by Orient. Secrets, personal history, stores, caches, 
 - [general_tools/faces/observatory/desk.css](../general_tools/faces/observatory/desk.css) — A single-layer desktop with large touch targets, glass windows, a fixed tool dock and responsive stacking.
 - [general_tools/faces/observatory/desk.html](../general_tools/faces/observatory/desk.html) — Start with the control desk. Each tool owns a movable panel, with a persistent launcher outside it.
 - [general_tools/faces/observatory/desk.js](../general_tools/faces/observatory/desk.js) — Manage the dock, draggable panels, documentation and guide routes on one persistent desktop.
-- [general_tools/faces/observatory/desktop.py](../general_tools/faces/observatory/desktop.py) — Serve the local control surface, three read-only Orient guides and an explicit chat-only launch button.
+- [general_tools/faces/observatory/desktop.py](../general_tools/faces/observatory/desktop.py) — Serve Observatory, current project source, Orient guides and explicit local controller actions.
 - [general_tools/faces/observatory/inside-desk.js](../general_tools/faces/observatory/inside-desk.js) — Route the embedded guide's navigation to sibling windows. Only the desk owns the socket.
+- [general_tools/faces/observatory/live_files.py](../general_tools/faces/observatory/live_files.py) — List and read current project source for Observatory's Files window, limited to files Git already tracks.
 - [general_tools/faces/observatory/observatory.css](../general_tools/faces/observatory/observatory.css) — Observatory's celestial atlas, responsive inspector and compact persistent navigation.
 - [general_tools/faces/observatory/observatory.js](../general_tools/faces/observatory/observatory.js) — A persistent system map, interruption lab, optional local chat and scrub-through receipt inspector.
 - [general_tools/faces/observatory/panels.js](../general_tools/faces/observatory/panels.js) — Keep a single NovaChat conversation active across tools and refresh local Orient documents without losing the reader's place.
 - [general_tools/faces/observatory/README.md](../general_tools/faces/observatory/README.md) — Launch the Observatory desk, use the local conversation and verify the interface with synthetic data.
 - [general_tools/faces/observatory/signals.js](../general_tools/faces/observatory/signals.js) — Normalize a chosen conversation's confirmed NovaChat receipts for bounded, in-memory Atlas playback.
 - [general_tools/faces/observatory/sky.js](../general_tools/faces/observatory/sky.js) — Draw Observatory's original planetary horizon, dust lanes and stellar plates without network assets.
+- [general_tools/faces/observatory/source-panel.css](../general_tools/faces/observatory/source-panel.css) — Lay out the live source shelf, read-only code view and dated guide labels in Observatory.
+- [general_tools/faces/observatory/source-panel.js](../general_tools/faces/observatory/source-panel.js) — Browse the live Git-tracked workspace, follow edits and revisit the guided source snapshot.
 - [general_tools/faces/observatory/test_desk.py](../general_tools/faces/observatory/test_desk.py) — Verify the local desk with disposable documents and an inert NovaChat controller.
 - [general_tools/faces/observatory/test_live.py](../general_tools/faces/observatory/test_live.py) — Exercise the real ResponseEvents contract over a disposable loopback socket with invented messages only.
+- [general_tools/faces/observatory/test_live_files.py](../general_tools/faces/observatory/test_live_files.py) — Prove Observatory shows current tracked source and never lists or returns a private, ignored or linked file.
 - [general_tools/faces/observatory/test_signals.cjs](../general_tools/faces/observatory/test_signals.cjs)
+- [general_tools/faces/observatory/test_source_panel.py](../general_tools/faces/observatory/test_source_panel.py) — Exercise file edits, live search, guide routing, revocation and offline navigation in a disposable workspace.
 - [general_tools/faces/observatory/test_ui.py](../general_tools/faces/observatory/test_ui.py) — Verify navigation, example branches, source anchors and Atlas layout offline.
 - [general_tools/faces/voice_gateway/__init__.py](../general_tools/faces/voice_gateway/__init__.py) — voice_gateway — Cole's microphone to Nova. A comms tool (pluck test: her body is
 - [general_tools/faces/voice_gateway/body.py](../general_tools/faces/voice_gateway/body.py) — Publish versioned voice state, captions and speech events for avatar and console subscribers.
