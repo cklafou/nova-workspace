@@ -1,7 +1,7 @@
 <!-- @nova: Introduce Project Nova and its canonical orientation documents. -->
 # Project Nova
 
-_Facts regenerated 2026-12-24T03:26:01+00:00 from source (input `40bba70b7f66`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-24T03:28:15+00:00 from source (input `eafd537e28cc`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 Nova is Cole's companion and development partner. Her long-term goal is increasing agency,
 continuity and ownership of her environment. Her broad host/VM access is intentional.
@@ -169,12 +169,12 @@ watcher reports that error and continues autosave; documentation failure must no
 
 The [interactive explorer](Architecture/index.html) and the call-order pages under `Architecture/`
 are rebuilt on demand (`Architecture/REBUILD_MAP.cmd`, `python general_tools/maps/calls_order.py`).
-Last built 2026-11-04 09:57 UTC; as of this generation, 524 source file(s) had been modified since.
+Last built 2026-11-04 09:57 UTC; as of this generation, 86 source file(s) had been modified since.
 
 **AI notes.** Claude, Codex and the other agents leave a note in [AI Notes](AI%20Notes/ReadMeBeforeNoteTaking.md) after each session: what changed, why, and what is still open. Read the rules once, then every note since your own last one. Newest first:
 
+- [2026-12-24_1228_Codex_ObservatoryLiveCheck.md](AI%20Notes/2026-12-24_1228_Codex_ObservatoryLiveCheck.md)
 - [2026-12-24_1226_Codex_LiveFilesAndRestart.md](AI%20Notes/2026-12-24_1226_Codex_LiveFilesAndRestart.md)
 - [2026-12-24_0551_Codex_PublicInventory.md](AI%20Notes/2026-12-24_0551_Codex_PublicInventory.md)
 - [2026-12-24_0550_Claude_LocalAccessAndLiveFiles.md](AI%20Notes/2026-12-24_0550_Claude_LocalAccessAndLiveFiles.md)
 - [2026-12-24_0524_Codex_AutoPrivateDrive.md](AI%20Notes/2026-12-24_0524_Codex_AutoPrivateDrive.md)
-- [2026-12-23_2302_Codex_PrivateBackup.md](AI%20Notes/2026-12-23_2302_Codex_PrivateBackup.md)

@@ -1,7 +1,7 @@
 <!-- @nova: Describe Nova faculties, ownership boundaries and execution paths. -->
 # Architecture and ownership
 
-_Facts regenerated 2026-12-24T03:26:01+00:00 from source (input `40bba70b7f66`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-24T03:28:15+00:00 from source (input `eafd537e28cc`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 ## Execution path
 
@@ -134,13 +134,13 @@ Legacy compatibility entries: 87 Python files. These forward old names to the ca
 | Canonical path | Owns |
 |---|---|
 | `nova_body/memory` | Personal memory and operational state, including autonomy, roles, tunables and loadout intent. |
-| `nova_body/logs` | Transcripts, receipts, events, diagnostics and retained history. ⚠ *Not found at this path.* |
+| `nova_body/logs` | Transcripts, receipts, events, diagnostics and retained history. |
 | `nova_body/SELF` | Nova's self-model, reference material, portrait and avatar project. |
-| `nova_body/Tasking` | Persistent task board and generated human view. ⚠ *Not found at this path.* |
-| `nova_body/nova_memory_db` | LanceDB data; preserve independently of code and never assume a folder exists means recall works. ⚠ *Not found at this path.* |
+| `nova_body/Tasking` | Persistent task board and generated human view. |
+| `nova_body/nova_memory_db` | LanceDB data; preserve independently of code and never assume a folder exists means recall works. |
 | `nova_body/KoELS` | Expert/loadout manifests; weights remain an explicitly configured inference-provider dependency. |
 | `nova_body/Nova_Created` | Nova's authored artifacts and forged extensions. Face-dependent extensions are optional even when stored here. |
-| `nova_body/nova_config.json` | Body settings, including optional cloud-provider configuration. ⚠ *Not found at this path.* |
+| `nova_body/nova_config.json` | Body settings, including optional cloud-provider configuration. |
 | `nova_body/nova_status.json` | Persisted body status. |
 
 
