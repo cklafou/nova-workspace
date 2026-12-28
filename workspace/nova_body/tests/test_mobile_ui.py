@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 23:06:44
+# Last updated: 2026-12-29 00:06:53
 # @nova: Exercise Observatory in a mobile Chromium viewport using the real gateway and synthetic controller events.
 """Run on Windows with Playwright and Chrome. The test server only accepts a random test credential on loopback."""
 
