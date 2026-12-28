@@ -1,7 +1,7 @@
 # @nova: Shared documentation-only names for Nova's canonical body areas and retained compatibility entries.
 BODY_GROUPS = {
     'nova/runtime': {'label': 'Runtime', 'summary': 'Lifecycle, work ownership, conversation storage, model connections and logbook code. Historical receipts are evidence, not proof of current behavior.'},
-    'nova/gateway': {'label': 'Gateway', 'summary': 'Opt-in local phone and watch preview, two authenticated reads and optional Orient comparison. Internet access and device enrollment are pending.'},
+    'nova/gateway': {'label': 'Gateway', 'summary': 'Observatory Phone pairs a private owner device with NovaChat, Workshop, activity and eligible source. Includes a separate loopback preview.'},
     'nova/settings': {'label': 'Settings', 'summary': 'Configuration loading and tunables; personal configuration stays in its existing data home. Some paths still keep independent constants.'},
     'nova/thinking': {'label': 'Thinking', 'summary': 'Reply loop, wake cycle, task board, task staging and speaker roles.'},
     'nova/context': {'label': 'Context', 'summary': 'Conversation messages, grounding, context budget and request contracts.'},

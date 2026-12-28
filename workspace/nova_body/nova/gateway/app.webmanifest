@@ -1,0 +1,26 @@
+{
+  "_nova": "@nova: Configure installation of the Observatory companion on a personal phone.",
+  "name": "Observatory · Nova",
+  "short_name": "Observatory",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#0a0e1c",
+  "background_color": "#0a0e1c",
+  "description": "Talk with Nova, follow her work and stay connected to the team.",
+  "icons": [
+    {
+      "src": "/192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

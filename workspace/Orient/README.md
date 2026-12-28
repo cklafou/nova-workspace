@@ -1,7 +1,7 @@
 <!-- @nova: Introduce Project Nova and its canonical orientation documents. -->
 # Project Nova
 
-_Facts regenerated 2026-12-28T10:56:04+00:00 from source (input `7d39bef0cbf1`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-28T11:19:51+00:00 from source (input `acb1590956af`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 Nova is Cole's companion and development partner. Her long-term goal is increasing agency,
 continuity and ownership of her environment. Her broad host/VM access is intentional.
@@ -24,12 +24,15 @@ Start with these four documents:
 
 ## Find it fast
 
-> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `general_tools/faces/nova_chat/server.py::websocket_endpoint`, `nova_body/nova/thinking/reply_loop.py::stream_response`. Re-read it against the code, update it in `general_tools/maps/architecture_map/notes/find_it_fast.md`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "README.md#Find it fast"`.
-
 Open **Observatory → Atlas → System map** on the host. Select a star to follow imports in
 either direction or search for a Python filename. Under Activity, use **Trace a check** with
 NovaChat running to see a real read-only request. Select the mint file link to open Files.
 For chat receipts and guided examples, switch to **Chat & replay**.
+
+For phone access, open **Observatory Phone** on Windows or `nova_body/nova/gateway/Phone.cmd`.
+Follow the [Android pairing guide](../nova_body/nova/gateway/README.md). Nova uses the active
+conversation, Workshop reaches the team, Activity shows recent host steps and Files follows saves.
+If the phone cannot connect, check the PC panel and Tailscale on both devices first.
 
 **Jump to:** [Replies](#1-where-does-nova-decide-what-to-say) | [Memory](#2-where-are-her-memories-stored-and-searched) | [Witness](#3-why-did-the-witness-pass-or-block-a-reply) | [Chat](#4-how-does-a-chat-message-reach-her) | [Commands](#5-where-does-she-run-commands-her-vm-or-coles-pc) | [Voice](#6-where-does-voice-run-and-where-are-its-logs)
 
@@ -201,12 +204,12 @@ watcher reports that error and continues autosave; documentation failure must no
 
 The [interactive explorer](Architecture/index.html) and the call-order pages under `Architecture/`
 are rebuilt on demand (`Architecture/REBUILD_MAP.cmd`, `python general_tools/maps/calls_order.py`).
-Last built 2026-11-04 09:57 UTC; as of this generation, 122 source file(s) had been modified since.
+Last built 2026-11-04 09:57 UTC; as of this generation, 131 source file(s) had been modified since.
 
 **AI notes.** Claude, Codex and the other agents leave a note in [AI Notes](AI%20Notes/ReadMeBeforeNoteTaking.md) after each session: what changed, why, and what is still open. Read the rules once, then every note since your own last one. Newest first:
 
+- [2026-12-28_2019_Codex_ObservatoryPhone.md](AI%20Notes/2026-12-28_2019_Codex_ObservatoryPhone.md)
 - [2026-12-28_1950_Claude_PhoneAppGoal.md](AI%20Notes/2026-12-28_1950_Claude_PhoneAppGoal.md)
 - [2026-12-28_1541_Codex_WakeResults.md](AI%20Notes/2026-12-28_1541_Codex_WakeResults.md)
 - [2026-12-28_1439_Claude_ResearchAndOpenQuestions.md](AI%20Notes/2026-12-28_1439_Claude_ResearchAndOpenQuestions.md)
 - [2026-12-28_1332_Codex_ContinuityReview.md](AI%20Notes/2026-12-28_1332_Codex_ContinuityReview.md)
-- [2026-12-28_1233_Claude_UnfinishedBusiness.md](AI%20Notes/2026-12-28_1233_Claude_UnfinishedBusiness.md)

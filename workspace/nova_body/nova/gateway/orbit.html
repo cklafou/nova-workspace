@@ -1,0 +1,254 @@
+<!-- @nova: Observatory mobile gives its paired owner one place for Nova, the workshop, tool activity and source. -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#0a0e1c" />
+    <title>Observatory</title>
+    <link rel="manifest" href="/app.webmanifest" />
+    <link rel="icon" href="/192.png" />
+    <link rel="stylesheet" href="/orbit.css" />
+    <script src="/orbit.js" defer></script>
+  </head>
+  <body>
+    <svg class="defs" aria-hidden="true">
+      <defs>
+        <symbol id="star" viewBox="0 0 24 24">
+          <path
+            d="M12 2c.9 6.8 3.2 9 10 10-6.8.9-9.1 3.2-10 10-1-6.8-3.2-9.1-10-10 6.8-1 9-3.2 10-10Z"
+          />
+        </symbol>
+        <symbol id="chat" viewBox="0 0 24 24">
+          <path d="M5.6 18.5a9.4 9.4 0 1 1 4 2.3L4 22Z" />
+          <path d="M8 10h8m-8 4h5" />
+        </symbol>
+        <symbol id="room" viewBox="0 0 24 24">
+          <circle cx="9" cy="8" r="3.5" />
+          <path
+            d="M2 20v-2q0-4 7-4t7 4v2m0-15a3.3 3.3 0 0 1 0 6.5M18 14q4 1 4 5"
+          />
+        </symbol>
+        <symbol id="pulse" viewBox="0 0 24 24">
+          <path d="M2 12h5l3-9 4 18 3-9h5" />
+        </symbol>
+        <symbol id="folder" viewBox="0 0 24 24">
+          <path
+            d="M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2ZM2 10h20"
+          />
+        </symbol>
+        <symbol id="settings" viewBox="0 0 24 24">
+          <path d="M3 7h5m4 0h9M3 17h9m4 0h5" />
+          <circle cx="10" cy="7" r="2.5" />
+          <circle cx="14" cy="17" r="2.5" />
+        </symbol>
+        <symbol id="send" viewBox="0 0 24 24">
+          <path d="M12 20V4m-7 7 7-7 7 7" />
+        </symbol>
+        <symbol id="close" viewBox="0 0 24 24">
+          <path d="m6 6 12 12M6 18 18 6" />
+        </symbol>
+      </defs>
+    </svg>
+    <div id="shell">
+      <header>
+        <div class="brand">
+          <svg><use href="#star" /></svg>Observatory
+        </div>
+        <button class="pill" id="online" aria-label="Refresh connection">
+          Connecting
+        </button>
+        <button class="icon" id="prefs" aria-label="Settings">
+          <svg><use href="#settings" /></svg>
+        </button>
+      </header>
+      <div id="alert" role="status" hidden></div>
+      <main id="scroll">
+        <section id="pairing" hidden>
+          <div class="cosmos"></div>
+          <div class="eyebrow">PRIVATE CONNECTION</div>
+          <h1>Link your Galaxy</h1>
+          <p>
+            Open this page in Chrome, then enter the eight digits shown in
+            Observatory Phone on your PC.
+          </p>
+          <form id="pairForm">
+            <input
+              id="digits"
+              placeholder="0000 0000"
+              aria-label="Eight digit pairing code"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              pattern="[0-9]{8}"
+              maxlength="8"
+              required
+            />
+            <button class="primary">Pair this phone</button>
+          </form>
+          <p class="minor">
+            A linked device can read the workshop and project source, start
+            Nova, and send requests as Cole. Nova can use her normal tools. Pair
+            only your own device.
+          </p>
+        </section>
+        <section id="nova" hidden>
+          <div id="welcome">
+            <div class="cosmos"></div>
+            <div class="eyebrow">NOVA &nbsp; / &nbsp; PERSONAL</div>
+            <h1 id="title">Talk to Nova</h1>
+            <p id="intro">
+              Ask a question, pick up a project, or give her a task to work
+              through.
+            </p>
+            <div class="row" id="shortcuts">
+              <button data-action="activity">
+                <svg><use href="#pulse" /></svg>View activity</button
+              ><button data-action="workshop">
+                <svg><use href="#room" /></svg>Workshop
+              </button>
+            </div>
+          </div>
+          <div class="notice" id="offline" hidden>
+            <strong id="offtitle"></strong>
+            <p id="offtext"></p>
+            <button class="primary" id="start" hidden>Start Nova</button>
+          </div>
+          <div id="turns"></div>
+          <button id="liveStep" data-action="activity" hidden></button>
+        </section>
+        <section id="workshop" hidden>
+          <div class="eyebrow">PRIVATE ROOM</div>
+          <h1>Workshop</h1>
+          <div class="people" id="crew"></div>
+          <p class="minor">
+            Messages stay in this room. Offline collaborators can read them when
+            they return. Nova doesn’t receive them.
+          </p>
+          <button id="older" hidden>Earlier messages</button>
+          <div id="posts"></div>
+        </section>
+        <section id="activity" hidden>
+          <div class="eyebrow">HOST &nbsp; / &nbsp; NOW</div>
+          <h1>Activity</h1>
+          <div class="notice" id="runtime"></div>
+          <h2>Recent tool calls</h2>
+          <div id="receipts"></div>
+          <h2>Saved changes</h2>
+          <div id="recent"></div>
+          <button data-action="files">Browse source</button>
+        </section>
+        <section id="files" hidden>
+          <div class="eyebrow">PROJECT NOVA</div>
+          <h1>Files</h1>
+          <p class="minor">
+            Tracked project source from the PC, newest saves first. Select a
+            file to follow edits.
+          </p>
+          <input
+            id="search"
+            type="search"
+            placeholder="Find a file or folder"
+            aria-label="Find a file"
+          />
+          <p id="count" class="minor"></p>
+          <div id="listing"></div>
+          <button id="more" hidden>Show more</button>
+        </section>
+      </main>
+      <div id="bottom">
+        <button id="stop" class="danger" hidden>Stop my turn</button>
+        <button id="latest" hidden>New messages ↓</button>
+        <form id="compose" hidden>
+          <div id="imagebar" hidden>
+            <canvas id="thumb" width="56" height="56"></canvas
+            ><span id="imagetip">Photo attached</span
+            ><button id="remove" type="button">Remove</button>
+          </div>
+          <div id="hint"></div>
+          <div class="box">
+            <input
+              hidden
+              id="picker"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+            />
+            <button
+              type="button"
+              id="photo"
+              aria-label="Attach a photo or screenshot"
+            >
+              <svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" /></svg>
+            </button>
+            <textarea
+              rows="1"
+              maxlength="6000"
+              id="text"
+              aria-label="Message"
+              placeholder="Message Nova"
+            ></textarea>
+            <button id="sendbtn" aria-label="Send">
+              <svg><use href="#send" /></svg>
+            </button>
+          </div>
+        </form>
+        <nav hidden>
+          <button data-action="nova">
+            <svg><use href="#chat" /></svg>Nova
+          </button>
+          <button data-action="workshop">
+            <svg><use href="#room" /></svg>Workshop<span
+              id="badge"
+              hidden
+            ></span>
+          </button>
+          <button data-action="activity">
+            <svg><use href="#pulse" /></svg>Activity
+          </button>
+          <button data-action="files">
+            <svg><use href="#folder" /></svg>Files
+          </button>
+        </nav>
+      </div>
+    </div>
+    <dialog id="options">
+      <div class="dialoghead">
+        <h2>Connection</h2>
+        <button class="icon dismiss" aria-label="Close settings">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <p id="info"></p>
+      <p class="minor">
+        Use Chrome’s menu → Add to Home screen → Install. Keep Tailscale
+        connected. Your PC must be awake and Observatory Phone open.
+      </p>
+      <button id="install" hidden>Install Observatory</button
+      ><button id="notify">Enable discreet alerts</button>
+      <p class="minor">
+        Alerts use no message text. They work while this app is running and may
+        mirror to your watch through Android. Background delivery depends on
+        Android.
+      </p>
+      <p class="minor">
+        Photos and screenshots you attach go into NovaChat with your message.
+        Phone messages go into the active NovaChat conversation. Only replies to
+        your phone are shown. A gateway restart clears this view. Desktop
+        history stays on the PC.
+      </p>
+      <button id="forget" class="danger">Unlink this phone</button>
+    </dialog>
+    <dialog id="source">
+      <div class="dialoghead">
+        <strong id="filename"></strong
+        ><button class="icon dismiss" aria-label="Close source">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <p id="stamp" class="minor"></p>
+      <pre id="code"></pre>
+    </dialog>
+  </body>
+</html>

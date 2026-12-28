@@ -19,18 +19,29 @@ Nova's own launcher-started services bind `127.0.0.1`: chat 8765 (`faces/nova_ch
 from the network unless something on this machine forwards to it. This covers only those services: her VM
 desktop viewer, the avatar preview and other programs on this PC have their own bindings.
 
-### Mobile gateway preview
+### Observatory Phone
 
-Open `nova_body/nova/gateway/Preview.cmd` on this PC for a 15-minute phone layout and simulated
-watch. No network access from other devices is enabled. This opt-in process uses an ephemeral
-loopback port. Its temporary session reads Nova's clock and the local controller mode only.
-It checks the optional Orient inventory before reads. Documents cannot authorize new actions.
-A separate API-only development mode on loopback 8768 verifies a pre-enrolled Google account.
-Interactive sign-in, device enrollment, remote transport and remote conversations are still pending.
-See [the gateway guide](../nova_body/nova/gateway/README.md) for the local checks and limitations.
+Open `nova_body/nova/gateway/Phone.cmd` to connect a personal Android device. The host helper
+is a separate Tailscale node. Only its HTTPS listener on the private network can reach the
+random loopback service with the per-run secret. It checks the server name, owner and device
+identity for each request and refuses shared and tagged devices. The owner signs in with Google
+through Tailscale. Certificate records disclose the DNS name. No desktop service is forwarded.
 
-Keep the preview and existing desktop services private. Future remote access needs its own
-authenticated transport, per-device revocation and permission checks on every action.
+Pair with the eight-digit code on the PC. Five tries or ten minutes end the code. The server
+binds one Secure, HttpOnly, SameSite Strict cookie to a device for up to 30 days. Another pairing
+replaces it. Unlink on the PC if the phone is lost. The phone has Cole's authority through Nova,
+including her normal tools. Keep it locked. Closing the panel ends access. The PC must stay awake.
+Local dependencies and state stay under `%LOCALAPPDATA%/Nova/ObservatoryPhone` outside Git and Drive.
+
+The gateway checks origin, capability and revision before writes. Stop remains available to a
+paired owner during a discovery failure and targets only a matching mobile request. NovaChat
+checks the active conversation at admission. Only correlated replies are returned. Phone
+attachments become ordinary conversation inputs. The Workshop uses Cole's local identity.
+Activity shows a limited projection of recent host receipts. Files uses the desktop reader's
+source and privacy checks. These routes never forward a socket, raw desktop history or a shell.
+The separate `Preview.cmd` and API-only Google verifier remain on loopback. The Orient comparison
+covers the clock and preview routes only. It cannot grant permissions. See the
+[gateway guide](../nova_body/nova/gateway/README.md) for enrollment, limitations and testing.
 
 ### Observatory files on 8767
 
@@ -104,14 +115,12 @@ the list. Keep those regression cases.
 
 This does not protect against a program already running as Cole on this PC.
 
-### The gap that opens the day a tunnel exists
-
-The phone/watch tunnel is on the roadmap. Close this **before** it ships.
+### Never tunnel a desktop service
 
 **A tunnel that rewrites the request looks like Cole.** `ChatAccess` refuses a forwarded `Host` or a
 forwarding header. A reverse proxy on this PC that sets `Host: 127.0.0.1:8765` and strips those headers
 arrives as a trusted local program. Never point `cloudflared`, `tailscale serve` or another proxy at 8765
-or 8799. Terminate remote traffic at the mobile gateway, which must authenticate each device.
+or 8799. The dedicated phone gateway terminates and authenticates remote requests.
 
 ### Collaboration room boundary
 

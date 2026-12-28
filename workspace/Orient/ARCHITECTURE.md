@@ -1,7 +1,7 @@
 <!-- @nova: Describe Nova faculties, ownership boundaries and execution paths. -->
 # Architecture and ownership
 
-_Facts regenerated 2026-12-28T10:56:04+00:00 from source (input `7d39bef0cbf1`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-28T11:19:51+00:00 from source (input `acb1590956af`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 ## Execution path
 
@@ -198,13 +198,11 @@ nor reliable autonomous judgment.
 
 ## Body faculties
 
-> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/nova/acting/tool_router.py`. Re-read it against the code, update it in `general_tools/maps/architecture_map/organization.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "ARCHITECTURE.md#Body faculties"`.
-
 | Part | Responsibility | Python sources |
 |---|---|---:|
 | `nova_paths` | Canonical body/workspace paths; relocated state never falls back to a second copy. | 1 |
 | `nova/runtime` | Lifecycle, work ownership, conversation storage, model connections and logbook code. Historical receipts are evidence, not proof of current behavior. | 20 |
-| `nova/gateway` | Opt-in local phone and watch preview, two authenticated reads and optional Orient comparison. Internet access and device enrollment are pending. | 6 |
+| `nova/gateway` | Opt-in local phone and watch preview, two authenticated reads and optional Orient comparison. Internet access and device enrollment are pending. | 10 |
 | `nova/settings` | Configuration loading and tunables; personal configuration stays in its existing data home. Some paths still keep independent constants. | 3 |
 | `nova/thinking` | Reply loop, wake cycle, task board, task staging and speaker roles. | 10 |
 | `nova/context` | Conversation messages, grounding, context budget and request contracts. | 5 |

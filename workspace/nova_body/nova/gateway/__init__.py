@@ -1,2 +1,2 @@
-# @nova: Provide an opt-in read-only gateway for phone and watch clients without starting Nova.
-"""Nothing listens on import. See README.md for preview and transport boundaries."""
+# @nova: Package the opt-in private Observatory phone service and a separate read-only local preview.
+"""Nothing listens on import. See README.md for enrollment and transport boundaries."""
