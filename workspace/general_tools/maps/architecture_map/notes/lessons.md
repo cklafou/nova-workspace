@@ -1,5 +1,5 @@
 <!-- @nova: Explain incident lessons and evidence needed to verify Nova repairs. -->
-_Last updated: 2026-12-29 04:07:47_
+_Last updated: 2026-12-29 05:07:48_
 ---
 doc: OPERATIONS.md
 order: 30
