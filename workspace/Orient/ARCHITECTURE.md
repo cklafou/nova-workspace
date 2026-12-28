@@ -1,11 +1,11 @@
 <!-- @nova: Describe Nova faculties, ownership boundaries and execution paths. -->
 # Architecture and ownership
 
-_Facts regenerated 2026-12-28T11:55:45+00:00 from source (input `996a8fbbc3e8`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-28T12:06:41+00:00 from source (input `79ea52519f7a`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 ## Execution path
 
-> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `general_tools/faces/nova_chat/server.py::websocket_endpoint`, `nova_body/nova/acting/tool_router.py::task_progress`, `nova_body/nova/memory/remembered.py`, `nova_body/nova/runtime/operations.py` and 5 more. Re-read it against the code, update it in `general_tools/maps/architecture_map/orient.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "ARCHITECTURE.md#Execution path"`.
+> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `general_tools/faces/nova_chat/server.py::websocket_endpoint`, `nova_body/nova/acting/tool_router.py::task_progress`, `nova_body/nova/checking/witness.py`, `nova_body/nova/memory/remembered.py` and 6 more. Re-read it against the code, update it in `general_tools/maps/architecture_map/orient.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "ARCHITECTURE.md#Execution path"`.
 
 In Observatory, Atlas shows the current Python import graph and a small set of identified HTTP
 and path loads. A link shows what code references. The Activity view records actual entries in
@@ -198,11 +198,13 @@ nor reliable autonomous judgment.
 
 ## Body faculties
 
+> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/nova/acting/tool_router.py`, `nova_body/nova/gateway/companion.py`. Re-read it against the code, update it in `general_tools/maps/architecture_map/organization.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "ARCHITECTURE.md#Body faculties"`.
+
 | Part | Responsibility | Python sources |
 |---|---|---:|
 | `nova_paths` | Canonical body/workspace paths; relocated state never falls back to a second copy. | 1 |
 | `nova/runtime` | Lifecycle, work ownership, conversation storage, model connections and logbook code. Historical receipts are evidence, not proof of current behavior. | 20 |
-| `nova/gateway` | Opt-in local phone and watch preview, two authenticated reads and optional Orient comparison. Internet access and device enrollment are pending. | 10 |
+| `nova/gateway` | Observatory Phone pairs a private owner device with NovaChat, Workshop, activity and eligible source. Includes a separate loopback preview. | 10 |
 | `nova/settings` | Configuration loading and tunables; personal configuration stays in its existing data home. Some paths still keep independent constants. | 3 |
 | `nova/thinking` | Reply loop, wake cycle, task board, task staging and speaker roles. | 10 |
 | `nova/context` | Conversation messages, grounding, context budget and request contracts. | 5 |
@@ -274,7 +276,7 @@ Drives/wants and the hormone design are not evidence of online weight learning. 
 
 ## Runtime evidence and open modernization work
 
-> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/nova/acting/tool_router.py`, `nova_body/nova/runtime/operations.py`, `nova_body/nova/runtime/recovery.py`, `nova_body/nova/runtime/work_owner.py` and 2 more. Re-read it against the code, update it in `general_tools/maps/architecture_map/orient.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "ARCHITECTURE.md#Runtime evidence and open modernization work"`.
+> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `general_tools/faces/nova_chat/tests/test_conversation_segments.cjs`, `nova_body/nova/acting/tool_router.py`, `nova_body/nova/runtime/operations.py`, `nova_body/nova/runtime/recovery.py` and 4 more. Re-read it against the code, update it in `general_tools/maps/architecture_map/orient.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "ARCHITECTURE.md#Runtime evidence and open modernization work"`.
 
 **December 28 guest desktop.** On the old build Nova launched a Linux calculator, clicked
 the correct constant and reported the displayed value. Two requested close-ups were actually

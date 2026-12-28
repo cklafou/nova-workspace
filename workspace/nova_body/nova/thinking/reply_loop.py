@@ -501,9 +501,9 @@ Available Tools:
 "promote_task_workspace": {"task_id":"t1"} - Test the staged copy, check originals have not changed, checkpoint originals, and apply the changed files. Use this for changes to your own runtime; a failed check leaves the original unchanged.
 "computer_status": {} - Check your guest computer and human handoff state. Its "viewer" entry gives the address of the Computer widget Cole watches you through and the private file holding its password. Never copy that password into a journal, note, task or any other file; those are uploaded.
 "computer_watch": {"frames":3,"interval":0.6} - Inspect timed frames on guest or host. Optional crop [left,top,right,bottom]. The result contains real pixels and elapsed times. Use computer_action to change the application, then verify its state.
-"computer_look": {} - See your Linux desktop. Use {"target":"host"} for the shared Windows screen. For a close-up add "crop":[left,top,right,bottom] in full desktop pixels on either target. Check the returned image size and viewport. Horizontal track measurements are in the returned image's local pixels. Match labels to rows, use coordinates="image" and look again after a change. If a target does not respond, remeasure in a tighter crop before retrying.
+"computer_look": {} - See your Linux desktop. Use {"target":"host"} for the shared Windows screen. For a close-up add "crop":[left,top,right,bottom] in full desktop pixels on either target. Check the returned image size and viewport. Horizontal track measurements are in the returned image's local pixels. Match labels to rows, use coordinates="image" and look again after a change. If a target does not respond, remeasure in a tighter crop before retrying. A window often shows only part of its content. If something is cut off at an edge, or a control you expect is missing, scroll there and look again. Reopening the page may discard what you filled in.
 "computer_exec": {"command":"...", "timeout":30} - Bash in your Linux guest, defaulting to the same desktop as computer_look. PowerShell syntax is invalid here. Explicit display overrides target another session; they do not move your eyes.
-"computer_action": {"action":"click", "parameters":{"x":100,"y":100}} - Input on your guest, or add top-level "target":"host" for Windows. Also move, double_click, drag(x1,y1,x2,y2), type_text(text), key(combo), scroll(clicks,up), windows, launch(command,wait=3), open_url(url,browser="firefox",wait=3). launch and open_url are guest only. On either desktop use windows then focus(window_id) and look again. Click requires x and y. Launch/open_url retain diagnostics and check process/window evidence. A launched browser is not proof the requested page loaded or a video played.
+"computer_action": {"action":"click", "parameters":{"x":100,"y":100}} - Input on your guest, or add top-level "target":"host" for Windows. Also move, double_click, drag(x1,y1,x2,y2), type_text(text), key(combo), scroll(clicks=5,up=false) to go further down or up=true to go back up (it scrolls what is under the pointer, so move there first), windows, launch(command,wait=3), open_url(url,browser="firefox",wait=3). launch and open_url are guest only. On either desktop use windows then focus(window_id) and look again. Click requires x and y. Launch/open_url retain diagnostics and check process/window evidence. A launched browser is not proof the requested page loaded or a video played.
 "set_task_acceptance": {"task_id":"t1", "checks":[{"kind":"command","argv":["python","-m","unittest"],"cwd":"path/to/task"}]} - Specify repeatable acceptance checks. A file check uses kind=file, path, and optionally contains or sha256. Complete_task and DONE request verification; without checks, completion waits for human review.
 Use unique text for replace_file_content(path,target_content,replacement_content). Only set replace_all=true for a deliberate global edit.
 1. "run_command": {"command": "...", "cwd": "...", "timeout":30} (1-600 seconds) - PowerShell on Cole's WINDOWS HOST; cwd defaults to the host workspace. Use Windows paths and commands here. For example Start-Process 'https://example.com' requests the host's default browser; separately verify the result. Use computer_exec for guest Bash.
@@ -1173,6 +1173,11 @@ async def stream_response(
             _WITNESS_MAX_ROUNDS = _tune("witness_max_rounds_voice", 2)   # live knob (was 2)
                                       # A deadlock check ends it early when nothing is moving.
         _tools_at_last_concern = 0    # did she CHECK anything since the last objection?
+        # An evidence gap is separate from a dispute. Scope retries to the
+        # visible reply and input revision, independent of the concern budget.
+        _gap_scope = None
+        _gap_draft = _gap_reason = ""
+        _gap_rounds = _gap_tools = 0
         _consec_concerns     = 0      # objections in a row with no new evidence between them
         _witness_checks      = []     # the witness's OWN reads this turn (verify tools). Carried
                                       # across rounds on purpose: what it read in round 1 is
@@ -1494,6 +1499,11 @@ async def stream_response(
                     continue
                 _candidate_revision = ((steering.applied_revision if steering is not None else 0)
                                        + _boundary_revision)
+                _scope = (_segment_index, _candidate_revision)
+                if _scope != _gap_scope:
+                    _gap_scope = _scope
+                    _gap_draft = _gap_reason = ""
+                    _gap_tools = _gap_rounds = 0
                 _step_request = _current_request.snapshot()
                 _step_evidence = (_witness.capture_evidence_snapshot()
                                   if (_segmented or on_boundary is not None) and _INTEGRITY_OK else None)
@@ -1572,6 +1582,8 @@ async def stream_response(
             # in content itself (shouldn't happen with enable_thinking=True, but
             # be defensive).
             chat_text = _THINK_RE.sub("", full_response).strip()
+            # An empty call tag is wrapping, not words. One stood at the top of a reply on 2026-12-28.
+            chat_text = _re.sub(r'^(?:</?tool_call>\s*)+', '', chat_text)
             unclosed = _re.search(r'<think>(.*)$', chat_text, _re.DOTALL)
             if unclosed:
                 chat_text = chat_text[:unclosed.start()].strip()
@@ -2116,7 +2128,10 @@ async def stream_response(
                 pass
             _gate_why = ""
             if _INTEGRITY_OK:
-                if _fresh_human and len(chat_text.strip()) > 40:
+                if _gap_rounds and chat_text.strip():
+                    # A shorter paraphrase still needs its own audit.
+                    _gate_why = "revision after missing evidence"
+                elif _fresh_human and len(chat_text.strip()) > 40:
                     _gate_why = "human in room"
                 elif _witness.needs_witness(chat_text, _asked, thinking=_think_for_check):
                     _gate_why = "checkable claim in draft/thinking"
@@ -2199,7 +2214,7 @@ async def stream_response(
                             _witness.build_witness(chat_text, _turn_tools,
                                                    thinking=_think_for_check,
                                                    prior_concern=(_concern_prev
-                                                                  if _witness_rounds > 0 else ""),
+                                                                  if _witness_rounds > 0 else _gap_reason),
                                                    checks=_checks,
                                                    has_image=bool(_user_visual_evidence or _turn_visual_evidence),
                                                    visual_evidence=_audit_images,
@@ -2282,6 +2297,29 @@ async def stream_response(
                     "reason": ("Inline witness explicitly approved this candidate."
                                if _audit.status == "PASS" else _audit.reason)}
                 _concern = _audit.reason if _audit.status == "CONCERN" else None
+                # A completed audit that names missing evidence merits a recheck.
+                # Do not manufacture a verdict from an outage or an exhausted audit.
+                if (_witness.names_a_gap(_audit) and _completed_tool_count
+                        and not _step_request.tools_forbidden and not register.startswith("voice")
+                        and max_loops - loop_counter >= 3):
+                    if _completed_tool_count > _gap_tools:
+                        _gap_rounds = 0
+                    from nova.thinking.discourse import echo_match as _echo_match
+                    _same_gap_draft = (_gap_rounds and (
+                        _gap_draft.strip() == chat_text.strip() or _echo_match(_gap_draft, chat_text)))
+                    if _gap_rounds < 2 and not _same_gap_draft:
+                        _gap_rounds += 1
+                        _witness.pipeline_event(
+                            "witness_not_shown",
+                            f"missing evidence identified before delivery (round {_gap_rounds})",
+                            draft=chat_text, reason=_audit.reason, verdict=_verdict)
+                        _turn_msg = _witness.build_not_shown_turn(_audit.reason) + "\n\n" + _step_request.render(
+                            _committed_segments, continuing=_segment_continue)
+                        messages.append({"role": "assistant", "content": full_response})
+                        messages.append({"role": "user", "content": _turn_msg})
+                        _gap_draft, _gap_reason = chat_text, _audit.reason
+                        _gap_tools = _completed_tool_count
+                        continue
                 if _audit.status in {"INCOMPLETE", "ERROR"}:
                     _witness.pipeline_event(
                         "witness_error" if _audit.status == "ERROR" else "witness_incomplete",

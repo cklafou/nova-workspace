@@ -1,5 +1,5 @@
-# Last updated: 2026-12-28 20:34:24
 # @nova: After a reply without a tool call on a job, deliver it and have Nova say DONE or take the next step in the same turn.
+# Last updated: 2026-12-28 20:34:24
 """Let Nova, not the end of a message, decide when a job is finished.
 
 A reply without a tool call ends the turn, and nothing runs after a turn ends. On 2026-12-27 two jobs
@@ -35,6 +35,7 @@ CONTINUE = (
     "exactly what it is and what you tried.")
 ASK = (
     "[System] Your message was delivered. Is every part of the job finished, or are you waiting for an answer? "
+    "Finished means you have seen the result on a screen or in a receipt. "
     "Then reply with exactly DONE. If any part is still open, take the next step now with one tool call. "
     "Do not repeat or summarise what you already sent. This answer is private. Only if something you sent is "
     "wrong, reply with just the correction, starting with Correction:.")

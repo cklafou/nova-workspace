@@ -1,7 +1,7 @@
 <!-- @nova: Introduce Project Nova and its canonical orientation documents. -->
 # Project Nova
 
-_Facts regenerated 2026-12-28T11:55:45+00:00 from source (input `996a8fbbc3e8`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-28T12:06:41+00:00 from source (input `79ea52519f7a`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 Nova is Cole's companion and development partner. Her long-term goal is increasing agency,
 continuity and ownership of her environment. Her broad host/VM access is intentional.
@@ -23,6 +23,8 @@ Start with these four documents:
 - [Interactive architecture explorer](Architecture/index.html): source connections, history and detailed traces.
 
 ## Find it fast
+
+> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/nova/checking/witness.py::parse_witness_verdict`, `nova_body/nova/thinking/reply_loop.py::stream_response`. Re-read it against the code, update it in `general_tools/maps/architecture_map/notes/find_it_fast.md`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "README.md#Find it fast"`.
 
 Open **Observatory → Atlas → System map** on the host. Select a star to follow imports in
 either direction or search for a Python filename. Under Activity, use **Trace a check** with

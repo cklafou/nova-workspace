@@ -174,6 +174,66 @@ class CompanionChat(unittest.IsolatedAsyncioTestCase):
         await self.state("k1", "delivered")
         self.assertEqual(self.row("k1")["reply"], "Fine.")
 
+    async def test_last_pass_does_not_erase_an_unverified_first_part_on_follow_up(self):
+        one = await self.taken("k1")
+        await self.desk.say(
+            {
+                **part([one], 1, "First."),
+                "audit": {"status": "INCOMPLETE", "reason": "SECRET"},
+            }
+        )
+        await self.state("k1", "working")
+        self.assertEqual(self.row("k1")["audit"], "INCOMPLETE")
+        two = await self.taken("k2")
+        await self.desk.say(
+            {**part([one, two], 2, "Second."), "audit": {"status": "PASS"}},
+            about(
+                [one, two],
+                "message_end",
+                delivery="delivered",
+                segment_count=2,
+                audit={"status": "PASS"},
+            ),
+        )
+        await self.state("k2", "delivered")
+        self.assertEqual(self.row("k2")["audit"], "INCOMPLETE")
+        self.assertEqual(self.row("k2")["reply"], "First.\n\nSecond.")
+        self.assertNotIn("SECRET", json.dumps(self.phone.replies()))
+
+    async def test_final_only_reports_an_allowlisted_status_without_audit_context(self):
+        for index, status in enumerate(
+            ("INCOMPLETE", "ERROR", "CONCERN", "PASS", "SECRET", None)
+        ):
+            key = f"k{index}"
+            pair = await self.taken(key)
+            await self.desk.say(
+                about(
+                    [pair],
+                    "message_end",
+                    content="Result",
+                    delivery="delivered",
+                    audit={"status": status, "reason": "SECRET"},
+                )
+            )
+            await self.state(key, "delivered")
+            self.assertEqual(self.row(key)["audit"], status if index < 4 else "NOT_RUN")
+        self.assertNotIn("SECRET", json.dumps(self.phone.replies()))
+
+    async def test_missing_segment_never_receives_a_pass(self):
+        one = await self.taken("k")
+        await self.desk.say(
+            {**part([one], 2, "Second."), "audit": {"status": "PASS"}},
+            about(
+                [one],
+                "message_end",
+                delivery="delivered",
+                segment_count=2,
+                audit={"status": "PASS"},
+            ),
+        )
+        await self.state("k", "delivered")
+        self.assertEqual(self.row("k")["audit"], "NOT_RUN")
+
     async def test_follow_up_is_sent_while_she_is_still_working(self):
         """Cole, Oct 5: a message sent mid-work joins the work. It never waits for it and never cancels it."""
         one = await self.taken("k1", "Look at the stock app")

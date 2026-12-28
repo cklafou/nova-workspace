@@ -623,3 +623,15 @@ button {
     min-height: 34px;
   }
 }
+
+.audit-note {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 9px;
+  background: #3b3024;
+  color: #ffdc9d;
+  font-size: 12px;
+  font-weight: 550;
+}

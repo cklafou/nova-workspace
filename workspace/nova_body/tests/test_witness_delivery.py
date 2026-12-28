@@ -111,14 +111,14 @@ class DeliveryTests(unittest.IsolatedAsyncioTestCase):
         self.delivery_audits.append(copy.deepcopy(metadata))
         self.delivery_order.append('audit')
 
-    async def run_turn(self, images=None, on_audit=None, transcript=None):
+    async def run_turn(self, images=None, on_audit=None, transcript=None, **options):
         async def token(_): pass
         async def done(value):
             self.done.append(value)
             self.delivery_order.append('done')
         async def error(value): self.errors.append(value)
         await nova.stream_response(transcript or Transcript(), token, done, error,
-                                   images=images, on_audit=on_audit)
+                                   images=images, on_audit=on_audit, **options)
         await asyncio.sleep(0)  # any disabled background audit exits without I/O
         self.assertEqual(self.errors, [])
 
@@ -328,13 +328,100 @@ class DeliveryTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(challenged[0]['draft'], draft)
 
     async def test_unknown_tool_status_stays_unknown(self):
-        self.generations = [call(), 'The available output does not provide a confirmed success status for this action.']
+        self.generations = [call()] + ['The available output does not provide a confirmed success status for this action.'] * 2
         self.results = [ToolResult('untyped adapter', status='unknown')]
-        self.verdicts = ['INCOMPLETE: The tool result is unverified.']
+        self.verdicts = ['INCOMPLETE: The tool result is unverified.'] * 2
         await self.run_turn()
         ended = next(e for e in self.events if e['stage'] in {'tool_completed', 'tool_finished'})
         self.assertIsNone(ended['ok'])
         self.assertEqual(ended['status'], 'unknown')
+
+    async def test_a_result_nothing_shows_goes_back_and_she_finishes_the_job(self):
+        """2026-12-28: every screenshot read "Not signed in" and "member 0001, password confirmed" was sent."""
+        invented = "I'm in. The record says member 0001, password confirmed, and it worked first try."
+        seen = 'The page now shows my member name at the top, so the membership is made.'
+        self.generations = [call(), invented, call(), seen]
+        self.results = [ToolResult('Not signed in', status='succeeded'), ToolResult('Nightwatch', status='succeeded')]
+        self.verdicts = ['INCOMPLETE: Every screenshot shows "Not signed in". Nothing shows a member record.', 'PASS']
+        await self.run_turn(on_audit=self.collect_audit)
+        self.assertEqual(self.done, [seen])
+        self.assertEqual(self.delivery_audits[-1]['status'], 'PASS')
+        self.assertEqual(self.stages().count('witness_not_shown'), 1)
+        self.assertNotIn('witness_incomplete', self.stages())
+
+    async def test_a_result_nothing_shows_is_sent_marked_when_she_keeps_it_without_looking(self):
+        kept = 'The record says member 0001 and the password was confirmed on the page.'
+        reworded = 'Everything went through: Harbour lists me as its newest member, number one of the season.'
+        again = 'My chair is by the window now, and the club sent a short welcome with a blue seal on it.'
+        for drafts, rounds in (([kept, kept], 1), ([kept, reworded, again], 2)):
+            with self.subTest(rounds=rounds):
+                self.events.clear(); self.done.clear()
+                self.generations = [call(), *drafts]
+                self.results = [ToolResult('Not signed in', status='succeeded')]
+                self.verdicts = ['INCOMPLETE: Nothing shows a member record.'] * len(drafts)
+                await self.run_turn(on_audit=self.collect_audit)
+                self.assertEqual(self.done, [drafts[-1]])
+                self.assertEqual(self.stages().count('witness_not_shown'), rounds)
+                self.assertEqual(self.delivery_audits[-1]['status'], 'INCOMPLETE')
+
+    async def test_not_shown_is_only_for_work_done_this_turn_with_a_finished_audit(self):
+        words = 'I remember the first avatar we made, and the eyes in it were a lighter blue than now.'
+        for name, generations, verdict in (('no tools', [words], 'INCOMPLETE: No record of the first avatar.'),
+                                           ('audit never ruled', [call(), words], '')):
+            with self.subTest(name):
+                self.events.clear(); self.done.clear()
+                self.generations, self.results, self.verdicts = list(generations), [ToolResult('ok', status='succeeded')], [verdict]
+                await self.run_turn()
+                self.assertEqual(self.done, [words])
+                self.assertNotIn('witness_not_shown', self.stages())
+
+    async def test_short_revision_cannot_lose_a_missing_evidence_check(self):
+        self.generations = [call(), "I successfully completed the entire task you gave me.", "Done.", "Done."]
+        self.results = [ToolResult("Still open", status="succeeded")]
+        self.verdicts = ["INCOMPLETE: The result has not appeared."] * 3
+        with patch.object(witness, "needs_witness", return_value=False):
+            await self.run_turn(on_audit=self.collect_audit)
+        self.assertEqual(self.done, ["Done."])
+        self.assertEqual(self.delivery_audits[-1]["status"], "INCOMPLETE")
+        self.assertEqual(len(self.audit_calls), 3)
+        self.assertEqual(self.stages().count("witness_not_shown"), 2)
+        self.assertEqual(len(self.tools), 1)
+
+    async def test_no_gap_retry_when_the_remaining_budget_is_low(self):
+        self.config["max_tool_loops"] = 3
+        self.generations = [call(), "I have submitted the work and it was accepted by the service."]
+        self.results = [ToolResult("Still open", status="succeeded")]
+        self.verdicts = ["INCOMPLETE: No confirmation."]
+        await self.run_turn(on_audit=self.collect_audit)
+        self.assertEqual(self.delivery_audits[-1]["status"], "INCOMPLETE")
+        self.assertNotIn("witness_not_shown", self.stages())
+
+    async def test_new_observation_reopens_the_evidence_budget(self):
+        draft = "The operation succeeded and the confirmation is visible on screen."
+        revised = "I can see a dated confirmation and the status is marked complete."
+        self.generations = [call(),draft,call(),draft,revised]
+        self.results = [ToolResult("waiting",status="succeeded"),ToolResult("complete",status="succeeded")]
+        self.verdicts = ["INCOMPLETE: Missing confirmation."] * 2 + ["PASS"]
+        await self.run_turn(on_audit=self.collect_audit)
+        self.assertEqual(self.done, [revised])
+        self.assertEqual(self.stages().count("witness_not_shown"), 2)
+
+    async def test_an_empty_call_tag_is_not_part_of_the_reply(self):
+        words = 'The page is open on my desktop and I can see the first form.'
+        self.generations = ['<tool_call>\n' + call(), '<tool_call>\n\n' + words]
+        self.results = [ToolResult('ok', status='succeeded')]
+        self.verdicts = ['PASS']
+        await self.run_turn()
+        self.assertEqual((len(self.tools), self.done), (1, [words]))
+
+    async def test_speech_does_not_wait_for_a_missing_result(self):
+        spoken = 'The page opened and it says that the table is ready for us.'
+        self.generations = [call(), spoken]
+        self.results = [ToolResult('ok', status='succeeded')]
+        self.verdicts = ['INCOMPLETE: Nothing shows the table.']
+        await self.run_turn(register='voice')
+        self.assertNotIn('witness_not_shown', self.stages())
+        self.assertEqual(self.done, [spoken])
 
     async def test_cancelled_tool_has_correlated_terminal_event(self):
         self.generations = [call()]

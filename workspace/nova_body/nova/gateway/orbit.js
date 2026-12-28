@@ -415,7 +415,22 @@ function renderChat(data) {
         states[r.state] || r.state,
       ),
     );
-    if (r.reply) nodes.push(bubble("nova", r.reply, ""));
+    if (r.reply) {
+      const response = bubble("nova", r.reply, "");
+      // Show the least certain part, never the reason or an internal audit draft.
+      if (r.audit !== "PASS") {
+        const description = {
+          CONCERN: "Evidence disputed",
+          INCOMPLETE: "Evidence incomplete",
+          ERROR: "Check unavailable",
+          NOT_RUN: "No check recorded",
+        }[r.audit] || "No check recorded";
+        response.querySelector(".who").append(
+          el("span", "Unverified · " + description, "audit-note"),
+        );
+      }
+      nodes.push(response);
+    }
     if (
       r.state === "delivered" &&
       previous[r.id] &&

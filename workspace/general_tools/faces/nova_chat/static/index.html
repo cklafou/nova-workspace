@@ -2554,6 +2554,7 @@ function appendResponseAttribution(w, metadata) {
   label.style.cssText = 'font-size:11px;color:var(--text-dim);margin-left:6px;';
   const status = ['PASS','CONCERN','INCOMPLETE','ERROR','NOT_RUN'].includes(metadata.audit?.status) ? metadata.audit.status : 'NOT_RUN';
   label.textContent = `Delivered part ${metadata.segment_index} · Audit ${status}`;
+  if (status !== "PASS") label.style.color = "var(--warning, #f4b860)";
   label.title = `${metadata.audit?.reason || 'No audit reason recorded.'}\nRun: ${metadata.run_id || 'unknown'} · Input revision: ${metadata.input_revision ?? 'unknown'}`;
   w.querySelector('.msg-header')?.appendChild(label);
 }
@@ -2593,8 +2594,15 @@ function appendDeliveredSegment(d) {
     progress.style.cssText = 'font-size:11px;color:var(--text-dim);margin-left:6px;';
     b.w.querySelector('.msg-header').appendChild(progress);
   }
-  progress.textContent = `Reply in progress · ${b.segments.length} delivered part${b.segments.length===1?'':'s'} · Audit ${d.audit?.status || 'NOT_RUN'}`;
-  progress.title = d.audit?.reason || 'Delivered content; an audit disposition is not independent proof.';
+  const status = ['PASS','CONCERN','INCOMPLETE','ERROR'].includes(d.audit?.status) ? d.audit.status : 'NOT_RUN';
+  // Keep the first unverified part visible across later passes and turn completion.
+  if (status !== 'PASS' && !progress.unverified) {
+    progress.unverified = 'Unverified · Part ' + d.segment_index + ' · Audit ' + status;
+    progress.style.color = 'var(--warning, #f4b860)';
+    progress.title = d.audit?.reason || 'No completed audit for this part.';
+  }
+  progress.textContent = `Reply in progress · ${b.segments.length} delivered part${b.segments.length===1?'':'s'} · ${progress.unverified || 'Audit PASS'}`;
+  if (!progress.unverified) progress.title = d.audit?.reason || 'An audit pass is not independent proof.';
   hideTyping(d.author); addCtxChars(d.content.length); scrollBot();
 }
 function finishSegmentReply(d) {
@@ -2602,7 +2610,8 @@ function finishSegmentReply(d) {
   completedSegmentReplies.add(d.id);
   if (completedSegmentReplies.size > 512) completedSegmentReplies.delete(completedSegmentReplies.values().next().value);
   const progress = document.getElementById(`msg-${d.id}`)?.querySelector('.reply-progress');
-  if (progress) progress.textContent = `${d.delivery==='delivered'?'Turn complete':'Turn ended: '+(d.delivery||'unknown')} · ${d.segment_count} delivered part${d.segment_count===1?'':'s'}`;
+  if (progress) progress.textContent = `${d.delivery==='delivered'?'Turn complete':'Turn ended: '+(d.delivery||'unknown')} · ${d.segment_count} delivered part${d.segment_count===1?'':'s'}` +
+      (progress.unverified ? ' · ' + progress.unverified : '');
 }
 
 function appendThink(author, id, token) {
@@ -3296,7 +3305,8 @@ const _PLSTATS={tools:0,pass:0,incomplete:0,concern:0,answered:0,over:0,unres:0,
 // badge, and the whole exchange underneath when you open it.
 const _PL_OUTCOME={
   witness_pass:      {t:'WITNESS: PASS',    c:'ok',   d:'The witness returned an explicit PASS for the submitted draft.'},
-  witness_incomplete:{t:'AUDIT INCOMPLETE', c:'held', d:'The audit ended without a valid verdict. This is not a pass.'},
+  witness_not_shown:{t:'EVIDENCE REQUESTED', c:'held', d:'Nova was asked to check an unsupported claim before delivery.'},
+  witness_incomplete:{t:'AUDIT INCOMPLETE', c:'held', d:'Evidence was incomplete or no verdict was available. The reply is unverified.'},
   witness_error:     {t:'AUDIT ERROR',      c:'err',  d:'The audit failed. The draft has not been certified by this check.'},
   witness_answered:  {t:'SHE FIXED IT',     c:'ok',   d:'Her witness objected; she answered and revised in her own words.'},
   witness_overruled: {t:'SHE OVERRULED',    c:'held', d:'Her witness objected; she disagreed and kept her position. She holds more context than it does.'},

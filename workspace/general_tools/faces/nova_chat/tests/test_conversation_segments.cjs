@@ -62,3 +62,15 @@ test('reloaded segments retain explicit audit and part attribution as text',()=>
   assert.match(html,/case 'history':\s+appendMsg\(d.author, d.content, d.id, d.images, d.timestamp, d.response_metadata\)/);
   assert.match(html,/hist.forEach\(m=>appendMsg\(m.author,m.content,m.id,m.images,m.timestamp,m.response_metadata\)\)/);
 });
+
+test('an incomplete first segment remains visible after a pass, even after the turn ends',()=>{
+  const f=fixture();
+  f.context.appendDeliveredSegment(part(1));
+  f.context.appendDeliveredSegment(part(2,{audit:{status:'PASS'}}));
+  const progress=f.nodes.get('msg-m').progress;
+  assert.match(progress.textContent,/Unverified.*Part 1.*INCOMPLETE/);
+  f.context.finalizeMsg('m','Part 1.\\n\\nPart 2.','Nova');
+  f.context.finishSegmentReply({id:'m',segment_count:2,delivery:'delivered',audit:{status:'PASS'}});
+  assert.match(progress.textContent,/Turn complete.*Unverified.*Part 1.*INCOMPLETE/);
+  assert.equal(progress.title,'Not approved');
+});

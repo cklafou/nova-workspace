@@ -173,6 +173,21 @@ def activity(receipt):
     }
 
 
+def audit_status(event):
+    """Expose only the disposition. Reasons may quote private desktop context."""
+    audit = event.get("audit")
+    flag = audit.get("status") if isinstance(audit, dict) else None
+    return flag if flag in ("PASS", "CONCERN", "INCOMPLETE", "ERROR") else "NOT_RUN"
+
+
+def combined_audit(*statuses):
+    """A last-segment pass cannot certify a previous gap or an unseen part."""
+    return next(
+        (s for s in ("CONCERN", "INCOMPLETE", "ERROR", "NOT_RUN") if s in statuses),
+        "PASS",
+    )
+
+
 class Companion:
     def __init__(self, data, workspace=WORKSPACE):
         self.workspace = workspace
@@ -450,9 +465,23 @@ class Companion:
             ):
                 return
             for r in covered[:-1]:
+                if r["parts"]:
+                    last["audit"] = (
+                        combined_audit(last["audit"], r["audit"])
+                        if last["parts"]
+                        else r["audit"]
+                    )
                 last["parts"].update(r["parts"])
                 r["reply"] = ""
+                r["audit"] = "NOT_RUN"
                 r["parts"] = {}
+            if index in last["parts"]:
+                return
+            last["audit"] = (
+                combined_audit(last["audit"], audit_status(event))
+                if last["parts"]
+                else audit_status(event)
+            )
             last["parts"][index] = shorten(event["content"])
             last["reply"] = shorten(
                 "\n\n".join(last["parts"][k] for k in sorted(last["parts"]))
@@ -461,6 +490,18 @@ class Companion:
         if kind == "message_end":
             delivery = event.get("delivery")
             if delivery == "delivered":
+                if "audit" in event or not last["parts"]:
+                    last["audit"] = (
+                        combined_audit(last["audit"], audit_status(event))
+                        if last["parts"]
+                        else audit_status(event)
+                    )
+                count = event.get("segment_count")
+                if type(count) is int and (
+                    count != len(last["parts"])
+                    or max(last["parts"], default=0) != count
+                ):
+                    last["audit"] = combined_audit(last["audit"], "NOT_RUN")
                 if not last["parts"]:
                     last["reply"] = shorten(str(event.get("content") or ""))
                 for r in covered:
@@ -510,6 +551,7 @@ class Companion:
                 "attached": bool(image),
                 "reply": "",
                 "parts": {},
+                "audit": "NOT_RUN",
                 "thread": thread,
                 "request": rid,
                 "reply_to": None,

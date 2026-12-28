@@ -904,6 +904,17 @@ class WitnessVerdict:
     """An audit result, never inferred from absence of an objection."""
     status: str
     reason: str = ""
+    # Distinguish an explicit evidence gap from an auditor that never ruled.
+    ruled: bool = True
+
+
+_NO_RULING = "No complete, recognized audit verdict was returned."
+_READS_SPENT = "Read limit reached without a final verdict."
+
+
+def names_a_gap(audit) -> bool:
+    """INCOMPLETE because something she claims is not shown, not because the audit itself never finished."""
+    return audit.status == "INCOMPLETE" and audit.ruled and bool(audit.reason.strip())
 
 
 def _verdict_text(verdict):
@@ -930,9 +941,9 @@ def find_audit_tool_call(verdict):
 def parse_witness_verdict(verdict: str, *, error: str = "", exhausted: bool = False) -> WitnessVerdict:
     """Only an explicit complete PASS certifies a draft; every other result is distinct."""
     if error:
-        return WitnessVerdict("ERROR", str(error)[:240])
+        return WitnessVerdict("ERROR", str(error)[:240], ruled=False)
     if exhausted:
-        return WitnessVerdict("INCOMPLETE", "Read limit reached without a final verdict.")
+        return WitnessVerdict("INCOMPLETE", _READS_SPENT, ruled=False)
     kind, structured = classify_audit_response(str(verdict or "").strip(), verify_tools=VERIFY_TOOLS)
     if kind == "verdict":
         return WitnessVerdict(structured["status"], structured["reason"].strip())
@@ -947,7 +958,7 @@ def parse_witness_verdict(verdict: str, *, error: str = "", exhausted: bool = Fa
             if reason:
                 return WitnessVerdict(status, reason)
             break
-    return WitnessVerdict("INCOMPLETE", "No complete, recognized audit verdict was returned.")
+    return WitnessVerdict("INCOMPLETE", _NO_RULING, ruled=False)
 
 
 def parse_witness(verdict: str):
@@ -991,6 +1002,22 @@ def build_promise_turn(concern: str) -> str:
         "Emit the tool call NOW and nothing else. No prose, no explanation, no promise to do "
         "it — the JSON. Whatever it returns, we both accept, and if it turns out you were "
         "right all along then you get to say so with a receipt behind it.")
+
+
+def build_not_shown_turn(gap: str) -> str:
+    """Request fresh evidence or an honest account of what remains uncertain."""
+    return (
+        "[Your witness — check the result against the evidence from this turn.]\n\n"
+        f"NOT SHOWN: {gap}\n\n"
+        "Your draft has not been sent. Check the receipts and the current state. A successful click or "
+        "keypress only shows that the input was sent. What shows its effect? If the view is cut off, "
+        "scroll and look again. Reopening the page may discard your progress.\n"
+        "Take the next authorized step if it is clear. If an action may have already taken effect, "
+        "inspect the result before doing anything else. Never repeat a submission just to obtain proof. "
+        "Respect the person's limits and any required confirmation.\n"
+        "If you cannot verify the outcome, say plainly what you tried, what you saw and what remains "
+        "unconfirmed. If this is a memory or an inference, identify it as such. Send one tool call or "
+        "the message you want delivered.")
 
 
 def build_challenge_turn(concern: str, *, allow_tools: bool = True) -> str:
@@ -1059,6 +1086,7 @@ _WHAT = {
                        "push back with context the witness cannot see.",
     "witness_answered": "She answered her witness and revised in her own words. The voice going "
                         "out is hers, not the auditor's.",
+    "witness_not_shown": "The audit identified missing evidence. The draft went back to Nova before delivery.",
     "witness_overruled": "She answered her witness and kept her position. She holds more "
                          "context than it does, so this is allowed — her reply stands.",
     "witness_verified": "Her witness used its own read-only tools to CHECK before ruling. It "

@@ -1,5 +1,5 @@
-# Last updated: 2026-12-28 20:32:15
 # @nova: Verify task continuity using the same context and witness namespaces as the runtime.
+# Last updated: 2026-12-28 20:32:15
 import ast
 from copy import deepcopy
 import importlib.util
@@ -265,9 +265,9 @@ class ContextBudget(unittest.TestCase):
         # Execute actual prompt builders and actual inline nudge expressions. This
         # catches drift in their role=user prefixes without loading the runtime.
         builders = extract(BODY / 'nova/checking/witness.py',
-                           {'build_challenge_turn', 'build_promise_turn'}, {})
+                           {'build_challenge_turn', 'build_promise_turn', 'build_not_shown_turn'}, {})
         nudges = [builders[name]('Fixture claim needs evidence') for name in
-                  ('build_challenge_turn', 'build_promise_turn')]
+                  ('build_challenge_turn', 'build_promise_turn', 'build_not_shown_turn')]
         tree = ast.parse(self.source.read_text(encoding='utf-8'))
         for node in ast.walk(tree):
             if not isinstance(node, ast.Dict):
@@ -292,7 +292,7 @@ class ContextBudget(unittest.TestCase):
                 self.fail(f'Internal prompt fixture missing at line {node.lineno}: {exc}')
             if isinstance(value, str) and value.startswith(('[System', '[reach_watcher', '[The cloud arbiter', '[The witness raised')):
                 nudges.append(value)
-        self.assertEqual(len(nudges), 15, 'Review every inline correction when prompt builders change')
+        self.assertEqual(len(nudges), 16, 'Review every inline correction when prompt builders change')
         for prefix in ('[System]', '[System Recovery Reconciliation]', '[System Recovery Hold]',
                        '[System request constraint]', '[System Result from ', '[System Error parsing JSON',
                        '[Your witness', '[reach_watcher', '[The cloud arbiter', '[The witness raised'):

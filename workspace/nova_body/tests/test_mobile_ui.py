@@ -251,12 +251,17 @@ class PhoneBrowser(unittest.TestCase):
         self.assertTrue(self.desk.picture.startswith("data:image/jpeg;base64,"))
         self.desk.chat[-1].update(
             reply="The latest check passed. <img src=x onerror=bad()>",
+            audit="INCOMPLETE",
             state="delivered",
         )
         tap("#online")
         shown("#turns article.nova")
         self.assertEqual(p.locator("article img").count(), 0)
+        shown("#turns .audit-note:has-text('Unverified')")
         self.snap("conversation")
+        self.desk.chat[-1]["audit"] = "PASS"
+        tap("#online")
+        p.locator("#turns .audit-note").wait_for(state="detached")
         p.fill("#text", "Do not lose me")
         tap("nav [data-action=workshop]")
         shown("#text")
