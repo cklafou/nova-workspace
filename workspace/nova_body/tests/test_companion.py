@@ -1,3 +1,4 @@
+# Last updated: 2026-12-28 22:06:28
 # @nova: Check the phone's chat adapter against a stand-in NovaChat socket: follow-ups, joined turns, refusals, odd events, lost links.
 """Everything goes through enter(), act() and replies(), over a real local WebSocket. No worker, model or saved chat is used."""
 

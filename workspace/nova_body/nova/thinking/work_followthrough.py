@@ -1,5 +1,5 @@
 # @nova: After a reply without a tool call on a job, deliver it and have Nova say DONE or take the next step in the same turn.
-# Last updated: 2026-12-28 20:34:24
+# Last updated: 2026-12-28 22:05:57
 """Let Nova, not the end of a message, decide when a job is finished.
 
 A reply without a tool call ends the turn, and nothing runs after a turn ends. On 2026-12-27 two jobs

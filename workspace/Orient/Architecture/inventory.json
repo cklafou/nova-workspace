@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-28T12:56:21+00:00",
-  "input_sha256": "36b8ff14c5af88c98bc72630e8899f7083633aabc27102097d761725ff19d7d9",
+  "generated_at": "2026-12-28T13:07:00+00:00",
+  "input_sha256": "6eb0c0e0a25deb386eac654504414f635b572522451aca311f45cc145b516ea3",
   "files": [
     {
       "path": "NovaChatOnly.cmd",
@@ -2861,7 +2861,7 @@
     {
       "path": "nova_body/nova/gateway/companion.py",
       "owner": "body",
-      "bytes": 21580
+      "bytes": 22212
     },
     {
       "path": "nova_body/nova/gateway/mobile.py",
@@ -3761,7 +3761,7 @@
     {
       "path": "nova_body/tests/test_companion.py",
       "owner": "body",
-      "bytes": 17502
+      "bytes": 18000
     },
     {
       "path": "nova_body/tests/test_computer_launch.py",
@@ -3831,7 +3831,7 @@
     {
       "path": "nova_body/tests/test_mobile_ui.py",
       "owner": "body",
-      "bytes": 10706
+      "bytes": 11056
     },
     {
       "path": "nova_body/tests/test_model_client.py",
@@ -4293,7 +4293,7 @@
     "nova_body/nova/acting/computer/viewport.py": "c6dbcca4da4ffc212c7ec07545974e4edcd8d22a40d4b8b6085a7b71537cdabf",
     "nova_body/nova/acting/computer/windows.py": "58794351ec278cd47514a0e5053a9e1fbc6b83aa7d72e73bc46ab9251115981f",
     "nova_body/nova/acting/tool_results.py": "0d4ed2c6ae6586c5d2fd4be5fbe554d61878d2fd927f47e5e2fba1eb7671c328",
-    "nova_body/nova/acting/tool_router.py": "9653bc4e77de202e8dd0eb5d8bfc633f53371d442e57d249c67e4369b9940d4f",
+    "nova_body/nova/acting/tool_router.py": "0e26118b289f943aad5d427302278ee5bc94747438790b3f16bd36d4a73a60f8",
     "nova_body/nova/checking/__init__.py": "344f60e2707638ce826818adb8c3f73095d64767e0a811152c371206697688db",
     "nova_body/nova/checking/audit_protocol.py": "21d4274fbca783a381e8bd88f9140b8aa41522f0ebf5b1f0499391e17c9037d1",
     "nova_body/nova/checking/evaluation/__init__.py": "690deb282895b83bc789a535777e37af31ab4c6c38305247b21876966b6d20de",
@@ -4307,7 +4307,7 @@
     "nova_body/nova/checking/evaluation/replay.py": "10bfbfb8e79727dd73198113d0852c3ed6119e9809fca49354c58f9ac269afd0",
     "nova_body/nova/checking/integrity.py": "486b9a3b40aab36a8d31158b76d37c00fe4e05e21e8accfee4b86da8f2f4bed9",
     "nova_body/nova/checking/verification.py": "273989038bd89bd5a27850b60d780136b7a5fc4a6165c7737eb2a2196df84aa1",
-    "nova_body/nova/checking/witness.py": "de3fd72e1fe138fe91658034386045ba48ca83e5bbcb36eb97ba1a80ff33649e",
+    "nova_body/nova/checking/witness.py": "5ec79bb0cf535613126eb3f3f60712558e696c0dabadcd3873fa560894f5002f",
     "nova_body/nova/context/__init__.py": "c2523e8e1d628c4e6b63be0beb999875bab3a503630d92a2ca18299c52261787",
     "nova_body/nova/context/budget.py": "08d928d1f27d766a8ca83d2b2528b10c97e0718e24edd0380480bf95df0fe592",
     "nova_body/nova/context/grounding.py": "7be611ae082e92ef91ac53d8f1c30d6c63f4da558bb6a97dd3f2530efff25350",
@@ -4324,7 +4324,7 @@
     "nova_body/nova/gateway/__init__.py": "9bddba1c1766a15666a12c08335abe4f501745eead3799955106b42612307002",
     "nova_body/nova/gateway/__main__.py": "0edc69d05e68843041058d195f4f08392ae3538ae63a1cac64b98dc6a199160f",
     "nova_body/nova/gateway/access.py": "b723980cce1f951425a8164fb3b95582ab0864715efb25bac7e78910c0394fc5",
-    "nova_body/nova/gateway/companion.py": "20cee1703a7ac55bb2521d19cda1f89f6acfb39c7e1c64615f7ea5c157f93cf6",
+    "nova_body/nova/gateway/companion.py": "ffc96c053decae52d6cd4f572cb710ae0266ff3e87a80517f17c2df3bda8c581",
     "nova_body/nova/gateway/mobile.py": "9be4501b4441ea773cf5c7c3b7691156d31a0588336f003a2d38671d89aeafec",
     "nova_body/nova/gateway/orbit.css": "3023f58e1495fc394e19d74ae1d9282d5f0109fe2454a43bfd8fbf6172c0b7a7",
     "nova_body/nova/gateway/orbit.html": "55ef2e9cd00cd2ea3b3dde0a5f82023b7abca233946d6c99a4563e5ce8b1e756",
@@ -4389,12 +4389,12 @@
     "nova_body/nova/thinking/discourse.py": "563a61a37da91ab8170e99668757472bc63355440ad0b72e87335125f5fdd7a7",
     "nova_body/nova/thinking/drives.py": "5061aca3de8d68f5c20ea4611a203e427fc5569a2173ef8f9a6edb64ac9a1ab5",
     "nova_body/nova/thinking/principals.py": "ae0cf8bae69c40d733cc13beb74626b9d57f677093d6078b1a206e44418f0e82",
-    "nova_body/nova/thinking/reply_loop.py": "da502cf7cd16f1e41efebbcec9145468295d5f041ab1a2dfaf9b59becddb4af2",
+    "nova_body/nova/thinking/reply_loop.py": "f170390948793b6e6aa452afde95d2375bc0e058158cfd3313cd49f6c38564af",
     "nova_body/nova/thinking/specialist_picker.py": "9c2caa993535faeb01d6e78bbedc934c62e3469257db1fcc0f0b2c49ba9da1a4",
     "nova_body/nova/thinking/task_board.py": "7aa17b2646ef1656cb0eddfc00cd28771363ad9e1942257326ddafa7c648ed86",
     "nova_body/nova/thinking/task_staging.py": "10bc19fb2222e8acbe66db78a80d281b103aec83db2ea7939339d1cf31a99fef",
     "nova_body/nova/thinking/wake_cycle.py": "36f6389c29e9deceee9112c5e257dbd51fcddf7c38affedc7aef9f64972b4dd8",
-    "nova_body/nova/thinking/work_followthrough.py": "c0caa43820b290eda0ffde9e6dbd87d5cdbedb4a7354ee97c46175ca336ceb7f",
+    "nova_body/nova/thinking/work_followthrough.py": "ff0ac6a04203ee8744aae6e97c3ad12bd982bc526725080057a9118052acbfa4",
     "nova_body/nova_computer/HANDS.cmd": "0628259995f01a2b258671fcd94e91cd07568c1eb494e4db8b0aaf882810f485",
     "nova_body/nova_computer/PLUCK_CHECK.cmd": "6db6e29fbcd1f338c0584da3f305593e0d3b3e62625bd60453a3ae43686701b1",
     "nova_body/nova_computer/REACH.cmd": "6f38e46f47ea7bc4cb3e59847d1ac1d466c6dc062b5cec2c88c71e9a2a08b2d3",
@@ -4498,10 +4498,10 @@
     "start_llama_qwen36.cmd": "3297f9b8977d45d037c3043c9bafccd4c8f6a737a5dae5eb7f88dc171c6a2fb0"
   },
   "document_hashes": {
-    "README.md": "dbb06071a5130ff035b49501246797ad326c303c0fd95398006ef20e4206c3fc",
-    "ARCHITECTURE.md": "fa74c19cf119649577e1d397adb8e64526886aaaf2bc65e04230f3a900f9ddd7",
-    "OPERATIONS.md": "9e84ed4556a57e2354e63e00c0293e7bab50041940253c59e784e57390dfa11b",
-    "INDEX.md": "c15e1d9a9d3c091b582518fa82b3cfe23514c1f2b6c49bf9f88dcf97287632d6"
+    "README.md": "6324db5e22f4a9868a31f3f8a75a1e488ede1b02b103fee6d379e10dd722e77b",
+    "ARCHITECTURE.md": "c396ff86489d595964a44ace5ef199d88260c68e64444060b26a029493093a6b",
+    "OPERATIONS.md": "482c12bb50c705e59bd0200d913d3e63059ccb8b282085fa39c9743403925d7e",
+    "INDEX.md": "a31bb5973dd98ec1cf8ee79c206dc4093667545928b3735e2cd4c476e491109e"
   },
   "review_needed": [
     "ARCHITECTURE.md#Memory and learning",
