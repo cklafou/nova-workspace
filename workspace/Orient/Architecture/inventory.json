@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-28T21:46:52+00:00",
-  "input_sha256": "d4d12058e86fffe0bb01011eec559482cd85c6550c3fcac9e319e15df941f162",
+  "generated_at": "2026-12-28T21:58:05+00:00",
+  "input_sha256": "7af96ce6b2f04e50a9c5bde0d18416918ebe1464215f4ee14ee20508c0f75e56",
   "files": [
     {
       "path": "NovaChatOnly.cmd",
@@ -4082,7 +4082,7 @@
     "general_tools/faces/voice_gateway/check_voice_ready.py": "73d5fb2e759f7e548d3cad72d82796a97738c6c175df43653faed79d1769947a",
     "general_tools/faces/voice_gateway/committer.py": "c604818317a1b9d9cf1c4bf45a95acd29996c07dc662fc85e7d5389a67d7a95a",
     "general_tools/faces/voice_gateway/config.py": "6a7664938aa821f88b319ee5122dc6cb547fb17de5f968ff4314a195b54a7842",
-    "general_tools/faces/voice_gateway/control_worker.py": "a29c3ccb0688d9fe129d143ce24826cbc5b1877abf83c275b4624fc3f18a2aeb",
+    "general_tools/faces/voice_gateway/control_worker.py": "6e158495553b4d80edd5248abca89062578a15e86d01be618ee21d22f44fc1f4",
     "general_tools/faces/voice_gateway/fetch_models.cmd": "6ab2e3a80b430fef5b3426996919ba77f14b0e3e01cd1473a04a84c35a967b4a",
     "general_tools/faces/voice_gateway/gateway.py": "7dc83a89ac3b584ccc28734518e6e325a81074d2210513eca2bbe164738d14e4",
     "general_tools/faces/voice_gateway/nova_link.py": "d77466ecb460d1348c8c7a9eb004d14d2c0e447d6322e8059b13890b38d356c4",
@@ -4320,7 +4320,7 @@
     "nova_body/nova/checking/evaluation/dev/__init__.py": "38be17d83a2d6099a45a7814201eb20c3fa0ce22df25921e4d0e8be82c81c065",
     "nova_body/nova/checking/evaluation/dev/build_dev_v1.py": "5fcb293173df506398556ab971fb4ddea553cc8396caa826d169738043731518",
     "nova_body/nova/checking/evaluation/extract_golden.py": "bc6a51ca973354e66f1e237020681093599f5c243550db8b60673a143ce4c710",
-    "nova_body/nova/checking/evaluation/replay.py": "9a4c6f658da4c6fa81a49c74191e7a72df2be387372a060e2fd880daffccf9de",
+    "nova_body/nova/checking/evaluation/replay.py": "d1442da57c3d9b129e9f2aea28bf56cc6e2764769d3bd17255b04907540e70a3",
     "nova_body/nova/checking/integrity.py": "d40fa0adbf93a1f2ba99642abedb9fe5e2dab402bd5027332779bdc1a10d20ce",
     "nova_body/nova/checking/verification.py": "50fd06b0bba54b604d28c426782c4334af7b62d87b5c3647fdaf377514c1fab3",
     "nova_body/nova/checking/witness.py": "27cf679b23cc21227700c2c4bd7a67b4fd9f1bb015f5490eb9feacae2938e8b3",
@@ -4514,10 +4514,10 @@
     "start_llama_qwen36.cmd": "3297f9b8977d45d037c3043c9bafccd4c8f6a737a5dae5eb7f88dc171c6a2fb0"
   },
   "document_hashes": {
-    "README.md": "f0ac75cf802f3ea7c491b5f4c5ce98d696900d68748f1cc550c1e7c337c461db",
-    "ARCHITECTURE.md": "74eb6bd7d72163a7e60f01c57280a7fd753cfb100974213f227eb6412f9b1b4c",
-    "OPERATIONS.md": "d0e7e731fdb68d14aeffb07b383a71df35ff4b1cb1d7bf9dcc9108349fe2c480",
-    "INDEX.md": "7e9d27bb77e0b72b582a66f7e30ee933e2fbf306766052c49461be1c8db9f864"
+    "README.md": "c016668bcf1d03d729a8c32190d36aa9511ed80d3031cff40ba1056a5f66e1db",
+    "ARCHITECTURE.md": "4b05f05ef31e19d03abda573bf4bea3af2616fec10cb526978a42df50fb3952e",
+    "OPERATIONS.md": "3238e887f7f44e7ebf3606c08bf68af01336a76ab8ffae9b271f7c0b6afc0199",
+    "INDEX.md": "9f1c393db30e48a8e6b373886182c689d6d8b67b741f18967acd4d7d4f56ca73"
   },
   "review_needed": [
     "ARCHITECTURE.md#Body faculties",
