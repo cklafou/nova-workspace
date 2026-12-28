@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-28T21:38:10+00:00",
-  "input_sha256": "655230117b9d14ca52bd9ba2b76dd3ddb2865ec9348525559b96596e3718a33e",
+  "generated_at": "2026-12-28T21:40:45+00:00",
+  "input_sha256": "5392affe5a5ae1e7ff25e04f69e7f2deaf2aaff57a10ae939d3bca0005c3ec78",
   "files": [
     {
       "path": "NovaChatOnly.cmd",
@@ -4001,7 +4001,7 @@
     "general_tools/faces/nova_chat/orchestrator.py": "237717cc8cfbde13bbaa5ad49f217e83f93203c46adaf51ffbc4402c32fd00d9",
     "general_tools/faces/nova_chat/response_events.py": "d76bbf82b8e1803b81995c5b34da4034ca03b4b485f0774b4ddc4e38500ff777",
     "general_tools/faces/nova_chat/runtime_host.py": "393b570e92da7a94724032adcc76672a835f091418d9a2e54250fd9dfd805a9e",
-    "general_tools/faces/nova_chat/server.py": "09def866ae891fbd314cba768ff3820c9ac916a63ee7a34e55e6c0b7e0f1ccd7",
+    "general_tools/faces/nova_chat/server.py": "e959831518bdc738a74e67f1668991ca9e9ecb7e293fe7919b0a121360498e25",
     "general_tools/faces/nova_chat/server_runner.py": "793f6477046483fa400bfd998ce67d9ba6cdf483fb89aab1d987056723560bf8",
     "general_tools/faces/nova_chat/session_manager.py": "626e4069eefc9ada97ee2653d00f982e345dbf92445a98477323abb92f7ac80e",
     "general_tools/faces/nova_chat/static/collaboration.css": "4a8322810a513df7b78f8ab9b780b823e529b06990913f23a99a80564d29e37e",
@@ -4037,7 +4037,7 @@
     "general_tools/faces/nova_chat/tests/test_updater_integration.py": "5038d895e87768813b6470ec24946edfb1eb6c351f60ec5dc8298edf517fd494",
     "general_tools/faces/nova_chat/tests/test_voice_control.py": "3ff521c6e9e4be45afed0a9ff4e6341270e5dfe84ac652b9c82b0eb4c1f15da3",
     "general_tools/faces/nova_chat/tests/test_voice_package_imports.py": "a87b56193fa6a2c8f4b4da95ab32cff3e67fc1046655921e50e77d0013d5c4f9",
-    "general_tools/faces/nova_chat/tests/test_voice_transport.py": "e127ed7c6e21a37d51797a8218b538388373b99460d7cdfaad4f5ac707b7a063",
+    "general_tools/faces/nova_chat/tests/test_voice_transport.py": "0dc691e98912b03dad72719db846d17f4919009a869b19c96228bcf641ccc6aa",
     "general_tools/faces/nova_chat/transcript.py": "5e2d065df0087228d5604bbf51651375a5a5202edf0889daf90ec159ae1b900d",
     "general_tools/faces/nova_chat/voice_control.py": "9e3ae421943ac4a23648f0ae8bf2fe4727db1a5f4919104436634580592942e3",
     "general_tools/faces/nova_chat/widget_data.py": "4f33a948073a92e5c693a547d8549d84db3bac67df77578f49559dce1cc7d31a",
@@ -4405,7 +4405,7 @@
     "nova_body/nova/thinking/discourse.py": "b36e7d54778c03a5bb11c3766a6d21472810c7b7b0b5c26834884b2453908369",
     "nova_body/nova/thinking/drives.py": "e6836bbdf05daba8c41b0714cfa81da06308be94fb718d3c1e0504d4eb49f879",
     "nova_body/nova/thinking/principals.py": "a5adfba8daaca8e798ad1f8cb9b736252736fb919aba82bcc98f1b25be4c4fb2",
-    "nova_body/nova/thinking/reply_loop.py": "b1032b147689981e044a858134bfc71662c9c0d74cfc3939b8adfdf17e2dbdad",
+    "nova_body/nova/thinking/reply_loop.py": "0c24735ba0067d1e2b5b261c58725320eff2028a276b772c730552e3c1be9cd3",
     "nova_body/nova/thinking/specialist_picker.py": "0efa75ebe2a3e873c6753f8b5b3d6f43da34bf9dd63d6655f021891cf2d9857a",
     "nova_body/nova/thinking/task_board.py": "d8e6dcd50b0bee7dddfad8695b41a93756fd404f9374c33363649e6fccbb3448",
     "nova_body/nova/thinking/task_staging.py": "c4f25153e554b8a78a6e973cfdcb20e4399f743ab787ac62d8b7fcd1dde9baaa",
@@ -4514,10 +4514,10 @@
     "start_llama_qwen36.cmd": "3297f9b8977d45d037c3043c9bafccd4c8f6a737a5dae5eb7f88dc171c6a2fb0"
   },
   "document_hashes": {
-    "README.md": "5ee0f94fbb684a889fbfcc837cfe8fe7128daa4d5a57c90801ace015d27e0e68",
-    "ARCHITECTURE.md": "760df8a815d5ba8005601dfd32791763ffeb47fc09349a59e5f9a331fb5a4f74",
-    "OPERATIONS.md": "b6a61876ecba1eb26b5ba31815751c14fa709e0f925420ec3153f0aae82effe6",
-    "INDEX.md": "e8ac8a94f8428859180fe6e543c61cc3b43701719a03498a2ccf0c08c23643b6"
+    "README.md": "4bb97a7ff3ff6ad806d931fc522598f9a2d05c08cc80d5c2b6123b7175db4989",
+    "ARCHITECTURE.md": "baa495224c934f9b7312f59d7b055d44e4120521b4384a64f76fdb70ca913332",
+    "OPERATIONS.md": "382517320dbf8430a3b501ef560ffdc5d672ab210361f2cfc1de66aa9e50968a",
+    "INDEX.md": "7ddc71772c27d3646096c0f143ce8d2d5873c4019bc2e022dd8eb3dd1bb64701"
   },
   "review_needed": [
     "ARCHITECTURE.md#Body faculties",
