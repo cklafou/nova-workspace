@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 06:37:37
+# Last updated: 2026-12-29 07:37:57
 """capability_inventory: list my own tools from disk."""
 CASES = [
     {"name": "lists everything", "args": {}, "expect_contains": "dir_shape"},

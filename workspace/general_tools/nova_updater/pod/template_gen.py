@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 06:36:58
+# Last updated: 2026-12-29 07:37:18
 # @nova: Compatibility entry for general_tools.upkeep.nova_updater.pod.template_gen; implementation lives at general_tools/upkeep/nova_updater/pod/template_gen.py.
 import sys as _sys
 from pathlib import Path as _Path

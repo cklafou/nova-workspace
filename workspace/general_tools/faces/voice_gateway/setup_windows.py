@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 06:36:58
+# Last updated: 2026-12-29 07:37:17
 # @nova: Install the isolated Windows CPU voice dependencies and verified local Whisper/Silero/Moonshine assets.
 """Run with Python 3.12: python setup_windows.py. No microphone, playback or Nova startup.
 

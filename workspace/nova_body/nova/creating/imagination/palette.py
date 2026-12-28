@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 06:36:58
+# Last updated: 2026-12-29 07:37:18
 # @nova: Her palette — the mediums she can paint in, and what each one is FOR.
 """
 nova/creating/imagination/palette.py — what Nova can paint with

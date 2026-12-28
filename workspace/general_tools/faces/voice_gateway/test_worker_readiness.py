@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 06:36:58
+# Last updated: 2026-12-29 07:37:17
 # @nova: Regress Windows control-pipe startup and local speech readiness/segmentation using isolated fixtures, without opening audio devices.
 import asyncio
 import importlib.util

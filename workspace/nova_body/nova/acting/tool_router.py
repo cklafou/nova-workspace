@@ -5,7 +5,7 @@ if __package__ in (None, ''):
     from pathlib import Path as _BootstrapPath
     _bootstrap_sys.path.insert(0, str(_BootstrapPath(__file__).resolve().parents[2]))
 # @nova: Routes Nova tool calls to body faculties and records execution outcomes.
-# Last updated: 2026-12-29 06:27:11
+# Last updated: 2026-12-29 07:27:31
 
 
 from nova_paths import workspace_path

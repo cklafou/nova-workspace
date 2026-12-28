@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 06:36:58
+# Last updated: 2026-12-29 07:37:18
 # @nova: Compatibility entry for nova.settings.config; implementation lives at nova_body/nova/settings/config/__init__.py.
 import sys as _sys
 from pathlib import Path as _Path

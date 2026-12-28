@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 06:36:58
+# Last updated: 2026-12-29 07:37:18
 # @nova: Command line for the model updater: check, search, inventory, plan, install and training bundles, for testing and for agents.
 """python -m nova_updater <command> [options]
 

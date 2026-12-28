@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 06:36:58
+# Last updated: 2026-12-29 07:37:17
 # @nova: Compatibility entry for general_tools.maps.architecture_map.migration_inventory; implementation lives at general_tools/maps/architecture_map/migration_inventory.py.
 import sys as _sys
 from pathlib import Path as _Path

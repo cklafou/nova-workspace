@@ -1,5 +1,5 @@
 # @nova: Verify that tool lifecycle identifiers match canonical receipts on success, refusal and exceptions.
-# Last updated: 2026-12-29 06:35:20
+# Last updated: 2026-12-29 07:35:38
 import json
 from pathlib import Path
 import sys

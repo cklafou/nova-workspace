@@ -1,2 +1,2 @@
-# Last updated: 2026-12-29 06:36:58
+# Last updated: 2026-12-29 07:37:18
 # @nova: Marks pod/ as a package so tests can import template_gen; the pod scripts themselves run standalone on the GPU machine.

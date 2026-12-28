@@ -1,5 +1,5 @@
 # @nova: Guard audit evidence visibility, verdict precedence, image bounds and diagnostic redaction.
-# Last updated: 2026-12-29 06:22:56
+# Last updated: 2026-12-29 07:23:17
 import sys
 import json
 from pathlib import Path

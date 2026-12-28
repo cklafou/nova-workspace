@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 06:35:19
+# Last updated: 2026-12-29 07:35:36
 # @nova: Parses model repository and GGUF file names (Qwen first) into version, size, variant and quant so releases can be compared.
 """Model-name parsing for update checks. Pure functions, no I/O.
 

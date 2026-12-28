@@ -1,5 +1,5 @@
 # @nova: Nova module at nova_body/nova/runtime/operations.py.
-# Last updated: 2026-12-29 06:27:11
+# Last updated: 2026-12-29 07:27:31
 """Shared cancellation for generation and the subprocesses it owns."""
 from __future__ import annotations
 # Support direct script execution from any working directory.

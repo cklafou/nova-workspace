@@ -1,5 +1,5 @@
 # @nova: Nova module at nova_body/nova/acting/computer/session.py.
-# Last updated: 2026-12-29 06:35:19
+# Last updated: 2026-12-29 07:35:36
 """Keep the selected WSL guest alive between tool calls, without a visible terminal.
 
 Systemd services alone do not keep WSL running. An owned stdin pipe does: EOF on

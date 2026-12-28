@@ -1,5 +1,5 @@
 # @nova: Launch the full Nova stack or an explicit chat-only controller without starting her body.
-# Last updated: 2026-12-29 06:31:32
+# Last updated: 2026-12-29 07:31:51
 """
 nova_start.py  --  Project Nova one-shot launcher / orchestrator
 ================================================================
