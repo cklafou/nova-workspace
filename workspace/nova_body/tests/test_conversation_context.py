@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 04:37:18
+# Last updated: 2026-12-29 05:37:27
 # @nova: Verify body-owned and face-delegated conversation formatting preserve frozen clock, labels, images and provider payloads without services.
 import ast
 from copy import deepcopy

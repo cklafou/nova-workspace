@@ -1,5 +1,5 @@
 # @nova: Expose Nova's executive faculties, task board, runtime settings and body-owned context assembly.
-# Last updated: 2026-12-29 04:36:42
+# Last updated: 2026-12-29 05:36:47
 """
 nova_cortex -- Nova's executive cortex package.
 

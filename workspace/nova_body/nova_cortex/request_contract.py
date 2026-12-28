@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 04:36:42
+# Last updated: 2026-12-29 05:36:47
 # @nova: Compatibility entry for nova.context.request_contract; implementation lives at nova_body/nova/context/request_contract.py.
 import sys as _sys
 from pathlib import Path as _Path

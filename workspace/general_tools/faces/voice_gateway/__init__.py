@@ -1,3 +1,3 @@
-# Last updated: 2026-12-29 04:36:41
+# Last updated: 2026-12-29 05:36:46
 # @nova: voice_gateway — Cole's microphone to Nova. A comms tool (pluck test: her body is
 # untouched; this only speaks nova_chat's WebSocket from outside). See README.md.

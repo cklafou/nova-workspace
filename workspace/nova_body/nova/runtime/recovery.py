@@ -1,5 +1,5 @@
 # @nova: Persist restartable body work and fail closed before uncertain side effects can be repeated.
-# Last updated: 2026-12-29 04:26:41
+# Last updated: 2026-12-29 05:26:42
 """Atomic body-relative checkpoints; never claim exactly-once external execution.
 
 A start receipt without a durable terminal result is uncertain. Only explicit

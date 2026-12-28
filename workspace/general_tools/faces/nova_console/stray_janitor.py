@@ -1,5 +1,5 @@
 # @nova: Stray-console janitor — the safety net under the Nova Console.
-# Last updated: 2026-12-29 04:36:41
+# Last updated: 2026-12-29 05:36:46
 #
 # WHAT IT CAN DO:  find console windows that belong to Nova's process tree, HIDE them, and report
 #                  that they appeared — into ONE deduped "Strays" tab.

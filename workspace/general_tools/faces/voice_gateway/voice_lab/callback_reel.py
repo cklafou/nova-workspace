@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 04:36:41
+# Last updated: 2026-12-29 05:36:46
 # @nova: Turn the current voice contenders into a chaptered, phone-friendly listening reel.
 """Run with Windows Python, Pillow and imageio-ffmpeg after creating callbacks.json."""
 from pathlib import Path

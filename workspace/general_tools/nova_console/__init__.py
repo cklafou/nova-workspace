@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 04:36:41
+# Last updated: 2026-12-29 05:36:47
 # @nova: Compatibility entry for general_tools.faces.nova_console; implementation lives at general_tools/faces/nova_console/__init__.py.
 import sys as _sys
 from pathlib import Path as _Path

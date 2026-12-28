@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 04:36:41
+# Last updated: 2026-12-29 05:36:46
 # @nova: Verify natural-pause and in-flight recognition continuation stay one bounded gated conversational turn without audio hardware.
 import asyncio
 import sys

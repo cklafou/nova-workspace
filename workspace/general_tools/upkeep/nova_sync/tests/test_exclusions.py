@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 04:37:17
+# Last updated: 2026-12-29 05:37:25
 # @nova: Guards the watcher and git rules that keep agent transport, task copies, avatar files and the work queue out of autosave.
 """Exclusion rules shared by the sync watcher and workspace/.gitignore (2026-10-03)."""
 _NOVA_WORKSPACE_ROOT = next((_p for _p in __import__("pathlib").Path(__file__).resolve().parents if (_p / "nova_body" / "nova_paths.py").is_file()), __import__("pathlib").Path(__file__).resolve().parents[4])

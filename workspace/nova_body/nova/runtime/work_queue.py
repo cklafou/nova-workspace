@@ -1,5 +1,5 @@
 # @nova: Persists leased events and memory work with bounded retries and visible failures.
-# Last updated: 2026-12-29 04:35:04
+# Last updated: 2026-12-29 05:35:06
 """Durable, leased work queue. UI notifications remain a separate, lossy stream."""
 # Support direct script execution from any working directory.
 if __package__ in (None, ''):

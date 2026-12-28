@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 04:36:41
+# Last updated: 2026-12-29 05:36:46
 # @nova: Assemble Observatory offline from a checked guide and its reviewed source inventory.
 """Build from the Git edition or the private guide. Output always stays outside tracked source."""
 from pathlib import Path

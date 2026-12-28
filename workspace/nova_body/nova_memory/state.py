@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 04:36:42
+# Last updated: 2026-12-29 05:36:47
 # @nova: Compatibility entry for nova.memory.state; implementation lives at nova_body/nova/memory/state.py.
 import sys as _sys
 from pathlib import Path as _Path
