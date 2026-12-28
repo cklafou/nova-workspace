@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 23:14:54
+# Last updated: 2026-12-29 00:15:05
 # @nova: Run Observatory's private phone endpoint and present a local pairing, status and revocation window.
 from __future__ import annotations
 

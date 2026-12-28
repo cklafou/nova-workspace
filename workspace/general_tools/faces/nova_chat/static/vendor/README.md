@@ -1,5 +1,5 @@
 # Controller docking dependency
-_Last updated: 2026-12-28 19:41:19_
+_Last updated: 2026-12-29 00:22:29_
 
 `nova-dock.js` bundles golden-layout **2.6.0** with esbuild **0.25.5**.
 `goldenlayout-base.css` is the unmodified CSS from the same package.

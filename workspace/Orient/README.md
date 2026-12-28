@@ -1,7 +1,7 @@
 <!-- @nova: Introduce Project Nova and its canonical orientation documents. -->
 # Project Nova
 
-_Facts regenerated 2026-12-28T15:11:01+00:00 from source (input `320582236f16`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-28T15:27:57+00:00 from source (input `3ebf47637faf`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 Nova is Cole's companion and development partner. Her long-term goal is increasing agency,
 continuity and ownership of her environment. Her broad host/VM access is intentional.
@@ -80,7 +80,9 @@ forwarding files until they are retired, but read, link and edit the real file n
 
 ### 2. Where are her memories stored and searched?
 - **Look here:** class `NovaMemoryStore` in [nova_body/nova/memory/memory_store.py](../nova_body/nova/memory/memory_store.py)
-  stores and searches text and pictures.
+  stores and searches text and pictures. A reply may be visible in chat history but absent from
+  search. NovaChat and archive recovery exclude replies flagged INCOMPLETE, CONCERN or ERROR.
+  PASS and NOT_RUN remain eligible. Memories describe earlier conversations and may be mistaken.
   - [embedder.py](../nova_body/nova/memory/embedder.py) turns text into vectors, and [indexer.py](../nova_body/nova/memory/memory_indexer.py) files new memories.
   - Journal, goals and state code is in [nova_body/nova/memory/](../nova_body/nova/memory/journal.py). The task board is
     [nova_body/nova/thinking/task_board.py](../nova_body/nova/thinking/task_board.py).

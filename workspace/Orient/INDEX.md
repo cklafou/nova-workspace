@@ -1,7 +1,7 @@
 <!-- @nova: Inventory project source and documentation without exposing personal records or secrets. -->
 # Project file index
 
-_Facts regenerated 2026-12-28T15:11:01+00:00 from source (input `320582236f16`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-28T15:27:57+00:00 from source (input `3ebf47637faf`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 Canonical inventory owned by Orient. Secrets, personal history, stores, caches, archives and large model weights are omitted from the documentation inventory. The ownership table in Architecture describes those stores. Links are local; sync transports this output.
 
@@ -505,7 +505,7 @@ Canonical inventory owned by Orient. Secrets, personal history, stores, caches, 
 - [nova_body/nova/memory/goals.py](../nova_body/nova/memory/goals.py) — Nova module at nova_body/nova/memory/goals.py.
 - [nova_body/nova/memory/journal.py](../nova_body/nova/memory/journal.py) — Nova module at nova_body/nova/memory/journal.py.
 - [nova_body/nova/memory/log_reader.py](../nova_body/nova/memory/log_reader.py) — Nova module at nova_body/nova/memory/log_reader.py.
-- [nova_body/nova/memory/memory_backfill.py](../nova_body/nova/memory/memory_backfill.py) — Nova module at nova_body/nova/memory/memory_backfill.py.
+- [nova_body/nova/memory/memory_backfill.py](../nova_body/nova/memory/memory_backfill.py) — Rebuild searchable memory from eligible archived chat and journal records.
 - [nova_body/nova/memory/memory_indexer.py](../nova_body/nova/memory/memory_indexer.py) — Warm shared recall encoders at boot and durably index memories with visible failures and bounded retries.
 - [nova_body/nova/memory/memory_store.py](../nova_body/nova/memory/memory_store.py) — Store and retrieve Nova semantic memories with a single shared LanceDB store per process.
 - [nova_body/nova/memory/remembered.py](../nova_body/nova/memory/remembered.py) — Keep what Cole and his trusted team tell Nova to keep, checked against their real words and shown to her in every chat.

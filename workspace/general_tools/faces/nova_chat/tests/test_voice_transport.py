@@ -108,6 +108,7 @@ class TransportHarness(unittest.IsolatedAsyncioTestCase):
             asyncio=asyncio, json=json, uuid=uuid, datetime=datetime, time=time,
             ResponseEvents=events_module.ResponseEvents,
             normalize_request_id=events_module.normalize_request_id,
+            may_become_memory=events_module.may_become_memory,
             normalize_register=NORMALIZERS['normalize_register'],
             session_mgr=self.session, broadcast=broadcast,
             _nova_lifecycle=types.SimpleNamespace(pending=False),
@@ -330,6 +331,29 @@ class TransportHarness(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len([e for e in self.events if e['type'] == 'message_segment']), 1)
         self.assertEqual(self.terminal()[0]['delivery'], 'delivered')
         self.assertEqual(self.terminal()[0]['segment_count'], 1)
+
+    async def test_an_unproven_reply_is_delivered_but_never_comes_back_as_a_memory(self):
+        """A past assertion must not become evidence of current completion."""
+        for status, remembered in (('PASS', True), ('NOT_RUN', True), ('INCOMPLETE', False), ('CONCERN', False), ('ERROR', False)):
+            for segmented in (True, False):
+                with self.subTest(status=status, segmented=segmented):
+                    self.events.clear()
+                    words = f'The record says member {status} {segmented}.'
+                    async def provider(_name, transcript, **sinks):
+                        turn, audit = sinks['steering'], dict(status=status, source='fixture', reason='fixture')
+                        if segmented:
+                            await sinks['on_segment'](words, dict(turn_id=turn.turn_id, segment_index=1, input_revision=0,
+                                audit=dict(audit, turn_id=turn.turn_id, input_revision=0)))
+                        await sinks['on_audit'](audit)
+                        self.assertTrue(turn.try_seal())
+                        await sinks['on_done'](words)
+                    index = self.ns['memory_indexer'] = types.SimpleNamespace(add_message=Mock())
+                    _, _, task, _ = self.start_body_response(provider)
+                    await asyncio.wait_for(task, 2)
+                    self.assertEqual(self.terminal()[0]['content'], words)
+                    self.assertEqual(self.transcript.messages[-1]["response_metadata"]["audit"]["status"], status)
+                    self.assertIn(words, [m['content'] for m in self.transcript.messages])
+                    self.assertEqual([c.args[0] for c in index.add_message.call_args_list], [words] if remembered else [])
 
     async def test_failed_segment_sink_is_not_counted_as_committed_delivery(self):
         async def provider(_name, transcript, **sinks):
@@ -848,6 +872,27 @@ class TransportHarness(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(end['request_id'])
         self.assertEqual(end['audit']['status'], 'NOT_RUN')
         self.assertEqual(self.transcript.messages[-1]['content'], 'A fresh update.')
+
+    def test_bad_or_missing_audit_does_not_opt_in_to_recall(self):
+        for audit in (None, {}, "PASS", {"status": "unknown"}, {"status": []}):
+            self.assertFalse(events_module.may_become_memory(audit))
+
+    async def test_promoted_update_respects_its_parent_audit_for_indexing(self):
+        for status in ("PASS", "NOT_RUN", "ERROR", "CONCERN", "INCOMPLETE"):
+            with self.subTest(status=status):
+                self.events.clear()
+                index = self.ns["memory_indexer"] = types.SimpleNamespace(add_message=Mock())
+                words = f"Update for {status}."
+                async def provider(*args, **sinks):
+                    await sinks["on_audit"]({"status": status})
+                    await sinks["on_done"]("Work log. FOR COLE: " + words)
+                await self.response(provider, hb_ctx=Transcript(), cole_pending=False)
+                self.assertEqual(self.terminal()[0]["audit"]["status"], "NOT_RUN")
+                self.assertEqual(self.transcript.messages[-1]["content"], words)
+                stored = self.transcript.messages[-1]["response_metadata"]["audit"]["status"]
+                self.assertEqual(stored, "NOT_RUN" if status == "PASS" else status)
+                self.assertEqual([entry.args[0] for entry in index.add_message.call_args_list],
+                                 [words] if status in ("PASS", "NOT_RUN") else [])
 
     async def test_quiet_silent_tick_does_not_emit_a_spoken_terminal(self):
         async def provider(*args, **sinks):

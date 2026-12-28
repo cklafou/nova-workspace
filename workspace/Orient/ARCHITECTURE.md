@@ -1,7 +1,7 @@
 <!-- @nova: Describe Nova faculties, ownership boundaries and execution paths. -->
 # Architecture and ownership
 
-_Facts regenerated 2026-12-28T15:11:01+00:00 from source (input `320582236f16`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-28T15:27:57+00:00 from source (input `3ebf47637faf`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 ## Execution path
 
@@ -61,7 +61,8 @@ The usual path is:
    remains Nova's. A visible warning stays on an unresolved reply.
 6. **Retain the result.** The face durably stores committed segments before publishing them,
    then reconciles the final aggregate without replaying each part. The body retains input
-   coverage and work checkpoints; memory indexing runs asynchronously. A useful segment can be
+   coverage and work checkpoints. Semantic indexing runs asynchronously for eligible replies
+   and segments. See [Memory and learning](#memory-and-learning). A useful segment can be
    delivered while the same work continues. The final-admission seal leaves later inputs for
    the next turn rather than silently attaching them to an already committed answer.
 
@@ -245,10 +246,14 @@ separately. Their availability is not established by source imports.
 
 ## Memory and learning
 
-> ⚠ **Review needed.** Since this section was reviewed (2026-11-04): changed `nova_body/nova/thinking/drives.py`. Re-read it against the code, update it in `general_tools/maps/architecture_map/orient.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "ARCHITECTURE.md#Memory and learning"`.
-
 SELF/core and personal memory files ground each turn. Semantic recall uses LanceDB and an
-asynchronous indexer; the raw journals/transcripts and vector store serve different purposes.
+asynchronous indexer. Chat history preserves what people said, including disputed claims.
+NovaChat checks each generated reply or committed segment before queuing it. The body helper
+`may_become_memory` accepts PASS and NOT_RUN. A promoted autonomous excerpt inherits an
+exclusion from its source. INCOMPLETE, CONCERN, ERROR and unrecognized audits stay out of the
+semantic index. Archive recovery respects the saved audit and keeps legacy rows without one.
+An eligible memory may still be wrong. The recall header directs Nova to check current state
+before acting, especially when another submission could duplicate an earlier one.
 Both chat and headless execution receive body-owned context. A durable queue retains failed
 writes for retry. Five expired worker leases become a visible failure, and a completed event key
 can be submitted again; outstanding work still deduplicates. Failed jobs require explicit retry. Recovery indexes intact archived records without rewriting them; malformed rows
@@ -276,6 +281,8 @@ prove argument compatibility, not adapter loading, VRAM use or application of sc
 Drives/wants and the hormone design are not evidence of online weight learning. Keep implemented controls distinct from biological analogies.
 
 ## Runtime evidence and open modernization work
+
+> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/nova/memory/memory_store.py`. Re-read it against the code, update it in `general_tools/maps/architecture_map/orient.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "ARCHITECTURE.md#Runtime evidence and open modernization work"`.
 
 **December 28 evidence check.** In a local practice run, Nova reported an external result
 that the supplied screenshots did not establish. The previous loop delivered the incomplete

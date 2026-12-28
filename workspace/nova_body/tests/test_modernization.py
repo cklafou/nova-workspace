@@ -266,6 +266,25 @@ class DurableWork(unittest.TestCase):
         self.assertEqual(source.read_text(encoding='utf-8'),original)
         self.assertEqual(result['queue']['counts']['pending'],1)
 
+    def test_backfill_respects_audits_in_plain_and_compressed_chats(self):
+        import gzip
+        from nova.memory import memory_backfill as backfill
+        root = self.path.parent
+        sessions = root / "logs" / "chat_sessions"
+        sessions.mkdir(parents=True)
+        rows = [{"content": "legacy"}, {"content": "question", "author": "User"}]
+        for status in ("PASS", "NOT_RUN", "INCOMPLETE", "ERROR", "CONCERN", "unexpected"):
+            rows.append({"content": status, "response_metadata": {"audit": {"status": status}}})
+        raw = "".join(json.dumps(row) + chr(10) for row in rows).encode()
+        for ext, data in (("", raw), (".gz", gzip.compress(raw))):
+            (sessions / ("record_chat.jsonl" + ext)).write_bytes(data)
+        queue = MagicMock()
+        with patch.object(backfill, "body_path", lambda *p: root.joinpath(*p)):
+            result = backfill.enqueue_records(queue)
+        self.assertFalse(result["errors"])
+        self.assertEqual([entry.args[0]["content"] for entry in queue.put.call_args_list],
+                         ["legacy", "question", "PASS", "NOT_RUN"] * 2)
+
     def test_cached_hash_does_not_acknowledge_an_evicted_record(self):
         from nova.memory.memory_store import NovaMemoryStore
         from nova.memory.embedder import content_hash

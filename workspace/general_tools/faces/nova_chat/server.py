@@ -29,7 +29,7 @@ from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from general_tools.faces.nova_chat.response_events import ResponseEvents, normalize_request_id
+from general_tools.faces.nova_chat.response_events import ResponseEvents, may_become_memory, normalize_request_id
 from nova.runtime.model.model_calls import normalize_register
 from general_tools.faces.nova_chat.transcript import Transcript
 from general_tools.faces.nova_chat.session_manager import SessionManager
@@ -2212,7 +2212,7 @@ async def _run_ai_response_owned(ai_name: str, client_mod, msg_id: str,
             _mirror_to_runtime(ai_name, text)
         except Exception as error:
             print(f"[segments] runtime mirror failed: {type(error).__name__}")
-        if memory_indexer:
+        if memory_indexer and may_become_memory(event["audit"]):
             try:
                 memory_indexer.add_message(text, ai_name, _conversation_id)
             except Exception as error:
@@ -2291,10 +2291,15 @@ async def _run_ai_response_owned(ai_name: str, client_mod, msg_id: str,
                     _trace_gen("promote_skipped", ai_name, msg_id, "silent",
                                extra="echo of a recent message")
                 elif _cole_part:
-                    _cmsg = session_mgr.active.add(ai_name, _cole_part)
+                    # A promoted excerpt has no separate audit. Preserve a rejection
+                    # of its parent across archive recovery without attributing a PASS.
+                    _eligible = may_become_memory(_events.audit)
+                    _status = "NOT_RUN" if _eligible else _events.audit["status"]
+                    _cmsg = session_mgr.active.add(ai_name, _cole_part, response_metadata={
+                        "delivery": "unsolicited", "audit": {"status": _status}})
                     session_mgr.update_meta_from_message(_cmsg)
                     _mirror_to_runtime(ai_name, _cole_part)   # STEP 6a
-                    if memory_indexer:
+                    if memory_indexer and _eligible:
                         memory_indexer.add_message(_cole_part, ai_name, session_mgr.active_id)
                     # THIS PATH WAS DARK TO THE FLIGHT RECORDER. Every other way a message
                     # reaches the chat logs a "commit"; this one never did, so the trace showed
@@ -2346,14 +2351,15 @@ async def _run_ai_response_owned(ai_name: str, client_mod, msg_id: str,
                 await _emit_response("message_end", content="", delivery="suppressed")
             else:
                 # ── Normal path — add response to chat transcript ────────────────
-                msg = _live_transcript.add(ai_name, full)
+                msg = _live_transcript.add(ai_name, full, response_metadata={
+                    "delivery": "delivered", "audit": {"status": _events.audit["status"]}})
                 _trace_gen("commit", ai_name, msg_id, source,
                            extra=f"chars={len(full)} session_id={msg['id']}")
                 session_mgr.update_meta_from_message(msg, session_id=_conversation_id, transcript=_live_transcript)
                 _mirror_to_runtime(ai_name, full)   # STEP 6a: mirror her spoken reply into runtime perception
 
                 # --- Index for semantic memory ---
-                if memory_indexer:
+                if memory_indexer and may_become_memory(_events.audit):
                     memory_indexer.add_message(full, ai_name, _conversation_id)
 
                 await _emit_response("message_end", content=full, delivery="delivered")

@@ -174,5 +174,21 @@ class MyOwnPast(unittest.TestCase):
         self.assertEqual(integrity.RECEIPTS_PATH.as_posix().split('/')[-3:], ['nova_body', 'logs', 'tool_calls.jsonl'])
 
 
+class Recall(unittest.TestCase):
+    def test_recall_says_that_then_is_not_now(self):
+        """A past assertion must not become evidence of current completion."""
+        from nova.memory.memory_store import NovaMemoryStore
+        store = NovaMemoryStore.__new__(NovaMemoryStore)
+        store._ready, store.last_error = True, None
+        store.search_text = lambda query, top_k: [{"content": "The form is filled in.", "author": "Nova", "timestamp": 0}]
+        store.search_visual = lambda query, top_k: []
+        block = store.build_context_block("fill in the form")
+        head, rest = block.split("---\n", 1)
+        self.assertIn("never shows that something asked for now is done", head)
+        self.assertIn("Check the current state first", head)
+        self.assertIn("Do not repeat a submission", head)
+        self.assertIn("The form is filled in.", rest)
+
+
 if __name__ == '__main__':
     unittest.main()

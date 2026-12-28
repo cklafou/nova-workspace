@@ -1,4 +1,4 @@
-# @nova: Nova module at nova_body/nova/memory/memory_backfill.py.
+# @nova: Rebuild searchable memory from eligible archived chat and journal records.
 # Last updated: 2026-12-28 23:34:22
 """Recover searchable coverage from intact local records; never rewrite originals."""
 # Support direct script execution from any working directory.
@@ -12,6 +12,7 @@ import json
 from datetime import datetime
 from nova_paths import body_path
 from nova.runtime.work_queue import WorkQueue
+from nova.memory.memory_store import may_become_memory
 
 
 def enqueue_records(queue=None):
@@ -27,6 +28,13 @@ def enqueue_records(queue=None):
                     if not line.strip(): continue
                     try:
                         row=json.loads(line)
+                        # Preserve older chat rows with no audit, but never revive
+                        # a reply excluded by its recorded Witness disposition.
+                        metadata = row.get("response_metadata", {})
+                        if not isinstance(metadata, dict):
+                            raise ValueError("Invalid response metadata")
+                        if "audit" in metadata and not may_become_memory(metadata["audit"]):
+                            continue
                         text=row.get('content','')
                         if not isinstance(text,str) or not text.strip(): continue
                         ts=row.get('timestamp')

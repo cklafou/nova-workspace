@@ -843,7 +843,8 @@ The usual path is:
    remains Nova's. A visible warning stays on an unresolved reply.
 6. **Retain the result.** The face durably stores committed segments before publishing them,
    then reconciles the final aggregate without replaying each part. The body retains input
-   coverage and work checkpoints; memory indexing runs asynchronously. A useful segment can be
+   coverage and work checkpoints. Semantic indexing runs asynchronously for eligible replies
+   and segments. See [Memory and learning](#memory-and-learning). A useful segment can be
    delivered while the same work continues. The final-admission seal leaves later inputs for
    the next turn rather than silently attaching them to an already committed answer.
 
@@ -1030,7 +1031,13 @@ separately. Their availability is not established by source imports.
 ## Memory and learning
 
 SELF/core and personal memory files ground each turn. Semantic recall uses LanceDB and an
-asynchronous indexer; the raw journals/transcripts and vector store serve different purposes.
+asynchronous indexer. Chat history preserves what people said, including disputed claims.
+NovaChat checks each generated reply or committed segment before queuing it. The body helper
+`may_become_memory` accepts PASS and NOT_RUN. A promoted autonomous excerpt inherits an
+exclusion from its source. INCOMPLETE, CONCERN, ERROR and unrecognized audits stay out of the
+semantic index. Archive recovery respects the saved audit and keeps legacy rows without one.
+An eligible memory may still be wrong. The recall header directs Nova to check current state
+before acting, especially when another submission could duplicate an earlier one.
 Both chat and headless execution receive body-owned context. A durable queue retains failed
 writes for retry. Five expired worker leases become a visible failure, and a completed event key
 can be submitted again; outstanding work still deduplicates. Failed jobs require explicit retry. Recovery indexes intact archived records without rewriting them; malformed rows

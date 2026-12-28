@@ -4,6 +4,8 @@ from __future__ import annotations
 import re
 from copy import deepcopy
 
+from nova.memory.memory_store import may_become_memory
+
 
 def normalize_request_id(value):
     return value if isinstance(value, str) and re.fullmatch(r"[A-Za-z0-9_-]{1,128}", value) else None
