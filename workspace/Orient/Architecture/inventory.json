@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-28T16:36:56+00:00",
-  "input_sha256": "32a14242b805e2d500b8834dbb389c6887008d9b452141ba1b8cbfd334f967c0",
+  "generated_at": "2026-12-28T16:46:03+00:00",
+  "input_sha256": "1bb3f4c04cdf73a9c44b9effcb72c9dcb9c33851f1747b92eaa3d180280feeb2",
   "files": [
     {
       "path": "NovaChatOnly.cmd",
@@ -4391,7 +4391,7 @@
     "nova_body/nova/thinking/principals.py": "dbf5b9d70a5cfb474748bee3f7361e5b3d78bde8362f179344350af94593d1d4",
     "nova_body/nova/thinking/reply_loop.py": "1314704bb0be300ccfad6f8659b7aeee35daf17e268e16793c8f916e81150f6a",
     "nova_body/nova/thinking/specialist_picker.py": "b474eb58f98da270d852fd284a38491e89073e078a3f7794ed088f28062bf374",
-    "nova_body/nova/thinking/task_board.py": "2d9697ddff1ffdc7e59bab637de075c4ba14fa858aabc49c48787582bd17a2c3",
+    "nova_body/nova/thinking/task_board.py": "b3a4e03a1094394ccbb3e0205b4f881765508104e1bf0f8b3fb125a92b06d951",
     "nova_body/nova/thinking/task_staging.py": "97b48c76e523c1d546e02310be6d53a6ab876c62d49abd2d7b2ccc9565512859",
     "nova_body/nova/thinking/wake_cycle.py": "f4c5a0c26edd9ada4361e21aa2ed6ee99e800f0502acc3860426540590f98c4e",
     "nova_body/nova/thinking/work_followthrough.py": "6b8024a88a9f121aeff6a743af54d94e1540d24ec19e1734bedb416add134fe4",
@@ -4498,10 +4498,10 @@
     "start_llama_qwen36.cmd": "3297f9b8977d45d037c3043c9bafccd4c8f6a737a5dae5eb7f88dc171c6a2fb0"
   },
   "document_hashes": {
-    "README.md": "7899d8398c55a4c960f522e769772d7ae1a15210fdcb740b6bb54360ffd20cf0",
-    "ARCHITECTURE.md": "d327f701ba79bab5c11ed49aa94cda876ce57fd16c9ef8da969b6953e10a66d5",
-    "OPERATIONS.md": "5d6f7470213a3b332437452d50a65a204995eb52598c139f53b276eaa476b3b9",
-    "INDEX.md": "5571e3d10b8299eb29ba6cdced22c286e38b393fadcba68fa0dc97821d097489"
+    "README.md": "f9f3764ef282096a475c41a28c09ac819a53c4e8e3fbbfc08f65ecc444840c8e",
+    "ARCHITECTURE.md": "6a8de374094e190bf0893e7fc5ad4ff61fd66a65997dbab5bafb1b02f03ea84c",
+    "OPERATIONS.md": "f2c16b8cf7d750b6fba025f5dc8b2412a1e19a5453ad475a1a48401166d119df",
+    "INDEX.md": "4740c4ff2b64949f0e5b3edc69669696b7f2b15b266d5d6ce9b0e7cb019cb742"
   },
   "review_needed": [
     "OPERATIONS.md#Access and practical debugging",

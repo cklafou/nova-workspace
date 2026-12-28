@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # @nova: Check Nova service health and request a coordinated launcher shutdown before recovery.
-# Last updated: 2026-12-29 00:26:07
+# Last updated: 2026-12-29 01:47:27
 """
 nova_guardian.py — deterministic self-healing life-support. NO LLM. NO TOKENS.
 
