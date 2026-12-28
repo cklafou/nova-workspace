@@ -1,5 +1,5 @@
-# Last updated: 2026-12-29 00:34:25
 # @nova: Operate Cole's primary Windows desktop through Nova's regular tools during an explicit local sharing session.
+# Last updated: 2026-12-29 00:34:25
 """No background capture. Stop, handoff and the emergency key invalidate in-flight work."""
 import io
 import json
@@ -127,13 +127,13 @@ def _act(desk, action, params, check, seen):
         desk.switch(params.get("window_id"))
         return "Windows foreground verified. Look again before input."
     ready()
-    if action in ("move", "click", "double_click"):
+    if action in ("move", "click", "double_click", "triple_click"):
         pos = params["x"], params["y"]
         if action == "move":
             api.moveTo(*pos)
         else:
             button = {1:"left", 2:"middle", 3:"right"}[params.get("button", 1)]
-            api.click(*pos, clicks=2 if action == "double_click" else 1, button=button)
+            api.click(*pos, clicks={"double_click": 2, "triple_click": 3}.get(action, 1), button=button)
     elif action == "drag":
         a, b = (params["x1"], params["y1"]), (params["x2"], params["y2"])
         api.moveTo(*a)
@@ -148,8 +148,12 @@ def _act(desk, action, params, check, seen):
             # Native release remains available even after PyAutoGUI's corner fail-safe.
             desk.user32.mouse_event(4, 0, 0, 0, 0)
     elif action == "scroll":
-        count, up = params.get("clicks", 3), params.get("up", True)
-        api.scroll(count if up else -count)
+        count, up = params.get("clicks", 3), params.get("up", False)
+        # PyAutoGUI hands this number to Windows as it is, and one notch of the wheel is 120. "3" moved nothing.
+        for _ in range(count):
+            ready()
+            api.scroll(120 if up else -120, _pause=False)
+            time.sleep(.02)
     elif action == "type_text":
         text = params.get("text")
         if not isinstance(text, str) or not text or len(text)>2000 or not text.isascii():
@@ -177,8 +181,9 @@ def _act(desk, action, params, check, seen):
                     api.platformModule._keyUp(k)
                     revoke()
     else:
-        raise viewport.InvalidInput("Use windows, focus, click, double_click, move, drag, scroll, key or type_text.")
-    return f"Windows input dispatched ({action}). Use computer_look to verify the effect."
+        raise viewport.InvalidInput("Use windows, focus, click, double_click, triple_click, move, drag, scroll, key or type_text.")
+    done = action if action != "scroll" else "scroll " + ("up" if params.get("up") else "down")
+    return f"Windows input dispatched ({done}). Use computer_look to verify the effect."
 
 
 def call(tool, args, handoff):

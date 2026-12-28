@@ -1,7 +1,7 @@
 <!-- @nova: Describe Nova faculties, ownership boundaries and execution paths. -->
 # Architecture and ownership
 
-_Facts regenerated 2026-12-28T15:56:42+00:00 from source (input `0f8ea1126514`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-28T16:05:34+00:00 from source (input `9b846b55185a`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 ## Execution path
 
@@ -54,11 +54,16 @@ The usual path is:
    Structured output constrains verdict/tool syntax; it cannot make a model's judgment correct.
    Missing, malformed, incomplete or failed audits remain unapproved. Delivery and approval are
    separate fields, so delivered text is not automatically PASS.
-   After tool work, a completed INCOMPLETE verdict with a reason sends an eligible text draft
-   back to Nova to inspect the result or state uncertainty. The retry requires tools to be
-   allowed and at least three remaining steps. Two retries without further tool work, or a
-   repeated draft, end the exchange. A short revision is checked again. The final wording
-   remains Nova's. A visible warning stays on an unresolved reply.
+   After tool use, an explicit evidence gap or a disputed observation can prompt a fresh
+   look. The model gets a neutral placeholder, the last available frame and a question.
+   Tool results stay available. Two retries without new work, or an earlier repeat, lead
+   to one last status question. Even a short revision gets checked again. These retries
+   require an eligible text turn with tools allowed and at least three steps remaining.
+   An unresolved reply can still be delivered with a warning.
+   Native function tags and name/arguments objects must describe one complete call.
+   On both desktops, scroll defaults to down under the pointer. Use up=true for up.
+   Each Windows notch sends 120 wheel units and checks control and focus again.
+   Triple-click can select a line or field. Look again to verify the result.
 6. **Retain the result.** The face durably stores committed segments before publishing them,
    then reconciles the final aggregate without replaying each part. The body retains input
    coverage and work checkpoints. Semantic indexing runs asynchronously for eligible replies
@@ -202,6 +207,8 @@ nor reliable autonomous judgment.
 
 ## Body faculties
 
+> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/nova/acting/computer/hands.py`, `nova_body/nova/acting/computer/tools.py`, `nova_body/nova/acting/computer/viewport.py`, `nova_body/nova/acting/computer/windows.py` and 2 more. Re-read it against the code, update it in `general_tools/maps/architecture_map/organization.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "ARCHITECTURE.md#Body faculties"`.
+
 | Part | Responsibility | Python sources |
 |---|---|---:|
 | `nova_paths` | Canonical body/workspace paths; relocated state never falls back to a second copy. | 1 |
@@ -281,6 +288,12 @@ prove argument compatibility, not adapter loading, VRAM use or application of sc
 Drives/wants and the hormone design are not evidence of online weight learning. Keep implemented controls distinct from biological analogies.
 
 ## Runtime evidence and open modernization work
+
+**December 29 local checks.** In practice turn 003116-177, a disputed completion reached
+chat. The semantic queue and index for that session held only the incoming prompt.
+The fresh practice run is a separate test of the revised challenge and action paths.
+On Windows with PyAutoGUI 0.9.54, the staged driver moved the first visible Notepad
+line from 1 to 7 with two downward notches. This measures scrolling in that application.
 
 **December 28 evidence check.** In a local practice run, Nova reported an external result
 that the supplied screenshots did not establish. The previous loop delivered the incomplete

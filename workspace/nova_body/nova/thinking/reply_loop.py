@@ -503,7 +503,7 @@ Available Tools:
 "computer_watch": {"frames":3,"interval":0.6} - Inspect timed frames on guest or host. Optional crop [left,top,right,bottom]. The result contains real pixels and elapsed times. Use computer_action to change the application, then verify its state.
 "computer_look": {} - See your Linux desktop. Use {"target":"host"} for the shared Windows screen. For a close-up add "crop":[left,top,right,bottom] in full desktop pixels on either target. Check the returned image size and viewport. Horizontal track measurements are in the returned image's local pixels. Match labels to rows, use coordinates="image" and look again after a change. If a target does not respond, remeasure in a tighter crop before retrying. A window often shows only part of its content. If something is cut off at an edge, or a control you expect is missing, scroll there and look again. Reopening the page may discard what you filled in.
 "computer_exec": {"command":"...", "timeout":30} - Bash in your Linux guest, defaulting to the same desktop as computer_look. PowerShell syntax is invalid here. Explicit display overrides target another session; they do not move your eyes.
-"computer_action": {"action":"click", "parameters":{"x":100,"y":100}} - Input on your guest, or add top-level "target":"host" for Windows. Also move, double_click, drag(x1,y1,x2,y2), type_text(text), key(combo), scroll(clicks=5,up=false) to go further down or up=true to go back up (it scrolls what is under the pointer, so move there first), windows, launch(command,wait=3), open_url(url,browser="firefox",wait=3). launch and open_url are guest only. On either desktop use windows then focus(window_id) and look again. Click requires x and y. Launch/open_url retain diagnostics and check process/window evidence. A launched browser is not proof the requested page loaded or a video played.
+"computer_action": {"action":"click", "parameters":{"x":100,"y":100}} - Input on your guest, or add top-level "target":"host" for Windows. Also move, double_click, triple_click (often selects a line or field, verify before replacing), drag(x1,y1,x2,y2), type_text(text), key(combo), scroll(clicks=5) to go further down, up=true to go back up (it scrolls what is under the pointer, so move there first), windows, launch(command,wait=3), open_url(url,browser="firefox",wait=3). launch and open_url are guest only. On either desktop use windows then focus(window_id) and look again. Click requires x and y. Launch/open_url retain diagnostics and check process/window evidence. A launched browser is not proof the requested page loaded or a video played.
 "set_task_acceptance": {"task_id":"t1", "checks":[{"kind":"command","argv":["python","-m","unittest"],"cwd":"path/to/task"}]} - Specify repeatable acceptance checks. A file check uses kind=file, path, and optionally contains or sha256. Complete_task and DONE request verification; without checks, completion waits for human review.
 Use unique text for replace_file_content(path,target_content,replacement_content). Only set replace_all=true for a deliberate global edit.
 1. "run_command": {"command": "...", "cwd": "...", "timeout":30} (1-600 seconds) - PowerShell on Cole's WINDOWS HOST; cwd defaults to the host workspace. Use Windows paths and commands here. For example Start-Process 'https://example.com' requests the host's default browser; separately verify the result. Use computer_exec for guest Bash.
@@ -1178,6 +1178,7 @@ async def stream_response(
         _gap_scope = None
         _gap_draft = _gap_reason = ""
         _gap_rounds = _gap_tools = 0
+        _status_asked = False
         _consec_concerns     = 0      # objections in a row with no new evidence between them
         _witness_checks      = []     # the witness's OWN reads this turn (verify tools). Carried
                                       # across rounds on purpose: what it read in round 1 is
@@ -1504,6 +1505,7 @@ async def stream_response(
                     _gap_scope = _scope
                     _gap_draft = _gap_reason = ""
                     _gap_tools = _gap_rounds = 0
+                    _status_asked = False
                 _step_request = _current_request.snapshot()
                 _step_evidence = (_witness.capture_evidence_snapshot()
                                   if (_segmented or on_boundary is not None) and _INTEGRITY_OK else None)
@@ -1583,7 +1585,11 @@ async def stream_response(
             # be defensive).
             chat_text = _THINK_RE.sub("", full_response).strip()
             # An empty call tag is wrapping, not words. One stood at the top of a reply on 2026-12-28.
-            chat_text = _re.sub(r'^(?:</?tool_call>\s*)+', '', chat_text)
+            # Preserve complete native envelopes and reject truncated native calls.
+            # Still tolerate a stray leading tag before ordinary prose or our JSON fence.
+            if not _re.search(r'<function=|</tool_call>|\{\s*"(?:name|arguments)"\s*:', chat_text):
+                chat_text = _re.sub(r'^(?:<tool_call>\s*)+', '', chat_text)
+            chat_text = _re.sub(r'^(?:<tool_call>\s*</tool_call>\s*)+', '', chat_text)
             unclosed = _re.search(r'<think>(.*)$', chat_text, _re.DOTALL)
             if unclosed:
                 chat_text = chat_text[:unclosed.start()].strip()
@@ -2299,23 +2305,38 @@ async def stream_response(
                 _concern = _audit.reason if _audit.status == "CONCERN" else None
                 # A completed audit that names missing evidence merits a recheck.
                 # Do not manufacture a verdict from an outage or an exhausted audit.
-                if (_witness.names_a_gap(_audit) and _completed_tool_count
+                _gap_spent = False
+                if ((_witness.names_a_gap(_audit) or _witness.disputes_what_happened(_audit)) and _completed_tool_count
                         and not _step_request.tools_forbidden and not register.startswith("voice")
                         and max_loops - loop_counter >= 3):
                     if _completed_tool_count > _gap_tools:
                         _gap_rounds = 0
+                        _status_asked = False
                     from nova.thinking.discourse import echo_match as _echo_match
                     _same_gap_draft = (_gap_rounds and (
                         _gap_draft.strip() == chat_text.strip() or _echo_match(_gap_draft, chat_text)))
-                    if _gap_rounds < 2 and not _same_gap_draft:
+                    _last_question = _gap_rounds >= 2 or _same_gap_draft
+                    _gap_spent = _last_question and _status_asked
+                    if not _gap_spent:
                         _gap_rounds += 1
+                        _status_asked = _last_question
                         _witness.pipeline_event(
                             "witness_not_shown",
-                            f"missing evidence identified before delivery (round {_gap_rounds})",
+                            ("asked only for what is on the screen and what is not done" if _last_question else
+                             f"missing evidence identified before delivery (round {_gap_rounds})"),
                             draft=chat_text, reason=_audit.reason, verdict=_verdict)
-                        _turn_msg = _witness.build_not_shown_turn(_audit.reason) + "\n\n" + _step_request.render(
+                        _turn_msg = (_witness.build_plain_status_turn() if _last_question else
+                                     _witness.build_not_shown_turn(_audit.reason)) + "\n\n" + _step_request.render(
                             _committed_segments, continuing=_segment_continue)
-                        messages.append({"role": "assistant", "content": full_response})
+                        # Her invented words do not stay behind for her to read. What she last saw does.
+                        final_chat_buffer = ""
+                        messages.append({"role": "assistant", "content": _witness.WITHHELD})
+                        if _turn_visual_evidence:
+                            _seen = _turn_visual_evidence[-1]
+                            messages.append({"role": "user", "content": [
+                                {"type": "text", "text": "[Your witness — the last picture you took. If you acted after "
+                                                         "it, look again first.] " + _seen["label"]},
+                                {"type": "image_url", "image_url": {"url": _seen["url"]}}]})
                         messages.append({"role": "user", "content": _turn_msg})
                         _gap_draft, _gap_reason = chat_text, _audit.reason
                         _gap_tools = _completed_tool_count
@@ -2353,8 +2374,10 @@ async def stream_response(
                         _same = bool(_concern_prev) and _dl.echo_match(_concern_prev, _concern)
                     except Exception:
                         _same = bool(_concern_prev) and _concern_prev.strip()[:120] == _concern.strip()[:120]
-                    _deadlocked = (not _checked_since) and (
-                        _same or _consec_concerns >= _tune("witness_deadlock_repeats", 3))
+                    # The last evidence question has its own budget. A tool predating
+                    # that question is not a new reason to resend the rejected draft.
+                    _deadlocked = _gap_spent or (not _checked_since and (
+                        _same or _consec_concerns >= _tune("witness_deadlock_repeats", 3)))
                 if _concern and _witness_rounds < _WITNESS_MAX_ROUNDS and not _deadlocked:
                     # ── HAND IT BACK, DON'T OVERWRITE (2026-07-21, Cole's correction) ──────
                     # The witness names the problem; SHE writes the answer. Preserves her
@@ -2713,7 +2736,9 @@ async def stream_response(
                                 print(f"[nova] binding arbiter event failed: {_ee}")
                             return _outcome
 
-                        _binding = (_tune("binding_cloud_escalation", True)
+                        # Avoid restoring a withheld claim via the consensus fallback.
+                        # A background review can still log an independent opinion.
+                        _binding = (not _gap_spent and _tune("binding_cloud_escalation", True)
                                     and not _escalated_this_turn
                                     and _tune("heavy_witness_enabled", True)
                                     and _witness.is_checkable_fact_concern(_concern))

@@ -1,7 +1,7 @@
 <!-- @nova: Explain how to run, inspect, verify and recover Project Nova. -->
 # Operations and verification
 
-_Facts regenerated 2026-12-28T15:56:42+00:00 from source (input `0f8ea1126514`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-28T16:05:34+00:00 from source (input `9b846b55185a`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 ## Run and stop
 
@@ -164,7 +164,7 @@ details. A hash or retained status is not independent verification or a copy of 
 
 ## Access and practical debugging
 
-> ⚠ **Review needed.** Since this section was reviewed (2026-12-26): changed `nova_body/nova/thinking/principals.py`. Re-read it against the code, update it in `general_tools/maps/architecture_map/orient.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "OPERATIONS.md#Access and practical debugging"`.
+> ⚠ **Review needed.** Since this section was reviewed (2026-12-26): changed `nova_body/nova/checking/integrity.py::find_tool_call`, `nova_body/nova/thinking/principals.py`. Re-read it against the code, update it in `general_tools/maps/architecture_map/orient.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "OPERATIONS.md#Access and practical debugging"`.
 
 From `workspace`, run `python -B general_tools/faces/nova_collaboration/ask_nova.py --participant codex --check`
 to check identity without submitting a turn. Substitute `claude` for Claude. To deliberately
@@ -234,6 +234,10 @@ disk rather than a slow network mount.
 Run the body tests in isolated directories with test credentials, logs and memory. In particular
 exercise `test_windows_control`, `test_desktop_work`, `test_work_recovery` and `test_work_followthrough`.
 Use the NovaChat admission and transport suites to verify both authenticated peers and visitors.
+In the Witness delivery tests, check that disputed drafts do not enter the next model input,
+and malformed native calls never run. In Windows control tests, revoke between wheel notches
+and check the direction and count. Recheck the real effect in an idle local editor after
+changing the input library.
 
 In `nova_body/tests/test_live_context.py`, verify what the local provider receives after fitting
 and stripping internal metadata. Also check that the changing body record stays out of cloud
@@ -752,6 +756,8 @@ Currently registered, read from `REGISTRY`:
 
 ## Lessons from incidents
 
+> ⚠ **Review needed.** Since this section was reviewed (2026-12-26): changed `nova_body/nova/checking/integrity.py::find_tool_call`. Re-read it against the code, update it in `general_tools/maps/architecture_map/notes/lessons.md`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "OPERATIONS.md#Lessons from incidents"`.
+
 **Several serious incidents involved silent drops or false success reports.** Something quietly did
 nothing, reported success, and Nova took the blame — her personality, her training, her honesty.
 *Check the body before you blame the soul.*
@@ -1234,4 +1240,4 @@ Derived on every regeneration. `python general_tools/maps/architecture_map/orien
 
 **Files without a purpose line:** 82, listed at the end of [INDEX.md](INDEX.md#files-without-a-purpose-line).
 
-**Sections awaiting review:** `OPERATIONS.md#Access and practical debugging`, `OPERATIONS.md#Tunable variables`.
+**Sections awaiting review:** `ARCHITECTURE.md#Body faculties`, `OPERATIONS.md#Access and practical debugging`, `OPERATIONS.md#Lessons from incidents`, `OPERATIONS.md#Tunable variables`, `README.md#Find it fast`.

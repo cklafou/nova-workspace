@@ -1133,7 +1133,7 @@ def list_tools() -> str:
             "  computer_watch(frames,interval,crop)    inspect 2 or 3 timed frames, optional pixel crop\n"
             "  computer_exec(command)            Linux Bash; guest GUI defaults to Nova desktop :1\n"
             "                                    PowerShell syntax belongs in run_command, not Bash.\n"
-            "  computer_action(action, parameters)   click(x,y), double_click, move, drag, type_text, key, scroll(clicks,up), windows, focus(window_id)\n"
+            "  computer_action(action, parameters)   click(x,y), double_click, triple_click, move, drag, type_text, key, scroll(clicks,up), windows, focus(window_id)\n"
             "    After crop or resize specify top-level coordinates=image (last view) or screen (full desktop).\n"
             "    open_url(url) / launch(command)   open on Nova desktop :1; return diagnostics and window evidence\n"
             "                                    Use computer_look to verify page contents; opening is not playback.\n"

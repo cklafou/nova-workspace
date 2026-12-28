@@ -146,6 +146,11 @@ class Hands:
         pre = f"mousemove {int(x)} {int(y)} " if x is not None and y is not None else ""
         return self._run(f"xdotool {pre}click --repeat 2 --delay 120 1")
 
+    def triple_click(self, x: int | None = None, y: int | None = None):
+        """Select the whole line or field under the pointer, to type over it."""
+        pre = f"mousemove {int(x)} {int(y)} " if x is not None and y is not None else ""
+        return self._run(f"xdotool {pre}click --repeat 3 --delay 120 1")
+
     def right_click(self, x: int | None = None, y: int | None = None):
         return self.click(x, y, button=3)
 
@@ -154,7 +159,7 @@ class Hands:
             f"xdotool mousemove {int(x1)} {int(y1)} mousedown 1 "
             f"mousemove --sync {int(x2)} {int(y2)} mouseup 1")
 
-    def scroll(self, clicks: int = 3, up: bool = True):
+    def scroll(self, clicks: int = 3, up: bool = False):
         return self._run(f"xdotool click --repeat {abs(int(clicks))} --delay 60 "
                          f"{4 if up else 5}")
 

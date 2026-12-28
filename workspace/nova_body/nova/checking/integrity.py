@@ -74,7 +74,87 @@ RECEIPTS_PATH = body_path('logs') / "tool_calls.jsonl"
 
 
 # ── REACH ───────────────────────────────────────────────────────────────────────────────────
+_NATIVE_START = re.compile(
+    r'(?m)^[ \t]*(?=<tool_call>|<function=|\{\s*"(?:name|arguments)"\s*:)')
+_NATIVE_NAME = re.compile(r"[\w.-]+")
+_NATIVE_FUNCTION = re.compile(r"<function=([\w.-]+)>(.*)</function>", re.S)
+_NATIVE_PARAM = re.compile(r"\s*<parameter=([\w.-]+)>(.*?)</parameter>", re.S)
+
+
+def _unique_fields(items):
+    result = {}
+    for key, value in items:
+        if key in result:
+            raise ValueError("Duplicate argument")
+        result[key] = value
+    return result
+
+
+def _native_value(key, raw):
+    value = raw.strip("\r\n")
+    if key in {"text", "content", "path", "command", "url", "query"} and not value.startswith('"'):
+        return value
+    if value.strip() in ("True", "False"):
+        return value.strip() == "True"
+    try:
+        return json.loads(value, object_pairs_hook=_unique_fields)
+    except json.JSONDecodeError:
+        if value.lstrip().startswith(("{", "[")):
+            raise ValueError("Incomplete structured parameter")
+        return value
+
+
+def _native_tool_call(body):
+    """Parse one entire native call, never an example with trailing prose or another call."""
+    if body.startswith("<tool_call>"):
+        if not body.endswith("</tool_call>"):
+            return None
+        body = body[len("<tool_call>"):-len("</tool_call>")].strip()
+    if re.search(r"</?tool_call>|<function=[^>]*>.*<function=", body, re.S):
+        return None
+    try:
+        if body.startswith("{"):
+            obj = json.loads(body, object_pairs_hook=_unique_fields)
+            if (isinstance(obj, dict) and set(obj) <= {"tool", "args"}
+                    and isinstance(obj.get("tool"), str) and _NATIVE_NAME.fullmatch(obj["tool"])
+                    and isinstance(obj.get("args", {}), dict)):
+                return obj
+            if (isinstance(obj, dict) and set(obj) == {"name", "arguments"}
+                    and isinstance(obj["name"], str) and _NATIVE_NAME.fullmatch(obj["name"])
+                    and isinstance(obj["arguments"], dict)):
+                return {"tool": obj["name"], "args": obj["arguments"]}
+            return None
+        match = _NATIVE_FUNCTION.fullmatch(body)
+        if not match:
+            return None
+        params, args, pos = match[2].rstrip(), {}, 0
+        while pos < len(params):
+            part = _NATIVE_PARAM.match(params, pos)
+            if not part or part[1] in args or re.search(r"</?parameter[=>]|</function>", part[2]):
+                return None
+            args[part[1]] = _native_value(part[1], part[2])
+            pos = part.end()
+        return {"tool": match[1], "args": args}
+    except (ValueError, RecursionError):
+        return None
+
+
 def find_tool_call(text: str):
+    """Keep the established tool format. Do not rescue fragments inside a native envelope."""
+    text = text or ""
+    start = _NATIVE_START.search(text)
+    if not start:
+        return _find_json_call(text)
+    prefix = text[:start.start()]
+    if "<tool_call>" in prefix or "<function=" in prefix or prefix.rstrip().endswith(("\x60\x60\x60", "\x60\x60\x60json", ":")):
+        return None, 0
+    if _find_json_call(prefix)[0]:
+        return None, 0
+    call = _native_tool_call(text[start.start():].strip())
+    return (call, start.start()) if call else (None, 0)
+
+
+def _find_json_call(text: str):
     """Leniently extract the first {"tool": ...} call from `text`. Returns (call, start) or (None, 0).
 
     Runs on the CONTENT channel and the REASONING channel alike — she reaches in both, and a hand

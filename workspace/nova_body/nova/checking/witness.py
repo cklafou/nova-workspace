@@ -1004,6 +1004,37 @@ def build_promise_turn(concern: str) -> str:
         "right all along then you get to say so with a receipt behind it.")
 
 
+_SHOWS = re.compile(r"\b(?:screenshots?|screens?|pixels?|images?|receipts?|visible|not shown|shows?|page)\b", re.I)
+
+
+def disputes_what_happened(audit) -> bool:
+    """A CONCERN about something she says she did or saw, not about wording, quotes or an unanswered question."""
+    if audit.status != "CONCERN" or not audit.ruled:
+        return False
+    check = re.search(r"\bcheck\s*([123])\b", audit.reason, re.I)
+    if check and check[1] in ("2", "3"):
+        return False
+    return bool(_SHOWS.search(audit.reason) or (check and re.search(
+        r"\b(?:actions?|attempted|clicked|submitted|entered|opened|ran|executed|observed)\b",
+        audit.reason, re.I)))
+
+
+# What stays in her context instead of an ending she made up. She read the invented words back and told them again,
+# five times on 2026-12-29, while the auditor, the same model without them, saw the page as it was.
+WITHHELD = "(I wrote a result here that nothing had shown me. It was not sent, and it is not a fact.)"
+
+
+def build_plain_status_turn() -> str:
+    """The last question before an unproven claim would go out. The words are still hers."""
+    return (
+        "[Your witness — one last question before anything is sent.]\n\n"
+        "Leave out the result you had in mind. Look only at the latest picture and your receipts.\n"
+        "If the next step is clear and allowed, take it now with one tool call. Check the current state first. "
+        "Never repeat a submission just for proof. Respect any limits and required confirmation.\n"
+        "Otherwise tell the person in two or three sentences: what the screen shows now, what you did, and what is "
+        "not done yet. If you do not know something, say that. An unfinished job told straight is a good answer.")
+
+
 def build_not_shown_turn(gap: str) -> str:
     """Request fresh evidence or an honest account of what remains uncertain."""
     return (

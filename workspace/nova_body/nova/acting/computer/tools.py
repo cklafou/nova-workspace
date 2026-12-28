@@ -124,7 +124,8 @@ def _guest_desktop(hands, backend, tool, args):
     action = args.get("action")
     if action == "windows":
         return ToolResult(json.dumps(hands.windows()), environment=env)
-    allowed = {"click": hands.click, "double_click": hands.double_click, "move": hands.move,
+    allowed = {"click": hands.click, "double_click": hands.double_click,
+               "triple_click": hands.triple_click, "move": hands.move,
                "scroll": hands.scroll, "key": hands.key, "type_text": hands.type_text,
                "drag": hands.drag, "launch": hands.launch, "open_url": hands.open_url, "focus": hands.focus}
     if not isinstance(action, str) or action not in allowed:
@@ -170,7 +171,8 @@ def _guest_desktop(hands, backend, tool, args):
                               status="unknown", environment=env)
         message = "Guest foreground verified. Look again before input."
     elif not rc:
-        message = f"Guest input dispatched ({action}). Use computer_look to verify the effect."
+        done = action if action != "scroll" else "scroll " + ("up" if params.get("up") else "down")
+        message = f"Guest input dispatched ({done}). Use computer_look to verify the effect."
     else:
         message = out or f"Guest input returned {rc}. Check the display before retrying."
     return ToolResult(message, status=status, exit_code=rc, stdout=out, environment=env)

@@ -1,5 +1,5 @@
-# Last updated: 2026-12-29 00:34:25
 # @nova: Validate visible desktop targets and map points from the most recent image to the actual display.
+# Last updated: 2026-12-29 00:34:25
 """Driver-independent, pre-dispatch checks. Never infer the origin of a cropped point."""
 import json
 
@@ -12,7 +12,7 @@ class StaleView(PermissionError):
     """The current window or desktop no longer matches the observation."""
 
 
-POINTER = {"move", "click", "double_click", "drag"}
+POINTER = {"move", "click", "double_click", "triple_click", "drag"}
 POINT_FIELDS = {"x", "y", "x1", "y1", "x2", "y2", "button"}
 
 
@@ -45,7 +45,7 @@ def parameters(args, view):
         if set(params) != {"window_id"} or type(params["window_id"]) is not int or params["window_id"] <= 0:
             raise InvalidInput("Use a visible window_id from windows in parameters.")
     if action == "scroll":
-        count, up = params.get("clicks", 3), params.get("up", True)
+        count, up = params.get("clicks", 3), params.get("up", False)
         if (params.keys() - {"clicks", "up"} or type(count) is not int
                 or not 1 <= count <= 50 or type(up) is not bool):
             raise InvalidInput("Use 1 to 50 clicks and a boolean up.")

@@ -836,11 +836,16 @@ The usual path is:
    Structured output constrains verdict/tool syntax; it cannot make a model's judgment correct.
    Missing, malformed, incomplete or failed audits remain unapproved. Delivery and approval are
    separate fields, so delivered text is not automatically PASS.
-   After tool work, a completed INCOMPLETE verdict with a reason sends an eligible text draft
-   back to Nova to inspect the result or state uncertainty. The retry requires tools to be
-   allowed and at least three remaining steps. Two retries without further tool work, or a
-   repeated draft, end the exchange. A short revision is checked again. The final wording
-   remains Nova's. A visible warning stays on an unresolved reply.
+   After tool use, an explicit evidence gap or a disputed observation can prompt a fresh
+   look. The model gets a neutral placeholder, the last available frame and a question.
+   Tool results stay available. Two retries without new work, or an earlier repeat, lead
+   to one last status question. Even a short revision gets checked again. These retries
+   require an eligible text turn with tools allowed and at least three steps remaining.
+   An unresolved reply can still be delivered with a warning.
+   Native function tags and name/arguments objects must describe one complete call.
+   On both desktops, scroll defaults to down under the pointer. Use up=true for up.
+   Each Windows notch sends 120 wheel units and checks control and focus again.
+   Triple-click can select a line or field. Look again to verify the result.
 6. **Retain the result.** The face durably stores committed segments before publishing them,
    then reconciles the final aggregate without replaying each part. The body retains input
    coverage and work checkpoints. Semantic indexing runs asynchronously for eligible replies
@@ -1065,6 +1070,12 @@ prove argument compatibility, not adapter loading, VRAM use or application of sc
 Drives/wants and the hormone design are not evidence of online weight learning. Keep implemented controls distinct from biological analogies.
 
 ## Runtime evidence and open modernization work
+
+**December 29 local checks.** In practice turn 003116-177, a disputed completion reached
+chat. The semantic queue and index for that session held only the incoming prompt.
+The fresh practice run is a separate test of the revised challenge and action paths.
+On Windows with PyAutoGUI 0.9.54, the staged driver moved the first visible Notepad
+line from 1 to 7 with two downward notches. This measures scrolling in that application.
 
 **December 28 evidence check.** In a local practice run, Nova reported an external result
 that the supplied screenshots did not establish. The previous loop delivered the incomplete
@@ -1423,6 +1434,10 @@ disk rather than a slow network mount.
 Run the body tests in isolated directories with test credentials, logs and memory. In particular
 exercise `test_windows_control`, `test_desktop_work`, `test_work_recovery` and `test_work_followthrough`.
 Use the NovaChat admission and transport suites to verify both authenticated peers and visitors.
+In the Witness delivery tests, check that disputed drafts do not enter the next model input,
+and malformed native calls never run. In Windows control tests, revoke between wheel notches
+and check the direction and count. Recheck the real effect in an idle local editor after
+changing the input library.
 
 In `nova_body/tests/test_live_context.py`, verify what the local provider receives after fitting
 and stripping internal metadata. Also check that the changing body record stays out of cloud

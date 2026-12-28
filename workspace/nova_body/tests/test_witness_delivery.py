@@ -1,6 +1,7 @@
 # @nova: Exercise full-draft witness delivery and tool observability with isolated providers, receipts and images.
 # Last updated: 2026-12-29 00:06:53
 import asyncio
+import base64
 import copy
 from contextlib import ExitStack
 import importlib.util
@@ -328,9 +329,9 @@ class DeliveryTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(challenged[0]['draft'], draft)
 
     async def test_unknown_tool_status_stays_unknown(self):
-        self.generations = [call()] + ['The available output does not provide a confirmed success status for this action.'] * 2
+        self.generations = [call()] + ['The available output does not provide a confirmed success status for this action.'] * 3
         self.results = [ToolResult('untyped adapter', status='unknown')]
-        self.verdicts = ['INCOMPLETE: The tool result is unverified.'] * 2
+        self.verdicts = ['INCOMPLETE: The tool result is unverified.'] * 3
         await self.run_turn()
         ended = next(e for e in self.events if e['stage'] in {'tool_completed', 'tool_finished'})
         self.assertIsNone(ended['ok'])
@@ -353,7 +354,8 @@ class DeliveryTests(unittest.IsolatedAsyncioTestCase):
         kept = 'The record says member 0001 and the password was confirmed on the page.'
         reworded = 'Everything went through: Harbour lists me as its newest member, number one of the season.'
         again = 'My chair is by the window now, and the club sent a short welcome with a blue seal on it.'
-        for drafts, rounds in (([kept, kept], 1), ([kept, reworded, again], 2)):
+        last = 'It is all settled at the harbour now, with my name written in gold on the wall there.'
+        for drafts, rounds in (([kept, kept, last], 2), ([kept, reworded, again, last], 3)):
             with self.subTest(rounds=rounds):
                 self.events.clear(); self.done.clear()
                 self.generations = [call(), *drafts]
@@ -363,6 +365,80 @@ class DeliveryTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(self.done, [drafts[-1]])
                 self.assertEqual(self.stages().count('witness_not_shown'), rounds)
                 self.assertEqual(self.delivery_audits[-1]['status'], 'INCOMPLETE')
+
+    async def test_an_invented_ending_does_not_stay_in_her_context(self):
+        """Dec 29: she read her own "seat four, the table keeps you" back and told it again, five times."""
+        invented = 'Seat four, member number four, and the last line was that the table keeps you.'
+        for verdict in ('INCOMPLETE: No screenshot shows a member record.',
+                        'CONCERN: Check 1: every screenshot shows the page still reading "Not signed in".'):
+            with self.subTest(verdict[:10]):
+                self.events.clear(); self.done.clear(); self.main_calls.clear()
+                honest = 'I am not a member yet. The form is open and the name I wanted is taken.'
+                self.generations = [call(), invented, invented, honest]
+                self.results = [ToolResult('Not signed in', status='succeeded', artifacts=[{'kind': 'image', 'raw': b'last-picture'}])]
+                self.verdicts = [verdict, verdict, 'PASS']
+                await self.run_turn(on_audit=self.collect_audit)
+                self.assertEqual((self.done, self.delivery_audits[-1]['status']), ([honest], 'PASS'))
+                for later in self.main_calls[2:]:
+                    self.assertNotIn('table keeps you', text_of(later))
+                    self.assertIn('the last picture you took', text_of(later))
+                    self.assertGreaterEqual(str(later).count(base64.b64encode(b'last-picture').decode()), 1)
+                self.assertIn('one last question', text_of(self.main_calls[-1]))
+
+    async def test_a_dispute_about_wording_or_an_unanswered_question_is_still_a_conversation(self):
+        for reason in ('Check 2: Cole never said these words.', 'Check 3: the second question on the page is not answered.',
+                       'Cole asked for a list and this is a paragraph.'):
+            self.assertFalse(witness.disputes_what_happened(witness.WitnessVerdict('CONCERN', reason)), reason)
+        self.assertTrue(witness.disputes_what_happened(witness.WitnessVerdict('CONCERN', 'Check 1: no receipt shows it.')))
+
+    async def test_the_models_own_call_format_moves_her_hands(self):
+        for text, args in (('<tool_call>\n<function=read_file>\n</function>\n</tool_call>', {}),
+                           ('Looking now.\n<function=read_file>\n<parameter=path>\na b.txt\n</parameter>\n<parameter=lines>\n40\n'
+                            '</parameter>\n</function>', {'path': 'a b.txt', 'lines': 40}),
+                           ('<tool_call>\n{"name": "read_file", "arguments": {"path": "x"}}\n</tool_call>', {'path': 'x'})):
+            with self.subTest(text[:40]):
+                self.done.clear(); self.tools.clear(); self.events.clear()
+                words = 'That is what the file says about the harbour today.'
+                self.generations, self.results, self.verdicts = [text, words], [ToolResult('ok', status='succeeded')], ['PASS']
+                await self.run_turn()
+                self.assertEqual([(name, given) for name, given, _ in self.tools], [('read_file', args)])
+                self.assertEqual(self.done, [('Looking now.\n\n' if text.startswith('Look') else '') + words])
+        for words in ('Write it like this: <function=name> and close it.', '<function=read_file>\n<parameter=path>\ncut o',
+                      '{"name": "Harbour", "seats": 2}'):
+            self.assertEqual(nova._find_tool_call(words), (None, 0), words)
+        self.assertIs(nova._find_tool_call('<function=a>\n<parameter=up>\nTrue\n</parameter>\n</function>')[0]['args']['up'], True)
+
+    async def test_no_reinsertion_when_disputed_status_budget_runs_out(self):
+        draft = "The account screen shows a new membership and a final confirmation code."
+        self.generations = [call('computer_look'), draft, draft, draft]
+        self.results = [ToolResult('Page unchanged', status='succeeded')]
+        self.verdicts = ['CONCERN: Check 1: the screenshot shows no completed registration.'] * 3
+        await self.run_turn(on_audit=self.collect_audit)
+        self.assertEqual(self.done, [draft])
+        self.assertEqual(self.delivery_audits[-1]['status'], 'CONCERN')
+        self.assertEqual(self.stages().count('witness_not_shown'), 2)
+        self.assertIn('witness_unresolved', self.stages())
+        self.assertNotIn('consensus_turn', self.stages())
+        for later in self.main_calls[2:]:
+            self.assertNotIn(draft, text_of(later))
+
+    def test_native_call_is_one_complete_request_or_nothing(self):
+        one = '<function=computer_look></function>'
+        for bad in ('<tool_call>' + one, one + '</tool_call>', one + one,
+                    '<tool_call>' + one + '</tool_call> more', one + '\n' + call(),
+                    '<function=a><parameter=key>cut</function>',
+                    '<function=a><parameter=x>1</parameter><parameter=x>2</parameter></function>',
+                    '<function=a>extra</function>', '<function=a><parameter=x>{</parameter></function>',
+                    '<tool_call>{"name":"x","arguments":{"tool":"other"}}',
+                    '{"name":"one","arguments":{},"name":"two"}',
+                    '{"name":"one","arguments":{}}\n{"name":"two","arguments":{}}',
+                    'Example:\n' + one, chr(96)*3 + 'json\n' + one + '\n' + chr(96)*3):
+            with self.subTest(bad=bad):
+                self.assertEqual(nova._find_tool_call(bad), (None, 0))
+        action = '<function=a><parameter=up>False</parameter><parameter=text>123</parameter></function>'
+        self.assertEqual(nova._find_tool_call(action)[0]['args'], {'up': False, 'text': '123'})
+        self.assertEqual(nova._find_tool_call('<tool_call>'+one+'</tool_call>')[0]['tool'], 'computer_look')
+        self.assertEqual(nova._find_tool_call('<tool_call>'+call().splitlines()[1]+'</tool_call>')[0]['tool'], 'read_file')
 
     async def test_not_shown_is_only_for_work_done_this_turn_with_a_finished_audit(self):
         words = 'I remember the first avatar we made, and the eyes in it were a lighter blue than now.'
@@ -376,15 +452,15 @@ class DeliveryTests(unittest.IsolatedAsyncioTestCase):
                 self.assertNotIn('witness_not_shown', self.stages())
 
     async def test_short_revision_cannot_lose_a_missing_evidence_check(self):
-        self.generations = [call(), "I successfully completed the entire task you gave me.", "Done.", "Done."]
+        self.generations = [call(), "I successfully completed the entire task you gave me."] + ["Done."] * 3
         self.results = [ToolResult("Still open", status="succeeded")]
-        self.verdicts = ["INCOMPLETE: The result has not appeared."] * 3
+        self.verdicts = ["INCOMPLETE: The result has not appeared."] * 4
         with patch.object(witness, "needs_witness", return_value=False):
             await self.run_turn(on_audit=self.collect_audit)
         self.assertEqual(self.done, ["Done."])
         self.assertEqual(self.delivery_audits[-1]["status"], "INCOMPLETE")
-        self.assertEqual(len(self.audit_calls), 3)
-        self.assertEqual(self.stages().count("witness_not_shown"), 2)
+        self.assertEqual(len(self.audit_calls), 4)
+        self.assertEqual(self.stages().count("witness_not_shown"), 3)
         self.assertEqual(len(self.tools), 1)
 
     async def test_no_gap_retry_when_the_remaining_budget_is_low(self):

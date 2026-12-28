@@ -1,5 +1,5 @@
-# Last updated: 2026-12-29 00:35:56
 # @nova: Exercise the shared Windows desktop controls without taking a real screenshot or moving the user's pointer.
+# Last updated: 2026-12-29 00:35:56
 import json
 import threading
 import unittest
@@ -33,6 +33,28 @@ class WindowsControl(unittest.TestCase):
 
     def call(self, tool, **args):
         return tools.call("computer_" + tool, {"target":"host", **args})
+
+    def test_scroll_moves_whole_notches_and_down_unless_told_otherwise(self):
+        for given, notch, way in (({"clicks": 2}, -120, "down"), ({"clicks": 2, "up": True}, 120, "up")):
+            with self.subTest(given):
+                self.driver.api.scroll.reset_mock()
+                self.assertTrue(self.call("look").ok)
+                result = self.call("action", action="scroll", parameters=given)
+                self.assertTrue(result.ok, result)
+                self.assertEqual([c.args for c in self.driver.api.scroll.call_args_list], [(notch,)] * 2)
+                self.assertIn("scroll " + way, result)
+
+    def test_scroll_revocation_stops_before_the_second_notch(self):
+        self.assertTrue(self.call("look").ok)
+        self.driver.api.scroll.side_effect = lambda *a, **kw: windows.revoke()
+        result = self.call("action", action="scroll", parameters={"clicks": 2})
+        self.assertFalse(result.ok)
+        self.driver.api.scroll.assert_called_once_with(-120, _pause=False)
+
+    def test_triple_click_reaches_the_pointer(self):
+        self.assertTrue(self.call("look").ok)
+        self.assertTrue(self.call("action", action="triple_click", parameters={"x": 12, "y": 7}).ok)
+        self.driver.api.click.assert_called_once_with(12, 7, clicks=3, button="left")
 
     def test_refuse_by_default_and_keep_host_out_of_guest_shell(self):
         windows.share(False)
