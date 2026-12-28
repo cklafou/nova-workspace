@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 02:56:44
+# Last updated: 2026-12-29 03:56:51
 # @nova: Run explicitly requested desktop voice sessions and device tests under Nova Chat process supervision.
 """Line-delimited control worker. Nothing captures or plays audio on import/probe."""
 from __future__ import annotations
