@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 01:15:59
+# Last updated: 2026-12-29 02:16:22
 # @nova: Check the phone's door: pairing, refused callers, fixed actions, and a Stop that always gets through.
 """Real HTTP requests into the real app. The chat side is a stand-in that only records what reached it."""
 
