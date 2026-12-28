@@ -1,5 +1,5 @@
 # @nova: Generates Orient documentation and validates source, review and link freshness.
-# Last updated: 2026-12-28 22:10:04
+# Last updated: 2026-12-28 23:10:17
 """Publish Nova's four orientation documents independently of Git/Drive sync.
 
 The source inventory and API/tool tables are derived without importing Nova. Reviewed
