@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 21:34:28
+# Last updated: 2026-12-28 22:34:43
 # @nova: Compatibility entry for nova.thinking.discourse; implementation lives at nova_body/nova/thinking/discourse.py.
 import sys as _sys
 from pathlib import Path as _Path

@@ -1,6 +1,6 @@
 # KoELS — Manifest Contract (v1)
 <!-- @nova: The KoELS manifest contract: the folder layout and manifest.json fields an expert loadout needs for Nova to equip it. -->
-_Last updated: 2026-12-28 21:35:04_
+_Last updated: 2026-12-28 22:35:19_
 _Knowledge of Experts Loadout System. One `manifest.json` per expert under `KoELS/<name>/`.
 An expert is a drop-in folder: add `KoELS/legal/` with a manifest + adapter + DB and Nova can
 equip it — no code change. This contract is the interface her loadout-decision faculty reads._

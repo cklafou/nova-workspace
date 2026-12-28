@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 21:34:27
+# Last updated: 2026-12-28 22:34:42
 # @nova: Render and verify the chaptered B01–B50 audition video from the selected Avatar recordings.
 """Run with system Python, Pillow, NumPy and imageio-ffmpeg. An optional argument selects the gallery."""
 from __future__ import annotations

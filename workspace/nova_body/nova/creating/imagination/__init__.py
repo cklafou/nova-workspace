@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 21:34:28
+# Last updated: 2026-12-28 22:34:43
 # @nova: Nova's imagination — her visual-creation faculty; drives a local ComfyUI server to turn intent into images (self-expression, sketches, schematics), auto-applying her self-LoRA when she draws herself.
 """
 nova_imagination -- Nova's visual-creation faculty.

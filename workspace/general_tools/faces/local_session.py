@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 21:33:57
+# Last updated: 2026-12-28 22:34:12
 # @nova: Share one per-launch credential between Nova's own local programs, out of reach of web pages.
 """A local port answers anything on this PC, including any web page open in a browser.
 

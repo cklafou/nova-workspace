@@ -1,6 +1,6 @@
 # @nova: Nova module at nova_body/nova/senses/vision.py.
 #!/usr/bin/env python3
-# Last updated: 2026-12-28 21:34:28
+# Last updated: 2026-12-28 22:34:43
 """
 nova_vision.py — Nova's Eyes
 ==============================

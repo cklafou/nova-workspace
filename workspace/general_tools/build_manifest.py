@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 21:34:27
+# Last updated: 2026-12-28 22:34:42
 # @nova: Compatibility entry for general_tools.maps.build_manifest; implementation lives at general_tools/maps/build_manifest.py.
 import sys as _sys
 from pathlib import Path as _Path

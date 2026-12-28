@@ -1,5 +1,5 @@
 # @nova: Route computer tools to Nova's desktop with explicit environment metadata and verified application outcomes.
-# Last updated: 2026-12-28 21:32:23
+# Last updated: 2026-12-28 22:32:38
 """Normal tool-route adapters for Nova's computer and explicit human handoff."""
 # Support direct script execution from any working directory.
 if __package__ in (None, ''):

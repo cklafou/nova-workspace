@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 21:34:28
+# Last updated: 2026-12-28 22:34:43
 # self_voice: pull my own spoken responses from a given day
 # Returns my words, not Claude's or Cole's, with a count and a quick tone read.
 

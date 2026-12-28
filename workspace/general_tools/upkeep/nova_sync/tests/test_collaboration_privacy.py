@@ -1,5 +1,5 @@
 _NOVA_WORKSPACE_ROOT = next((_p for _p in __import__("pathlib").Path(__file__).resolve().parents if (_p / "nova_body" / "nova_paths.py").is_file()), __import__("pathlib").Path(__file__).resolve().parents[4])
-# Last updated: 2026-12-28 21:35:03
+# Last updated: 2026-12-28 22:35:18
 # @nova: Keep private collaboration transport out of autosave, cloud mirrors and Nova's automatic context.
 import ast
 import importlib.util

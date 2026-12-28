@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 21:34:28
+# Last updated: 2026-12-28 22:34:43
 """voice_preview — catch performed tone before a reply ships, and return the clean version.
 
 Runs between generation and shipping. Doesn't report, it trims. If I'm about to say

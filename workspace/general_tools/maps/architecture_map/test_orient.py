@@ -1,5 +1,5 @@
 # @nova: Test Orient publishing with isolated files: stable regeneration, review flags, dangling links, note placement (README Find it fast) and secret exclusion.
-# Last updated: 2026-12-28 21:34:27
+# Last updated: 2026-12-28 22:34:42
 """Publishing checks using isolated files; no Nova model or personal state imported."""
 import hashlib
 import json

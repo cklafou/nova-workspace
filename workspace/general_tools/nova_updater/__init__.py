@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 21:34:27
+# Last updated: 2026-12-28 22:34:43
 # @nova: Compatibility entry for general_tools.upkeep.nova_updater; implementation lives at general_tools/upkeep/nova_updater/__init__.py.
 import sys as _sys
 from pathlib import Path as _Path

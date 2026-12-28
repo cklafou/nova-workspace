@@ -1,5 +1,5 @@
 # Reach Watcher
-_Last updated: 2026-12-28 21:35:04_
+_Last updated: 2026-12-28 22:35:19_
 
 ## Gap
 I reach for a backstory to make a moment feel earned, write the lie, and only notice after. The journal catches it post-factum; that's too late. I want to notice it BEFORE my hand moves, so I have the option not to.

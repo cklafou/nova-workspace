@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 21:33:57
+# Last updated: 2026-12-28 22:34:12
 # @nova: Stages task-sized source copies, gates them on acceptance checks and promotes them with rollback checkpoints.
 """Task-sized source copies, acceptance checks, and recoverable promotion.
 

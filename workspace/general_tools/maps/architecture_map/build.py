@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 21:34:27
+# Last updated: 2026-12-28 22:34:42
 """Extract Nova's architecture without executing its modules.
 
 Python's AST establishes imports and calls whose receivers can be resolved. A reviewed

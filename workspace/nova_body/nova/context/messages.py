@@ -1,5 +1,5 @@
 # @nova: Assemble shared body-owned conversation context with stable instructions, clock, author labels and images.
-# Last updated: 2026-12-28 21:33:57
+# Last updated: 2026-12-28 22:34:12
 """Provider formatting shared by faces and headless human conversation; no persistence or services."""
 # Support direct script execution from any working directory.
 if __package__ in (None, ''):

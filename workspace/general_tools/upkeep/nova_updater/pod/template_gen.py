@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 21:33:57
+# Last updated: 2026-12-28 22:34:12
 # @nova: Builds a loss-masking chat template for LoRA training from the base model's own template, refusing to train if it cannot prove the mask.
 """Generation-marked chat template + mask gates, generalised from v7's mk_template.py.
 

@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 21:35:04
+# Last updated: 2026-12-28 22:35:19
 # @nova: The behaviour check stays inside its throwaway body and reports what it saw.
 import json
 import os
