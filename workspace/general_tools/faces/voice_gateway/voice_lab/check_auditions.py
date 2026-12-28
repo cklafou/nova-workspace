@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 05:36:46
+# Last updated: 2026-12-29 06:36:58
 # @nova: Check generated voice audition audio and transcribe it locally without microphone capture or speaker playback.
 """Run with the existing voice_gateway/.venv Python (faster-whisper CPU)."""
 _NOVA_WORKSPACE_ROOT = next((_p for _p in __import__("pathlib").Path(__file__).resolve().parents if (_p / "nova_body" / "nova_paths.py").is_file()), __import__("pathlib").Path(__file__).resolve().parents[4])

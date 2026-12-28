@@ -1,4 +1,4 @@
-_Last updated: 2026-12-29 05:36:47_
+_Last updated: 2026-12-29 06:36:59_
 <!-- @nova: Orient note: how Nova's model updater checks, installs, rolls back and trains LoRAs, published in OPERATIONS.md. -->
 ---
 doc: OPERATIONS.md

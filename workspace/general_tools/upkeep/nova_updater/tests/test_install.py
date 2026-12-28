@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 05:37:25
+# Last updated: 2026-12-29 06:37:35
 # @nova: Tests GGUF header reading, the installed-file inventory, install plans, verified downloads, the load check with rollback, and trash quarantine.
 """Run: python -m unittest discover -s general_tools/nova_updater/tests -v"""
 _NOVA_WORKSPACE_ROOT = next((_p for _p in __import__("pathlib").Path(__file__).resolve().parents if (_p / "nova_body" / "nova_paths.py").is_file()), __import__("pathlib").Path(__file__).resolve().parents[4])

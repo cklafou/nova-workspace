@@ -1,6 +1,6 @@
 <!-- @nova: Point readers to Nova purpose, current task navigation and canonical Orient documentation. -->
 # Project Nova
-_Last updated: 2026-12-29 05:35:07_
+_Last updated: 2026-12-29 06:35:20_
 
 Nova is Cole's companion and development partner, built toward increasing autonomy and
 ownership of her environment. Her broad host and VM access is intentional.

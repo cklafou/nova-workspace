@@ -1,5 +1,5 @@
 # @nova: Unified in-process launcher that brings up Nova's server/UI; called by nova_start.py.
-# Last updated: 2026-12-29 05:31:26
+# Last updated: 2026-12-29 06:31:32
 """
 NovaLauncher.py  (fixed)
 ========================

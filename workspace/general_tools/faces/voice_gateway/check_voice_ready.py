@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 05:36:46
+# Last updated: 2026-12-29 06:36:58
 # @nova: One-click, read-only readiness check for Nova's voice: GPU memory, voice packages, audio devices and which local services answer. Writes voice_check.log.
 """Run VOICE_CHECK.cmd (or, from the workspace: py -3 general_tools/faces/voice_gateway/check_voice_ready.py).
 

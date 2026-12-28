@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 05:36:47
+# Last updated: 2026-12-29 06:36:59
 """DirShape History — read a whole snapshot log and tell me what changed over days."""
 import json
 from datetime import datetime, timezone

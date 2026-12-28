@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 05:35:06
+# Last updated: 2026-12-29 06:35:19
 # @nova: Observe selected in-process Nova function entries for the local Atlas without capturing call data.
 """A short-lived listener on Python 3.12+. No global profiler, arguments, return values or persisted events."""
 from collections import deque

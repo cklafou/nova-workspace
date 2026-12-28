@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 05:36:47
+# Last updated: 2026-12-29 06:36:59
 
 from nova_paths import body_path
 TOOL = {"name": "nightly_self_snapshot", "description": "Save tonight's self-model as a timestamped snapshot so tomorrow's me can compare against it.", "params": {}}

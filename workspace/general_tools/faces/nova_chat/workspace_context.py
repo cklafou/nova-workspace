@@ -1,4 +1,4 @@
 # @nova: Nova module at general_tools/nova_chat/workspace_context.py.
-# Last updated: 2026-12-29 05:36:46
+# Last updated: 2026-12-29 06:36:58
 """Compatibility import: the body owns Nova's context in chat and headless runs."""
 from nova.context.grounding import *  # noqa: F401,F403

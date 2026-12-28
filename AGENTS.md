@@ -1,5 +1,5 @@
 <!-- @nova: Standing rules for AI coding agents (Codex, Claude) working in Project Nova. -->
-_Last updated: 2026-12-29 05:33:32_
+_Last updated: 2026-12-29 06:33:43_
 # Rules for coding agents
 
 Start by reading `workspace/Orient/README.md`, then every note in `workspace/Orient/AI Notes/` written

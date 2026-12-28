@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 05:34:03
+# Last updated: 2026-12-29 06:34:13
 # @nova: Nova Chat's routes for the model updater (status, decisions, search, inventory, plans, installs, training), answering only this computer's own pages.
 """FastAPI router for the updater. Nova Chat includes it with one line:
 

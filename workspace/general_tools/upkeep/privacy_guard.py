@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 05:32:59
+# Last updated: 2026-12-29 06:33:08
 # @nova: Block private Nova records in the staged tree, Watcher commits and outgoing Git history.
 """Paths are repository-relative. Deleting a tracked record is permitted."""
 from __future__ import annotations
