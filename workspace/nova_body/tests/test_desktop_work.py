@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 07:06:52
+# Last updated: 2026-12-29 08:07:09
 # @nova: Exercise real file readback and independently timed guest observations without touching live state.
 import hashlib
 import io
