@@ -294,8 +294,30 @@ def call(tool, args, handoff, *, session=None, note=None):
                 # Restoring a minimized window can change geometry even on refusal.
                 with _lock:
                     _last_view = None
-            message = _act(desk, args.get("action"), params, check, seen)
+            action = args.get("action")
+
+            def peek():
+                try:  # only feedback; it never changes what is reported about the input itself
+                    check()
+                    image = desk.grab()
+                    check()
+                    return image.convert("L")
+                except Exception:
+                    return None
+
+            seen_input = action in change.INPUT_ACTIONS
+            if seen_input:
+                viewport.require_same_view(seen, (desk.focus(), desk.size()))
+            before = peek() if seen_input else None
+            message, box = _act(desk, action, params, check, seen), None
+            if seen_input:
+                check()
+                what, box = change.effect(before, peek, operation.cancel.wait)
+                message = message.replace(" Use computer_look", what + " Use computer_look")
             check()
+            if seen_input:
+                details = {**ENV, "visible_change": box} if what else ENV
+                return ToolResult(message, environment=details)
             return ToolResult(message, environment=ENV)
     except viewport.InvalidInput as exc:
         return ToolResult(str(exc), status="failed", environment={**ENV, "dispatch":"not_started"})

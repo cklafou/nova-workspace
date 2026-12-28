@@ -224,5 +224,17 @@ class SnapshotTests(unittest.TestCase):
         self.assertNotIn('This candidate finishes', record['content'])
 
 
+class NewestPicture(unittest.TestCase):
+    def test_places_belong_to_the_newest_picture_only(self):
+        request = CurrentRequest(["stay at the table"])
+        self.assertNotIn("newest_picture", request.render_step(turn_id="t", input_revision=0))
+        fresh = request.render_step(turn_id="t", input_revision=0, newest_picture={"number": 7, "actions_since": 0})
+        self.assertIn('"newest_picture": {"number": 7, "actions_since": 0}', fresh)
+        self.assertIn("Places on a screen come only from the newest picture", fresh)
+        self.assertNotIn("You have acted since", fresh)
+        self.assertIn("You have acted since the newest picture", request.render_step(
+            turn_id="t", input_revision=0, newest_picture={"number": 7, "actions_since": 2}))
+
+
 if __name__ == '__main__':
     unittest.main()

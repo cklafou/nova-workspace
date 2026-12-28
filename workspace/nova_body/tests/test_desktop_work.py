@@ -174,6 +174,7 @@ class GuestControls(unittest.TestCase):
         pc = Mock()
         pc.backend.name = "test"
         for stub in (
+            patch.object(tools.change, "AFTER_INPUT", (0, 0)),
             patch.object(tools, "NovaComputer", return_value=pc),
             patch.object(tools, "Hands", return_value=self.h),
             patch("nova.acting.computer.session.ensure"),
@@ -214,8 +215,63 @@ class GuestControls(unittest.TestCase):
             self.assertTrue(self.action("click", coordinates="image", x=x, y=y).ok)
             point = self.h.click.call_args.kwargs
             self.assertTrue(249 <= point["x"] <= 261 and 707 <= point["y"] <= 719, point)
-        for crop, size in (([0, 0, 1600, 900], [1600, 900]), ([0, 0, 700, 400], [700, 400]), ([5, 5, 25, 19], [20, 14])):
+        for crop, size in (([1230, 150, 1280, 178], [200, 112]), ([0, 0, 1600, 900], [1600, 900]), ([0, 0, 700, 400], [700, 400]), ([5, 5, 25, 19], [20, 14])):
             self.assertEqual(tools.call("computer_look", {"crop": crop}).environment["image_size"], size)
+
+    def test_after_an_input_she_hears_whether_anything_moved(self):
+        """Dec 29, 02:51: a click on an empty field sounded exactly like a click on her stone."""
+        from PIL import Image, ImageDraw
+
+        def screen(box=None):
+            image = Image.new("RGB", (1600, 900), "teal")
+            if box:
+                ImageDraw.Draw(image).rectangle(box, fill="white")
+            stream = io.BytesIO()
+            image.save(stream, "PNG")
+            return stream.getvalue()
+        for after, words, moved in (([screen()] * 2, "Nothing visible changed", None),
+                                    ([screen((400, 400, 459, 459))], "The screen changed inside [400, 400, 460, 460]", [400, 400, 460, 460]),
+                                    ([screen((10, 10, 13, 25))], "Something small changed inside [10, 10, 14, 26]", [10, 10, 14, 26]),
+                                    ([screen(), screen((400, 400, 459, 459))], "The screen changed", [400, 400, 460, 460])):
+            with self.subTest(words):
+                self.h.look.side_effect = [screen(), screen(), *after]
+                self.assertTrue(tools.call("computer_look", {}).ok)
+                result = self.action("click", x=3, y=2)
+                self.assertTrue(result.ok, result)
+                self.assertIn(words, result)
+                self.assertIn("computer_look", result)
+                self.assertEqual(result.environment["visible_change"], moved)
+
+    def test_missing_feedback_never_changes_the_outcome(self):
+        self.assertTrue(tools.call("computer_look", {}).ok)
+        self.h.look.side_effect = [None, RuntimeError("no display")]
+        result = self.action("click", x=3, y=2)
+        self.assertTrue(result.ok)
+        self.assertNotIn("changed", result)
+        self.h.click.assert_called_once_with(x=3, y=2)
+
+    def test_focus_changed_during_feedback_invalidates_the_input(self):
+        self.assertTrue(tools.call("computer_look", {}).ok)
+        self.h.view_state.side_effect = [(123, (1600, 900)), (456, (1600, 900))]
+        result = self.action("click", x=3, y=2)
+        self.assertEqual(result.status, "refused")
+        self.assertEqual(result.environment.get("dispatch"), "not_started")
+        self.h.click.assert_not_called()
+
+    def test_a_handoff_during_the_first_look_stops_the_input(self):
+        self.assertTrue(tools.call("computer_look", {}).ok)
+        with patch.object(tools, "handoff", side_effect=[{"owner": "nova"}] * 3 + [{"owner": "human"}] * 9):
+            self.assertEqual(self.action("click", x=3, y=2).status, "refused")
+        self.h.click.assert_not_called()
+
+    def test_a_missing_action_is_named_as_the_problem(self):
+        self.assertTrue(tools.call("computer_look", {}).ok)
+        for args, held in (({"text": "001234"}, "only text"), ({}, "only nothing else"), ({"action": "tap", "x": 1}, "no action 'tap'")):
+            answer = tools.call("computer_action", args)
+            self.assertEqual((answer.status, answer.environment["dispatch"]), ("refused", "not_started"))
+            self.assertIn(held, answer)
+            self.assertIn("type_text", answer)
+        self.assertNotIn("001234", tools.call("computer_action", {"text": "001234"}))
 
     def test_scaled_watch_transforms_both_drag_endpoints(self):
         result = tools.call("computer_watch", {"frames": 2, "interval": .1})

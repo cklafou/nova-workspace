@@ -226,73 +226,12 @@ def _claims_a_receipt(text: str) -> bool:
 
 
 def _find_tool_call(text: str):
-    """Leniently extract the first {"tool": ...} call from `text`.
-
-    Returns (call_dict, start_index) or (None, 0).
-
-    Runs on BOTH the content channel and the reasoning channel — she reaches in either, and a
-    hand that only works in one of them is not a hand. Tolerant by design: she sometimes emits
-    {"tool":"read_file", {"path":..}} with the args object bare instead of nested under "args".
-    Strict json.loads rejected that, the tool never ran, and she'd re-loop the same broken call.
-    Brace-match to the true object end, then: straight parse -> targeted "missing args wrapper"
-    repair -> regex recovery of tool + nested args.
-    """
-    import json as _json
-    if not text:
-        return None, 0
-    ti = text.find('"tool"')
-    if ti < 0:
-        ti = text.find("'tool'")
-    if ti < 0:
-        return None, 0
-    s = text.rfind('{', 0, ti)
-    if s < 0:
-        return None, 0
-    # A code edit may contain unmatched braces inside escaped JSON strings.
-    # Decode the full object first so those characters cannot truncate its arguments.
+    """Degraded mode cannot dispatch a partially recognized action."""
     try:
-        parsed, _ = json.JSONDecoder().raw_decode(text, s)
-        if isinstance(parsed, dict) and "tool" in parsed:
-            return parsed, s
-    except ValueError:
-        pass
-    depth, e, quoted, escaped = 0, -1, False, False
-    for i in range(s, len(text)):
-        char = text[i]
-        if quoted:
-            if escaped:
-                escaped = False
-            elif char == "\\":
-                escaped = True
-            elif char == '"':
-                quoted = False
-        elif char == '"':
-            quoted = True
-        elif char == '{':
-            depth += 1
-        elif char == '}':
-            depth -= 1
-            if depth == 0:
-                e = i
-                break
-    blob = text[s:e + 1] if e >= 0 else text[s:]
-    for cand in (blob, _re.sub(r'("tool"\s*:\s*"[^"]+"\s*,\s*)\{', r'\1"args": {', blob)):
-        try:
-            d = _json.loads(cand)
-            if isinstance(d, dict) and "tool" in d:
-                return d, s
-        except Exception:
-            pass
-    m = _re.search(r'["\']tool["\']\s*:\s*["\']([^"\']+)["\']', blob)
-    if m:
-        a, am = {}, _re.search(r'\{[^{}]*\}', blob[m.end():])
-        if am:
-            try:
-                a = _json.loads(am.group(0))
-            except Exception:
-                a = {}
-        return {"tool": m.group(1), "args": a}, s
-    return None, 0
+        from nova.checking.integrity import find_tool_call
+    except ImportError:
+        return None, 0
+    return find_tool_call(text)
 
 
 # ── THE BODY WINS ───────────────────────────────────────────────────────────────────────────
@@ -1156,6 +1095,7 @@ async def stream_response(
         _job_ceiling = max_loops if autonomous else (_tune("max_job_steps", 600) or max_loops)
         max_loops = min(max_loops, _job_ceiling)
         _results_seen = set()
+        _pictures_taken, _newest_picture = 0, None
         loop_counter = 0
         # (see the tool-chain note above — raised from 5 on 2026-07-19)
         final_chat_buffer = ""
@@ -1293,7 +1233,7 @@ async def stream_response(
                     temperature=0.2, top_p=top_p, enable_thinking=True, literal_safe=True)
                 call, _ = _find_tool_call(answer or "")
                 tool = (call or {}).get("tool")
-                if tool not in ("remember", "defer_task"):
+                if tool not in ("remember", "defer_task") or call.get("_unreadable"):
                     return
                 args = call.get("args") if isinstance(call.get("args"), dict) else {
                     key: value for key, value in call.items() if key != "tool"}
@@ -1391,7 +1331,8 @@ async def stream_response(
                     turn_id=_turn_id, input_revision=_candidate_revision,
                     delivered=_committed_segments, completed_tool_count=_completed_tool_count,
                     last_completed_action=_last_completed_action,
-                    attended_context=_latest_attended_context, resolved_attempts=_resolved_attempts)}
+                    attended_context=_latest_attended_context, resolved_attempts=_resolved_attempts,
+                    newest_picture=_newest_picture)}
             # The live text keeps its first position all turn, so tool steps do not move it.
             return messages[:_live_position] + _live_record + messages[_live_position:] + [step]
 
@@ -1627,7 +1568,7 @@ async def stream_response(
             # e.g. {"tool":"read_file", {"path":..}} with the args object placed bare instead of
             # under "args" — which the old strict json.loads rejected, so the tool never ran and she
             # re-looped the same broken call. Brace-match to the true object end, then try: straight
-            # parse -> a targeted "missing args wrapper" repair -> regex recovery of tool+nested args.
+            # parse, then bounded repair of complete fields. Never extract an inner fragment.
             import json, re
             _tc, _tc_start = _find_tool_call(chat_text)
             if (_segmented and not _tc and _follow.is_private(chat_text, _completed_tool_count)
@@ -1703,6 +1644,15 @@ async def stream_response(
                     + ("Answer with existing evidence only. No tools." if _step_request.tools_forbidden else
                        'If an action is needed, return only one JSON object {"tool":"name","args":{...}} '
                        'using the real tool name and arguments, then wait. Otherwise answer from evidence.')})
+                continue
+
+            if _tc and _tc.get("_unreadable"):
+                _reasoning_work = True
+                messages += [{"role": "assistant", "content": full_response}, {"role": "user", "content":
+                    f"[System Error parsing JSON tool call]\nYour {str(_tc['tool'])[:60]} call could not be read: "
+                    f"{_tc['_unreadable']}. Nothing ran. This says nothing about the screen or the file. "
+                    "Send the same call again as one complete JSON object."}]
+                chat_text = ""
                 continue
 
             if _segmented and _tc and _tc.get("tool") == "speak":
@@ -1957,17 +1907,29 @@ async def stream_response(
                         # Windows frames bypass artifact paths and serialized tool results.
                         visuals = list(getattr(result, "artifacts", []))
                         visuals.extend({"kind": "image", "raw": frame} for frame in getattr(result, "frames", []))
+                        if (_newest_picture and tool_name in ("computer_action", "computer_exec")
+                                and result.environment.get("dispatch") != "not_started"
+                                and not (tool_name == "computer_action" and args.get("action") == "windows")):
+                            _newest_picture = {**_newest_picture, "actions_since": _newest_picture["actions_since"] + 1}
                         # The same call with the same outcome is not news. A look is new only when its picture is.
                         _news = _boundary_hash.sha256(tool_name.encode("utf-8"))
                         if not visuals:
-                            _news.update((_args_text + _observation).encode("utf-8"))
+                            # Incidental animation or a blinking caret does not renew the budget.
+                            stable = _observation
+                            if tool_name == "computer_action" and "visible_change" in result.environment:
+                                stable = _observation.partition("dispatched (")[0] + result.status
+                            _news.update((_args_text + stable).encode("utf-8"))
                         for artifact in visuals:
                             if isinstance(artifact, dict) and artifact.get("kind") == "image":
                                 import base64 as _image_base64
                                 from pathlib import Path as _ImagePath
                                 raw = artifact.get("raw") or _ImagePath(artifact["path"]).read_bytes()
                                 _news.update(raw)
-                                _visual = {"label": f"Screenshot from {tool_name}, operation {_call_id}; "
+                                _pictures_taken += 1
+                                _newest_picture = {"number": _pictures_taken, "actions_since": 0,
+                                                   "target": result.environment.get("target", "nova_desktop")}
+                                _visual = {"label": f"Screenshot from {tool_name}, picture {_pictures_taken} of this "
+                                           f"job, operation {_call_id}; "
                                            f"target={result.environment.get('target', 'nova_desktop')}, "
                                            f"display={result.environment.get('display', ':1')}.",
                                            "url": "data:image/png;base64," + _image_base64.b64encode(raw).decode("ascii")}

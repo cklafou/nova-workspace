@@ -185,7 +185,7 @@ def _guest_desktop(hands, backend, tool, args, note=None):
                "scroll": hands.scroll, "key": hands.key, "type_text": hands.type_text,
                "drag": hands.drag, "launch": hands.launch, "open_url": hands.open_url, "focus": hands.focus}
     if not isinstance(action, str) or action not in allowed:
-        return refusal("Use windows or " + ", ".join(allowed))
+        return refusal(viewport.no_action(args, allowed))
     saved, seen, view = _guest_view or (None, None, None)
     if key != saved:
         seen = view = None
@@ -213,6 +213,32 @@ def _guest_desktop(hands, backend, tool, args, note=None):
     if (owner and owner.cancel.is_set()) or handoff()["owner"] != "nova":
         _forget_guest_view()
         return refusal("Desktop input stopped before dispatch.")
+    seen_input = action in change.INPUT_ACTIONS
+
+    def peek():
+        import io
+        from PIL import Image
+        try:  # only feedback; it never changes what is reported about the input itself
+            if (owner and owner.cancel.is_set()) or handoff()["owner"] != "nova":
+                return None
+            raw = hands.look()
+            if not raw or (owner and owner.cancel.is_set()) or handoff()["owner"] != "nova":
+                return None
+            with Image.open(io.BytesIO(raw)) as image:
+                return image.convert("L")
+        except Exception:
+            return None
+
+    before = peek() if seen_input else None
+    if seen_input and not (owner and owner.cancel.is_set()) and handoff()["owner"] == "nova":
+        try:
+            viewport.require_same_view(seen, hands.view_state())
+        except viewport.StaleView as exc:
+            _forget_guest_view()
+            return refusal(str(exc))
+    if (owner and owner.cancel.is_set()) or handoff()["owner"] != "nova":
+        _forget_guest_view()
+        return refusal("Desktop input stopped before dispatch.")
     result = allowed[action](**params)
     if action in ("launch", "open_url"):
         return ToolResult(json.dumps(result), status=result["status"], exit_code=result.get("exit_code"),
@@ -229,7 +255,13 @@ def _guest_desktop(hands, backend, tool, args, note=None):
         message = "Guest foreground verified. Look again before input."
     elif not rc:
         done = action if action != "scroll" else "scroll " + ("up" if params.get("up") else "down")
-        message = f"Guest input dispatched ({done}). Use computer_look to verify the effect."
+        message = f"Guest input dispatched ({done})."
+        if seen_input:
+            what, box = change.effect(before, peek, owner.cancel.wait if owner else lambda s: threading.Event().wait(s))
+            message += what
+            if what:
+                env = {**env, "visible_change": box}
+        message += " Use computer_look to verify the effect."
     else:
         message = out or f"Guest input returned {rc}. Check the display before retrying."
     return ToolResult(message, status=status, exit_code=rc, stdout=out, environment=env)
@@ -247,7 +279,7 @@ def _enlarge(size):
     On 2026-12-29 a 13 pixel checkbox stood in a close-up of 320x150: less than half a block. She read its
     place seven pixels off and clicked just beside it, three times."""
     width, height = size
-    return max(1, min(4, 1152 // width, 720 // height)) if width >= 32 and height >= 32 else 1
+    return max(1, min(4, 1152 // width, 720 // height)) if width >= 16 and height >= 16 else 1
 
 
 def _horizontal_tracks(image, enlarged=1):

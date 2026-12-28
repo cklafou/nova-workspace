@@ -285,6 +285,7 @@ class ContextBudget(unittest.TestCase):
                               'proposed': True, '_missing_view': False, '_reconciliation': {'status': 'fixture'},
                               'tool_name': 'fixture_tool', 'result': 'fixture result',
                               '_observation': 'fixture observation', 'e': ValueError('fixture error'),
+                              '_tc': {'tool': 'fixture_tool', '_unreadable': 'fixture fault'},
                               '_why': 'fixture hold', '_committed_segments': [], '_segment_continue': False,
                               '_step_request': types.SimpleNamespace(tools_forbidden=False, render=lambda *a, **k: 'fixture request'),
                               '_current_request': types.SimpleNamespace(render=lambda *a, **k: 'fixture request')})
@@ -292,7 +293,7 @@ class ContextBudget(unittest.TestCase):
                 self.fail(f'Internal prompt fixture missing at line {node.lineno}: {exc}')
             if isinstance(value, str) and value.startswith(('[System', '[reach_watcher', '[The cloud arbiter', '[The witness raised')):
                 nudges.append(value)
-        self.assertEqual(len(nudges), 16, 'Review every inline correction when prompt builders change')
+        self.assertEqual(len(nudges), 17, 'Review every inline correction when prompt builders change')
         for prefix in ('[System]', '[System Recovery Reconciliation]', '[System Recovery Hold]',
                        '[System request constraint]', '[System Result from ', '[System Error parsing JSON',
                        '[Your witness', '[reach_watcher', '[The cloud arbiter', '[The witness raised'):

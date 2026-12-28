@@ -62,6 +62,7 @@ from nova_paths import BODY_ROOT as _NOVA_BODY_ROOT, WORKSPACE_ROOT as _NOVA_WOR
 
 from nova_paths import body_path
 
+import ast
 import json
 import re
 import os
@@ -139,6 +140,9 @@ def _native_tool_call(body):
         return None
 
 
+UNREADABLE = "_unreadable"  # marks a call that must be written again, never run
+
+
 def find_tool_call(text: str):
     """Keep the established tool format. Do not rescue fragments inside a native envelope."""
     text = text or ""
@@ -174,51 +178,76 @@ def _find_json_call(text: str):
     s = text.rfind('{', 0, ti)
     if s < 0:
         return None, 0
-    # A code edit may contain unmatched braces inside escaped JSON strings.
-    # Decode the full object first so those characters cannot truncate its arguments.
-    try:
-        parsed, _ = json.JSONDecoder().raw_decode(text, s)
-        if isinstance(parsed, dict) and "tool" in parsed:
-            return parsed, s
-    except ValueError:
-        pass
-    depth, e, quoted, escaped = 0, -1, False, False
+    # Match a whole envelope. A nested argument is never a substitute for it.
+    name = re.search(r"""["']tool["']\s*:\s*["']([\w.-]+)["']""", text[s:])
+    if not name:
+        return None, 0
+
+    def reject(reason):
+        return {"tool": name[1], "args": {}, UNREADABLE: reason}, s
+
+    stack, quote, escaped, end = [], None, False, len(text)
     for i in range(s, len(text)):
-        char = text[i]
-        if quoted:
+        ch = text[i]
+        if quote:
             if escaped:
                 escaped = False
-            elif char == "\\":
+            elif ch == "\\":
                 escaped = True
-            elif char == '"':
-                quoted = False
-        elif char == '"':
-            quoted = True
-        elif char == '{':
-            depth += 1
-        elif char == '}':
-            depth -= 1
-            if depth == 0:
-                e = i
+            elif ch == quote:
+                quote = None
+        elif ch in ("'", '"'):
+            quote = ch
+        elif ch in "{[":
+            stack.append("}" if ch == "{" else "]")
+        elif ch in "}]":
+            if not stack or stack.pop() != ch:
+                return reject("its brackets do not match")
+            if not stack:
+                end = i + 1
                 break
-    blob = text[s:e + 1] if e >= 0 else text[s:]
-    for cand in (blob, re.sub(r'("tool"\s*:\s*"[^"]+"\s*,\s*)\{', r'\1"args": {', blob)):
+        elif text.startswith(chr(96) * 3, i):
+            end = i
+            break
+    if quote:
+        return reject("it ends inside a text value")
+    blob = text[s:end].strip()
+    if re.search(r"""\{\s*["']tool["']\s*:""", text[end:]):
+        return reject("there is more than one call")
+    if stack:
+        # Only a complete inner object or array can be followed by inferred
+        # closing braces. A cut-off number, string or argument name is ambiguous.
+        if stack == ["}"] and re.fullmatch(r'\{\s*"tool"\s*:\s*"computer_look"\s*', blob):
+            return {"tool": "computer_look", "args": {}}, s
+        if len(stack) > 2 or any(c != "}" for c in stack) or not blob.endswith(("}", "]")):
+            return reject("the arguments are incomplete")
+        blob += "}" * len(stack)
+    blob = re.sub(r'^(\{\s*"tool"\s*:\s*"[\w.-]+"\s*,\s*)\{', r'\1"args": {', blob)
+    try:
         try:
-            d = json.loads(cand)
-            if isinstance(d, dict) and "tool" in d:
-                return d, s
-        except Exception:
-            pass
-    m = re.search(r'["\']tool["\']\s*:\s*["\']([^"\']+)["\']', blob)
-    if m:
-        a, am = {}, re.search(r'\{[^{}]*\}', blob[m.end():])
-        if am:
-            try:
-                a = json.loads(am.group(0))
-            except Exception:
-                a = {}
-        return {"tool": m.group(1), "args": a}, s
-    return None, 0
+            obj = json.loads(blob, object_pairs_hook=_unique_fields)
+        except json.JSONDecodeError:
+            # A complete Python-style dictionary is accepted only when all keys
+            # are unique strings and the values have the same meaning in JSON.
+            if "'" not in blob or len(blob) > 65536:
+                raise
+            tree = ast.parse(blob, mode="eval")
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Dict):
+                    keys = [k.value for k in node.keys if isinstance(k, ast.Constant) and type(k.value) is str]
+                    if len(set(keys)) != len(node.keys):
+                        raise ValueError("Ambiguous keys")
+                elif not isinstance(node, (ast.Expression, ast.Constant, ast.List, ast.Load, ast.UnaryOp, ast.USub)):
+                    raise ValueError("Expected JSON data")
+            obj = ast.literal_eval(tree)
+        json.dumps(obj, allow_nan=False)
+    except (ValueError, SyntaxError, TypeError, OverflowError, RecursionError):
+        return reject("the fields or delimiters are invalid")
+    if not isinstance(obj, dict) or obj.get("tool") != name[1] or UNREADABLE in obj:
+        return reject("the tool name is ambiguous")
+    if "args" in obj and (not isinstance(obj["args"], dict) or len(obj) != 2):
+        return reject("put every argument in one args object")
+    return obj, s
 
 
 # ── LEDGER ──────────────────────────────────────────────────────────────────────────────────

@@ -1,11 +1,11 @@
 <!-- @nova: Describe Nova faculties, ownership boundaries and execution paths. -->
 # Architecture and ownership
 
-_Facts regenerated 2026-12-28T18:00:06+00:00 from source (input `65c28b6efbc7`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-28T18:06:25+00:00 from source (input `303510922f75`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 ## Execution path
 
-> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/nova/acting/computer/tools.py`, `nova_body/nova/acting/computer/viewport.py`, `nova_body/nova/acting/computer/windows.py`, `nova_body/nova/checking/witness.py` and 5 more. Re-read it against the code, update it in `general_tools/maps/architecture_map/orient.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "ARCHITECTURE.md#Execution path"`.
+> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/nova/acting/computer/tools.py`, `nova_body/nova/acting/computer/viewport.py`, `nova_body/nova/acting/computer/windows.py`, `nova_body/nova/checking/witness.py` and 6 more. Re-read it against the code, update it in `general_tools/maps/architecture_map/orient.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "ARCHITECTURE.md#Execution path"`.
 
 In Observatory, Atlas shows the current Python import graph and a small set of identified HTTP
 and path loads. A link shows what code references. The Activity view records actual entries in
@@ -299,7 +299,7 @@ Drives/wants and the hormone design are not evidence of online weight learning. 
 
 ## Runtime evidence and open modernization work
 
-> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/nova/acting/computer/tools.py`, `nova_body/nova/acting/computer/viewport.py`, `nova_body/nova/acting/computer/windows.py`, `nova_body/nova/acting/tool_router.py` and 5 more. Re-read it against the code, update it in `general_tools/maps/architecture_map/orient.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "ARCHITECTURE.md#Runtime evidence and open modernization work"`.
+> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/nova/acting/computer/tools.py`, `nova_body/nova/acting/computer/viewport.py`, `nova_body/nova/acting/computer/windows.py`, `nova_body/nova/acting/tool_router.py` and 7 more. Re-read it against the code, update it in `general_tools/maps/architecture_map/orient.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "ARCHITECTURE.md#Runtime evidence and open modernization work"`.
 
 **December 29 recovery check.** The next practice reply after 003116-177 was incorrectly
 approved. Both turns shared one recovery record despite two completed generations,

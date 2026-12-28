@@ -133,7 +133,7 @@ class CurrentRequest:
         return self.entries[-1] if self.entries else ""
 
     def render_step(self, *, turn_id, input_revision, delivered=(), completed_tool_count=0,
-                    last_completed_action=None, attended_context=(), resolved_attempts=None):
+                    last_completed_action=None, attended_context=(), resolved_attempts=None, newest_picture=None):
         """Current generation state, not a verdict or a prediction of the next output choice."""
         state = {
             "turn_id": turn_id,
@@ -151,8 +151,14 @@ class CurrentRequest:
             # The applied human instructions above can still mention a past hold.
             # This state is derived from accepted checkpoints, never model prose.
             state["resolved_attempts"] = dict(resolved_attempts)
+        places = ""
+        if newest_picture:
+            state["newest_picture"] = dict(newest_picture)
+            places = ("\nPlaces on a screen come only from the newest picture of that desktop. If it is from another desktop, look again. Older pictures and the numbers in your "
+                      "earlier calls show where things were." + (
+                          " You have acted since the newest picture." if newest_picture.get("actions_since") else ""))
         return ("[System] CURRENT WORK STEP — body state for this provider call.\n"
-                + json.dumps(state, ensure_ascii=False) +
+                + json.dumps(state, ensure_ascii=False) + places +
                 "\nThe applied requests are this active work's inputs, in arrival order; "
                 "the last entry is the latest applied input. Later changes amend earlier ones. "
                 "Any resolved_attempts here have already been reconciled. Do not reconcile them again. "

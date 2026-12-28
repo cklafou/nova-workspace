@@ -183,6 +183,60 @@ class DeliveryTests(unittest.IsolatedAsyncioTestCase):
             proposal, _ = nova._find_tool_call(sample)
             self.assertEqual(proposal["args"], args)
 
+    def test_a_missing_last_brace_never_costs_a_field(self):
+        """A truncated request formerly reached the driver as the innermost object alone."""
+        fence = chr(96) * 3
+        real = 'Typing the code.\n\n' + fence + 'json\n{"tool": "computer_action", "args": {"action": "type_text", "parameters": {"text": "001234"}}\n' + fence
+        whole = {"tool": "computer_action", "args": {"action": "type_text", "parameters": {"text": "001234"}}}
+        self.assertEqual(nova._find_tool_call(real)[0], whole)
+        for text in (real + '\nThen I confirm.', real.replace('}}\n', '}\n'), json.dumps(whole)[:-1], json.dumps(whole)[:-2],
+                     str(whole)):
+            self.assertEqual(nova._find_tool_call(text)[0], whole, text)
+        self.assertEqual(nova._find_tool_call('{"tool": "computer_look"')[0], {"tool": "computer_look", "args": {}})
+        self.assertEqual(nova._find_tool_call('{"tool": "read_file", {"path": "a"}')[0], {"tool": "read_file", "args": {"path": "a"}})
+
+    def test_a_call_that_breaks_off_is_never_guessed(self):
+        for text in ('{"tool": "computer_action", "args": {"action": "click", "parameters": {"x": 31',      # 31 or 315?
+                     '{"tool": "write_file", "args": {"path": "a.md", "content": "first half of',
+                     '{"tool": "computer_action", "args": {"action": "drag", "parameters": {"x1": 1, "y1": 2}, "x2": ',
+                     '{"tool": "computer_action", "args": {"action": "type_text" "parameters": {"text": "a"}}}'):
+            found = nova._find_tool_call(text)[0]
+            self.assertTrue(found["_unreadable"], text)
+            self.assertEqual(found["args"], {}, text)
+
+    def test_ambiguous_fields_never_become_an_executable_fragment(self):
+        for line in [
+            '{"tool":"read_file","args":{"path":"a","path":"b"}}',
+            '{"tool":"read_file","args":{"path":"a"},"path":"b"}',
+            '{"tool":"read_file","args":{"path":"a"},"parameters":',
+            '{"tool":"read_file","args":["a"]}',
+            '{"tool":"read_file","args":{"path":"a"}} {"tool":"read_file","args":{}}',
+            "{'tool':'read_file','args':{'path':'a','path':'b'}}",
+            "{'tool':'read_file','args':{'path':{'a'}}}",
+            '{"tool":"computer_action","args":{"parameters":{"text":"a"}]',
+            '{"tool":"computer_action","args":{"action":"type_text","parameters":{"text":"a"},"action":',
+        ]:
+            with self.subTest(line=line):
+                found, _ = nova._find_tool_call(line)
+                self.assertTrue(found["_unreadable"])
+                self.assertEqual(found["args"], {})
+
+    def test_string_punctuation_does_not_change_the_repaired_tool(self):
+        obj = {"tool": "computer_action", "args": {"action": "type_text",
+               "parameters": {"text": "a } and [ and ' and 000"}}}
+        for value in (str(obj), json.dumps(obj)[:-1]):
+            self.assertEqual(nova._find_tool_call(value)[0], obj)
+
+    async def test_an_unreadable_call_is_written_again_and_never_run(self):
+        self.generations = ['{"tool": "read_file", "args": {"mode": "x", "path": {"a": 1}, "b": ', call('read_file', path='one'),
+                            'The fixture was read and its actual receipt is available here.']
+        self.verdicts = ['PASS']
+        await self.run_turn()
+        self.assertEqual([t[1] for t in self.tools], [{'path': 'one'}])
+        self.assertIn('could not be read', text_of(self.main_calls[1]))
+        self.assertIn('Nothing ran', text_of(self.main_calls[1]))
+        self.assertNotIn('"mode"', self.done[0])
+
     def test_display_receipts_filtered_from_history_only(self):
         raw = "[`computer_action` resulted in 0 bytes.]"
         records = [dict(role=r, content=raw) for r in ("user", "assistant")]
@@ -553,6 +607,14 @@ class DeliveryTests(unittest.IsolatedAsyncioTestCase):
         self.results = [ToolResult("No change", environment={"watch": "unchanged"}) for _ in range(8)]
         await self.run_turn()
         self.assertEqual(len(self.tools), 2)
+
+    async def test_incidental_feedback_does_not_renew_an_identical_action(self):
+        self.config.update(max_tool_loops=2, max_job_steps=7)
+        self.generations = [call("computer_action", action="click", x=5, y=2)] * 8
+        self.results = [ToolResult(f"Guest input dispatched (click). Change {n}",
+                                   environment={"visible_change": [0, n, 3, 10]}) for n in range(8)]
+        await self.run_turn()
+        self.assertEqual(len(self.tools), 3)
 
     async def test_identical_result_renews_only_once(self):
         self.config.update(max_tool_loops=2, max_job_steps=7)

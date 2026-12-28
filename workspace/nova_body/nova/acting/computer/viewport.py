@@ -27,11 +27,25 @@ _ACTION_FIELDS = {
 _REQUIRED_TEXT = {"open_url": "url", "launch": "command", "key": "combo", "type_text": "text"}
 
 
+def no_action(args, allowed):
+    """Say what was missing. "Use windows or click ..." made her believe that a field had lost its focus."""
+    name = args.get("action")
+    held = ", ".join(sorted(k for k in args if isinstance(k, str) and k.isidentifier()
+                            and len(k) <= 40 and k not in ("action", "target"))[:12]) or "nothing else"
+    if name and not (isinstance(name, str) and name.isidentifier() and len(name) <= 40):
+        name = "invalid"
+    return (("Nothing was sent to the desktop: the call names no \"action\"" if not name else
+             f"Nothing was sent to the desktop: there is no action {str(name)[:40]!r}")
+            + f". It held only {held}. The screen has nothing to do with it. Send it again with \"action\" set to one of "
+            + ", ".join(["windows", *allowed]) + ".")
+
+
 def parameters(args, view):
     """Resolve the same pointer and focus arguments for every desktop."""
     action = args.get("action")
     if not isinstance(action, str):
-        raise InvalidInput("Choose a desktop action by name.")
+        raise InvalidInput(no_action(args, ("focus", "click", "double_click", "triple_click", "move", "drag",
+                                            "scroll", "key", "type_text")))
     params = args.get("parameters", {})
     if isinstance(params, str):
         try:

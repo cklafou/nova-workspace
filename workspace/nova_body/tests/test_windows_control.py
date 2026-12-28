@@ -23,7 +23,8 @@ class WindowsControl(unittest.TestCase):
         self.session = threading.Event()
         self.operation = Operation()
         self.addCleanup(current_operation.reset, current_operation.set(self.operation))
-        for mock in [patch.object(windows, "_session", self.session),
+        for mock in [patch.object(windows.change, "AFTER_INPUT", (0, 0)),
+                     patch.object(windows, "_session", self.session),
                      patch.object(windows, "_last_view", None),
                      patch.object(windows, "Desktop", return_value=self.driver),
                      patch.object(tools, "handoff", return_value={"owner":"nova"}),
@@ -50,6 +51,47 @@ class WindowsControl(unittest.TestCase):
         result = self.call("action", action="scroll", parameters={"clicks": 2})
         self.assertFalse(result.ok)
         self.driver.api.scroll.assert_called_once_with(-120, _pause=False)
+
+    def test_after_an_input_she_hears_whether_anything_moved(self):
+        self.assertTrue(self.call("look").ok)
+        still = Image.new("RGB", (48, 32), "navy")
+        moved = still.copy()
+        moved.paste("white", (10, 5, 20, 15))
+        self.driver.grab.side_effect = [still, still, still]
+        self.assertIn("Nothing visible changed", self.call("action", action="click", parameters={"x": 12, "y": 7}))
+        self.driver.grab.side_effect = [still, moved]
+        result = self.call("action", action="click", parameters={"x": 12, "y": 7})
+        self.assertIn("changed inside [10, 5, 20, 15]", result)
+        self.assertEqual(result.environment["visible_change"], [10, 5, 20, 15])
+        self.driver.grab.side_effect = RuntimeError("no picture")
+        self.assertTrue(self.call("action", action="click", parameters={"x": 12, "y": 7}).ok)
+
+    def test_revoke_during_feedback_still_reports_interrupted_input(self):
+        self.assertTrue(self.call("look").ok)
+        still = Image.new("RGB", (48, 32), "navy")
+        self.driver.grab.side_effect = lambda: (windows.revoke() or still) if self.driver.api.click.called else still
+        result = self.call("action", action="click", x=11, y=6)
+        self.assertEqual(result.status, "cancelled")
+        self.assertNotIn("dispatch", result.environment)
+        self.assertNotIn("visible_change", result.environment)
+        self.assertIsNone(windows._last_frame.last(self.operation))
+        self.driver.api.click.assert_called_once()
+
+    def test_revoke_before_input_stops_the_click(self):
+        self.assertTrue(self.call("look").ok)
+        self.driver.grab.side_effect = lambda: windows.revoke() or Image.new("RGB", (48, 32))
+        result = self.call("action", action="click", x=11, y=6)
+        self.assertEqual(result.status, "cancelled")
+        self.driver.api.click.assert_not_called()
+
+    def test_no_feedback_means_no_change_measurement(self):
+        self.assertTrue(self.call("look").ok)
+        self.driver.grab.side_effect = RuntimeError("no frame")
+        result = self.call("action", action="click", x=11, y=6)
+        self.assertTrue(result.ok)
+        self.assertNotIn("visible_change", result.environment)
+        self.assertFalse(result.artifacts)
+        self.assertFalse(getattr(result, "frames", None))
 
     def test_triple_click_reaches_the_pointer(self):
         self.assertTrue(self.call("look").ok)

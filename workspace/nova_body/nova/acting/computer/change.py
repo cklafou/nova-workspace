@@ -9,6 +9,8 @@ import time
 
 EVERY, CALM, LONGEST = 1.0, .4, 120
 LEVELS, SHARE, FEWEST = 24, .0002, 12
+INPUT_ACTIONS = {"click", "double_click", "triple_click", "drag", "key", "type_text", "scroll"}
+AFTER_INPUT = .25, .5  # when to look for the effect of a click or a key, in seconds
 
 
 class LastFrame:
@@ -76,6 +78,33 @@ def difference(before, after, crop=None):
         return None
     box = moved.getbbox()
     return [left + box[0], top + box[1], left + box[2], top + box[3]]
+
+
+def effect(before, sample, pause):
+    """(sentence, box) about what visibly happened after an input. Never a judgement whether it was the right thing.
+
+    On 2026-12-29 she clicked where her stone had been a move earlier. "Input dispatched" was all she heard, so she
+    waited 90 seconds for an answer to a move she had never made. A person sees at once that nothing happened."""
+    from PIL import ImageChops
+    if before is None:
+        return "", None
+    for seconds in AFTER_INPUT:
+        if pause(seconds):
+            return "", None
+        after = sample()
+        if after is None:
+            return "", None
+        if before.size != after.size:
+            return " The screen size changed.", [0, 0, *after.size]
+        moved = ImageChops.difference(before, after).point(lambda v: 255 if v > LEVELS else 0)
+        count = moved.histogram()[255]
+        if count >= FEWEST:
+            box = list(moved.getbbox())
+            small = "Something small" if count < moved.width * moved.height * SHARE else "The screen"
+            return (f" {small} changed inside {box} (screen pixels) after it. "
+                    "This may be unrelated. Check the intended result."), box
+    return (" Nothing visible changed in the samples. Check where the input landed and allow for a delayed "
+            "response. Do not count it as done."), None
 
 
 def wait(before, seconds, crop, sample, pause):
