@@ -1,7 +1,7 @@
 <!-- @nova: Describe Nova faculties, ownership boundaries and execution paths. -->
 # Architecture and ownership
 
-_Facts regenerated 2026-12-28T15:36:28+00:00 from source (input `2eba7f7e7eeb`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-28T15:56:42+00:00 from source (input `0f8ea1126514`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 ## Execution path
 
@@ -281,8 +281,6 @@ prove argument compatibility, not adapter loading, VRAM use or application of sc
 Drives/wants and the hormone design are not evidence of online weight learning. Keep implemented controls distinct from biological analogies.
 
 ## Runtime evidence and open modernization work
-
-> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/nova/memory/memory_store.py`. Re-read it against the code, update it in `general_tools/maps/architecture_map/orient.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "ARCHITECTURE.md#Runtime evidence and open modernization work"`.
 
 **December 28 evidence check.** In a local practice run, Nova reported an external result
 that the supplied screenshots did not establish. The previous loop delivered the incomplete

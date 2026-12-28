@@ -1,7 +1,7 @@
 <!-- @nova: Explain how to run, inspect, verify and recover Project Nova. -->
 # Operations and verification
 
-_Facts regenerated 2026-12-28T15:36:28+00:00 from source (input `2eba7f7e7eeb`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-28T15:56:42+00:00 from source (input `0f8ea1126514`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 ## Run and stop
 
@@ -230,8 +230,6 @@ results recoverable and surface any retained-storage charge. The Hugging Face ca
 disk rather than a slow network mount.
 
 ## Test meaningful behavior
-
-> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `general_tools/faces/nova_chat/tests/test_voice_transport.py`, `nova_body/nova/memory/memory_store.py`. Re-read it against the code, update it in `general_tools/maps/architecture_map/orient.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "OPERATIONS.md#Test meaningful behavior"`.
 
 Run the body tests in isolated directories with test credentials, logs and memory. In particular
 exercise `test_windows_control`, `test_desktop_work`, `test_work_recovery` and `test_work_followthrough`.
@@ -1236,4 +1234,4 @@ Derived on every regeneration. `python general_tools/maps/architecture_map/orien
 
 **Files without a purpose line:** 82, listed at the end of [INDEX.md](INDEX.md#files-without-a-purpose-line).
 
-**Sections awaiting review:** `ARCHITECTURE.md#Runtime evidence and open modernization work`, `OPERATIONS.md#Access and practical debugging`, `OPERATIONS.md#Test meaningful behavior`, `OPERATIONS.md#Tunable variables`.
+**Sections awaiting review:** `OPERATIONS.md#Access and practical debugging`, `OPERATIONS.md#Tunable variables`.
