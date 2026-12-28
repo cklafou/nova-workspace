@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-28T22:09:12",
+  "generated": "2026-12-28T22:17:55",
   "workspace": "C:\\Users\\lafou\\Project_Nova\\workspace",
   "part_count": 44,
   "described": 44,
@@ -789,7 +789,7 @@
       "path": "general_tools/maps",
       "purpose": "general_tools.maps namespace; nothing loads until a tool is requested.",
       "files": 16,
-      "lines": 4848,
+      "lines": 4849,
       "age_days": 0,
       "ports_bind": [],
       "ports_seen": [
