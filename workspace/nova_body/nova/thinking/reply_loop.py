@@ -1,5 +1,5 @@
 # @nova: Run Nova's local inference and tool loop with her current capabilities and execution receipts.
-# Last updated: 2026-12-28 22:05:57
+# Last updated: 2026-12-28 23:06:12
 """
 Nova (Qwen 3.5 27B Dense) inference client for Nova Group Chat.
 ============================================================

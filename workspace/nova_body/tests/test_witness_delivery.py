@@ -1,5 +1,5 @@
 # @nova: Exercise full-draft witness delivery and tool observability with isolated providers, receipts and images.
-# Last updated: 2026-12-28 22:06:28
+# Last updated: 2026-12-28 23:06:44
 import asyncio
 import copy
 from contextlib import ExitStack
