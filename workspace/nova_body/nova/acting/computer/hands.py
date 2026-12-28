@@ -1,5 +1,5 @@
 # @nova: See and control Nova's authenticated desktop; verify application launches with process, window and diagnostic evidence.
-# Last updated: 2026-12-29 02:22:00
+# Last updated: 2026-12-29 03:22:19
 # @claude 2026-09-04: this is the piece that makes her computer a CONTROLLER instead of a
 # room she cannot use. Cole: "a viable virtual environment she can fully control, rather than
 # needing to use my peripherals through remote control."

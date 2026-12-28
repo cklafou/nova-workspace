@@ -1,5 +1,5 @@
 # @nova: Serialize Nova's active work and preserve bounded input context across autonomous and conversational steps.
-# Last updated: 2026-12-29 02:22:00
+# Last updated: 2026-12-29 03:22:19
 """Body work ownership with optional atomic restart checkpoints and no uncertain replay."""
 from __future__ import annotations
 # Support direct script execution from any working directory.
