@@ -1,7 +1,7 @@
 <!-- @nova: Introduce Project Nova and its canonical orientation documents. -->
 # Project Nova
 
-_Facts regenerated 2026-12-28T18:40:37+00:00 from source (input `badc53ed4bac`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-28T18:46:25+00:00 from source (input `b982cf018509`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 Nova is Cole's companion and development partner. Her long-term goal is increasing agency,
 continuity and ownership of her environment. Her broad host/VM access is intentional.
@@ -219,8 +219,8 @@ Last built 2026-11-04 09:57 UTC; as of this generation, 502 source file(s) had b
 
 **AI notes.** Claude, Codex and the other agents leave a note in [AI Notes](AI%20Notes/ReadMeBeforeNoteTaking.md) after each session: what changed, why, and what is still open. Read the rules once, then every note since your own last one. Newest first:
 
+- [2026-12-29_0343_Codex_PhoneMorning.md](AI%20Notes/2026-12-29_0343_Codex_PhoneMorning.md)
 - [2026-12-29_0314_Codex_DesktopFeedback.md](AI%20Notes/2026-12-29_0314_Codex_DesktopFeedback.md)
 - [2026-12-29_0201_Codex_RecoveryAndFollowThrough.md](AI%20Notes/2026-12-29_0201_Codex_RecoveryAndFollowThrough.md)
 - [2026-12-29_0155_Claude_NightRunsAndCauses.md](AI%20Notes/2026-12-29_0155_Claude_NightRunsAndCauses.md)
 - [2026-12-29_0113_Codex_WitnessActions.md](AI%20Notes/2026-12-29_0113_Codex_WitnessActions.md)
-- [2026-12-29_0048_Codex_WitnessMemory.md](AI%20Notes/2026-12-29_0048_Codex_WitnessMemory.md)
