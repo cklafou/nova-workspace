@@ -601,11 +601,14 @@ _PROMPT_MAX_CHARS = 174000  # Additional text ceiling; actual output reserve may
 
 
 def _fit_messages_to_window(messages: list[dict], max_output: int = MAX_TOKENS_CHAT,
-                            ctx_limit: int = 65536) -> list[dict]:
+                            ctx_limit: int = 65536, tighter: int = 0) -> list[dict]:
     """Apply the same bounded context policy on the initial and every tool round."""
     from nova.context.budget import fit_messages; from nova.context.budget import prompt_char_budget
-    return fit_messages(messages, per_message=_PER_MSG_MAX_CHARS,
-                        max_chars=prompt_char_budget(ctx_limit, max_output, _PROMPT_MAX_CHARS))
+    from nova.runtime.conversation import RECEIPT_ANCHOR
+    if any(m.get(RECEIPT_ANCHOR) for m in messages):
+        max_output = min(max_output, 8192)  # a step of a job is short; its evidence needs the room
+    budget = prompt_char_budget(ctx_limit, max_output, _PROMPT_MAX_CHARS)
+    return fit_messages(messages, per_message=_PER_MSG_MAX_CHARS, max_chars=int(budget * .8 ** tighter))
 
 
 def _diagnostic_payload(value):
@@ -630,6 +633,7 @@ async def _fetch_llama_streaming(
     literal_safe:   bool = False,
     preserve_messages: bool = False,
     response_format: Optional[dict] = None,
+    _tighter:       int   = 0,
 ):
     """Stream tokens from llama.cpp, routing thinking vs chat by delta field.
 
@@ -640,9 +644,13 @@ async def _fetch_llama_streaming(
     """
     # An audit must inspect the exact candidate. Never silently truncate its evidence;
     # an oversized audit is reported as ERROR by the caller instead of a partial PASS.
+    _unfitted = messages
     if not preserve_messages:
-        messages = _fit_messages_to_window(messages, max_output=max_tokens)
-    from nova.runtime.conversation import provider_messages
+        messages = _fit_messages_to_window(messages, max_output=max_tokens,
+                                           **({"tighter": _tighter} if _tighter else {}))
+    from nova.runtime.conversation import provider_messages, RECEIPT_ANCHOR
+    if not preserve_messages and any(isinstance(m, dict) and m.get(RECEIPT_ANCHOR) for m in _unfitted):
+        max_tokens = min(max_tokens, 8192)
     payload = {
         "messages":    provider_messages(messages),
         "max_tokens":  max_tokens,
@@ -747,6 +755,13 @@ async def _fetch_llama_streaming(
                         print(f"[nova] bad-request payload captured -> {_dbg}")
                     except Exception as _e:
                         print(f"[nova] failed to capture bad-request payload: {_e}")
+                    # The size was an estimate. If the model says it is too long, send less instead of ending the turn.
+                    if (resp.status_code == 400 and "context" in body_str.lower() and _tighter < 2
+                            and not preserve_messages):
+                        return await _fetch_llama_streaming(
+                            _unfitted, on_token, on_think_token, max_tokens=max_tokens, temperature=temperature,
+                            top_p=top_p, enable_thinking=enable_thinking, literal_safe=literal_safe,
+                            response_format=response_format, _tighter=_tighter + 1)
                 resp.raise_for_status()
                 async for line in resp.aiter_lines():
                     if not line.strip() or not line.startswith("data: "):
@@ -1134,7 +1149,12 @@ async def stream_response(
         # 20 witness rounds (Cole's number) + tool calls + guard retries all consume iterations
         # from the same budget. At 20 total, a real verification conversation would starve her
         # hands exactly when she needs them to settle the question.
-        max_loops = _tune("max_tool_loops", 60)   # live knob (was 60 hardcoded)
+        # 2026-12-29: 60 was also the end of a job that was going well, after about 13 minutes. Now it is how long
+        # she may go without anything new. Each new result renews it, up to max_job_steps. Her own time is not renewed.
+        max_loops = _step_allowance = _tune("max_tool_loops", 60)   # live knob (was 60 hardcoded)
+        _job_ceiling = max_loops if autonomous else (_tune("max_job_steps", 600) or max_loops)
+        max_loops = min(max_loops, _job_ceiling)
+        _results_seen = set()
         loop_counter = 0
         # (see the tool-chain note above — raised from 5 on 2026-07-19)
         final_chat_buffer = ""
@@ -1612,6 +1632,11 @@ async def stream_response(
             if (_segmented and not _tc and _follow.is_private(chat_text, _completed_tool_count)
                     and _open_segment and _open_segment["input_revision"] == _candidate_revision):
                 # Her private answer to the follow-through question. Everything she said is already out.
+                _open_end = _follow.words_only(chat_text, loops_left=max_loops - loop_counter)
+                if _open_end:
+                    messages += [{"role": "assistant", "content": chat_text}, {"role": "user", "content": _open_end}]
+                    chat_text = full_response = final_chat_buffer = ""
+                    continue
                 chat_text = full_response = final_chat_buffer = ""
                 if await _deliver("", {"status": "NOT_RUN", "source": "none",
                                        "reason": "She confirmed the delivered work is finished."}):
@@ -1931,11 +1956,16 @@ async def stream_response(
                         # Windows frames bypass artifact paths and serialized tool results.
                         visuals = list(getattr(result, "artifacts", []))
                         visuals.extend({"kind": "image", "raw": frame} for frame in getattr(result, "frames", []))
+                        # The same call with the same outcome is not news. A look is new only when its picture is.
+                        _news = _boundary_hash.sha256(tool_name.encode("utf-8"))
+                        if not visuals:
+                            _news.update((_args_text + _observation).encode("utf-8"))
                         for artifact in visuals:
                             if isinstance(artifact, dict) and artifact.get("kind") == "image":
                                 import base64 as _image_base64
                                 from pathlib import Path as _ImagePath
                                 raw = artifact.get("raw") or _ImagePath(artifact["path"]).read_bytes()
+                                _news.update(raw)
                                 _visual = {"label": f"Screenshot from {tool_name}, operation {_call_id}; "
                                            f"target={result.environment.get('target', 'nova_desktop')}, "
                                            f"display={result.environment.get('display', ':1')}.",
@@ -1945,6 +1975,10 @@ async def stream_response(
                                     {"type": "text", "text": _visual["label"]},
                                     {"type": "image_url", "image_url": {"url": _visual["url"]}}
                                 ]})
+                        if (result.ok is True and tool_name not in {"get_time", "get_date", "current_time", "computer_status"}
+                                and _news.digest() not in _results_seen):
+                            _results_seen.add(_news.digest())
+                            max_loops = max(max_loops, min(_job_ceiling, loop_counter + _step_allowance))
                         # `_tc_start` points at the opening `{` of the tool call — so the prose
                         # prefix still carries the markdown fence that introduced it, and every
                         # reply came out with an empty "```json" block in it (2026-07-19). That

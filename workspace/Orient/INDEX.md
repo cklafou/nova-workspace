@@ -1,7 +1,7 @@
 <!-- @nova: Inventory project source and documentation without exposing personal records or secrets. -->
 # Project file index
 
-_Facts regenerated 2026-12-28T16:46:03+00:00 from source (input `1bb3f4c04cdf`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-28T16:59:23+00:00 from source (input `8f76fab79a8e`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 Canonical inventory owned by Orient. Secrets, personal history, stores, caches, archives and large model weights are omitted from the documentation inventory. The ownership table in Architecture describes those stores. Links are local; sync transports this output.
 
@@ -863,6 +863,7 @@ Canonical inventory owned by Orient. Secrets, personal history, stores, caches, 
 - [nova_body/tests/test_koels_launcher.py](../nova_body/tests/test_koels_launcher.py) — Prove KoELS preload arguments survive the real Windows launcher and current llama parser without loading models.
 - [nova_body/tests/test_lancedb_init.py](../nova_body/tests/test_lancedb_init.py) — Verify cached embedder initialization and singleton concurrency without loading models, querying memory or accessing Nova state.
 - [nova_body/tests/test_live_context.py](../nova_body/tests/test_live_context.py) — Prove changing context stays out of the reusable prompt, saved conversation and cloud review.
+- [nova_body/tests/test_long_jobs.py](../nova_body/tests/test_long_jobs.py) — Verify that a long job with many pictures fits the model window, keeps what matters and stays cheap to re-read.
 - [nova_body/tests/test_looking_is_harmless.py](../nova_body/tests/test_looking_is_harmless.py) — Looking something up reports what happened and never holds Nova's next action.
 - [nova_body/tests/test_mobile.py](../nova_body/tests/test_mobile.py) — Check the phone's door: pairing, refused callers, fixed actions, and a Stop that always gets through.
 - [nova_body/tests/test_mobile_ui.py](../nova_body/tests/test_mobile_ui.py) — Exercise Observatory in a mobile Chromium viewport using the real gateway and synthetic controller events.

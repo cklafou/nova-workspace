@@ -1,9 +1,11 @@
 <!-- @nova: Describe Nova faculties, ownership boundaries and execution paths. -->
 # Architecture and ownership
 
-_Facts regenerated 2026-12-28T16:46:03+00:00 from source (input `1bb3f4c04cdf`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-28T16:59:23+00:00 from source (input `8f76fab79a8e`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 ## Execution path
+
+> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/nova/acting/computer/viewport.py`, `nova_body/nova/checking/witness.py`, `nova_body/nova/context/budget.py`, `nova_body/nova/thinking/reply_loop.py` and 1 more. Re-read it against the code, update it in `general_tools/maps/architecture_map/orient.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "ARCHITECTURE.md#Execution path"`.
 
 In Observatory, Atlas shows the current Python import graph and a small set of identified HTTP
 and path loads. A link shows what code references. The Activity view records actual entries in
@@ -215,6 +217,8 @@ nor reliable autonomous judgment.
 
 ## Body faculties
 
+> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/nova/acting/computer/viewport.py`, `nova_body/nova/gateway/companion.py`, `nova_body/tests/test_windows_control.py`. Re-read it against the code, update it in `general_tools/maps/architecture_map/organization.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "ARCHITECTURE.md#Body faculties"`.
+
 | Part | Responsibility | Python sources |
 |---|---|---:|
 | `nova_paths` | Canonical body/workspace paths; relocated state never falls back to a second copy. | 1 |
@@ -294,6 +298,8 @@ prove argument compatibility, not adapter loading, VRAM use or application of sc
 Drives/wants and the hormone design are not evidence of online weight learning. Keep implemented controls distinct from biological analogies.
 
 ## Runtime evidence and open modernization work
+
+> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/nova/acting/computer/viewport.py`, `nova_body/nova/context/budget.py`, `nova_body/tests/test_task_continuity.py`, `nova_body/tests/test_windows_control.py`. Re-read it against the code, update it in `general_tools/maps/architecture_map/orient.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "ARCHITECTURE.md#Runtime evidence and open modernization work"`.
 
 **December 29 recovery check.** The next practice reply after 003116-177 was incorrectly
 approved. Both turns shared one recovery record despite two completed generations,

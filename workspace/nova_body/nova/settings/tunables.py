@@ -107,10 +107,15 @@ REGISTRY: dict = {
                 "the cloud stays a background logs-only opinion and her draft ships as-is."},
     "max_tool_loops": {
         "default": 60, "type": "int", "min": 10, "max": 120, "category": "Cognition",
-        "label": "Max tool-chain depth",
-        "desc": "How many tool calls Nova may chain in ONE turn before the loop force-delivers "
-                "a best-effort answer instead of running forever. Witness rounds and guard "
-                "retries draw from this same budget."},
+        "label": "Steps without anything new",
+        "desc": "How many steps Nova may take in ONE turn without a new result before the loop "
+                "delivers what she has instead of running forever. Witness rounds and guard "
+                "retries draw from this same budget. In her own time this is the total."},
+    "max_job_steps": {
+        "default": 600, "type": "int", "min": 0, "max": 2000, "category": "Cognition",
+        "label": "Longest job, in steps",
+        "desc": "The most steps one job may take while it keeps producing new results, about ten "
+                "seconds each. 0 ends every job at the limit above."},
     "voice_fast_thinking_off": {
         "default": True, "type": "bool", "category": "Voice",
         "label": "Voice-fast skips reasoning",

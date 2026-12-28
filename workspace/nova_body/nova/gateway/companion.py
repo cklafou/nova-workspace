@@ -10,6 +10,7 @@ import re
 import secrets
 import sqlite3
 import time
+from datetime import datetime
 from pathlib import Path
 
 import httpx
@@ -119,6 +120,7 @@ class Records:
 ACTIONS = {
     "click",
     "double_click",
+    "triple_click",
     "move",
     "scroll",
     "key",
@@ -160,6 +162,8 @@ def activity(receipt):
         "blocked",
         "unverified",
         "timeout",
+        "timed_out",
+        "refused",
     ):
         status = "unknown"
     duration = receipt.get("ms")
@@ -204,6 +208,7 @@ class Companion:
         self.bound_at = -100
         self.mode = "offline"
         self.activity = {}
+        self._latest_steps = {}
         self.lock = asyncio.Lock()
 
     async def local(self, path, payload=None, headers=None):
@@ -256,10 +261,24 @@ class Companion:
                 else "unknown"
             )
             work = runtime.get("work_owner") or {}
+            steps = {}
             for item in runtime.get("receipts") or []:
                 row = activity(item)
                 if row:
                     self.activity[row["when"], row["tool"]] = row
+                    outcome = item.get("outcome")
+                    run = outcome.get("run_id") if isinstance(outcome, dict) else None
+                    if not isinstance(run, str) or not run:
+                        continue
+                    try:
+                        # Runtime uses local time. Send an absolute time to a travelling phone.
+                        at = datetime.fromisoformat(row["when"]).timestamp()
+                    except (ValueError, OverflowError, OSError):
+                        continue
+                    if run not in steps or at >= steps[run]["at"]:
+                        steps[run] = {"at": at, "tool": row["tool"],
+                                      "target": row["target"], "outcome": row["outcome"]}
+            self._latest_steps = steps
             while len(self.activity) > 30:
                 self.activity.pop(next(iter(self.activity)))
             return {
@@ -284,6 +303,7 @@ class Companion:
             }
         except (Problem, KeyError, ValueError, AttributeError, TypeError) as exc:
             self.mode = "offline"
+            self._latest_steps = {}
             return {
                 "mode": "offline",
                 "room": False,
@@ -353,18 +373,21 @@ class Companion:
         return self.replies()
 
     def replies(self):
-        return {
-            "thread": self.thread,
-            "messages": [
-                {
-                    k: v
-                    for k, v in r.items()
-                    if k not in ("request", "reply_to", "thread", "parts")
-                }
-                for r in self.messages.values()
-                if r["thread"] == self.thread
-            ],
-        }
+        rows = []
+        newest = {}
+        for r in self.messages.values():
+            if r["thread"] != self.thread:
+                continue
+            row = {k: v for k, v in r.items()
+                   if k not in ("request", "reply_to", "thread", "parts", "run_id")}
+            rows.append(row)
+            if r.get("run_id"):
+                newest[r["run_id"]] = row
+        # Follow-ups can share a run. Only the latest covered prompt owns its step.
+        for run, row in newest.items():
+            if row["state"] == "working" and run in self._latest_steps:
+                row["step"] = self._latest_steps[run]
+        return {"thread": self.thread, "messages": rows}
 
     async def listen(self, ws):
         try:
@@ -454,6 +477,10 @@ class Companion:
         if not covered:
             return
         last = covered[-1]
+        if kind in ("message_start", "message_segment"):
+            run = event.get("run_id")
+            for r in covered:
+                r["run_id"] = run if isinstance(run, str) else None
         if kind == "message_start":
             for r in covered:
                 r["state"] = "working"

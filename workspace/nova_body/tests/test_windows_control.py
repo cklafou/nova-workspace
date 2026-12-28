@@ -190,6 +190,39 @@ class WindowsControl(unittest.TestCase):
         self.assertTrue(self.call("action", action="click", parameters=dict(x=5, y=7)).ok)
         self.driver.api.click.assert_called_with(5, 7, clicks=1, button="left")
 
+    def test_flat_fields_reach_the_same_preflight_as_nested_parameters(self):
+        from nova.acting.computer import viewport
+        for action, fields in [
+            ("open_url", {"url": "https://example.test", "browser": "firefox", "wait": 3}),
+            ("launch", {"command": "firefox", "wait": 3}),
+            ("type_text", {"text": "00123"}), ("type_text", {"text": " "}),
+            ("key", {"combo": "ctrl+a"}), ("focus", {"window_id": 9}),
+            ("scroll", {"clicks": 1, "up": True}),
+        ]:
+            with self.subTest(action=action):
+                self.assertEqual(viewport.parameters(dict(action=action, **fields), None), fields)
+                self.assertEqual(viewport.parameters(dict(action=action, parameters=fields), None), fields)
+        self.assertTrue(self.call("look").ok)
+        self.assertTrue(self.call("action", action="scroll", clicks=1, up=True).ok)
+        self.driver.api.scroll.assert_called_once_with(120, _pause=False)
+
+    def test_mixed_or_missing_action_fields_never_dispatch(self):
+        from nova.acting.computer import viewport
+        for args in [
+            dict(action="open_url"), dict(action="launch", url="https://example.test"),
+            dict(action="type_text", text="a", parameters={"text": "b"}),
+            dict(action="type_text", text=False), dict(action="key", combo=""),
+            dict(action="scroll", up="False"), dict(action="scroll", direction="up"),
+            dict(action="launch", command="test", parameters={}),
+        ]:
+            with self.subTest(args=args), self.assertRaises(viewport.InvalidInput):
+                viewport.parameters(args, None)
+        self.assertTrue(self.call("look").ok)
+        result = self.call("action", action="type_text")
+        self.assertFalse(result.ok)
+        self.assertEqual(result.environment.get("dispatch"), "not_started")
+        self.driver.api.write.assert_not_called()
+
     def test_flat_pointer_arguments_and_coordinate_errors(self):
         self.call("look", crop=[10, 3, 30, 17])
         action = dict(action="click", coordinates="image", x="14", y="6")

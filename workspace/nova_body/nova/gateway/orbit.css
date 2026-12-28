@@ -413,6 +413,29 @@ article {
   margin: 18px 0;
   overflow-wrap: anywhere;
 }
+article :is(ul, ol) {
+  margin: 0.4em 0;
+  padding-inline-start: 1.8em;
+}
+article li::marker {
+  color: var(--mint);
+}
+article li + li {
+  margin-top: 0.24em;
+}
+.live-step {
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px solid var(--edge);
+  color: var(--mint);
+  font-size: 13px;
+  font-weight: 600;
+}
+.live-step span {
+  display: block;
+  color: var(--dim);
+  font-weight: 400;
+}
 article .who {
   font-weight: 620;
   color: var(--mint);

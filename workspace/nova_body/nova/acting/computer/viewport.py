@@ -16,6 +16,17 @@ POINTER = {"move", "click", "double_click", "triple_click", "drag"}
 POINT_FIELDS = {"x", "y", "x1", "y1", "x2", "y2", "button"}
 
 
+# Both native function tags and JSON can put action fields beside "action".
+# Normalize only known fields. Never let a misplaced field select a default
+# (for example scroll down instead of an explicit up).
+_ACTION_FIELDS = {
+    "scroll": {"clicks", "up"}, "focus": {"window_id"}, "key": {"combo"},
+    "type_text": {"text", "delay_ms"}, "launch": {"command", "wait"},
+    "open_url": {"url", "browser", "wait"},
+}
+_REQUIRED_TEXT = {"open_url": "url", "launch": "command", "key": "combo", "type_text": "text"}
+
+
 def parameters(args, view):
     """Resolve the same pointer and focus arguments for every desktop."""
     action = args.get("action")
@@ -30,11 +41,22 @@ def parameters(args, view):
     if not isinstance(params, dict):
         raise InvalidInput("parameters must be an object.")
     params = dict(params)
-    flat = {k: args[k] for k in POINT_FIELDS if k in args}
+    flat = {k: v for k, v in args.items() if k not in {"target", "action", "parameters", "coordinates"}}
     if flat:
-        if "parameters" in args or action not in POINTER:
-            raise InvalidInput("Do not mix top-level pointer fields and parameters or other actions.")
+        if "parameters" in args:
+            raise InvalidInput("Do not mix top-level action fields and parameters.")
         params = flat
+    if action in _ACTION_FIELDS:
+        if params.keys() - _ACTION_FIELDS[action]:
+            raise InvalidInput(f"Unexpected fields for {action}. Use {', '.join(sorted(_ACTION_FIELDS[action]))}.")
+        required = _REQUIRED_TEXT.get(action)
+        if required and (not isinstance(params.get(required), str) or not params[required]
+                         or (required != "text" and not params[required].strip())):
+            raise InvalidInput(f"Provide {required} as text for {action}.")
+        if "delay_ms" in params and (type(params["delay_ms"]) is not int or params["delay_ms"] < 0):
+            raise InvalidInput("Use a non-negative integer delay_ms.")
+        if "browser" in params and not isinstance(params["browser"], str):
+            raise InvalidInput("Use a browser name as text.")
     if "coordinates" in params:
         raise InvalidInput("Set coordinates at the top level, outside parameters.")
     for key in POINT_FIELDS | {"clicks", "window_id"}:

@@ -321,7 +321,7 @@ class ContextBudget(unittest.TestCase):
         code = compile(ast.Module(body=prelude, type_ignores=[]), str(self.source), 'exec')
         fit = Mock(return_value=['bounded'])
         ns = {'messages': ['original'], 'max_tokens': 8192, 'preserve_messages': False,
-              '_fit_messages_to_window': fit}
+              '_tighter': 0, '_fit_messages_to_window': fit}
         exec(code, ns)
         fit.assert_called_once_with(['original'], max_output=8192)
         self.assertEqual(ns['messages'], ['bounded'])

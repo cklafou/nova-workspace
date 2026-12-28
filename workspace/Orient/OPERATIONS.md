@@ -1,7 +1,7 @@
 <!-- @nova: Explain how to run, inspect, verify and recover Project Nova. -->
 # Operations and verification
 
-_Facts regenerated 2026-12-28T16:46:03+00:00 from source (input `1bb3f4c04cdf`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-28T16:59:23+00:00 from source (input `8f76fab79a8e`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 ## Run and stop
 
@@ -79,6 +79,8 @@ with a returned but uncertain result, an identical request requires a fresh obse
 Check the real outcome and authorization before acting again.
 
 ## Configuration and evidence
+
+> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/nova/context/budget.py`, `nova_body/nova/settings/tunables.py`. Re-read it against the code, update it in `general_tools/maps/architecture_map/orient.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "OPERATIONS.md#Configuration and evidence"`.
 
 The raw tool ledger remains append-only. When a controlled test contaminates the ledger,
 `logs/receipt_exclusions.json` can identify exact test lines by SHA-256. Integrity and Witness
@@ -232,6 +234,8 @@ results recoverable and surface any retained-storage charge. The Hugging Face ca
 disk rather than a slow network mount.
 
 ## Test meaningful behavior
+
+> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/tests/test_task_continuity.py`, `nova_body/tests/test_windows_control.py`, `nova_body/tests/test_witness_delivery.py`. Re-read it against the code, update it in `general_tools/maps/architecture_map/orient.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "OPERATIONS.md#Test meaningful behavior"`.
 
 Run the body tests in isolated directories with test credentials, logs and memory. In particular
 exercise `test_windows_control`, `test_desktop_work`, `test_work_recovery` and `test_work_followthrough`.
@@ -469,6 +473,8 @@ A generated file gets its purpose line from the code that writes it.
 
 ## Security model
 
+> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/nova/gateway/companion.py`, `nova_body/nova/gateway/orbit.js`. Re-read it against the code, update it in `general_tools/maps/architecture_map/notes/security.md`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "OPERATIONS.md#Security model"`.
+
 Nova's reach is intentional — Cole: *"My machine is her body. If she can't use it fully, she is
 crippled."* Every control here is about **who can reach her from outside**, not what she may do
 once awake. The principle is **guards and reversibility, never amputation.**
@@ -665,7 +671,7 @@ Secrets may live in files; they must never leave in an upload. `.gitignore` and 
 
 ## Tunable variables
 
-> ⚠ **Review needed.** Since this section was reviewed (2026-12-26): changed `nova_body/nova/thinking/task_board.py::render_resume_context`. Re-read it against the code, update it in `general_tools/maps/architecture_map/notes/tunables.md`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "OPERATIONS.md#Tunable variables"`.
+> ⚠ **Review needed.** Since this section was reviewed (2026-12-26): changed `nova_body/nova/context/budget.py`, `nova_body/nova/thinking/reply_loop.py::_fit_messages_to_window`, `nova_body/nova/thinking/task_board.py::render_resume_context`. Re-read it against the code, update it in `general_tools/maps/architecture_map/notes/tunables.md`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "OPERATIONS.md#Tunable variables"`.
 
 **The rule** (Cole, 2026-08-03): any constant that Cole or Nova might want to change without editing
 code and restarting belongs in the tunables registry, not as a literal. If a number governs behavior —
@@ -743,7 +749,8 @@ Currently registered, read from `REGISTRY`:
 | Knob | Label | Category | Default | Range |
 |---|---|---|---|---|
 | `autonomy_wake_budget_seconds` | Time per autonomous wake | Autonomy | `300` | 30–1800 |
-| `max_tool_loops` | Max tool-chain depth | Cognition | `60` | 10–120 |
+| `max_job_steps` | Longest job, in steps | Cognition | `600` | 0–2000 |
+| `max_tool_loops` | Steps without anything new | Cognition | `60` | 10–120 |
 | `computer_launch_wait_seconds` | Application window verification wait | Computer | `10` | 1–20 |
 | `voice_fast_thinking_off` | Voice-fast skips reasoning | Voice | `True` | on / off |
 | `binding_cloud_escalation` | Binding cloud escalation | Witness | `True` | on / off |
@@ -1242,4 +1249,4 @@ Derived on every regeneration. `python general_tools/maps/architecture_map/orien
 
 **Files without a purpose line:** 82, listed at the end of [INDEX.md](INDEX.md#files-without-a-purpose-line).
 
-**Sections awaiting review:** `OPERATIONS.md#Access and practical debugging`, `OPERATIONS.md#Tunable variables`.
+**Sections awaiting review:** `ARCHITECTURE.md#Body faculties`, `ARCHITECTURE.md#Execution path`, `ARCHITECTURE.md#Runtime evidence and open modernization work`, `OPERATIONS.md#Access and practical debugging`, `OPERATIONS.md#Configuration and evidence`, `OPERATIONS.md#Security model`, `OPERATIONS.md#Test meaningful behavior`, `OPERATIONS.md#Tunable variables`, `README.md#Find it fast`.

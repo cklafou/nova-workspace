@@ -52,7 +52,7 @@ class DeliveryTests(unittest.IsolatedAsyncioTestCase):
         self.tools, self.reads = [], []
         self.delivery_audits, self.delivery_order = [], []
         self.generations, self.verdicts, self.results = [], [], []
-        self.config = {'max_tool_loops': 12, 'witness_max_rounds': 2,
+        self.config = {'max_tool_loops': 12, 'max_job_steps': 0, 'witness_max_rounds': 2,
                        'heavy_witness_enabled': False, 'binding_cloud_escalation': False,
                        'hold_back_streaming': True}
         self.stack.enter_context(patch.object(nova, '_tune', side_effect=lambda k, d: self.config.get(k, d)))
@@ -540,6 +540,31 @@ class DeliveryTests(unittest.IsolatedAsyncioTestCase):
         answered = [e for e in self.events if e['stage']=='witness_answered']
         self.assertEqual(answered[-1]['status'], 'INCOMPLETE')
         self.assertNotIn('witness_pass', self.stages())
+
+    async def test_progress_renews_only_as_far_as_the_job_ceiling(self):
+        self.config.update(max_tool_loops=2, max_job_steps=4)
+        self.generations = [call(path=str(i)) for i in range(8)]
+        await self.run_turn()
+        self.assertEqual(len(self.tools), 4)
+
+    async def test_identical_result_renews_only_once(self):
+        self.config.update(max_tool_loops=2, max_job_steps=7)
+        self.generations = [call(path="same")] * 8
+        await self.run_turn()
+        self.assertEqual(len(self.tools), 3)
+
+    async def test_unverified_result_never_renews_the_job(self):
+        self.config.update(max_tool_loops=2, max_job_steps=7)
+        self.generations = [call(path=str(i)) for i in range(8)]
+        self.results = [ToolResult("unknown", status="unknown") for _ in range(8)]
+        await self.run_turn()
+        self.assertEqual(len(self.tools), 2)
+
+    async def test_lower_job_ceiling_wins_even_when_progress_is_new(self):
+        self.config.update(max_tool_loops=5, max_job_steps=2)
+        self.generations = [call(path=str(i)) for i in range(8)]
+        await self.run_turn()
+        self.assertEqual(len(self.tools), 2)
 
     async def test_tool_at_loop_limit_never_delivers_raw_json_or_duplicate_prefix(self):
         self.config['max_tool_loops'] = 1

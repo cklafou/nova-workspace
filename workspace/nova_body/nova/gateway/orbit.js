@@ -345,6 +345,49 @@ function renderStatus(m) {
     $("posts").replaceChildren(el("p", "Workshop is offline."));
   }
 }
+// A small text-only subset. No markup, external images or link interpretation.
+function appendAnswer(parent, text) {
+  if (!text.includes("**") && !/^(?:[*+-]|[0-9]{1,5}[.)]) /m.test(text)) {
+    parent.append(document.createTextNode(text));
+    return;
+  }
+  const inline = (node, line) => {
+    const chunks = line.split("**");
+    if (line.includes("`") || chunks.length % 2 === 0) {
+      node.append(document.createTextNode(line));
+      return;
+    }
+    chunks.forEach((piece, i) =>
+      node.append(i % 2 ? el("strong", piece) : document.createTextNode(piece)),
+    );
+  };
+  let list, fenced = false, previousLine = false;
+  for (const line of text.split(/\r?\n/)) {
+    const fence = /^\s*(?:```|~~~)/.test(line);
+    if (fence) fenced = !fenced;
+    const item = !fenced && !fence && /^(?:[*+-]|([0-9]{1,5})[.)]) +(.+)$/.exec(line);
+    if (item) {
+      const tag = item[1] ? "ol" : "ul";
+      if (list?.localName !== tag) {
+        list = el(tag);
+        if (item[1]) list.start = Number(item[1]);
+        parent.append(list);
+      }
+      const li = el("li");
+      if (item[1]) li.value = Number(item[1]);
+      inline(li, item[2]);
+      list.append(li);
+      previousLine = false;
+    } else {
+      list = null;
+      if (previousLine) parent.append(document.createTextNode("\n"));
+      if (fenced || fence) parent.append(document.createTextNode(line));
+      else inline(parent, line);
+      previousLine = true;
+    }
+  }
+}
+
 function bubble(who, text, when, state) {
   const mine = who === "cole",
     b = el("article", null, mine ? "mine" : who);
@@ -353,7 +396,8 @@ function bubble(who, text, when, state) {
     title.append(el("span", when, "time"));
     b.append(title);
   }
-  b.append(document.createTextNode(text));
+  if (mine) b.append(document.createTextNode(text));
+  else appendAnswer(b, text);
   if (mine)
     b.append(el("span", [state, when].filter(Boolean).join(" · "), "time"));
   return b;
@@ -415,6 +459,16 @@ function renderChat(data) {
         states[r.state] || r.state,
       ),
     );
+    if (r.state === "working" && r.step) {
+      const step = r.step;
+      const action = step.target || step.tool.replaceAll("_", " ");
+      const time = new Date(step.at * 1000).toLocaleTimeString([], {
+        hour: "numeric", minute: "2-digit", second: "2-digit",
+      });
+      const line = el("div", "Last step · " + action, "live-step");
+      line.append(el("span", step.outcome.replaceAll("_", " ") + " · " + time));
+      nodes[nodes.length - 1].append(line);
+    }
     if (r.reply) {
       const response = bubble("nova", r.reply, "");
       // Show the least certain part, never the reason or an internal audit draft.

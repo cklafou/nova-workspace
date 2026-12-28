@@ -161,6 +161,41 @@ class CompanionChat(unittest.IsolatedAsyncioTestCase):
         )
         self.assertNotIn(image, json.dumps(self.phone.replies()))
 
+    async def test_latest_step_follows_only_the_matching_run_and_stays_private(self):
+        one = await self.taken("k1")
+        await self.desk.say(about([one], "message_start"))
+        await self.state("k1", "working")
+
+        def receipt(run, second, action):
+            return {"ts": f"2026-09-30T10:00:{second:02d}", "tool": "computer_action",
+                    "args": {"action": action, "text": "PRIVATE"},
+                    "outcome": {"run_id": run, "status": "succeeded", "stdout": "PRIVATE"}}
+
+        receipts = [receipt("turn-1", 20, "triple_click"), receipt("turn-1", 4, "key"),
+                    receipt("other-run", 50, "type_text"), receipt(None, 55, "scroll")]
+
+        async def local(path):
+            return {"/api/nova/lifecycle": {"state": "on"},
+                    "/api/collaboration/state": {"latest_seq": 12, "participants": []},
+                    "/api/runtime/state": {"receipts": receipts}}[path]
+
+        with patch.object(self.phone, "local", local):
+            self.assertEqual((await self.phone.snapshot())["mode"], "on")
+        step = self.row("k1")["step"]
+        self.assertEqual(set(step), {"at", "tool", "target", "outcome"})
+        self.assertEqual(step["target"], "triple click")
+        self.assertNotIn("PRIVATE", json.dumps(self.phone.replies()))
+        self.assertNotIn("turn-1", json.dumps(self.phone.replies()))
+        two = await self.taken("k2")
+        self.assertNotIn("step", self.row("k2"))
+        await self.desk.say(about([one, two], "message_start"))
+        await self.state("k2", "working")
+        self.assertNotIn("step", self.row("k1"))
+        self.assertEqual(self.row("k2")["step"], step)
+        await self.desk.say(about([one, two], "message_end", content="OK", delivery="delivered"))
+        await self.state("k2", "delivered")
+        self.assertNotIn("step", self.row("k2"))
+
     async def test_a_plain_reply_arrives_once(self):
         one = await self.taken("k1", "How are you?")
         sent = self.desk.sent()[0]

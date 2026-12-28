@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import test_conversation_segments as segments
 from test_witness_delivery import call, text_of
 from nova.runtime.conversation import ActiveTurn
-from nova.thinking.work_followthrough import ASK, CONTINUE, FollowThrough, is_done, leaves_work_for_later
+from nova.thinking.work_followthrough import ASK, CONTINUE, WORDS_ONLY, FollowThrough, is_done, leaves_work_for_later
 
 # The real last sentences of her 04:36 reply on 2026-12-27.
 REAL = ("My new tooling version adds the lash correction at that layer, then I build it and read the open and "
@@ -127,6 +127,38 @@ class InTheReplyLoop(unittest.IsolatedAsyncioTestCase):
         first, report = 'The first file says 4. Reading the second one now.', 'The second file says 7, so they differ.\n\nDone.'
         await self.run_job(call('read_file', path='one'), first, call('read_file', path='two'), report, 'DONE', audits=2)
         self.assertEqual([t for t, _ in self.segments], [first, report])
+
+    async def test_words_instead_of_done_or_a_step_do_not_end_the_job(self):
+        first = "Password's made up and typed. House rules box next, then the join button. Looking for them."  # Dec 29, 01:41
+        final = 'The fixture was read and its actual receipt is available here.'
+        await self.run_job(call('read_file', path='one'), first, 'Not finished. The checkbox and the button are still open.',
+                           call('read_file', path='two'), final, 'DONE', audits=2)
+        self.assertIn(WORDS_ONLY, text_of(self.main_calls[3]))
+        self.assertEqual(len(self.tools), 2)
+        self.assertEqual([t for t, _ in self.segments], [first, final])  # the private words stay private
+
+    async def test_what_stops_her_is_delivered_and_ends_the_job(self):
+        first, stopped = 'The first part is typed.', 'The join button does nothing. I clicked it twice and the page stays the same.'
+        await self.run_job(call('read_file', path='one'), first, 'It is still open.', stopped, audits=2)
+        self.assertEqual([t for t, _ in self.segments], [first, stopped])
+        self.assertEqual(len(self.main_calls), 4)
+
+    async def test_a_job_that_keeps_moving_is_not_cut_off(self):
+        self.config.update(max_tool_loops=4, max_job_steps=40)
+        final = 'All twelve parts were read and their receipts are available here.'
+        await self.run_job(*[call('read_file', path=str(n)) for n in range(12)], final, 'DONE', audits=1)
+        self.assertEqual(len(self.tools), 12)
+        self.assertEqual([t for t, _ in self.segments], [final])
+
+    async def test_the_same_result_again_and_again_still_ends(self):
+        self.config.update(max_tool_loops=4, max_job_steps=40)
+        await self.run_job(*[call('read_file', path='same') for _ in range(30)], audits=0)
+        self.assertEqual(len(self.tools), 5)  # one new result, then four without news
+
+    async def test_a_job_has_a_last_step(self):
+        self.config.update(max_tool_loops=4, max_job_steps=9)
+        await self.run_job(*[call('read_file', path=str(n)) for n in range(30)], audits=0)
+        self.assertEqual(len(self.tools), 9)
 
     async def test_plain_chat_is_not_asked(self):
         await self.run_job('Good night, Cole. Sleep well, and I will be right here in the morning.', audits=1)

@@ -250,14 +250,31 @@ class PhoneBrowser(unittest.TestCase):
         tap("#sendbtn")
         shown("#stop")
         self.assertTrue(self.desk.picture.startswith("data:image/jpeg;base64,"))
+        self.desk.chat[-1]["step"] = {
+            "tool": "computer_action", "target": "scroll", "outcome": "succeeded", "at": time.time(),
+        }
+        tap("#online")
+        shown("#turns article.mine .live-step:has-text('scroll')")
+        self.assertEqual(p.locator(".live-step").count(), 1)
+        fit(320, 420)
+        fit(384, 854)
         self.desk.chat[-1].update(
-            reply="The latest check passed. <img src=x onerror=bad()>",
+            reply=("**The latest check** passed. <img src=x onerror=bad()>\n"
+                   "- First\n- **Second**\n3. Third\n4. Fourth\n```\n- **literal**\n```"),
             audit="INCOMPLETE",
             state="delivered",
         )
         tap("#online")
         shown("#turns article.nova")
         self.assertEqual(p.locator("article img").count(), 0)
+        self.assertEqual(p.locator(".live-step").count(), 0)
+        self.assertEqual(p.locator("article.nova strong").all_text_contents(),
+                         ["The latest check", "Second"])
+        self.assertEqual(p.locator("article.nova ul li").count(), 2)
+        self.assertEqual(p.locator("article.nova ol").get_attribute("start"), "3")
+        self.assertIn("- **literal**", p.locator("article.nova").inner_text())
+        fit(320, 420)
+        fit(384, 854)
         shown("#turns .audit-note:has-text('Unverified')")
         self.snap("conversation")
         self.desk.chat[-1]["audit"] = "PASS"

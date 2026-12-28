@@ -527,6 +527,14 @@ def _bounded_evidence(text, cap):
 def render_audit_receipts(receipts):
     if not receipts:
         return ""
+    earlier = ""
+    if len(receipts) > 60:  # a long job; the newest steps carry the claims
+        from collections import Counter
+        old, receipts = receipts[:-50], receipts[-50:]
+        earlier = (f"- {len(old)} earlier steps of this same turn also ran and are not shown ("
+                   + ", ".join(f"{t} {n}" for t, n in Counter(str(t) for t, _, _ in old).most_common(8))
+                   + "). These are attempts only. Unknown outcomes cannot support a success claim. "
+                   "Require current evidence before accepting completion.\n")
     per = _audit_limit("witness_receipt_chars", 8000)
     left = _audit_limit("witness_total_receipt_chars", 24000)
     # Short receipts take only what they need, so long ones can use the rest of the shared total.
@@ -534,7 +542,7 @@ def render_audit_receipts(receipts):
     for rank, i in enumerate(order):
         caps[i] = min(per, max(0, left // (len(order) - rank)))
         left -= min(caps[i], len(str(receipts[i][2])))
-    return "\n".join(f"- {t}({_bounded_evidence(a, 400)}) -> {_bounded_evidence(r, caps[i])}"
+    return earlier + "\n".join(f"- {t}({_bounded_evidence(a, 400)}) -> {_bounded_evidence(r, caps[i])}"
                      for i, (t, a, r) in enumerate(receipts))
 
 

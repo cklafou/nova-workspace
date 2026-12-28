@@ -39,6 +39,10 @@ ASK = (
     "Then reply with exactly DONE. If any part is still open, take the next step now with one tool call. "
     "Do not repeat or summarise what you already sent. This answer is private. Only if something you sent is "
     "wrong, reply with just the correction, starting with Correction:.")
+WORDS_ONLY = (
+    "[System] That was private, and no tool ran. If you stop here, whatever is still open stays undone. "
+    "If every part is finished, reply with exactly DONE. If not, take the next step now with one tool call. "
+    "If something stops you, say exactly what it is and what you tried. That answer will be delivered.")
 
 
 def _ending(text, sentences=3):
@@ -78,6 +82,17 @@ class FollowThrough:
         if re.match(r"[\s\W]*correction\b", text, re.I) or tools_done != self._tools_seen:
             return False
         return self.question == ASK or is_done([line for line in text.splitlines() if line.strip()][-1])
+
+    def words_only(self, text, *, loops_left):
+        """The second question, when she answered ASK in words: neither DONE nor a step. None ends the turn.
+
+        A private reply describing the next step must not silently strand the job."""
+        said = [line for line in (text or "").splitlines() if line.strip()]
+        if self.question != ASK or not said or is_done(said[-1]) or self._idle >= MAX_IDLE or loops_left < 2:
+            return None
+        self._idle += 1
+        self.question = CONTINUE  # words after this one are her report and are delivered
+        return WORDS_ONLY
 
     def next_message(self, text, *, asked_to_act, tools_forbidden, tools_done, loops_left, spoken=False):
         """The question to send after delivering `text`, or None when the turn should end."""
