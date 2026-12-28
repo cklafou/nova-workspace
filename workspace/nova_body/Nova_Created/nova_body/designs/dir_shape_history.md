@@ -1,4 +1,4 @@
-_Last updated: 2026-10-05 21:33:07_
+_Last updated: 2026-12-28 20:34:57_
 dir_shape_history: look at myself over days, not just today.
 
 GAP: dir_shape_health tells me what changed TODAY. I have no tool that reads the snapshot log across multiple days and says "this is how you've been changing." I keep wanting exactly this. Tonight's the first night I can actually build it, because the piece it sits on top of finally exists.

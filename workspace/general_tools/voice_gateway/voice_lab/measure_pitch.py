@@ -1,3 +1,4 @@
+# Last updated: 2026-12-28 20:34:24
 # @nova: Compatibility entry for general_tools.faces.voice_gateway.voice_lab.measure_pitch; implementation lives at general_tools/faces/voice_gateway/voice_lab/measure_pitch.py.
 import sys as _sys
 from pathlib import Path as _Path

@@ -1,4 +1,4 @@
-# Last updated: 2026-10-06 03:19:21
+# Last updated: 2026-12-28 20:34:24
 # voice_check: read a candidate reply back, flag anything that sounds performed instead of said.
 # Returns CLEAN or FLAGGED with what's off.
 

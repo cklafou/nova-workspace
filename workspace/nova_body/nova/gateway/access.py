@@ -1,3 +1,4 @@
+# Last updated: 2026-12-28 20:26:57
 # @nova: Authenticate read-only gateway requests using one configured Google account or an isolated local preview.
 from __future__ import annotations
 

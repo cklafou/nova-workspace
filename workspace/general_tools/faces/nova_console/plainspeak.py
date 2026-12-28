@@ -1,4 +1,4 @@
-# Last updated: 2026-10-06 03:19:20
+# Last updated: 2026-12-28 20:34:22
 # @nova: Plain-speak — turns machine log spew into a sentence a human can read.
 #
 # Deliberately RULE-BASED, not model-based. A log tail emits hundreds of lines a minute; sending

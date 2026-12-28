@@ -1,4 +1,4 @@
-# Last updated: 2026-10-06 03:19:20
+# Last updated: 2026-12-28 20:34:24
 # @nova: Runtime event bus — the runtime PUBLISHES lifecycle/token events; faces
 #        SUBSCRIBE when present. Publishing with zero (or stalled) subscribers is a
 #        no-op, so her runtime never blocks or breaks when no chat window is listening.

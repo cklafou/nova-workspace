@@ -1,4 +1,4 @@
-# Last updated: 2026-10-05 21:27:11
+# Last updated: 2026-12-28 20:34:57
 """reacher tests: prove the sensor fires correctly and doesn't hallucinate changes."""
 from reacher import _generate_answers, _diff, _write_snapshot, run, SELF_QUESTIONS, _SNAPSHOTS_DIR
 import json, pathlib

@@ -1,5 +1,5 @@
 # @nova: Prove the witness replay harness audits like runtime: pixels, read detection, read budget, refusals, sampling parity and separately scored failures.
-# Last updated: 2026-10-06 03:43:11
+# Last updated: 2026-12-28 20:34:57
 """Offline tests for nova/checking/evaluation/replay.py (harness v3). No network, no provider, no live logs:
 every case's world is pinned and every endpoint is scripted."""
 import ast

@@ -1,4 +1,4 @@
-# Last updated: 2026-10-06 03:19:20
+# Last updated: 2026-12-28 20:34:22
 """Read bounded, first-parent source history. No checkout, hooks or Nova imports.
 
 Daily net changes suppress auto-save noise without pretending that Git records intent.

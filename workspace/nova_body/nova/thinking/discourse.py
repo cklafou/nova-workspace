@@ -1,5 +1,5 @@
 # @nova: Nova module at nova_body/nova/thinking/discourse.py.
-# Last updated: 2026-10-06 03:19:20
+# Last updated: 2026-12-28 20:33:50
 """DISCOURSE — what she knows about the conversation, and whether she may speak into it.
 
 WHY THIS MOVED BODY-WARD (2026-07-20)

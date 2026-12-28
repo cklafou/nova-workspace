@@ -1,6 +1,6 @@
 # @nova: Nova module at nova_body/nova/senses/proprioception.py.
 #!/usr/bin/env python3
-# Last updated: 2026-10-06 03:19:20
+# Last updated: 2026-12-28 20:34:24
 """
 nova/senses/proprioception.py — Nova's System State Awareness
 ================================================================

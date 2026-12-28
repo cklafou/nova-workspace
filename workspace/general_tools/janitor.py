@@ -1,3 +1,4 @@
+# Last updated: 2026-12-28 20:34:22
 # @nova: Compatibility entry for general_tools.upkeep.janitor; implementation lives at general_tools/upkeep/janitor.py.
 import sys as _sys
 from pathlib import Path as _Path

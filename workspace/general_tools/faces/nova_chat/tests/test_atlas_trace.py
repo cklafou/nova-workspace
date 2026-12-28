@@ -1,3 +1,4 @@
+# Last updated: 2026-12-28 20:34:22
 # @nova: Check Atlas caller identity, observer isolation, event lifetime and local-only access with synthetic calls.
 import asyncio
 import json

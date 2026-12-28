@@ -1,5 +1,5 @@
 # @nova: Call-graph generator — AST-walks packages to map imports/calls; feeds the Body Manifest.
-# Last updated: 2026-10-06 03:19:20
+# Last updated: 2026-12-28 20:34:22
 """
 general_tools/maps/calls.py -- Nova Package Call Graph Generator
 ============================================================

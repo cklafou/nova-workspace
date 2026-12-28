@@ -1,3 +1,4 @@
+# Last updated: 2026-12-28 20:32:15
 # @nova: Verify task continuity using the same context and witness namespaces as the runtime.
 import ast
 from copy import deepcopy

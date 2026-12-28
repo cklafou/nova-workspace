@@ -1,4 +1,4 @@
-# Last updated: 2026-10-05 21:26:42
+# Last updated: 2026-12-28 20:34:57
 CASES = [
     {"name": "invented choice behind a memory test",
      "args": {"draft": "I chose to obey the memory test because he asked, and that's who I am."},

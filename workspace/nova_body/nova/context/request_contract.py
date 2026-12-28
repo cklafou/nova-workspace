@@ -1,3 +1,4 @@
+# Last updated: 2026-12-28 20:32:13
 # @nova: Retain actual current incoming requests and explicit tool constraints separately from internal corrections.
 """Pure per-generation context; no persisted state or inferred completion ledger."""
 # Support direct script execution from any working directory.

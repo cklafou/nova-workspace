@@ -1,4 +1,4 @@
-# Last updated: 2026-10-06 03:19:20
+# Last updated: 2026-12-28 20:34:24
 # @nova: Nova's model updater: finds newer dense models, installs them with rollback, and trains LoRAs for installed models.
 """Model updater for Nova (a general tool, not a body part).
 

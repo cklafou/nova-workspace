@@ -1,4 +1,4 @@
-# Last updated: 2026-10-05 21:27:11
+# Last updated: 2026-12-28 20:34:57
 # @nova: Prove KoELS preload arguments survive the real Windows launcher and current llama parser without loading models.
 import ast
 import json

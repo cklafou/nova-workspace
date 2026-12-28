@@ -1,5 +1,5 @@
 # @nova: Synthesize a labelled Windows system voice to PCM WAV and play through the gateway's cancellable device path.
-# Last updated: 2026-10-05 20:33:22
+# Last updated: 2026-12-28 20:33:50
 """System.Speech is a CPU/native baseline, not a cloned voice or a GPU model.
 With no configured name, prefer an installed English female voice for Nova.
 

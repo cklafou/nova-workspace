@@ -1,3 +1,4 @@
+# Last updated: 2026-12-28 20:34:23
 # @nova: Publish project files and gallery media, plus eligible private records to their owner-only Drive backup.
 """Drive uploads are additive. Remote-only files survive local renames and deletions."""
 _NOVA_WORKSPACE_ROOT = next((_p for _p in __import__("pathlib").Path(__file__).resolve().parents if (_p / "nova_body" / "nova_paths.py").is_file()), __import__("pathlib").Path(__file__).resolve().parents[3])

@@ -1,3 +1,4 @@
+# Last updated: 2026-12-28 20:26:57
 # @nova: Start a temporary, loopback-only Observatory phone preview without changing any Nova service.
 from __future__ import annotations
 

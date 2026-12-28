@@ -1,4 +1,4 @@
-# Last updated: 2026-10-06 03:19:20
+# Last updated: 2026-12-28 20:33:50
 # @nova: Works out which model, projector and LoRAs Nova boots with, from her boot files or the launcher, without opening model files.
 """What is Nova running?
 

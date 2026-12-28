@@ -1,2 +1,2 @@
-# Last updated: 2026-10-06 03:19:20
+# Last updated: 2026-12-28 20:34:22
 """Read-only architecture documentation tools. Never import Nova to inspect it."""

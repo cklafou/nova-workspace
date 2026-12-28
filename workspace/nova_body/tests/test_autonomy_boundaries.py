@@ -1,3 +1,4 @@
+# Last updated: 2026-12-28 20:34:57
 # @nova: Verify same-work attention at natural provider/tool boundaries without cancellation, receipt replay, or audit identity loss.
 import asyncio
 import copy

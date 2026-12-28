@@ -1,5 +1,5 @@
 # @nova: Transcribe gated microphone input and provide a typed-input fallback for the voice gateway.
-# Last updated: 2026-10-04 15:01:23
+# Last updated: 2026-12-28 20:33:50
 #   utterances; Moonshine transcribes each. A stdin backend (type instead of talk) lets the whole
 #   gateway run and be tested with no microphone or audio libraries at all.
 """voice_gateway/stt.py — yield Cole's utterances as text. Backends expose async utterances()."""

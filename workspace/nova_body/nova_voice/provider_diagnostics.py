@@ -1,3 +1,4 @@
+# Last updated: 2026-12-28 20:34:25
 # @nova: Compatibility entry for nova.runtime.model.provider_diagnostics; implementation lives at nova_body/nova/runtime/model/provider_diagnostics.py.
 import sys as _sys
 from pathlib import Path as _Path

@@ -1,3 +1,4 @@
+# Last updated: 2026-12-28 20:34:55
 # @nova: Verify scoped Drive uploads, single-writer coordination and recovery without contacting Google.
 import hashlib
 import json

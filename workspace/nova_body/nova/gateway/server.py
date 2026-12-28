@@ -1,3 +1,4 @@
+# Last updated: 2026-12-28 20:26:57
 # @nova: Serve the mobile preview and two protected read-only API operations on an explicit local origin.
 from __future__ import annotations
 

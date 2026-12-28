@@ -1,6 +1,6 @@
 # @nova: Nova module at nova_body/nova/senses/stretch.py.
 #!/usr/bin/env python3
-# Last updated: 2026-10-06 03:19:21
+# Last updated: 2026-12-28 20:34:24
 """nova/senses/stretch.py \u2014 Stretch watcher.
 
 Watches for Cole being still too long and reaches out before he's stiff and angry.

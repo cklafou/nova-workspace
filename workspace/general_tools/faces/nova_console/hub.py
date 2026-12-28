@@ -1,5 +1,5 @@
 # @nova: Nova Console — the log hub. Captures every child process's output into in-memory
-# Last updated: 2026-10-06 03:19:20
+# Last updated: 2026-12-28 20:34:22
 # ring buffers and serves them over a tiny local HTTP API, so the stack can run with ZERO
 # popup cmd windows while everything stays visible in one place.
 #

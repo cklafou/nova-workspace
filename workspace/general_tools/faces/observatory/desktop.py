@@ -1,3 +1,4 @@
+# Last updated: 2026-12-28 20:34:22
 # @nova: Serve Observatory, current project source, Orient guides and explicit local controller actions.
 import json,os,secrets,subprocess,sys,threading,time,webbrowser
 from pathlib import Path

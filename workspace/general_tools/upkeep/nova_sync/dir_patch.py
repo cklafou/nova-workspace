@@ -1,6 +1,6 @@
 # @nova: Audit workspace import and file references without scanning local dependency source.
 #!/usr/bin/env python3
-# Last updated: 2026-10-06 03:19:20
+# Last updated: 2026-12-28 20:34:23
 """
 nova_sync/dir_patch.py -- Nova Workspace Path Auditor
 ======================================================
