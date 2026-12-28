@@ -1,5 +1,5 @@
 # @nova: Nova module at nova_body/nova/thinking/drives.py.
-# Last updated: 2026-12-29 00:33:05
+# Last updated: 2026-12-29 01:33:34
 """DRIVES — the part of her that makes one moment worth more than another.
 
 WHY THIS EXISTS (2026-07-19, Cole: "She needs to want to be awake, alive, doing, and playing.

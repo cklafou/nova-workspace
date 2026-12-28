@@ -1,5 +1,5 @@
 # @nova: Assemble identity, memory and bounded task continuity while excluding private collaboration transport.
-# Last updated: 2026-12-29 00:32:51
+# Last updated: 2026-12-29 01:33:04
 """
 nova_chat/workspace_context.py -- Workspace File Access for Nova Group Chat
 ============================================================================

@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 00:34:25
+# Last updated: 2026-12-29 01:34:41
 # @nova: Resolves every folder the updater touches, with environment overrides so tests and relocated installs work.
 """One place for the updater's paths. Nothing here creates or reads files."""
 from __future__ import annotations

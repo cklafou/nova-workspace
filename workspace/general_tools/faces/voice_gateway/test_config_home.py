@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 00:35:18
+# Last updated: 2026-12-29 01:35:45
 # @nova: Regression: voice settings keep their original _admin/voice_gateway.json home after the package move.
 """The S2 import rewrite once turned the settings file name into a dotted module path. Guard both the
 loader constant and every voice source string against that class of mistake."""

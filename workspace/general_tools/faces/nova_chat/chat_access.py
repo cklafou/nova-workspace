@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 23:27:31
+# Last updated: 2026-12-29 01:28:07
 # @nova: Require the local controller origin for browser calls and a per-worker credential before WebSocket admission.
 """The chat worker trusts local programs. Never proxy this private interface to the internet."""
 import json

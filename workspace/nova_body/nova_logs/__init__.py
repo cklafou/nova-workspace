@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 00:35:18
+# Last updated: 2026-12-29 01:35:46
 # @nova: Compatibility entry for nova.runtime.logbook; implementation lives at nova_body/nova/runtime/logbook/__init__.py.
 import sys as _sys
 from pathlib import Path as _Path

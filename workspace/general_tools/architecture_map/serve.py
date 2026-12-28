@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 00:35:18
+# Last updated: 2026-12-29 01:35:45
 # @nova: Compatibility entry for general_tools.maps.architecture_map.serve; implementation lives at general_tools/maps/architecture_map/serve.py.
 import sys as _sys
 from pathlib import Path as _Path

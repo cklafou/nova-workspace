@@ -1,5 +1,5 @@
 # reacher v2: sense growth mid-act
-_Last updated: 2026-12-29 00:35:56_
+_Last updated: 2026-12-29 01:36:23_
 
 ## Gap
 reacher v1 reads dates out of NOVA.md and reports what's already been recorded.

@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 00:35:56
+# Last updated: 2026-12-29 01:36:23
 # @nova: Verify isolated model-client register routing, optional audit sinks and concurrent-request compatibility.
 import asyncio
 from pathlib import Path

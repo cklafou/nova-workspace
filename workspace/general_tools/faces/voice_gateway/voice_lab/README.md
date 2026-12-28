@@ -1,4 +1,4 @@
-_Last updated: 2026-12-29 00:35:55_
+_Last updated: 2026-12-29 01:36:23_
 <!-- @nova: Explain the offline voice audition tools and their separate local dependency environment. -->
 # Nova voice audition lab
 

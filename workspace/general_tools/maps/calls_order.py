@@ -1,5 +1,5 @@
 # @nova: Call-ORDER generator — traces execution paths from entry points and renders them as a
-# Last updated: 2026-12-29 00:35:18
+# Last updated: 2026-12-29 01:35:45
 #        visual document (Calls_Order.md). Sibling to calls.py: that one maps who IMPORTS whom
 #        (static structure); this one maps who CALLS whom, in what ORDER (runtime behaviour).
 """

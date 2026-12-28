@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 00:35:18
+# Last updated: 2026-12-29 01:35:45
 # @nova: Verify voice transport and disconnect cleanup against a local mock WebSocket server.
 #   2026-10-05 event contract, the gateway's NovaLink + session on the other end. No Nova, no audio.
 """Run: python general_tools/faces/voice_gateway/test_link_socket.py   (needs `websockets`; skips without)"""
