@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-28T12:14:23+00:00",
+  "generated_at": "2026-12-28T12:14:25+00:00",
   "input_sha256": "373031fbd7e464c0fe6ad62a18e0917245730ee4188d092c91ac15d5fbc85566",
   "files": [
     {
@@ -4498,10 +4498,10 @@
     "start_llama_qwen36.cmd": "3297f9b8977d45d037c3043c9bafccd4c8f6a737a5dae5eb7f88dc171c6a2fb0"
   },
   "document_hashes": {
-    "README.md": "80dfbeaddfef9fcc34aac79b22857f9f78e79cd1b7c320614058e82d0015b990",
-    "ARCHITECTURE.md": "35471a337ac89a6cf1189cef5b109ab3fb7ee9b18941920850dab6786b60577b",
-    "OPERATIONS.md": "02a92de9dad2d84772ec3ef152c39819dfc96d069b2edbae02a424a4795e9280",
-    "INDEX.md": "77fd55b0c4401e399dc415dda7203cfc203d65bd9c5a8a4ff0c17ab0c52aff78"
+    "README.md": "0cf49e47f79ac80bcc140d7f92a5b22b15fa4cab221139c72283447c5e7b9053",
+    "ARCHITECTURE.md": "520f05b5be5c36be19612468255f200592f5cb9179d191c7faf937f5504b08d8",
+    "OPERATIONS.md": "de0025bbc054f0752507b70ec3e82f2250726428150e51b45ed7b0f40f0ae96d",
+    "INDEX.md": "b4b66b16d0ecb3c53565fcca28dc58c8ae7fc98440a0e65b5736097b91f73b78"
   },
   "review_needed": [
     "ARCHITECTURE.md#Memory and learning",
