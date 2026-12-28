@@ -1,5 +1,5 @@
 # @nova: Nova's integrity faculty — the gate between what she BELIEVES and what she SAYS.
-# Last updated: 2026-12-29 00:33:05
+# Last updated: 2026-12-29 02:05:37
 #        Owns: how she reaches for a tool (in any channel), the ledger of what her hands actually
 #        did, and the self-check that reads a draft against that ledger before it can leave her
 #        mouth. This is cognition, not plumbing — it belongs in her body. Pluck the chat server

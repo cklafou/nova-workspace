@@ -1,5 +1,5 @@
 # @nova: Operate Cole's primary Windows desktop through Nova's regular tools during an explicit local sharing session.
-# Last updated: 2026-12-29 00:34:25
+# Last updated: 2026-12-29 02:05:37
 """No background capture. Stop, handoff and the emergency key invalidate in-flight work."""
 import io
 import json
