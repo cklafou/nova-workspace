@@ -1,5 +1,5 @@
 # @nova: Verify native controller geometry across processes and preserve renderer storage during isolated profile migration.
-# Last updated: 2026-12-29 03:36:16
+# Last updated: 2026-12-29 04:36:41
 """Run: python -m unittest discover -s general_tools/nova_chat/tests.
 
 Tests the desktop face without importing Nova's runtime or loading a model.

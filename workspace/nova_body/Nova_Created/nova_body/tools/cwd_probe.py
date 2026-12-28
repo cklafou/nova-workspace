@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 03:36:17
+# Last updated: 2026-12-29 04:36:42
 import subprocess
 
 TOOL = {"name": "cwd_probe", "description": "Find out exactly which directory I'm in, so I stop guessing.", "params": {}}

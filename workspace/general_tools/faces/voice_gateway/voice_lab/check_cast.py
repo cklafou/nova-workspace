@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 03:36:17
+# Last updated: 2026-12-29 04:36:41
 # @nova: Check every numbered audition against its script and publish the verified collection for the avatar player.
 if __package__:
     from .cast_library import LIB, WORK, ROOT, TEXT, SOURCE, save, sha

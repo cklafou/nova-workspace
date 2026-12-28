@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 03:36:53
+# Last updated: 2026-12-29 04:37:17
 # @nova: Tests the updater's Nova Chat routes: the local-only guard (Host, Origin, client), status, decisions, search filters and confirmations.
 """Run: python -m unittest discover -s general_tools/nova_updater/tests -v (needs fastapi + httpx)."""
 _NOVA_WORKSPACE_ROOT = next((_p for _p in __import__("pathlib").Path(__file__).resolve().parents if (_p / "nova_body" / "nova_paths.py").is_file()), __import__("pathlib").Path(__file__).resolve().parents[4])

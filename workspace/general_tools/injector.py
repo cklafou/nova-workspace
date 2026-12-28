@@ -1,5 +1,5 @@
 # @nova: NCL context injector & module dispatcher — executes parsed NCL calls, building context and routing to module handlers.
-# Last updated: 2026-12-29 03:36:17
+# Last updated: 2026-12-29 04:36:41
 """
 injector.py — NCL Context Injector & Module Dispatcher
 ====================================================================

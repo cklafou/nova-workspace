@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 03:36:17
+# Last updated: 2026-12-29 04:36:41
 """Serve and automatically regenerate the read-only Nova architecture atlas.
 
 Only this atlas is started. No Nova modules are imported, no model is started, and no

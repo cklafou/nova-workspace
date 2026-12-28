@@ -1,5 +1,5 @@
 # @nova: Nova module at nova_body/nova_voice/__init__.py.
-# Last updated: 2026-12-29 03:36:17
+# Last updated: 2026-12-29 04:36:42
 """nova_voice — her MOUTH and her HANDS, moved body-ward 2026-07-20.
 
 THE PLUCK TEST, FINALLY PASSED

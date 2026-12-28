@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 03:35:04
+# Last updated: 2026-12-29 04:35:04
 # @nova: Keeps the updater's small persistent state (last check, remembered decisions, plans, jobs) in one atomic JSON file.
 """Persistent updater state.
 

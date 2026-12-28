@@ -1,5 +1,5 @@
 # @nova: Nova module at nova_body/nova/checking/verification.py.
-# Last updated: 2026-12-29 03:35:04
+# Last updated: 2026-12-29 04:35:04
 """Task acceptance checks are execution evidence, separate from a model's DONE text."""
 # Support direct script execution from any working directory.
 if __package__ in (None, ''):

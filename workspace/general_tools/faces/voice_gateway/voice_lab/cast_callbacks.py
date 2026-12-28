@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 03:36:17
+# Last updated: 2026-12-29 04:36:41
 # @nova: Cast new performances from Cole's six shortlisted synthetic voices, keeping trial audio outside the review folder.
 """Run with the Qwen lab Python. Trials are never automatically promoted to Nova's live voice."""
 from pathlib import Path

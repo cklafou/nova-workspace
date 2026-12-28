@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 03:36:17
+# Last updated: 2026-12-29 04:36:42
 # @nova: Compatibility entry for nova.acting.computer.computer; implementation lives at nova_body/nova/acting/computer/computer.py.
 import sys as _sys
 from pathlib import Path as _Path

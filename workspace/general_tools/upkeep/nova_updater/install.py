@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 03:35:04
+# Last updated: 2026-12-29 04:35:04
 # @nova: Executes an install plan: resumable verified downloads, model switch with a real load check and rollback, then trash quarantine of what it replaced.
 """Carry out a confirmed plan.
 

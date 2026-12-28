@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 03:36:17
+# Last updated: 2026-12-29 04:36:42
 """Tell me what I can actually do, from the files, not memory."""
 import os, json, importlib.util
 
