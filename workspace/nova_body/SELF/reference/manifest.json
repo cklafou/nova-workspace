@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-28T20:37:40",
+  "generated": "2026-12-28T20:47:15",
   "workspace": "C:\\Users\\lafou\\Project_Nova\\workspace",
   "part_count": 44,
   "described": 44,
@@ -289,7 +289,7 @@
       "path": "nova_body/nova_witness",
       "purpose": "Legacy nova_witness import facade.",
       "files": 6,
-      "lines": 80,
+      "lines": 100,
       "age_days": 0,
       "ports_bind": [],
       "ports_seen": [],
