@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 23:34:52
+# Last updated: 2026-12-29 00:35:18
 # @nova: Keep what Cole and his trusted team tell Nova to keep, checked against their real words and shown to her in every chat.
 """A short list that survives a new conversation.
 

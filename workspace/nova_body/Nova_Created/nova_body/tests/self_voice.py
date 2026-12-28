@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 23:35:28
+# Last updated: 2026-12-29 00:35:56
 # Tests for self_voice: does it pull ME and only me?
 
 CASES = [

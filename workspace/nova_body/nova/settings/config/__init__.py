@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 23:34:52
+# Last updated: 2026-12-29 00:35:18
 # @nova: Nova's settings — body-owned config loader (inference, sessions, tool-exec limits). Reads nova_body/nova_config.json; falls back to defaults. Import as: from nova_config import cfg.
 """
 nova_body/nova_config — Nova's Settings Loader

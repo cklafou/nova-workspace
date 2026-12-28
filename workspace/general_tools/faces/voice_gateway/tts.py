@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 23:34:22
+# Last updated: 2026-12-29 00:34:25
 # @nova: Provide cancellable speech backends with truthful playback callbacks and surfaced failures.
 """Speech backends accept optional should_stop() and on_playback() callbacks.
 

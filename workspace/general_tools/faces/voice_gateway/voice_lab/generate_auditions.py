@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 23:34:52
+# Last updated: 2026-12-29 00:35:18
 # @nova: Generate portable original Nova voice auditions locally without starting Nova or opening audio devices.
 """Run in voice_lab/.venv; checkpoints live in workspace/models, auditions in nova_body."""
 from __future__ import annotations

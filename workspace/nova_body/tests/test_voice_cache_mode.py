@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 23:33:19
+# Last updated: 2026-12-29 00:33:41
 # @nova: Preserve voice_fast cache mode across conversational segments while retaining reasoning for tools and factual correction.
 import asyncio
 from pathlib import Path

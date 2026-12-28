@@ -1,5 +1,5 @@
 # @nova: Protect frozen training hashes from timestamp maintenance and PUP replacement while preserving sync detection.
-# Last updated: 2026-12-28 23:34:52
+# Last updated: 2026-12-29 00:35:18
 import ast
 import os
 from pathlib import Path

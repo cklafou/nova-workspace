@@ -4,7 +4,7 @@ if __package__ in (None, ''):
     import sys as _bootstrap_sys
     from pathlib import Path as _BootstrapPath
     _bootstrap_sys.path.insert(0, str(_BootstrapPath(__file__).resolve().parents[3]))
-# Last updated: 2026-12-28 23:34:52
+# Last updated: 2026-12-29 00:35:18
 # @nova: A pass over my computer that fixes what is loose and then PROVES it, rather than
 #        assuming. Safe to run any time; every step is idempotent.
 # @claude 2026-09-03: rewritten from a one-shot into a repeatable fix+verify pass, and taught

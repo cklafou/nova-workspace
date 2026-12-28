@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 23:34:22
+# Last updated: 2026-12-29 00:34:25
 # @nova: Run paid LoRA training, always request GPU stop, and delete only the job pod after verified local adapters and provenance are preserved.
 """RunPod runner for LoRA training.
 

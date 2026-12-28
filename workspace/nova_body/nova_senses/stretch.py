@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 23:34:52
+# Last updated: 2026-12-29 00:35:18
 # @nova: Compatibility entry for nova.senses.stretch; implementation lives at nova_body/nova/senses/stretch.py.
 import sys as _sys
 from pathlib import Path as _Path

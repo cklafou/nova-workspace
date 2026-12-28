@@ -1,4 +1,4 @@
-_Last updated: 2026-12-28 23:35:28_
+_Last updated: 2026-12-29 00:35:55_
 <!-- @nova: Launch the Observatory desk, use the local conversation and verify the interface with synthetic data. -->
 # Observatory
 
