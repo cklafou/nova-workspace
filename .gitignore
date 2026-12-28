@@ -55,3 +55,6 @@ venv/
 
 # Root-level diagnostic logs can contain real conversations.
 /logs/
+
+# Local Explorer shortcuts point to files on this PC.
+/00 - Start Here/

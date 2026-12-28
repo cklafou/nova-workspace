@@ -1,5 +1,5 @@
-# Last updated: 2026-10-06 03:19:20
 # @nova: Serialize Nova's active work and preserve bounded input context across autonomous and conversational steps.
+# Last updated: 2026-10-06 03:19:20
 """Body work ownership with optional atomic restart checkpoints and no uncertain replay."""
 from __future__ import annotations
 # Support direct script execution from any working directory.
@@ -12,6 +12,7 @@ from copy import deepcopy
 import json
 from uuid import uuid4
 from contextvars import ContextVar
+from contextlib import asynccontextmanager, nullcontext
 from nova.runtime.recovery import RecoveryStore; from nova.runtime.recovery import RecoveryWriteError; from nova.runtime.recovery import input_key
 
 _current_owner = ContextVar("nova_work_owner", default=None)
@@ -20,6 +21,12 @@ def current_work_owner():
     owner = _current_owner.get()
     return owner if owner is not None and owner.task is asyncio.current_task() else None
 
+
+
+def current_action_window():
+    """Tools outside an active wake have no scheduler deadline."""
+    owner = current_work_owner()
+    return owner.action_window() if owner is not None else nullcontext()
 
 
 class WorkLease:
@@ -95,22 +102,53 @@ class WorkLease:
             return self.coordinator.store.event(self.id, event, self._bound_inputs)
         return None
 
+
+    @asynccontextmanager
+    async def action_window(self):
+        """Finish one admitted action under its own timeout, even if the wake ends.
+        Restore the original absolute deadline at its receipt. A real Stop still
+        cancels the task immediately. Human turns use their own suspended budget.
+        """
+        timer = self.timeout
+        deadline = timer.when() if timer is not None else None
+        if deadline is None:
+            yield
+            return
+        if self.coordinator.active is not self or asyncio.current_task() is not self.task:
+            raise RuntimeError("Budget belongs to the active work owner")
+        if deadline <= asyncio.get_running_loop().time():
+            # Deliver the original asyncio.timeout cancellation before dispatch.
+            timer.reschedule(deadline)
+            await asyncio.sleep(0)
+            raise asyncio.TimeoutError
+        timer.reschedule(None)
+        try:
+            yield
+        finally:
+            timer.reschedule(deadline)
+        if deadline <= asyncio.get_running_loop().time():
+            # No model call, new tool or other work after the final receipt.
+            await asyncio.sleep(0)
+
     async def run_action(self, name, args, callback):
         """Apply runtime board mutations through the same persisted attempt barrier."""
-        operation_id = uuid4().hex
-        permission = await self.checkpoint({'type':'tool_started', 'tool':'runtime.'+name,
-            'args':args, 'operation_id':operation_id})
-        if isinstance(permission, dict) and permission.get('allow') is False:
-            self.mark_interrupted(permission['reason'])
-            raise RuntimeError(permission['reason'])
-        try:
-            result = await callback()
-        except BaseException:
-            # No completion is the honest receipt while an effect may still have happened.
-            raise
-        await self.checkpoint({'type':'tool_completed', 'operation_id':operation_id,
-            'outcome':{'ok':True, 'status':'completed', 'text':str(result)}})
-        return result
+        async with self.action_window():
+            operation_id = uuid4().hex
+            permission = await self.checkpoint({'type':'tool_started', 'tool':'runtime.'+name,
+                'args':args, 'operation_id':operation_id})
+            if isinstance(permission, dict) and permission.get('allow') is False:
+                if name == 'save_reflection' and permission.get('already_saved') is True:
+                    return None
+                self.mark_interrupted(permission['reason'])
+                raise RuntimeError(permission['reason'])
+            try:
+                result = await callback()
+            except BaseException:
+                # No completion is the honest receipt while an effect may still have happened.
+                raise
+            await self.checkpoint({'type':'tool_completed', 'operation_id':operation_id,
+                'outcome':{'ok':True, 'status':'completed', 'text':str(result)}})
+            return result
 
     def mark_interrupted(self, reason):
         if self.coordinator.store:
@@ -310,7 +348,7 @@ class WorkCoordinator:
         if not isinstance(content, (str, list)) or not content:
             raise ValueError("Body inputs need nonempty content")
         accepted = {key: deepcopy(entry.get(key)) for key in
-                    ('content', 'request_id', 'reply_to', 'conversation_id', 'register', 'images', 'directed_at', 'input_key', 'author')}
+                    ('content', 'request_id', 'reply_to', 'conversation_id', 'register', 'images', 'directed_at', 'input_key', 'author', 'tools_denied')}
         accepted['role'] = 'user'
         json.dumps(accepted)  # Reject face objects/opaque handles at the body boundary.
         key = (accepted['conversation_id'], accepted['reply_to'], accepted['request_id'])
@@ -343,7 +381,12 @@ class WorkCoordinator:
 
     @property
     def recovery_blocked(self):
-        return bool(self.store and (self.store.data.get('active') or {}).get('needs_reconciliation'))
+        if not self.store:
+            return False
+        # On interruption the durable attempt may still say 'started'. Use the
+        # same interpretation as the next owner before admitting another wake.
+        active = self.store.data.get('active') if self.active else self.store.resumable()
+        return bool((active or {}).get('needs_reconciliation'))
 
     def confirm_publication(self, turn_id, segment_index, text):
         return self.store.confirm_publication(turn_id, segment_index, text, finalize=self.active is None) if self.store else False

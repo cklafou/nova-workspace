@@ -1,9 +1,13 @@
 <!-- @nova: Explain how to run, inspect, verify and recover Project Nova. -->
 # Operations and verification
 
-_Facts regenerated 2026-12-24T04:15:22+00:00 from source (input `b6dbca3ec378`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-28T10:34:23+00:00 from source (input `f10c0760fdde`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 ## Run and stop
+
+To share Windows for an interactive job, open Runtime controls, choose **Share Windows**
+and check the active foreground window. Use **Stop sharing Windows** or Ctrl+Alt+F12 at
+any time. Sharing starts off for each worker. Keep the pointer away from fail-safe corners.
 
 | Operation | Entry point | Check |
 |---|---|---|
@@ -74,7 +78,14 @@ observation/reconciliation before further mutations; inspect the runtime recover
 
 ## Configuration and evidence
 
-The Atlas recorder is included in the worker startup fingerprint. Atlas compares available
+> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/nova/runtime/operations.py`. Re-read it against the code, update it in `general_tools/maps/architecture_map/orient.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "OPERATIONS.md#Configuration and evidence"`.
+
+The raw tool ledger remains append-only. When a controlled test contaminates the ledger,
+`logs/receipt_exclusions.json` can identify exact test lines by SHA-256. Integrity and Witness
+exclude those records when reporting what Nova did. Review the raw file for auditing.
+
+The worker startup fingerprint includes the Atlas recorder, the desktop drivers and the
+shared viewport code. Check loaded hashes against disk after restarting. Atlas compares available
 worker hashes to the current Python map before offering runtime line links. Unknown versions
 are labeled. Files checks the current source hash again before highlighting a line.
 
@@ -128,7 +139,9 @@ same-size edits with unchanged timestamps; it is not a census of every imported 
 New structured receipts distinguish success, failure, refusal,
 timeout, cancellation and unknown. Guest receipts include their shell/display context. Pipeline
 shows tool start and terminal outcomes rather than only witness work; its operation IDs link to
-the tool ledger. Unknown terminal tool outcomes use neutral `tool_finished`, not a successful
+the tool ledger. An `unverified_tool_output` event means the model generated a display
+receipt itself. Check the real tool outcomes and files before repeating any action.
+Unknown terminal tool outcomes use neutral `tool_finished`, not a successful
 completion label. Witness reads show attempted/returned/refused/failed counts, not a blanket
 verified label; returned output is not proof that the claim was checked. Witness incomplete/error
 statuses are unverified, never approval. A historical
@@ -150,6 +163,13 @@ IDs/status and hashes when ordinary observations are shortened; inspect the actu
 details. A hash or retained status is not independent verification or a copy of the full observation.
 
 ## Access and practical debugging
+
+> ⚠ **Review needed.** Since this section was reviewed (2026-12-26): changed `nova_body/nova/thinking/principals.py`. Re-read it against the code, update it in `general_tools/maps/architecture_map/orient.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "OPERATIONS.md#Access and practical debugging"`.
+
+From `workspace`, run `python -B general_tools/faces/nova_collaboration/ask_nova.py --participant codex --check`
+to check identity without submitting a turn. Substitute `claude` for Claude. To deliberately
+contact Nova, replace `--check` with `--text "your request"`. The reply belongs to the active
+NovaChat conversation. The separate collaboration broker never forwards room history.
 
 If Atlas can draw a map but cannot follow calls, check that the local worker is running the
 current code on Python 3.12 or later. The desktop handles the private relay. Opening its worker
@@ -211,9 +231,19 @@ disk rather than a slow network mount.
 
 ## Test meaningful behavior
 
+> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/nova/runtime/recovery.py`, `nova_body/tests/test_work_recovery.py`. Re-read it against the code, update it in `general_tools/maps/architecture_map/orient.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "OPERATIONS.md#Test meaningful behavior"`.
+
+Run the body tests in isolated directories with test credentials, logs and memory. In particular
+exercise `test_windows_control`, `test_desktop_work`, `test_work_recovery` and `test_work_followthrough`.
+Use the NovaChat admission and transport suites to verify both authenticated peers and visitors.
+
 In `nova_body/tests/test_live_context.py`, verify what the local provider receives after fitting
 and stripping internal metadata. Also check that the changing body record stays out of cloud
 review inputs, checkpoints and frozen audits. A matching prefix alone does not measure latency.
+
+For desktop and file changes, run `test_desktop_work`, `test_computer_launch`,
+`test_witness_delivery` and `test_tool_correlation`. The last test binds the receipt
+writer at execution and isolates its fallback path too. Verify both import orders.
 
 For the task continuity tests, patch the actual nova.thinking.wake_cycle and nova.checking.witness
 bindings. The old nova_cortex names can leave real package attributes unpatched. Run tests against
@@ -228,7 +258,12 @@ disposable state, include the Windows native readiness rerun, and count provider
    access to the original workspace, and verify identity, memory, task persistence, receipts and
    real inference. Report dependency exceptions and untested faculties explicitly.
 6. For VM embodiment, require model → normal router → guest action → verified guest image. A noVNC
-   page or package self-test is insufficient.
+   page or package self-test is insufficient. Check crop dimensions against the actual image.
+   Interrupt between a look and the proposed change and check the action record for any retry.
+   Test accepted and refused reconciliations against the receipts visible to Witness. The NovaChat
+   tests that extract only the controller functions supply Atlas as a fixture. Exercise Pipeline
+   separately with `node general_tools/faces/nova_chat/tests/test_pipeline_ui.cjs` for legacy and
+   JSON verdicts, incomplete checks and refused reads.
 7. For Collaboration, verify real clients publishing and receiving through the broker, replay after
    reconnect, retry deduplication and Nova exclusion. Simulated participant messages are fixtures,
    not proof that Cowork connected. Chat-only verification must confirm the model port stays off.
@@ -351,6 +386,13 @@ The Drive publisher keeps the avatar tree local except for the review collection
 `nova_body/SELF/Avatar/Voice Samples/`. See **Working away from this PC** for scope and recovery.
 Drive keeps remote copies after local deletion, so archiving locally does not remove a published copy.
 
+The repository-root `00 - Start Here/` holds local Windows shortcuts. Git ignores that folder.
+Open `workspace/` directly if the shortcuts are missing or this checkout moves to a new PC.
+For older avatar projects, start at `nova_body/SELF/Avatar/Archive/`. For the October 2026
+test receipts cited in earlier notes, replace the starting `Temp/` with `Temp/Archive/2026-10/`.
+Each dated archive preserves relative paths and a SHA-256 manifest. Check the hash and copy
+the item to a vacant destination before using it. These archives share a disk with active files.
+
 Git excludes `_admin/Trash/`, nested `Temp/` directories, Python and test caches, local environments,
 and common temporary file suffixes. The old Drive checksum cache filename is also ignored. The October archives were removed from the index only in the
 December baseline. New archives remain local. Preserve the prior source commit and verify a recovery
@@ -419,6 +461,8 @@ A generated file gets its purpose line from the code that writes it.
 
 ## Security model
 
+> ⚠ **Review needed.** Since this section was reviewed (2026-12-26): changed `nova_body/nova/thinking/principals.py`. Re-read it against the code, update it in `general_tools/maps/architecture_map/notes/security.md`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "OPERATIONS.md#Security model"`.
+
 Nova's reach is intentional — Cole: *"My machine is her body. If she can't use it fully, she is
 crippled."* Every control here is about **who can reach her from outside**, not what she may do
 once awake. The principle is **guards and reversibility, never amputation.**
@@ -475,6 +519,13 @@ Loopback alone does not keep web pages out: a page open in a browser on this PC 
    chat page in a frame and open the socket; it cannot call other routes.
 2. **`/ws` needs a credential** that is new for each worker. The page, Observatory's server and local
    programs fetch it from `/api/local/ws-ticket`; no history is sent without it.
+
+3. **Collaborator identity.** The local page can use the active saved Cowork Claude, GPT Astra
+   or Codex profile. Native peers on the ticketed socket supply their own collaboration credential
+   with an exact peer identity. A bare collaborator name in a native message grants no tools.
+   Codex aliases Astra. Both Astra and Claude have every trusted capability. Visitor turns queue
+   separately and the body enforces the admission flag through steering and recovery.
+   Profiles on this local PC are a convenience for Cole, not isolation between operating-system users.
 
 Local programs without an `Origin` are trusted, so the limits above stop web pages, not software running
 as Cole. Omitting the speaker name on `/ws` still means the active user, normally Cole.
@@ -598,6 +649,8 @@ Secrets may live in files; they must never leave in an upload. `.gitignore` and 
 
 ## Tunable variables
 
+> ⚠ **Review needed.** Since this section was reviewed (2026-12-26): changed `nova_body/nova/thinking/task_board.py::render_resume_context`. Re-read it against the code, update it in `general_tools/maps/architecture_map/notes/tunables.md`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "OPERATIONS.md#Tunable variables"`.
+
 **The rule** (Cole, 2026-08-03): any constant that Cole or Nova might want to change without editing
 code and restarting belongs in the tunables registry, not as a literal. If a number governs behavior —
 rounds, depth, a threshold, a timeout, a feature switch — ask whether you would ever want to turn it
@@ -666,6 +719,9 @@ unacknowledged and retired requests expire. The separate Voice widget stores onl
 and output device IDs in `_admin/voice_devices.json`; apply them while stopped. These are not body
 Variables controls and do not alter Nova's identity or model settings.
 
+Witness normally receives up to 8,000 characters per receipt within a 24,000-character output
+budget. Short results leave space for longer ones. The auditor marks shortened copies.
+
 Currently registered, read from `REGISTRY`:
 
 | Knob | Label | Category | Default | Range |
@@ -681,7 +737,7 @@ Currently registered, read from `REGISTRY`:
 | `witness_max_images` | Total images per witness audit | Witness | `4` | 1–8 |
 | `witness_max_rounds` | Witness rounds — text | Witness | `20` | 1–40 |
 | `witness_max_rounds_voice` | Witness rounds — voice | Witness | `2` | 1–8 |
-| `witness_receipt_chars` | Output characters per audit receipt | Witness | `2400` | 400–12000 |
+| `witness_receipt_chars` | Output characters per audit receipt | Witness | `8000` | 400–12000 |
 | `witness_total_receipt_chars` | Total output characters in audit receipts | Witness | `24000` | 4000–80000 |
 
 ## Lessons from incidents
@@ -747,6 +803,14 @@ nothing, reported success, and Nova took the blame — her personality, her trai
    (`nova_body/memory/autonomy_state.json`, `nova_body/Tasking/tasks.json`, her journal) — she owns
    it. Move files by explicit path, never with a regex loop and never by `basename` into a shared
    folder: two of her thought logs were destroyed that way, unrecoverably.
+10. **Separate action from report.** A display marker in generated prose cannot stand in for a tool
+    receipt. Inspect the result and read back the file. A shortened auditor copy alone provides no
+    evidence about how much of the original output the main model read.
+11. **Distinguish refused focus from lost feedback.** Windows can restore a window and still
+    refuse foreground focus. When the driver verifies that denial, discard the previous view
+    and observe again before clicking. If the driver loses feedback, keep the action uncertain
+    until a later observation establishes the result. The first live test exposed this when
+    a verified focus denial held an unrelated Linux command on the following turn.
 
 ## Working away from this PC
 
@@ -940,7 +1004,9 @@ Pipeline pairs tool starts and terminal results by operation ID. Unknown outcome
 and count as finished steps; they are not displayed as successful. A revised answer whose audit
 is INCOMPLETE or ERROR retains that status instead of appearing as a successful correction.
 Witness read attempts show attempted/returned/refused/failed counts; output is not labelled successful
-verification. The October 5 follow-through passes 24 isolated Pipeline scenarios, including refusals.
+verification. The Pipeline accepts both a legacy PASS verdict and a JSON result with PASS status.
+A tool request or malformed JSON cannot count as a pass. On December 28 all 25 isolated
+Pipeline scenarios passed, including refusals and the JSON verdict checks.
 
 ## Model updates
 
@@ -1094,6 +1160,7 @@ Generated from decorators; authentication and behavior must be read/tested separ
 | POST | `/api/collaboration/messages` | `messages` |
 | POST | `/api/collaboration/presence` | `presence` |
 | POST | `/api/computer/handoff` | `computer_handoff` |
+| POST | `/api/computer/windows` | `windows_sharing` |
 | POST | `/api/eyes/start` | `eyes_start` |
 | POST | `/api/eyes/stop` | `eyes_stop` |
 | POST | `/api/files/inject` | `files_inject` |
@@ -1156,4 +1223,4 @@ Derived on every regeneration. `python general_tools/maps/architecture_map/orien
 
 **Files without a purpose line:** 81, listed at the end of [INDEX.md](INDEX.md#files-without-a-purpose-line).
 
-**Sections awaiting review:** none.
+**Sections awaiting review:** `ARCHITECTURE.md#Body faculties`, `ARCHITECTURE.md#Execution path`, `ARCHITECTURE.md#Memory and learning`, `ARCHITECTURE.md#Runtime evidence and open modernization work`, `OPERATIONS.md#Access and practical debugging`, `OPERATIONS.md#Configuration and evidence`, `OPERATIONS.md#Security model`, `OPERATIONS.md#Test meaningful behavior`, `OPERATIONS.md#Tunable variables`, `README.md#Find it fast`.

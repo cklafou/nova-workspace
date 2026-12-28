@@ -1,5 +1,5 @@
-_NOVA_WORKSPACE_ROOT = next((_p for _p in __import__("pathlib").Path(__file__).resolve().parents if (_p / "nova_body" / "nova_paths.py").is_file()), __import__("pathlib").Path(__file__).resolve().parents[4])
 # @nova: Verify face routing, body-owned continuation, request correlation and Stop with isolated provider/session fixtures.
+_NOVA_WORKSPACE_ROOT = next((_p for _p in __import__("pathlib").Path(__file__).resolve().parents if (_p / "nova_body" / "nova_paths.py").is_file()), __import__("pathlib").Path(__file__).resolve().parents[4])
 # Last updated: 2026-10-06 03:43:42
 import ast
 import asyncio
@@ -130,7 +130,7 @@ class TransportHarness(unittest.IsolatedAsyncioTestCase):
             get_status=AsyncMock(return_value={'Nova': True}),
             build_response_queue=lambda targets, status: [n for n in targets if status.get(n)],
             parse_directed=lambda content: [], _resolve_speaker=lambda value: value or 'Cole',
-            _screen_speaker=lambda speaker, content: (content, ''), _mirror_cole_intent=Mock(),
+            _screen_speaker=lambda speaker, content, peer=None, page=False: (content, '', False), _mirror_cole_intent=Mock(),
             emit_event=AsyncMock(), CHAT_ONLY=False, connected_clients=[], active_tasks=[],
             WebSocket=object, WebSocketDisconnect=SocketClosed,
         )
@@ -1313,6 +1313,37 @@ class TransportHarness(unittest.IsolatedAsyncioTestCase):
 
 
 class SpeakerIdentityTests(unittest.TestCase):
+    def test_verified_page_and_native_collaborators_have_all_grants(self):
+        from nova.thinking import principals
+        from unittest.mock import patch
+        cfg = {"users":["Cole","Cowork Claude","GPT Astra","Codex"], "active":"Cole"}
+        ns = {"_users_load":lambda:cfg, "_principals":principals, "_PRINCIPALS_OK":True}
+        extract(SERVER, {"_screen_speaker"}, ns)
+        screen = ns["_screen_speaker"]
+        with patch.object(principals, "_load", return_value=principals._DEFAULT):
+            for profile in cfg["users"]:
+                cfg["active"] = profile
+                self.assertFalse(screen(profile, "hello", page=True)[2])
+                self.assertTrue(all(principals.may(profile, c) for c in principals.CAPABILITIES))
+            for name in ("Claude","Codex"):
+                self.assertFalse(screen(name,"hi",peer=name)[2])
+                self.assertTrue(screen(name,"hi")[2])
+                self.assertTrue(all(principals.may(name, c) for c in principals.CAPABILITIES))
+            self.assertTrue(screen("Cowork Claude", "hi", page=True)[2])
+            self.assertTrue(screen("Unknown", "hi", page=True)[2])
+            ns["_PRINCIPALS_OK"] = False
+            self.assertFalse(screen("Cole", "hello", page=True)[2])
+            self.assertTrue(screen("Codex", "hello", peer="Codex")[2])
+
+    def test_guests_and_active_jobs_do_not_merge(self):
+        for guest in (True, False):
+            ns = {"_rt":types.SimpleNamespace(conversations=Mock()), "session_mgr":types.SimpleNamespace(active_id="s"),
+                  "_stop_requested":asyncio.Event(), "_turn_transports":{"s":{"works":[{"tools_denied":not guest}]}}}
+            extract(SERVER, {"_steer_request"}, ns)
+            self.assertFalse(ns["_steer_request"]({"tools_denied":guest}))
+            ns["_rt"].conversations.submit.assert_not_called()
+
+
     def test_explicit_unknown_author_never_becomes_the_active_owner(self):
         ns={'_users_load':lambda:{'users':['Cole','Cowork Claude','GPT Astra'],'active':'Cole'}}
         extract(SERVER, {'_clean_username','_resolve_speaker'}, ns)

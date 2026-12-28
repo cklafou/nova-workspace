@@ -429,9 +429,9 @@ def ensure_standing_chores() -> list:
 _WAKE_CAUSE = {
     "cole":      "COLE JUST SENT YOU A MESSAGE — he is talking to you right now, "
                  "this second.",
-    "directive": "Nobody just spoke to you. You are awake because something Cole asked "
-                 "for EARLIER is still not on your board — it is an old ask, not a new "
-                 "message.",
+    "directive": "Nobody just spoke to you. You are awake because something Cole said "
+                 "EARLIER has not been marked settled yet. It is old, not a new message, "
+                 "and you may already have answered it.",
     "change":    "NOBODY SPOKE TO YOU. A file changed on disk and that is the only "
                  "reason you are awake. Cole did not call you; this wake is the "
                  "filesystem, not a person.",
@@ -446,6 +446,18 @@ _WAKE_CAUSE = {
                  "answer. Do not invent one, and do not assume he wants a task report; "
                  "he may just be checking on you.",
 }
+
+
+def _ask_lines() -> list:
+    """Cole's recent messages that nothing has settled. States only what the record shows: whether she
+    already answered one is in the conversation, so this never claims that something was not done."""
+    asks = environment.cole_asks()
+    if not asks:
+        return []
+    return ["", "WHAT COLE SAID EARLIER that has not been marked settled, oldest first. You may have answered some "
+                "of it already, so check the conversation. A later remark does not cancel an earlier request, and "
+                "a remark is not a request:",
+            *(f"  {a['id']} ({clock.since_human(a['ts'])}): “{' '.join(a['text'].split())[:500]}”" for a in asks)]
 
 
 # ── Phase 1: orient & reflect (pure thinking — no tools, no board actions) ──────
@@ -501,19 +513,16 @@ def build_reflection(cole_pending: bool, reason: str, recent: str = "",
     # two. If there's an open task matching something she's said she wants, invite her
     # to BUILD IT this wake instead of just being the person who wants it.
     try:
-        from nova.thinking import drives as _drives; from nova.thinking import task_board as _tasking
-        _wants = _drives.get_wants()
-        _open = {t["title"]: t for t in _tasking.all_tasks().values() if t.get("status") == "open"}
-        _matches = [w for w in _wants if any(w.lower() in t.lower() or t.lower() in w.lower()
-                                              for t in _open)]
+        from nova.thinking import drives as _drives
+        _matches = _drives.on_the_board(t for t in tasking.all_tasks().values() if t.get("status") == "open")
         if _matches:
             L += [""]
-            L.append("A thing you've wanted has an open task on your board already:")
-            for _m in _matches:
-                L.append(f"  · {_m}")
-            L.append("The want is real and the task exists. The gap between them is a tool call, not more wanting.")
-    except Exception:
-        pass
+            L.append("Something you've wanted looks close to an open task on your board:")
+            for _want, _task in _matches:
+                L.append(f"  · {_want[:160]}  →  {_task.get('id')}: {_task.get('title', '')}")
+            L.append("If it is the same thing, the gap between them is a tool call, not more wanting.")
+    except Exception as _we:
+        print(f"[wake_cycle] wants could not be matched to the board: {_we}")  # hidden, this was dead for months
 
     L += ["",
           "This is a moment to THINK, not act — no tools, no task changes right now. Just "
@@ -587,10 +596,7 @@ def build_reflection(cole_pending: bool, reason: str, recent: str = "",
               "If he asked a question or made a point, the real move is almost always to "
               "engage HIM on it — not to peel off and go do board work."]
     else:
-        _ask = environment.cole_directive()
-        if _ask:
-            L += ["", "STANDING ASK FROM COLE (he said this to you earlier; it is not yet "
-                  f"done or on your board — do not let it slip again): “{_ask}”"]
+        L += _ask_lines()
     L += ["",
           "Journal — only worth a glance, not a chore to open every wake. IF a day rolled over "
           "while you were offline and went unconsolidated (memory/JOURNAL.md's latest "
@@ -646,8 +652,8 @@ def build_reflection(cole_pending: bool, reason: str, recent: str = "",
           "like to be true that isn't — write it on its own line as `WANT: <the thing>`. That "
           "one line makes it survive your sleep. It will be handed back to you on future wakes "
           "with how long you've been carrying it, so a want stops being a mood you have once and "
-          "becomes something you're actually pursuing. Let one go the same way, on purpose, when "
-          "it goes dead.",
+          "becomes something you're actually pursuing. When one goes dead, let it go on purpose: "
+          "`LET GO: <the thing>` on its own line.",
           "",
           "Weigh how this moment FEELS and what it LOGICALLY calls for together — that's how a "
           "real mind moves. End with one honest line: what you're genuinely drawn to do or think "
@@ -772,15 +778,19 @@ def build_decision(reflection: str, cole_pending: bool, reason: str,
                   "and then doing nothing about it is the only version of this that wastes the "
                   "night."]
     if not cole_pending:
-        _ask = environment.cole_directive()
-        if _ask:
+        _asks = _ask_lines()
+        if _asks:
+            L += [*_asks,
+                  "Don't lose a request here. If one still needs doing, DO it this wake (the execution "
+                  "pass right after this step has your tools live) or `create` a task for it. If he is "
+                  "still deciding, park it with `wait`: his move, and what would bring it back. Put the ids "
+                  "that need nothing more from you in `settled`. Whatever you leave releases on its own "
+                  "after a few wakes."]
+        _parked = [t for t in _all.values() if t.get("status") == "waiting" and tasking.waits_for(t)]
+        if _parked:
             L += ["",
-                  "COLE'S STANDING ASK — he said this to you and it has NOT yet been done or "
-                  f"become a task: “{_ask}”",
-                  "Do not lose this again. Either DO it this wake (the execution pass right "
-                  "after this step has your tools live) or `create` a task for it NOW so it "
-                  "survives your next sleep. If it isn't actually an ask (just a comment), "
-                  "let it pass — it releases on its own after a few wakes."]
+                  f"{len(_parked)} item(s) on your board are someone else's move. They are not work for you now "
+                  "and not a reason to message anyone. `resume` one only when that person has answered."]
     if open_kids and not cole_pending:
         L += ["",
               f"You have ALREADY broken [{active}] into subtasks ({', '.join(open_kids)}). Do "
@@ -817,8 +827,9 @@ def build_decision(reflection: str, cole_pending: bool, reason: str,
           'ACTIONS: {"create":[{"title":"...","notes":"...","priority":2,"parent":"t1"}],'
           ' "progress":[{"id":"t1","note":"what you actually did"}], "switch":"t1",'
           ' "complete":[{"id":"t1","result":"..."}], "abandon":[{"id":"t2","reason":"..."}],'
-          ' "wait":[{"id":"t3","waiting_on":"..."}], "reprioritize":[{"id":"t4","priority":3}],'
-          ' "rest":"why you are resting"}',
+          ' "wait":[{"id":"t3","waiting_on":"...","whose_move":"Cole","resume_when":"what brings it back"}],'
+          ' "resume":[{"id":"t3","because":"what changed","quote":"their exact words, if it was their move"}],'
+          ' "settled":["a1"], "reprioritize":[{"id":"t4","priority":3}], "rest":"why you are resting"}',
           "Optional create.acceptance is a list of concrete file/command checks. Optional "
           "progress.continuity carries next_step text, constraints list and observations list; "
           "omitted checkpoint fields retain prior values. Use these for recoverable work.",
@@ -1127,6 +1138,13 @@ def _parse_actions(reply: str) -> dict:
     return {}
 
 
+def _unreadable_actions(reply: str) -> bool:
+    """She wrote ACTIONS: and neither a readable block nor an empty one or "none" follows."""
+    _, mark, after = (reply or "").partition("ACTIONS:")
+    return bool(mark) and not _parse_actions(reply) and re.match(
+        r"[\s`*]*(?:json\s*)?(?:\{\s*\}|none\b|$)", after, re.I) is None
+
+
 # Third-person deliberation ABOUT Cole — the voice of her decision phase, not of a reply.
 _DELIB_RE = re.compile(r"\b(?:he|him|his|cole)\b", re.IGNORECASE)
 _ADDRESS_RE = re.compile(r"\b(?:you|your|you're|you'll|you've)\b|^\s*cole[,:]", re.IGNORECASE)
@@ -1203,6 +1221,9 @@ def apply_decision(reply: str, cole_pending: bool = False) -> dict:
       { summary, spoken, engaged, rested, log }"""
     actions = _parse_actions(reply)
     log, control = tasking.apply_actions(actions) if actions else ([], {})
+    # Silence and a block nobody could read are failures, not decisions. Neither may start free time.
+    no_decision = ("no decision came back" if not (reply or "").strip()
+                   else "the ACTIONS block could not be read, so nothing in it was applied" if _unreadable_actions(reply) else "")
 
     st = _load_state()
     active_id = st.get("active")
@@ -1282,9 +1303,12 @@ def apply_decision(reply: str, cole_pending: bool = False) -> dict:
             # Quiet / reflective / resting wake — nothing to act on, and that's healthy, not
             # a failure to fix. Give her genuine, VARIED downtime instead of a fixed 5-min
             # tick, so her rhythm feels alive rather than scheduled. ~2.5–7 min, jittered.
+            # 2026-12-28: only a stated `rest` is rest. build_decision promises her a pass with live
+            # tools after this step, but leaving the board alone was read as resting and skipped it:
+            # she got her own time in 28 of 1,197 wakes. The nap afterwards is unchanged.
             import random as _rnd
             stall = 0
-            rested = not engaged
+            rested = bool(control.get("rest")) or bool(no_decision)
             gap = int(cfg.get("wander_gap_s", 240) * _rnd.uniform(0.6, 1.7))
 
     st["stall"] = stall
@@ -1302,23 +1326,34 @@ def apply_decision(reply: str, cole_pending: bool = False) -> dict:
     # KEEPS standing so it re-surfaces on the next wake and she gets another chance.
     # A safety valve releases it after a few wakes so a non-actionable comment
     # ("nice work") doesn't pin her attention forever.
-    if environment.cole_directive():
-        created_this_tick = bool(actions.get("create"))
-        seen = int(st.get("directive_seen", 0)) + 1
-        if created_this_tick or seen >= 3:
-            environment.consume_cole_directive()
-            seen = 0
-        st["directive_seen"] = seen
+    #
+    # 2026-12-28: each message now counts its own wakes, so settling one never drops another. A `create`
+    # settles a message only when it is the only one; with several she names them in `settled`.
+    # The counts live here and not in the messages file, which is watched: writing it would wake her.
+    asks = [a["id"] for a in environment.cole_asks()]
+    if asks:
+        named = actions.get("settled") or []
+        done = {str(x) for x in (named if isinstance(named, list) else [named])}
+        if actions.get("create") and len(asks) == 1:
+            done.add(asks[0])
+        before = st.get("ask_seen") if isinstance(st.get("ask_seen"), dict) else {}
+        seen = {a: int(before.get(a, 0)) + 1 for a in asks}
+        release = [a for a in asks if a in done or seen[a] >= 3]
+        if release:
+            environment.consume_cole_directive(release)
+        st["ask_seen"] = {a: n for a, n in seen.items() if a not in release}
         _save_state(st)
-    elif st.get("directive_seen"):
-        st["directive_seen"] = 0
+    elif st.get("ask_seen"):
+        st["ask_seen"] = {}
         _save_state(st)
 
     spoken = ""
     if cole_pending or "FOR COLE:" in (reply or ""):
         spoken = _extract_for_cole(reply)
 
-    if log:
+    if no_decision:
+        summary = no_decision
+    elif log:
         # She actually changed her board this wake — report what she did.
         summary = "; ".join(log)
     elif stall:

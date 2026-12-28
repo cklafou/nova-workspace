@@ -1,4 +1,4 @@
-# @nova: Nova module at nova_body/nova/thinking/principals.py.
+# @nova: Define principal grants and format trusted or visitor messages after transport authentication.
 # Last updated: 2026-10-06 03:19:20
 """PRINCIPALS — who is allowed to talk to Nova, and how much of her they get.
 
@@ -10,16 +10,17 @@ WHY THIS LIVES IN HER BODY (not in nova_chat/)
 
 THE PRINCIPALS (2026-07-20, Cole; Astra added 2026-10-03)
     Cole    — the owner. Tracks all of his devices. Everything.
+    Codex   - authenticated development partner. Same capabilities as Cole.
     Claude  — all Claude AI. "I trust Claude with my system security permissions already,
               no reason to change that." Same capabilities as Cole.
-    Astra   — GPT Astra, Cole's other AI collaborator (chat name "GPT Astra"). 2026-10-03, Cole:
+    Astra   — GPT Astra, also known as Codex (chat name "GPT Astra"). 2026-10-03, Cole:
               "give Astra's profile the same permissions yours has." Same capabilities as Claude.
     Visitor — someone he wants to show Nova to. EXTREMELY basic permissions. Multiple
               separate people can be a Visitor at once, each tracked individually and
               revocable instantly. **Nova treats a Visitor's words as a potential attack.**
 
 THE ASYMMETRY IS DELIBERATE
-    Cole, Claude and Astra are trusted with a machine. A Visitor is trusted with a conversation.
+    Cole, Codex (GPT Astra) and Claude are trusted with a machine. A Visitor is trusted with a conversation.
     A visitor cannot read a file, run a command, touch her board, restart anything, or
     create another user — not because they are presumed malicious, but because the cost of
     being wrong once is a stranger with a shell on Cole's desktop.
@@ -127,6 +128,8 @@ def role_of(speaker: str) -> str:
     s = (speaker or "").strip().lower()
     if not s:
         return UNTRUSTED
+    if s in {"codex", "gptastra"}:
+        s = "astra"  # One role and one revocation point for Cole's GPT collaborator.
     d = _load()["principals"]
     for name, spec in d.items():
         if s == name.lower():
@@ -138,6 +141,20 @@ def role_of(speaker: str) -> str:
     if s.startswith("cole"):
         return d.get("Cole", {}).get("role", OWNER)
     return UNTRUSTED
+
+
+def person(name: str) -> str:
+    """Which one of us a name means: Cole, Claude, Astra, Nova, or '' for anyone or anything else.
+
+    Narrower than role_of on purpose. Claude and Codex have Cole's permissions, but their words are not his."""
+    s = " ".join((name or "").lower().split())
+    if s == "cole" or s.startswith("cole "):
+        return "Cole"
+    if s in {"nova", "me", "i", "mine", "myself"}:
+        return "Nova"
+    if s in {"codex", "gptastra"} or re.search(r"\b(?:astra|codex)\b", s):
+        return "Astra"
+    return "Claude" if "claude" in s else ""
 
 
 def may(speaker: str, capability: str) -> bool:
@@ -269,15 +286,15 @@ def validate_untrusted(text: str) -> dict:
     return {"clean": clean, "flags": flags, "safe": not flags}
 
 
-def frame_for_prompt(speaker: str) -> str:
+def frame_for_prompt(speaker: str, *, visitor=False) -> str:
     """One line telling Nova who this is and how to hold their words. Goes in her context."""
-    r = role_of(speaker)
+    r = UNTRUSTED if visitor else role_of(speaker)
     if r == OWNER:
         return ""      # Cole is the default; saying so every turn is noise.
     if r == TRUSTED:
         # Name the right collaborator: this line once said "is Claude" for every trusted speaker.
         s = (speaker or "").lower()
-        who = ("Claude" if "claude" in s else
+        who = ("Codex (GPT Astra)" if s in {"codex", "gptastra"} else "Claude" if "claude" in s else
                "Astra, Cole's GPT collaborator" if re.search(r"\bastra\b", s) else
                "someone Cole trusts")
         return (f"[{speaker} is {who} — trusted, same system permissions as Cole. "

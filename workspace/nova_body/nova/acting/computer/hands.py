@@ -91,6 +91,17 @@ class Hands:
                            "   (she can run this herself)")
         return info
 
+    def view_state(self):
+        """Observe foreground identity and display geometry in a single guest round trip."""
+        rc, out = self._run(
+            'xdotool getdisplaygeometry && '
+            '(xdotool getactivewindow 2>/dev/null || xdotool getwindowfocus -f)')
+        try:
+            w, h, window = map(int, out.split())
+        except (ValueError, AttributeError):
+            return None
+        return (window, (w, h)) if rc == 0 and min(window, w, h) > 0 else None
+
     def screen_size(self) -> tuple[int, int] | None:
         rc, out = self._run("xdotool getdisplaygeometry")
         try:
@@ -176,7 +187,9 @@ class Hands:
             "| tr '\\n' ' '); [ -n \"$n\" ] && echo \"$id|$n|$g\"; done")
         wins = []
         for line in (out or "").splitlines():
-            parts = line.split("|", 2)
+            parts = line.split("|", 1)
+            if len(parts) == 2:
+                parts = [parts[0], *parts[1].rsplit("|", 1)]
             if len(parts) == 3:
                 geo = dict(p.split("=", 1) for p in parts[2].split() if "=" in p)
                 wins.append({"id": parts[0], "name": parts[1],
@@ -185,7 +198,7 @@ class Hands:
         return wins
 
     def focus(self, window_id: str):
-        return self._run(f"xdotool windowactivate {shlex.quote(str(window_id))}")
+        return self._run(f"xdotool windowactivate --sync {shlex.quote(str(window_id))}", timeout=5)
 
     def launch(self, command: str, wait: float | None = None):
         """Launch one guest executable and verify a visible application window, not an echo.

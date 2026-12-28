@@ -1,5 +1,5 @@
-# Last updated: 2026-10-05 21:27:11
 # @nova: Verify that tool lifecycle identifiers match canonical receipts on success, refusal and exceptions.
+# Last updated: 2026-10-05 21:27:11
 import json
 from pathlib import Path
 import sys
@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from nova.checking import integrity
+from importlib import import_module
 from nova.runtime.operations import Operation; from nova.runtime.operations import current_operation; from nova.runtime.operations import current_phase
 from nova.acting import tool_router
 from nova.acting.tool_results import ToolResult
@@ -19,6 +19,12 @@ class ToolCorrelationTests(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.path = Path(temp.name) / 'receipts.jsonl'
+        # The router imports its receipt writer at execution time. An isolated
+        # model test can restore sys.modules while a stale package attribute remains.
+        integrity = import_module('nova.checking.integrity')
+        fallback = patch.object(tool_router, 'body_path', return_value=Path(temp.name))
+        fallback.start()
+        self.addCleanup(fallback.stop)
         patcher = patch.object(integrity, 'RECEIPTS_PATH', self.path)
         patcher.start()
         self.addCleanup(patcher.stop)

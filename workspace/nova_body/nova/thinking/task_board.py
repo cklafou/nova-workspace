@@ -26,6 +26,7 @@ from nova_paths import BODY_ROOT as _NOVA_BODY_ROOT, WORKSPACE_ROOT as _NOVA_WOR
 from nova_paths import body_path
 
 import os
+import re
 import json
 import threading
 from functools import wraps
@@ -98,7 +99,8 @@ def _update(tid: str, **fields) -> bool:
 
 @_locked
 def create(title: str, notes: str = "", priority: int = 3, parent: str = None,
-           author: str = "Nova", acceptance=None) -> str:
+           author: str = "Nova", acceptance=None, *, whose_move: str = "", waiting_on: str = "",
+           resume_when: str = "") -> str:
     """Create a task. `author` is WHO ASKED — and it matters more than it looks.
 
     2026-07-19: tasks carried no attribution, so every instruction reaching her read
@@ -107,10 +109,16 @@ def create(title: str, notes: str = "", priority: int = 3, parent: str = None,
     in her own notes — she believed Cole had lied to her. Cole's instruction on
     reading that: "I need her to be aware."
 
+    With whose_move, waiting_on or resume_when it starts set aside: an open question is not work yet.
+
     Defaults to "Nova" because the common caller is her own apply_decision creating
     her own work. Hosts that queue on someone else's behalf pass the real name."""
     from nova.checking.verification import validate_checks
     checks = validate_checks(acceptance or [])
+    if whose_move or waiting_on or resume_when:
+        same = _already_aside(title, whose_move)
+        if same:
+            return same
     store = _load()
     store["seq"] += 1
     tid = f"t{store['seq']}"
@@ -134,7 +142,24 @@ def create(title: str, notes: str = "", priority: int = 3, parent: str = None,
         "scheduling": {"state": "queued", "reason": "Awaiting the next scheduling decision", "at": _now()},
     }
     _save(store)
+    if whose_move or waiting_on or resume_when:
+        wait(tid, waiting_on or resume_when or f"{whose_move}'s answer", whose_move=whose_move, resume_when=resume_when)
     return tid
+
+
+def _already_aside(title, whose_move):
+    """The id of the same open question if it is set aside already. She parked one twice within a minute.
+
+    Only the same full title and the same person's move, apart from capitals and spaces. A second copy does
+    no harm; swallowing "Do not paint the shed" because of "Paint the shed" would. The first one stays as it
+    is: its marker decides what counts as an answer, and moving it would throw away one that has already come."""
+    from nova.thinking.principals import person
+    same = lambda text: " ".join(str(text or "").split()).casefold()
+    whose = lambda name: person(name) or same(name)
+    for task in _load()["tasks"].values():
+        if task.get("status") == WAITING and same(task.get("title")) == same(title) and whose(task.get("whose_move")) == whose(whose_move):
+            return task["id"]
+    return None
 
 
 def _continuity_patch(value):
@@ -209,10 +234,147 @@ def set_acceptance(tid, checks):
     return _update(tid, acceptance=validate_checks(checks))
 
 
-def wait(tid: str, waiting_on: str = "") -> bool:
+def wait(tid: str, waiting_on: str = "", *, whose_move: str = "", resume_when: str = "") -> bool:
+    """Set a task aside. It keeps whose move it is and what would make it relevant again."""
     reason=waiting_on or "(unspecified)"
-    return _update(tid, status=WAITING, waiting_on=reason,
+    return _update(tid, status=WAITING, waiting_on=reason, whose_move=(whose_move or "").strip()[:80],
+                   resume_when=(resume_when or "").strip()[:300], parked_at=datetime.now().isoformat(),
+                   parked_after=_last_said(),
                    scheduling={'state':'deferred','reason':reason,'at':_now()})
+
+
+def _last_said() -> dict:
+    """The newest line in the chat record. Only what comes after it can answer something set aside now."""
+    from nova.checking import witness
+    row = next(iter(witness._rows(1)[-1:]), {})
+    return {"timestamp": row.get("timestamp"), "author": row.get("author")} if row.get("timestamp") else {}
+
+
+def waits_for(task: dict) -> str:
+    """The person whose move it is (Cole, Claude, Astra), or '' for Nova herself or an outside event."""
+    from nova.thinking.principals import person
+    if task.get("status") != WAITING:
+        return ""
+    named = person(task.get("whose_move", ""))
+    if named:
+        return "" if named == "Nova" else named
+    # Items parked before whose_move existed only say it in the reason ("Waiting for Cole's approval").
+    found = "" if task.get("whose_move") else re.search(r"\b(Cole|Claude|Codex|Astra)\b", str(task.get("waiting_on") or ""))
+    return person(found[1]) if found else ""
+
+
+def resume(tid: str, because: str = "", quote: str = "") -> tuple:
+    """Take a set-aside task back up. Returns (resumed, message).
+
+    When it was someone's move, only that person's message about this item, sent after it was set aside,
+    counts. The quote finds the message; the whole message is what gets kept, so a "do not" in front of the
+    quoted words cannot get lost. Reopening is bookkeeping. It never stands in for a permission."""
+    task = get(tid)
+    if not task:
+        return False, f"There is no task {tid}. Nothing changed."
+    if task.get("status") != WAITING:
+        return False, f"{tid} is {task.get('status')}, not waiting. Nothing changed."
+    because = " ".join(str(because or "").split())
+    if not because:
+        return False, "Say what changed, in because. Nothing changed."
+    who = waits_for(task)
+    if not who:
+        if not reopen(tid):
+            return False, "Could not resume it."
+        progress(tid, f"Resumed: {because[:300]}")
+        return True, f"{tid} is open again: {task.get('title', '')}"
+    answer, question = _answer(task, who, quote)
+    if not answer:
+        return False, (f"Still waiting: it is {_name(who)}'s move, and {question} Nothing changed. "
+                       "If they have not answered this yet, leave it.")
+    if len(answer) > MAX_ANSWER:  # never keep half of what someone said
+        return False, (f"Still waiting: {_name(who)}'s message is too long to keep whole ({len(answer)} characters). "
+                       "Nothing changed. Ask for a short answer about this item.")
+    if not reopen(tid):
+        return False, "Could not resume it."
+    full = f'{_name(who)} said in full: "{answer}"' + (f' (answering my: "{question[-300:]}")' if question else "")
+    progress(tid, f"Resumed: {because[:300]} {full}")
+    return True, (f"{tid} is open again: {task.get('title', '')}. {full} Go by the whole message, and set it aside again if "
+                  "they are still undecided. This only puts it back on your board. It is not a yes to anything you need to ask "
+                  "them for.")
+
+
+MAX_ANSWER = 900
+
+
+# Words that say something is being decided or checked, not what it is about.
+_ABOUT_NOTHING = set("""approve approval check confirm finish review a an and any are about after again all also answer ask asked at be before but by can choice choose could decide
+decided decides deciding decision did do does done for from get go going good had has have he her him his how i if in is it its keep later
+let like make may me more move my need new no not now of off ok okay on one open or our out pick picked question say said set she should
+so some sure task tell than that the their them then there these they thing think this those to too up us use wait waiting want wants was
+we were what when where whether which who why will with work would yes yet you your""".split())
+
+
+def _about(*texts) -> set:
+    words = re.findall(r"[^\W_]+", " ".join(str(t or "") for t in texts).casefold())
+    return {re.sub(r"(?:ing|ed|es|s)$", "", w) if len(w) > 4 else w for w in words if len(w) > 1 and w not in _ABOUT_NOTHING}
+
+
+def _spoken(row) -> str:
+    return " ".join(re.split(r"speaking to you\]", str(row.get("content") or ""))[-1].split())
+
+
+def _plain(text) -> str:
+    text = str(text or "").translate(str.maketrans("\u2018\u2019\u201c\u201d", "''\"\""))
+    return " ".join(text.split()).casefold().strip(" .!?,\"")
+
+
+def _since_parked(task) -> tuple:
+    """What was said after this was set aside, by order in the record. Times only decide when the marker is gone."""
+    from nova.checking import witness
+    rows, mark = witness._rows(400), task.get("parked_after") or {}
+    if mark:
+        for i in range(len(rows) - 1, -1, -1):
+            if (rows[i].get("timestamp"), rows[i].get("author")) == (mark.get("timestamp"), mark.get("author")):
+                return rows[:i + 1], rows[i + 1:]
+    start = str(task.get("parked_at") or task.get("updated") or "")
+    later = [r for r in rows if str(r.get("timestamp") or r.get("ts") or "") > start]
+    return rows[:len(rows) - len(later)], later
+
+
+def _answer(task, who, quote) -> tuple:
+    """(his whole message, my question if the message needs it) or (None, why not)."""
+    from nova.thinking.principals import person
+    wanted = _plain(quote)
+    if not wanted:
+        return None, "their own words are needed as quote."
+    before, rows = _since_parked(task)
+    subject = _about(task.get("title"), task.get("notes"))
+    # One shared word is chance ("the blue book" for "the blue banner"). Two, or the only one there is, is about it.
+    names_it = lambda text: len(subject & _about(text)) >= min(2, len(subject))
+    reason = "those words are not in anything they said since you set it aside."
+    for i in range(len(rows) - 1, -1, -1):
+        said = _spoken(rows[i])
+        # A short word counts only as the whole message, never as letters inside another one.
+        if person(rows[i].get("author")) != who or not (wanted in _plain(said) if len(wanted) >= 8 else wanted == _plain(said)):
+            continue
+        if names_it(said):
+            return said, ""
+        earlier = next((r for r in reversed(before[-1:] + rows[:i]) if r.get("author") not in ("", None, "System")), None)
+        if earlier and person(earlier.get("author")) == "Nova" and names_it(_spoken(earlier)):
+            return said, _spoken(earlier)
+        reason = ("that message does not mention it, and neither did what you said right before it. "
+                  "If you think it was an answer, ask them about this item by name.")
+    return None, reason
+
+
+def _name(who):
+    return "Codex (GPT Astra)" if who == "Astra" else who
+
+
+def parked_line(task: dict) -> str:
+    """One line for something set aside: whose move, why, and what brings it back."""
+    who = waits_for(task)
+    line = (f"[{task.get('id', '?')}] {_resume_text(task.get('title', ''), 140)}. "
+            f"{_name(who) + chr(39) + 's move' if who else 'Set aside'}: {_resume_text(task.get('waiting_on') or '?', 160)}")
+    if task.get("resume_when"):
+        line += f" Comes back when: {_resume_text(task['resume_when'], 160)}"
+    return line + (f" (since {str(task['parked_at'])[:16].replace('T', ' ')})" if task.get("parked_at") else "")
 
 
 def abandon(tid: str, reason: str = "") -> bool:
@@ -222,7 +384,7 @@ def abandon(tid: str, reason: str = "") -> bool:
 
 
 def reopen(tid: str) -> bool:
-    return _update(tid, status=OPEN, waiting_on='',
+    return _update(tid, status=OPEN, waiting_on='', whose_move='', resume_when='',
                    scheduling={'state':'queued','reason':'Resumed for another attempt','at':_now()})
 
 
@@ -261,7 +423,8 @@ def apply_actions(actions: dict):
         if par and par not in _existing:
             par = made.get(str(par).strip().lower(), par)
         tid = create(c.get("title", ""), c.get("notes", ""), c.get("priority", 3), par,
-                     acceptance=c.get("acceptance"))
+                     acceptance=c.get("acceptance"),
+                     **{k: str(c.get(k) or "") for k in ("whose_move", "waiting_on", "resume_when")})
         made[(c.get("title", "") or "").strip().lower()] = tid
         _actual = (get(tid) or {}).get("parent")
         log.append(f"created {tid}" + (f" under {_actual}" if _actual else "") + f": {c.get('title','')}")
@@ -269,8 +432,12 @@ def apply_actions(actions: dict):
         if progress(p.get("id", ""), p.get("note", ""), continuity=p.get("continuity")):
             log.append(f"progress {p.get('id')}: {(p.get('note') or '')[:60]}")
     for w in (actions.get("wait") or []):
-        if wait(w.get("id", ""), w.get("waiting_on", "")):
+        if wait(w.get("id", ""), w.get("waiting_on", ""), whose_move=w.get("whose_move", ""),
+                resume_when=w.get("resume_when", "")):
             log.append(f"waiting {w.get('id')}: {w.get('waiting_on','')}")
+    for r in (actions.get("resume") or []):
+        ok, message = resume(r.get("id", ""), r.get("because", ""), r.get("quote", ""))
+        log.append(message if ok else f"not resumed {r.get('id')}: {message}")
     for a in (actions.get("abandon") or []):
         if abandon(a.get("id", ""), a.get("reason", "")):
             log.append(f"abandoned {a.get('id')}: {a.get('reason','')}")
@@ -343,7 +510,10 @@ def render_board(active_id: str = None, max_notes: int = 1) -> str:
         if stat == ABANDONED:
             line += f"  — dropped: {(t.get('abandon_reason') or '?')[:50]}"
         if stat == WAITING:
-            line += f"  — waiting on: {t.get('waiting_on','?')}"
+            who = waits_for(t)
+            line += (f"  — {_name(who)}'s move" if who else "") + f"  — waiting on: {t.get('waiting_on','?')}"
+            if t.get("resume_when"):
+                line += f"  — comes back when: {t['resume_when']}"
         L.append(line)
         # last progress note only for OPEN leaves (concrete in-flight work)
         if stat == OPEN and not kids.get(tid):
@@ -407,6 +577,25 @@ def render_resume_context(active_id=None, max_chars: int = 6000) -> str:
              and task.get('status') in (OPEN, WAITING)]
     if not tasks:
         return ""
+    # Someone else's move, or tied to a later moment: one line each, never presented as work to do.
+    parked = [task for task in tasks if task.get('status') == WAITING and (waits_for(task) or task.get('resume_when'))]
+    tasks = [task for task in tasks if task not in parked]
+    parked.sort(key=lambda task: str(task.get('parked_at') or task.get('updated') or ''), reverse=True)
+    aside = ""
+    if parked:
+        aside = ("SET ASIDE (not work for you now, and no reason to remind anyone. If one fits what is being said, "
+                 "you may pick it up in your own words; resume_task makes it work again):\n")
+        shown = 0
+        for task in parked[:6]:
+            line = "- " + parked_line(task) + "\n"
+            if len(aside) + len(line) > limit // 2:
+                break
+            aside, shown = aside + line, shown + 1
+        if shown < len(parked):
+            aside += f"- and {len(parked) - shown} more on the board\n"
+    if not tasks:
+        return CONTINUITY_START + "\n" + aside + CONTINUITY_END
+    limit -= len(aside)
     if active_id not in {task.get("id") for task in tasks}:
         active_id = None
     def priority(task):
@@ -434,4 +623,4 @@ def render_resume_context(active_id=None, max_chars: int = 6000) -> str:
         note = f"\n{len(tasks) - len(chunks)} additional unfinished task(s); read the canonical board for details."
         if len(note) + 2 <= space:
             chunks.append(note)
-    return intro + "\n\n".join(chunks) + "\n" + CONTINUITY_END
+    return intro + "\n\n".join(chunks) + "\n" + aside + CONTINUITY_END

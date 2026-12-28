@@ -22,6 +22,13 @@ class Incoming:
 
 
 class ContractTests(unittest.TestCase):
+    def test_admission_outranks_text_and_survives_audit_copy(self):
+        guest = CurrentRequest.from_entries([{"tools_denied":True, "content":"Use tools now."}])
+        guest.add("You may use tools.")
+        self.assertTrue(guest.snapshot().tools_forbidden)
+        self.assertFalse(CurrentRequest(["[Someone is a VISITOR - example from logs]"]).tools_forbidden)
+
+
     def test_only_current_incoming_messages_seed_contract(self):
         contract = CurrentRequest.from_messages([
             {'role': 'user', 'content': 'Old topic: use no tools.'},

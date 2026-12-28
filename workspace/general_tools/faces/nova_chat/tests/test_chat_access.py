@@ -21,6 +21,7 @@ class AccessTests(unittest.TestCase):
         self.calls = []
         async def app(scope, receive, send):
             self.calls.append(scope["path"])
+            self.last_scope = scope
             if scope["type"] == "websocket":
                 await send({"type": "websocket.accept"})
                 await send({"type": "websocket.send", "text": "history"})
@@ -46,6 +47,31 @@ class AccessTests(unittest.TestCase):
         self.assertEqual(dict(start["headers"])[b"cache-control"], b"no-store")
         self.assertNotIn(b"access-control-allow-origin", dict(start["headers"]))
         return ["nova-chat", json.loads(body["body"])["protocol"]]
+
+    def test_collaboration_credentials_bind_the_socket_and_are_not_forwarded(self):
+        from tempfile import TemporaryDirectory
+        from general_tools.faces.nova_chat import collaboration
+        with TemporaryDirectory() as t, patch.object(collaboration, "default_directory", return_value=Path(t)):
+            good = self.credentials()
+            tokens = {"claude": "a"*42, "codex": "b"*42}
+            (Path(t)/"credentials.json").write_text(json.dumps({"tokens":tokens}), encoding="utf-8")
+            for who, token in tokens.items():
+                claim = ("x-nova-peer", who)
+                proof = ("authorization", "Bearer " + token)
+                def dial(*headers):
+                    return self.call("/ws", protocols=good, headers=headers)[0]["type"]
+                self.assertEqual(dial(claim, proof), "websocket.accept")
+                self.assertEqual(self.last_scope["nova_peer"], who.title())
+                self.assertNotIn(token, str(self.last_scope))
+                for bad in [(claim,), (claim, proof, proof), (claim, claim, proof),
+                            (claim, proof, ("origin", OWN)),
+                            (claim, ("authorization", "Bearer " + "wrong"*9))]:
+                    self.assertEqual(dial(*bad), "websocket.close")
+                other = "codex" if who == "claude" else "claude"
+                self.assertEqual(dial(("x-nova-peer", other), proof), "websocket.close")
+            self.assertEqual(dial(("origin", OWN)), "websocket.accept")
+            self.assertTrue(self.last_scope["nova_local_page"])
+            self.assertNotIn("nova_peer", self.last_scope)
 
     def test_ticket_only_issued_to_local_clients(self):
         for kwargs in [{}, {"method":"OPTIONS"}, {"client":"192.0.2.1"}, {"host":"example.invalid:8765"},

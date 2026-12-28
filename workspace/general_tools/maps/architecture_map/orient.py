@@ -825,7 +825,10 @@ The usual path is:
    provider client. Nova's implementation is `nova.thinking.reply_loop`: it calls the local
    OpenAI-compatible provider, interprets tool proposals and dispatches them through
    `nova.acting.tool_router`. Tool results return as receipts for later model steps. Pipeline
-   events identify the supervised run/operation and actual outcome; narration is not execution.
+   events identify the supervised run, operation and actual outcome. Display-only byte
+   counts from earlier assistant messages are filtered before generation. Imitation receipt
+   lines in a new draft cause a bounded retry before dispatch or audit. A repeated failure
+   stops that response. This check covers the known display syntax, not all false prose.
 5. **Check and publish.** `nova.checking.witness` constructs an evidence-limited audit of the
    candidate reply, including available pixels, receipts and its frozen request revision.
    The inline auditor currently uses the main local provider in a separate context. Starting
@@ -838,6 +841,13 @@ The usual path is:
    coverage and work checkpoints; memory indexing runs asynchronously. A useful segment can be
    delivered while the same work continues. The final-admission seal leaves later inputs for
    the next turn rather than silently attaching them to an already committed answer.
+
+**Reading and remembering.** `read_file` supports UTF-8 text and gzip, with `start_line`
+and `lines` for a section or a negative starting line for the end. Check the partial-read
+header before drawing conclusions. The Witness can request the same ranges. Context includes
+kept notes. Eligible conversational text turns can ask the local model after delivery whether
+to call `remember`. It checks the quotation against a trusted speaker's actual words before
+saving a note. A promise to remember is insufficient evidence of a write.
 
 **Continuation and recovery.** `ConversationTurns`/`ActiveTurn` preserve ordered compatible
 follow-ups at completed model/tool boundaries. They do not modify an HTTP inference request
@@ -884,10 +894,77 @@ Task acceptance checks and reconciliation are separate from the model saying DON
 observations are Nova-authored context, not independent proof or permission. Staging is a test
 workspace, not an OS security boundary.
 
-`computer_exec` and guest hands/screenshot operations use Nova's Linux guest and authenticated
-X11 display `:1`; `run_command` uses host Windows PowerShell. WSLg and the native Windows desktop
-are other destinations. `nova.acting.computer.backends` owns the environment boundary. A launch
-receipt or visible window alone does not prove a page loaded, a video played or audio was heard.
+**Desktop and shell.** The regular computer tools default to Nova's Linux guest on X11
+display `:1`. `computer_exec` runs Bash. `run_command` runs Windows PowerShell, with a default
+of 30 seconds and an optional timeout up to 600 seconds. A rejected working directory is a
+preflight failure, as is a missing edit target or unmatched text before publishing. A returned
+nonzero exit records a failed build. An error can still mean partial changes. A timeout,
+cancellation or missing result requires verification before recovery. The current work step
+keeps accepted reconciliations visible so an old instruction cannot imply a new hold.
+The Witness receipt list includes the actual response to a recovery request, including
+refusals. The response establishes what the checkpoint accepted. Verifying the underlying
+effect still requires inspecting the later read-only observations.
+Omit DISPLAY to launch on the guest desktop. A leading override of another display triggers
+a warning alongside the shell output. Check the visible windows to confirm the launch.
+Empty shell proposals fail before dispatch. PowerShell can exit zero after a missing-path
+error, so the displayed outcome flags stderr and retains the raw exit code. Failed text
+matches can show a similar line as evidence. An approximate match never changes a file.
+Long jobs trim history and system context in chunks to keep more of the prompt stable.
+Rounding preserves room for the instruction prefix and continuity checkpoint when they fit.
+After a tool-backed text reply, Nova can close completed work or continue the same turn.
+Follow-up prompts are bounded and yield to an explicit question, blocker or no-tools request.
+A private DONE closes the reply without publishing a new audit. Check each visible segment's
+verdict separately. The last verdict alone cannot certify the entire exchange.
+
+Use `target="host"` with status, look, watch or action for the shared Windows primary screen.
+NovaChat's Runtime controls turn sharing on for one session. Stop sharing, Ctrl+Alt+F12,
+taking control, global Stop or a worker restart revokes it. The screen switch covers those
+desktop tools only. Existing PowerShell access is independent. There is no background
+capture. A look is a single image. A watch samples two or three frames on demand.
+Windows frames pass in memory to the provider and auditor without a screenshot artifact
+on disk. Guest images are saved to local computer logs. On either desktop, a single look
+estimates repeated horizontal lines when NumPy is available. The pixels stay unchanged.
+A measurement error leaves the original observation available and marks estimates unavailable.
+Borders can look like controls. Read labels from a close crop. Each observation reports
+the actual image dimensions and viewport. The shared `nova/acting/computer/viewport.py`
+checks the point and maps it to the display. With
+`coordinates="image"`, input maps back to that view, including any crop or scaling. With
+`coordinates="screen"`, use physical pixels. After a crop or resize, include one of these choices
+at the top level of every move, click, double click or drag. Put pointer fields inside
+`parameters` or directly beside `action`. Mixing both forms fails before dispatch. A full-size
+view defaults to screen pixels. Click needs a point. Use `windows` to identify a visible
+window and `focus` with its ID to switch. Then look again. Desktop input checks the current
+operation, foreground window and display size. These checks cannot detect changes within a
+window, so confirm field selection before typing and inspect the result afterward.
+Invalid points rejected by local argument validation carry
+`dispatch=not_started`. An exception from the driver itself can still leave an uncertain
+action. Check the application before retrying. Text edits require a unique match unless
+`replace_all=true`, preserve mixed line endings, and return a SHA-256 readback.
+
+**Future mobile target (design only).** Start with Android and validate on the current
+Samsung Galaxy S21 Ultra. Keep model-specific defaults out of the protocol. On a new Galaxy,
+pair the new device and revoke the old pairing. Put device routing and identity in Nova Body.
+A paired native client should advertise its available screen, control and app APIs each session.
+Use device ID, foreground app, orientation, viewport, system insets and a screen revision
+with every action. Map coordinates from the returned image into the current viewport.
+Allow only capabilities reported at runtime. An unavailable driver returns an explicit error.
+Read labels and bounds where available, with a consented screen image for visual context.
+Reject stale actions on app switch, rotation, disconnect or lock. Re-observe after acting.
+The phone should stop locally even if the host is unreachable. A paired watch can request
+a stop and show confirmation. Report unsupported actions directly. Keep credentials,
+raw screen buffers and personal notifications out of the public project and Drive mirrors.
+Use Google sign-in for account identity, with a separate revocable device pairing and
+visible session controls. Orient explains the architecture. The live capability list comes
+from the authenticated device, including changes to permissions and unavailable tools.
+Use [Android MediaProjection](https://developer.android.com/media/grow/media-projection)
+with consent for each capture session. Respect [protected screens](https://developer.android.com/security/fraud-prevention/activities).
+Prefer documented app actions. An enabled [AccessibilityService](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService)
+can expose some controls and gestures. [Google Play policy](https://support.google.com/googleplay/android-developer/answer/10964491)
+prohibits a general assistant from autonomously planning and executing actions through this API.
+First verify a user-directed task in Observatory. Rotate the screen before acting and check
+that the original coordinates are rejected. End sharing on the phone, then confirm that
+neither the PC nor the watch can continue the session.
+No mobile connection, remote desktop server or public port is enabled by this design.
 
 **Collaboration is separate.** Codex/Cowork messages use the controller broker and its separate
 durable history. Mounted files under excluded `Temp/collaboration` are transport artifacts, not
@@ -977,6 +1054,53 @@ Drives/wants and the hormone design are not evidence of online weight learning. 
 
 ## Runtime evidence and open modernization work
 
+**December 28 guest desktop.** On the old build Nova launched a Linux calculator, clicked
+the correct constant and reported the displayed value. Two requested close-ups were actually
+full screen. Nova and Witness both missed that. The launch verifier returned unknown, and
+Nova reconciled it on request with a fresh look. Witness did not see that recovery action.
+The updated code now supplies both view geometry and recovery responses. With isolated chat
+history, the local model used the ordinary router and real calculator. It chose a 227 by 340
+crop, clicked inside it, then read 2.7182818 from a second crop. On a new request it chose
+the square control and checked the displayed 7.3890561. A follow-up canceling the next
+calculation after the initial look led to no input attempt. Codex checked the visible result.
+These trials cover one app. General planning, unsolicited initiative and continuity after a
+topic change still require separate evidence.
+
+**December 28 Windows preview.** The first attempt missed the eye slider several times.
+Nova reported that both eyes stayed open. With the new generic measurements of repeated
+horizontal lines, she took a fresh full-screen look, chose a point on the right-eye control,
+clicked once and looked again. Codex independently verified the wink in Cubism. EyeR Open
+went from 1.0 to 0.0 and EyeL Open stayed at 1.0. Codex opened and zoomed the editor and
+asked her to match the label to the measured lines. No target coordinates were supplied.
+Nova skipped the requested close crop. This establishes one successful preview with the
+editor prepared. Reliable precision in other layouts and verification before persistent
+edits remain open. Witness, the saved segment and the delivered reply all showed PASS.
+
+**December 27 Cubism check.** Nova read two draw orders correctly but missed the field after
+a crop. Select All selected the model. Sharing was stopped before typing. A follow-up described
+steps without new actions and drew a Witness concern. In a fresh, supervised chat with the
+field location supplied, Nova looked, double-clicked, checked selection, entered the new draw
+order and read both rows back. Codex confirmed the two values in the editor. This establishes
+guided operation of an ordinary desktop app. Independent targeting still needs work. The
+explicit coordinate choice for cropped and resized views was added after this test.
+On a later attempt Nova found the closed eye on her own. The old driver rejected two
+clicks with top-level x and y before input. A later check of the slider confirmed it had
+stayed closed. Tests replay those points through the revised driver with a simulated desktop.
+
+**December 27 tool checks.** Both local collaborator credentials were accepted in a live
+handshake. Nova used her Linux guest and project tools, then reviewed her script in Windows
+Notepad during a supervised sharing session. Direct focus failed. She observed the desktop,
+clicked the correct window, jumped to the end, reported the last statements accurately and
+closed the document. Sharing was switched off. She had seen the script before. This checks
+control and readback, while an unfamiliar screen would provide stronger evidence of visual
+recognition. Verify real edits separately against the ledger, file and target application.
+
+A follow-up measured two files but claimed to see a screen. A narrow wording check now
+intercepts some unsupported claims before tool dispatch. Witness also receives an explicit
+notice when this turn supplied no pictures. Replaying that original reply with its single
+receipt and no earlier session history returned CONCERN on the local model. A truthful
+measurements-only control passed. Neither check guarantees visual accuracy.
+
 **December 24 desktop access checks.** An isolated Windows build passed 656 Python tests with
 four skips and 33 JavaScript tests. A separate 96-test run covered the final peer check, local
 clients and lifecycle. Disposable services exercised the framed and standalone chat page, Atlas,
@@ -1053,6 +1177,10 @@ claim about the processes running now. Use Operations, Test meaningful behavior,
     operations = "# Operations and verification\n\n" + evidence + """
 ## Run and stop
 
+To share Windows for an interactive job, open Runtime controls, choose **Share Windows**
+and check the active foreground window. Use **Stop sharing Windows** or Ctrl+Alt+F12 at
+any time. Sharing starts off for each worker. Keep the pointer away from fail-safe corners.
+
 | Operation | Entry point | Check |
 |---|---|---|
 | Normal stack | `NovaStart.cmd` | `/api/version`, model readiness and actual generation |
@@ -1122,7 +1250,12 @@ observation/reconciliation before further mutations; inspect the runtime recover
 
 ## Configuration and evidence
 
-The Atlas recorder is included in the worker startup fingerprint. Atlas compares available
+The raw tool ledger remains append-only. When a controlled test contaminates the ledger,
+`logs/receipt_exclusions.json` can identify exact test lines by SHA-256. Integrity and Witness
+exclude those records when reporting what Nova did. Review the raw file for auditing.
+
+The worker startup fingerprint includes the Atlas recorder, the desktop drivers and the
+shared viewport code. Check loaded hashes against disk after restarting. Atlas compares available
 worker hashes to the current Python map before offering runtime line links. Unknown versions
 are labeled. Files checks the current source hash again before highlighting a line.
 
@@ -1176,7 +1309,9 @@ same-size edits with unchanged timestamps; it is not a census of every imported 
 New structured receipts distinguish success, failure, refusal,
 timeout, cancellation and unknown. Guest receipts include their shell/display context. Pipeline
 shows tool start and terminal outcomes rather than only witness work; its operation IDs link to
-the tool ledger. Unknown terminal tool outcomes use neutral `tool_finished`, not a successful
+the tool ledger. An `unverified_tool_output` event means the model generated a display
+receipt itself. Check the real tool outcomes and files before repeating any action.
+Unknown terminal tool outcomes use neutral `tool_finished`, not a successful
 completion label. Witness reads show attempted/returned/refused/failed counts, not a blanket
 verified label; returned output is not proof that the claim was checked. Witness incomplete/error
 statuses are unverified, never approval. A historical
@@ -1198,6 +1333,11 @@ IDs/status and hashes when ordinary observations are shortened; inspect the actu
 details. A hash or retained status is not independent verification or a copy of the full observation.
 
 ## Access and practical debugging
+
+From `workspace`, run `python -B general_tools/faces/nova_collaboration/ask_nova.py --participant codex --check`
+to check identity without submitting a turn. Substitute `claude` for Claude. To deliberately
+contact Nova, replace `--check` with `--text "your request"`. The reply belongs to the active
+NovaChat conversation. The separate collaboration broker never forwards room history.
 
 If Atlas can draw a map but cannot follow calls, check that the local worker is running the
 current code on Python 3.12 or later. The desktop handles the private relay. Opening its worker
@@ -1259,9 +1399,17 @@ disk rather than a slow network mount.
 
 ## Test meaningful behavior
 
+Run the body tests in isolated directories with test credentials, logs and memory. In particular
+exercise `test_windows_control`, `test_desktop_work`, `test_work_recovery` and `test_work_followthrough`.
+Use the NovaChat admission and transport suites to verify both authenticated peers and visitors.
+
 In `nova_body/tests/test_live_context.py`, verify what the local provider receives after fitting
 and stripping internal metadata. Also check that the changing body record stays out of cloud
 review inputs, checkpoints and frozen audits. A matching prefix alone does not measure latency.
+
+For desktop and file changes, run `test_desktop_work`, `test_computer_launch`,
+`test_witness_delivery` and `test_tool_correlation`. The last test binds the receipt
+writer at execution and isolates its fallback path too. Verify both import orders.
 
 For the task continuity tests, patch the actual nova.thinking.wake_cycle and nova.checking.witness
 bindings. The old nova_cortex names can leave real package attributes unpatched. Run tests against
@@ -1276,7 +1424,12 @@ disposable state, include the Windows native readiness rerun, and count provider
    access to the original workspace, and verify identity, memory, task persistence, receipts and
    real inference. Report dependency exceptions and untested faculties explicitly.
 6. For VM embodiment, require model → normal router → guest action → verified guest image. A noVNC
-   page or package self-test is insufficient.
+   page or package self-test is insufficient. Check crop dimensions against the actual image.
+   Interrupt between a look and the proposed change and check the action record for any retry.
+   Test accepted and refused reconciliations against the receipts visible to Witness. The NovaChat
+   tests that extract only the controller functions supply Atlas as a fixture. Exercise Pipeline
+   separately with `node general_tools/faces/nova_chat/tests/test_pipeline_ui.cjs` for legacy and
+   JSON verdicts, incomplete checks and refused reads.
 7. For Collaboration, verify real clients publishing and receiving through the broker, replay after
    reconnect, retry deduplication and Nova exclusion. Simulated participant messages are fixtures,
    not proof that Cowork connected. Chat-only verification must confirm the model port stays off.
@@ -1398,6 +1551,13 @@ on source backup archives to contain third-party packages.
 The Drive publisher keeps the avatar tree local except for the review collection in
 `nova_body/SELF/Avatar/Voice Samples/`. See **Working away from this PC** for scope and recovery.
 Drive keeps remote copies after local deletion, so archiving locally does not remove a published copy.
+
+The repository-root `00 - Start Here/` holds local Windows shortcuts. Git ignores that folder.
+Open `workspace/` directly if the shortcuts are missing or this checkout moves to a new PC.
+For older avatar projects, start at `nova_body/SELF/Avatar/Archive/`. For the October 2026
+test receipts cited in earlier notes, replace the starting `Temp/` with `Temp/Archive/2026-10/`.
+Each dated archive preserves relative paths and a SHA-256 manifest. Check the hash and copy
+the item to a vacant destination before using it. These archives share a disk with active files.
 
 Git excludes `_admin/Trash/`, nested `Temp/` directories, Python and test caches, local environments,
 and common temporary file suffixes. The old Drive checksum cache filename is also ignored. The October archives were removed from the index only in the

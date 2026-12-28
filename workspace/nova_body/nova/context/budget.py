@@ -14,6 +14,9 @@ CONTINUITY_START = "--- TASK CONTINUITY ---"
 CONTINUITY_END = "--- END TASK CONTINUITY ---"
 LIVE_FLOOR = 12000  # live context gives way before identity text, but keeps its clock and tasks
 LIVE_END = "[End System Live Context]"
+# Old history leaves in steps this large. This runs before every provider call: dropping just enough
+# each time moved the cut on every tool step, and llama.cpp then re-read the whole prompt (~40 s).
+TRIM_STEP = 12000
 OMITTED = "\n[context shortened; use task records or smaller file reads for omitted details]\n"
 
 
@@ -132,12 +135,17 @@ def fit_messages(messages, *, max_chars=174000, per_message=24000):
     protected = {i for i in (current, newest) if i is not None} | anchors | set(live)
     kept = list(range(len(fitted)))
     total = text_size(fitted)
+    step = max(1, min(TRIM_STEP, budget // 8))
+    goal = -(-max(0, total - budget) // step) * step  # overflow rounded up, so the cut holds still
+    dropped = 0
     for index, message in enumerate(fitted):
-        if total <= budget:
+        if dropped >= goal:
             break
         if message.get("role") != "system" and index not in protected:
             kept.remove(index)
-            total -= len(content_text(message.get("content")))
+            size = len(content_text(message.get("content")))
+            dropped += size
+            total -= size
     for index in live:
         if total <= budget:
             break
@@ -154,7 +162,18 @@ def fit_messages(messages, *, max_chars=174000, per_message=24000):
         message = fitted[index]
         if message.get("role") == "system":
             size = len(content_text(message.get("content")))
-            shortened = _clip_message(message, max(0, size - (total - budget)))
+            # Reuse a stable prefix across long chains of protected receipts. Never
+            # round away the instruction prefix or a checkpoint that still fits.
+            overflow = total - budget
+            chunk = max(1, step // 2)
+            cut = -(-overflow // chunk) * chunk
+            text = content_text(message.get("content"))
+            start = text.find(CONTINUITY_START)
+            end = text.find(CONTINUITY_END, start) if start >= 0 else -1
+            reserve = LIVE_FLOOR
+            if end >= 0:
+                reserve += end + len(CONTINUITY_END) - start + len(OMITTED)
+            shortened = _clip_message(message, max(0, min(size - overflow, max(reserve, size - cut))))
             total -= size - len(content_text(shortened.get("content")))
             fitted[index] = shortened
     # Only exceptional tiny budgets reach this path. Preserve the current request

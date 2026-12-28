@@ -420,14 +420,14 @@ measured 20.541 seconds of semantic-memory preparation, 38,912/39,101 input toke
 calls, about 32.0/31.2 seconds of prompt processing, and cache_n=0 on both. Continuity is live-proven
 for this bounded case; natural voice speed is not. The runtime then had no operations, active owner
 or pending owner inputs. Nova was switched back off after the probe. Receipts live in
-`Temp/continuation-validation/live_turn_result.json` and
+`Temp/Archive/2026-10/continuation-validation/live_turn_result.json` and
 `Temp/provider-diagnostics/ongoing-work-live-20261005/`.
 On October 6, a controlled provider-only comparison kept the same thinking mode across main,
 inline witness and continuation requests. Existing RAM caching restored 38,912 tokens: continuation
 prefill was 0.382 seconds for 153 new tokens, versus 31.181 seconds and no reused tokens in the earlier
 mode-switch run. The same-mode first request still needed 31.812 seconds cold. No second GPU slot,
 template rewrite, trust-role change or weaker witness was needed. This is a prefill measurement, not
-end-to-end speech latency. Receipt: `Temp/provider-cache-source/baseline-same-mode.json`. Cross-turn
+end-to-end speech latency. Receipt: `Temp/Archive/2026-10/provider-cache-source/baseline-same-mode.json`. Cross-turn
 clock/recall changes can still invalidate the prefix; the installed hybrid-model checkpoint policy
 does not provide an ordinary periodic stable-prefix checkpoint option.
 
@@ -440,7 +440,7 @@ follow-up content requirement; it is recorded as a failed behavioral test, not s
 First part took 58.906 seconds and terminal closure 172.281 seconds. The initial synthetic English
 clip had 0/38 word errors; the follow-up had 1/10. These are not measurements of Cole's microphone.
 The then-running server mislabeled an unknown evaluator name as Cole; later tests use the existing
-GPT Astra identity and require exact attribution. Receipt: `Temp/voice-acceptance-20261006/live-worker/`.
+GPT Astra identity and require exact attribution. Receipt: `Temp/Archive/2026-10/voice-acceptance-20261006/live-worker/`.
 A second matched-audio run (`paired-after-repair/`) retained both markers and the accepted follow-up,
 with correct GPT Astra attribution. First part took 45.062 seconds, first WAV 46.109 seconds and
 terminal closure 99.547 seconds. Its continuation reused 37,706 tokens with 116 new tokens and
@@ -459,7 +459,7 @@ This did not justify enabling expensive reasoning everywhere or certifying the a
 After the current-work snapshot repair, a fresh typed run read the disposable file once and retained
 its two values plus an in-flight amendment under one run. The final arrived at 55.235 seconds; only
 one part was needed after the amendment asked for a final reply, so it does not prove early delivery.
-Receipt: `Temp/continuation-validation/fresh-typed/`. Its cold 34,170-token prefill took 27.873 seconds;
+Receipt: `Temp/Archive/2026-10/continuation-validation/fresh-typed/`. Its cold 34,170-token prefill took 27.873 seconds;
 warm continuation reuse worked, while context preparation took only 0.160 seconds.
 A fresh natural recorded case (`fresh-natural-ready/`) delivered two parts, revisions 0 then 1,
 changed ten minutes to five, retained the on-desk instruction and generated nine WAV files. First
@@ -478,7 +478,7 @@ model judgments. Failed earlier receipts remain intact.
 The fresh-session test also exposed a legacy last-WebSocket watchdog: it killed the worker after a
 script disconnected, and the guardian later tore the stack down. That watchdog is removed; a real
 no-input socket connect/disconnect left the same worker alive after 20.141 seconds. Native explicit
-Quit remains launcher-owned. Receipt: `Temp/continuation-validation/socket-disconnect-result.json`.
+Quit remains launcher-owned. Receipt: `Temp/Archive/2026-10/continuation-validation/socket-disconnect-result.json`.
 Separate scoped Stop completed in about 235 milliseconds after response start, with no speech file.
 Native file-synthesis queue tests confirm barge-in cancellation/hold/resume and End-call flushing;
 no speaker playback or audible interruption is claimed.
@@ -488,7 +488,7 @@ and denied old-tree, face and network access. It retained the original task, goa
 receipts; it did not replay the uncertain action, used a later actual observation to reconcile it,
 delivered the pending reply once and resumed the autonomous phase loop. Its provider was injected
 and its model dependency declared. This validates that recovery boundary, not a full personal-state
-Pluck Test of every faculty. Receipt: `Temp/recovery-validation/2026-10-06_relocation.json`.
+Pluck Test of every faculty. Receipt: `Temp/Archive/2026-10/recovery-validation/2026-10-06_relocation.json`.
 The existing UI needs a reload to receive new JavaScript. Backend changes were live-loaded for the
 probe and will load again on Start Nova. Unit/fixture passes do not certify every optional
 application, native window interaction or adapter swap.

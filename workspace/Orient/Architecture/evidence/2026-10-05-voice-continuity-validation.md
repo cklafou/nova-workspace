@@ -30,8 +30,8 @@ errors are reported and the loop recovers. Results decoded across mute/playback 
 | Voice UI tests | 12 scenarios passed; browser console had no errors in inspected run | All window sizes or optional widgets |
 | Existing Conversation power / layout checks | 8 power and 21 layout scenarios passed | A new saved layout; none was written |
 
-Component receipts: [native recognition](../../../Temp/voice-validation/silent-baseline.json),
-[native capture/playback](../../../Temp/voice-validation/worker-audio-polling.json).
+Component receipts: [native recognition](../../../Temp/Archive/2026-10/voice-validation/silent-baseline.json),
+[native capture/playback](../../../Temp/Archive/2026-10/voice-validation/worker-audio-polling.json).
 Gateway checks use the installed audio environment; fixtures use fake devices where appropriate.
 No microphone recording was saved by the meter. The output-confirmation question has not been answered.
 
@@ -107,7 +107,7 @@ Do not interpret this as a validated usable low-latency voice conversation.
 
 The final native worker was also started through Conversation, reached `listening`, acknowledged
 microphone mute with no error or transcript, then stopped cleanly. Native playback had been tested
-separately. [Compact observed receipt](../../../Temp/voice-validation/live-link-result.json).
+separately. [Compact observed receipt](../../../Temp/Archive/2026-10/voice-validation/live-link-result.json).
 
 The two next quality priorities are preserving focus on the current request during long-context
 conversation and improving witness accuracy/latency using independent evidence. Capture the actual

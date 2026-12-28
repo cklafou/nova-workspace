@@ -16,6 +16,9 @@ receipts, policy and whitespace are compared. A mismatch produces a readable dif
 Separate assertions protect clock placement, cache-prefix stability, request
 coverage, audio-stage distinctions and strict final verdict parsing.
 
+On 2026-12-27 two rules were added on purpose. The auditor is told when no picture reached
+Nova in the turn, and it checks that I, you, my and your point at the right person.
+
 For an intentional policy change, review the source behavior and fixture diff
 together, explain the change, and update this file. Do not auto-bless output during
 tests. These are prompt-construction regressions, not model-quality certification.

@@ -204,5 +204,38 @@ class LiveContextTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(detach_live_context(messages), '')
 
 
+class TrimHoldsStill(unittest.TestCase):
+    def test_long_chat_keeps_its_cut_across_tool_steps(self):
+        # Trimming just enough on every call moved the cut each step, so llama.cpp re-read everything.
+        budget = 60000
+        base = [{'role': 'system', 'content': 'S' * 20000}]
+        base += [{'role': ('user', 'assistant')[i % 2], 'content': f'{i}:' + 'h' * 1000} for i in range(60)]
+        base += [{'role': 'user', 'content': 'THE JOB', ANCHOR: True}]
+        firsts = []
+        for step in range(12):
+            tail = [{'role': 'user', 'content': f'[System Result from tool] {n} ' + 'r' * 500} for n in range(step)]
+            out = fit_messages(base + tail, max_chars=budget)
+            self.assertLessEqual(text_size(out), budget)
+            self.assertIn('THE JOB', str(out))
+            firsts.append(out[1]['content'][:6])
+        self.assertLessEqual(len(set(firsts)), 3)
+
+    def test_instructions_are_not_shaved_on_every_step_of_a_long_job(self):
+        # With the old chat gone and receipts protected, only the system text is left to shorten.
+        base = [{'role': 'system', 'content': ''.join(chr(97 + i % 26) for i in range(55000))},
+                {'role': 'user', 'content': 'THE JOB', ANCHOR: True}]
+        lengths = []
+        for step in range(12):
+            tail = [{'role': 'user', 'content': f'receipt {n} ' + 'r' * 600, ANCHOR: True} for n in range(8 + step)]
+            out = fit_messages(base + tail, max_chars=60000)
+            self.assertLessEqual(text_size(out), 60000)
+            lengths.append(len(out[0]['content']))
+        self.assertLessEqual(len(set(lengths)), 4)
+
+    def test_nothing_is_dropped_while_the_chat_still_fits(self):
+        messages = [{'role': 'system', 'content': 's'}] + [{'role': 'user', 'content': 'x' * 100}] * 9
+        self.assertEqual(len(fit_messages(messages, max_chars=901)), 10)
+
+
 if __name__ == '__main__':
     unittest.main()

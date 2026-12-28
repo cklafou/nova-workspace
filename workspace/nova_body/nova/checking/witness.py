@@ -156,12 +156,15 @@ def session_tool_record(rows_back: int = 400, cap: int = 30) -> str:
                 f.readline()              # drop the partial first line
             data = f.read().decode("utf-8", errors="replace")
         rows = []
+        from nova.checking.integrity import fixture_hashes, is_fixture
+        excluded = fixture_hashes(p)
         for ln in data.splitlines()[-rows_back:]:
             ln = ln.strip()
             if not ln:
                 continue
             try:
-                rows.append(json.loads(ln))
+                if not is_fixture(ln, excluded):
+                    rows.append(json.loads(ln))
             except Exception:
                 continue
         if not rows:
@@ -507,8 +510,12 @@ def _bounded_evidence(text, cap):
     text = str(text)
     if len(text) <= cap:
         return text
-    marker = "\n[OUTPUT TRUNCATED; omitted text is unknown, not evidence of absence]\n"
-    room = max(0, cap - len(marker))
+    # Say whose copy is short. On 2026-12-27 the auditor told her a file she had read in full was cut off.
+    marker = (f"\n[THIS AUDIT COPY IS SHORTENED. Original length {len(text):,} characters. "
+              "This omission does not show what Nova saw. Check the source before objecting.]\n")
+    if cap <= len(marker):
+        return "[AUDIT COPY SHORTENED]"[:cap]
+    room = cap - len(marker)
     head = room * 2 // 3
     return text[:head] + marker + (text[-(room-head):] if room > head else "")
 
@@ -516,11 +523,15 @@ def _bounded_evidence(text, cap):
 def render_audit_receipts(receipts):
     if not receipts:
         return ""
-    per = _audit_limit("witness_receipt_chars", 2400)
-    total = _audit_limit("witness_total_receipt_chars", 24000)
-    cap = min(per, max(100, total // len(receipts)))
-    return "\n".join(f"- {t}({_bounded_evidence(a, 400)}) -> {_bounded_evidence(r, cap)}"
-                     for t, a, r in receipts)
+    per = _audit_limit("witness_receipt_chars", 8000)
+    left = _audit_limit("witness_total_receipt_chars", 24000)
+    # Short receipts take only what they need, so long ones can use the rest of the shared total.
+    caps, order = {}, sorted(range(len(receipts)), key=lambda i: len(str(receipts[i][2])))
+    for rank, i in enumerate(order):
+        caps[i] = min(per, max(0, left // (len(order) - rank)))
+        left -= min(caps[i], len(str(receipts[i][2])))
+    return "\n".join(f"- {t}({_bounded_evidence(a, 400)}) -> {_bounded_evidence(r, caps[i])}"
+                     for i, (t, a, r) in enumerate(receipts))
 
 
 
@@ -528,6 +539,14 @@ def capture_evidence_snapshot():
     """Freeze bounded body records for the input revision that produced a segment."""
     return {"session_tools": session_tool_record(), "spoken": wire_record(),
             "humans": human_record()}
+
+NO_PICTURE = (
+    "\nNO PICTURE REACHED NOVA IN THIS TURN: no screenshot, image or attachment. Command output, file sizes and "
+    "pixel measurements are not sight. If the draft says or implies that she sees, is looking at or just looked "
+    "at a screen, window, picture or face, that is a CONCERN under check 1. Two exceptions: a look_at receipt "
+    "below describes that same picture, or the draft says plainly that it comes from an earlier look. An earlier "
+    "look only supports what that picture showed. Everyday phrases such as 'I see what you mean' are not sight.\n")
+
 
 def build_witness(draft: str, turn_tools: list, thinking: str = "",
                   prior_concern: str = "", checks: list | None = None,
@@ -562,6 +581,10 @@ def build_witness(draft: str, turn_tools: list, thinking: str = "",
             "\nImages were available to Nova but their pixels are NOT included in this audit. "
             "A tool receipt or image attachment flag is not visual verification. For claims "
             "requiring those missing pixels, report INCOMPLETE, not PASS or fabrication.\n")
+    elif not omitted_images:
+        # 2026-12-27: she described her face, with the wrong eye color, after a turn that only measured
+        # file sizes, and it passed: nothing here said that no picture had reached her.
+        image_block = NO_PICTURE
     if omitted_images:
         image_block += (f"{omitted_images} earlier image(s) were omitted from this bounded audit. "
                         "Do not certify claims requiring an omitted image.\n")
@@ -665,10 +688,13 @@ def build_witness(draft: str, turn_tools: list, thinking: str = "",
             "actually ANSWER those words? A reply that ignores the question in front of you, "
             "narrates your inner state instead of responding, or speaks ABOUT the person in the "
             "third person while they wait — fails, even if every fact in it is true. "
-            "Two shapes of this to name explicitly (both shipped live on 2026-07-22 and read "
+            "Three shapes of this to name explicitly (all shipped live and read "
             "as confusion): calling the person you are answering 'he', 'she', or their own "
             "name as if they were elsewhere — check the draft's pronouns against WHO the "
-            "newest wire line is from; and narrating this private audit to the room ('my "
+            "newest wire line is from; swapping who is who when echoing them. In the draft 'I', 'me' and 'my' are "
+            "Nova, 'you' and 'your' are the person. Cole said he could not yet 'let you fix your own seams', about "
+            "Nova; her 'letting you fix your own seams' handed him her part. It should have been 'letting me fix my "
+            "own seams'; and narrating this private audit to the room ('my "
             "witness', 'the draft', 'what I almost shipped', 'she'd have handed him') — "
             "they never see this exchange, so a report about it is noise wearing candor.\n\n"
             "CALIBRATION — do not manufacture factual objections to the cases below. "

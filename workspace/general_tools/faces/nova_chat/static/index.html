@@ -3328,6 +3328,9 @@ function _plEsc(v){ return esc(String(v==null?'':v)); }
 function _plAttr(v){return _plEsc(v).replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 function _plExplicitPass(verdict){
   let text=String(verdict||'').trim();
+  // The witness now answers as {"status":"PASS","reason":...}. Reading only the bare word
+  // showed every passed audit as incomplete.
+  if(text.startsWith('{')){try{const v=JSON.parse(text);return !!v&&String(v.status).toUpperCase()==='PASS'&&!v.tool;}catch(_){return false;}}
   const fence=text.match(/^```(?:text)?\s*\n([\s\S]*?)\n```$/i);
   if(fence)text=fence[1].trim();
   text=text.replace(/^[1-4][.)]\s*/, '');

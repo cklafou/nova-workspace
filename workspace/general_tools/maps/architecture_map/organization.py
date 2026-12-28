@@ -8,7 +8,7 @@ BODY_GROUPS = {
     'nova/checking': {'label': 'Checking', 'summary': 'Witness, integrity, verification, audit protocol and evaluation; dev/control cases are open and the holdout remains sealed. Model launchers are external infrastructure.'},
     'nova/memory': {'label': 'Memory', 'summary': 'Journal, goals, memory storage, embeddings and indexing code; personal records remain separate. Some overlap with router-owned journaling remains.'},
     'nova/senses': {'label': 'Senses', 'summary': 'Time, environment, presence, touch, sight, web access and proprioception.'},
-    'nova/acting': {'label': 'Acting', 'summary': 'Tool routing, execution receipts and computer interaction; host and VM targets remain distinct. Explicit human handoff pauses computer actions.'},
+    'nova/acting': {'label': 'Acting', 'summary': 'Tool execution, verified text edits and on-demand desktop observation. Guest input obeys human handoff. Windows desktop sharing is session-scoped. Both desktops check the active window, screen size and current operation. A look can measure repeated horizontal lines. Cropped and resized views share one coordinate mapping. Host commands run separately.'},
     'nova/creating': {'label': 'Creating', 'summary': 'Forge, imagination and curiosity; authored artifacts remain in Nova_Created. Imagination uses optional external ComfyUI services.'},
 }
 LEGACY_BODY_PACKAGES = frozenset(('nova_config','nova_cortex','nova_runtime','nova_voice','nova_senses','nova_lancedb','nova_memory','nova_logs','nova_forge','nova_computer','nova_imagination','nova_play','nova_witness'))

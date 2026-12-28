@@ -39,13 +39,13 @@ this particular output. No microphone capture, ASR or human turn-taking was test
 
 After Cole's feedback, unnamed Windows system speech was changed to prefer an installed English
 female voice. An explicit configured name is still honored; without a suitable installed female voice,
-the system default remains the fallback. A separate [synthesis-only receipt](../../../Temp/voice-validation/female-placeholder.json)
+the system default remains the fallback. A separate [synthesis-only receipt](../../../Temp/Archive/2026-10/voice-validation/female-placeholder.json)
 selected Microsoft Zira Desktop and produced a 4.82-second 16 kHz WAV. This is a temporary placeholder,
 not a claim that the original greeting used Zira, that Cole heard the new clip, or that her final voice
 has been selected. Proper voice casting remains future work.
 
-Primary receipts: [structured body events](../../../Temp/voice-validation/native-reply-20261005-2048.json)
-and [transport log](../../../Temp/voice-validation/native-reply-20261005-2048.log).
+Primary receipts: [structured body events](../../../Temp/Archive/2026-10/voice-validation/native-reply-20261005-2048.json)
+and [transport log](../../../Temp/Archive/2026-10/voice-validation/native-reply-20261005-2048.log).
 
 ## Where this run waited
 
@@ -123,8 +123,8 @@ preference. Cole's human audibility confirmation applies only to the first, disl
 he has not confirmed hearing this repeat or approved the new voice. The independent Zira synthesis
 receipt establishes voice selection and a valid WAV, not approval of its quality.
 
-Primary receipts: [repeat body events](../../../Temp/voice-validation/native-reply-20261005-2101.json),
-[repeat transport log](../../../Temp/voice-validation/native-reply-20261005-2101.log), and matching
+Primary receipts: [repeat body events](../../../Temp/Archive/2026-10/voice-validation/native-reply-20261005-2101.json),
+[repeat transport log](../../../Temp/Archive/2026-10/voice-validation/native-reply-20261005-2101.log), and matching
 [main provider call](../../../Temp/provider-diagnostics/voice-cache-20261005-2058/585febfaa57c4dddb968ab13d4082eaf.json).
 A third warm test was **not run** because Cole was actively interacting. The temporary provider
 capture marker was closed; no further performance experiment is included in this report.
@@ -150,7 +150,7 @@ the comparison decoded with SoundFile and resampled with SciPy, then passed iden
 backends. Microphone NumPy input does not use that failing file-decoder path. This workaround is
 recorded rather than presented as a successful end-to-end file-decoder test.
 
-The [ASR receipt](../../../Temp/voice-validation/public-human-asr-comparison.json) retains transcripts,
+The [ASR receipt](../../../Temp/Archive/2026-10/voice-validation/public-human-asr-comparison.json) retains transcripts,
 fixture/reference URLs, pinned source commit, source/PCM hashes, packages, settings and limitations.
 No microphone, speaker or Nova model was used for this separate comparison.
 

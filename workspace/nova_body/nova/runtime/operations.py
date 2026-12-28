@@ -109,7 +109,20 @@ async def run_in_worker(fn, *args, **kwargs):
     future=asyncio.get_running_loop().run_in_executor(None,contextvars.copy_context().run,work)
     # Retrieving exceptions also prevents an abandoned worker's exception going unobserved.
     future.add_done_callback(lambda done: done.exception() if not done.cancelled() else None)
-    return await asyncio.shield(future)
+    try:
+        return await asyncio.shield(future)
+    except asyncio.CancelledError as stop:
+        # Signal cooperative workers now, before the supervisor's finally. Wait only
+        # for this already-dispatched call, never a retry or a new worker. The owner
+        # alone may record the result. A late, missing or exceptional return is unknown.
+        if not kwargs.get("operation_id"):
+            raise
+        if op:
+            op.cancel.set()
+        await asyncio.wait({future}, timeout=0.15)
+        if future.done() and not future.cancelled() and future.exception() is None:
+            stop._nova_worker_result = future.result()
+        raise
 
 
 def run_process(argv, *, cwd=None, timeout=30, startupinfo=None, operation=None,

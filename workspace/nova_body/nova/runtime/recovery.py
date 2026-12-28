@@ -1,5 +1,5 @@
-# Last updated: 2026-10-06 03:21:26
 # @nova: Persist restartable body work and fail closed before uncertain side effects can be repeated.
+# Last updated: 2026-10-06 03:21:26
 """Atomic body-relative checkpoints; never claim exactly-once external execution.
 
 A start receipt without a durable terminal result is uncertain. Only explicit
@@ -20,8 +20,26 @@ from pathlib import Path
 from uuid import uuid4
 
 READ_ONLY_TOOLS = frozenset({'read_file', 'list_files', 'list_directory', 'search_files',
-    'memory_search', 'web_search', 'web_read', 'computer_look', 'list_tools',
+    'memory_search', 'recall', 'search_memory', 'memsearch',
+    # The names below are the ones the router answers to. web_read was listed here and exists nowhere, so the
+    # first time she looked something up (2026-12-28) her next actions would have been held for it.
+    'search_web', 'web_search', 'search', 'google', 'look_up', 'read_web', 'fetch_url', 'read_url', 'browse', 'open_url',
+    'look_at', 'look', 'see', 'view_image', 'describe_image', 'my_art', 'my_drawings', 'my_pictures', 'gallery', 'count_art',
+    'list_art', 'what_have_i_made', 'my_shelf', 'shelf', 'curio_shelf', 'what_can_i_paint_with', 'list_styles', 'my_palette', 'list_paints',
+    'my_tools', 'what_can_i_do', 'body', 'computer_look', 'computer_watch', 'computer_status', 'list_dir', 'list_tools',
     'get_task', 'list_tasks', 'get_time', 'get_date', 'current_time'})
+
+
+def _seen_failure(outcome):
+    """A returned failure with a real process exit is different from a missing outcome.
+
+    The process may still have changed files. Recording failure never asserts rollback.
+    An exception, timeout or cancellation is not proof of normal process termination.
+    """
+    return outcome.get("ok") is False and (
+        outcome.get("status") == "refused" or
+        (outcome.get("status") == "failed" and type(outcome.get("exit_code")) is int
+         and outcome["exit_code"] != 0))
 
 
 class RecoveryWriteError(RuntimeError):
@@ -86,7 +104,7 @@ class RecoveryStore:
         if not isinstance(content, (str, list)) or not content:
             raise ValueError('Recovery input needs content')
         accepted = {k: deepcopy(entry.get(k)) for k in
-                    ('content', 'request_id', 'reply_to', 'conversation_id', 'register', 'images', 'directed_at', 'author')}
+                    ('content', 'request_id', 'reply_to', 'conversation_id', 'register', 'images', 'directed_at', 'author', 'tools_denied')}
         accepted.update(role='user', input_key=input_key(entry), state='received', received_at=now())
         json.dumps(accepted)
         key = accepted['input_key']
@@ -111,6 +129,12 @@ class RecoveryStore:
             if attempt.get('state') == 'started':
                 attempt['state'] = 'uncertain'
                 attempt['reason'] = 'Process ended without a durable completion receipt'
+            elif (attempt.get("state") == "uncertain" and not attempt.get("reconciliation")
+                  and _seen_failure(attempt.get("outcome") or {})):
+                attempt["state"] = "failed"  # earlier workers held observed nonzero exits
+        saved["needs_reconciliation"] = any(
+            item.get("state") == "uncertain" and item.get("tool") not in READ_ONLY_TOOLS
+            for item in saved.get("attempts", {}).values())
         for generation in saved.get('generations', {}).values():
             if generation.get('state') == 'active':
                 generation['state'] = 'interrupted'
@@ -190,10 +214,25 @@ class RecoveryStore:
                 if active.get('recovered') and tool not in READ_ONLY_TOOLS:
                     unresolved = [a for a in attempts.values() if a['state'] in ('started', 'uncertain') and a['tool'] not in READ_ONLY_TOOLS]
                     duplicate = [a for a in attempts.values() if a.get('fingerprint') == fingerprint
-                                 and a['state'] not in ('verified_not_applied',)]
+                                 and a['state'] not in ('verified_not_applied', 'failed')]
                     if unresolved or duplicate:
                         active['needs_reconciliation'] = bool(unresolved)
-                        return {'allow':False, 'reason':'Recovery held this side effect: an earlier attempt is uncertain or already completed. Inspect the saved receipt and environment; do not replay it automatically.'}
+                        held = unresolved or duplicate
+                        details = ", ".join(f"{a['tool']} {a['operation_id']} ({a['state']})"
+                                            for a in held[:4])
+                        reason = ("Recovery held this side effect: " + details + ". ")
+                        if unresolved:
+                            reason += ("Inspect the relevant result with read_file, list_dir or computer_look. "
+                                       "Use reconcile_attempt once per uncertain operation with the later "
+                                       "read-only operation ID and evidence. Do not infer failure from missing logs.")
+                        else:
+                            reason += "This action already completed. Inspect the result instead of replaying it."
+                        # A confirmed, identical saved reflection needs no additional
+                        # write. Nothing about task decisions or uncertain actions changes.
+                        if (not unresolved and tool == 'runtime.save_reflection'
+                                and all(a.get('state') == 'completed' for a in duplicate)):
+                            return {'allow': False, 'reason': reason, 'already_saved': True}
+                        return {"allow":False, "reason":reason}
                 operation = str(event['operation_id'])
                 if operation in attempts:
                     return {'allow':False, 'reason':'Operation identity already exists; not executed twice'}
@@ -208,6 +247,9 @@ class RecoveryStore:
                 verification_ids = event.get('verification_operation_ids')
                 if attempt is None or outcome not in ('verified_completed', 'verified_not_applied', 'uncertain') or not evidence:
                     return {'allow':False, 'reason':'Reconciliation requires a known attempt, explicit outcome and evidence explanation'}
+                if attempt.get("state") != "uncertain":
+                    return {"allow": False, "reason": "This operation is " + str(attempt.get("state"))
+                            + ". Only uncertain actions can be reconciled. Continue with the next pending step."}
                 if not isinstance(verification_ids, list) or not verification_ids:
                     return {'allow':False, 'reason':'Inspect the environment first and cite completed read-only operation IDs'}
                 for verification_id in verification_ids:
@@ -220,7 +262,7 @@ class RecoveryStore:
                     'basis':'Explicit model conclusion tied to actual observations; not an external exactly-once guarantee'})
                 active['needs_reconciliation'] = any(a['state'] in ('started','uncertain') and a['tool'] not in READ_ONLY_TOOLS
                                                     for a in active['attempts'].values())
-                return {'allow':True, 'reason':'Reconciliation recorded with its cited observations', 'outcome':outcome}
+                return {'allow':True, 'reason':'Reconciliation recorded. Do not repeat it. Continue with the next pending step.', 'outcome':outcome}
             elif kind == 'tool_completed':
                 attempt = active.setdefault('attempts', {}).get(str(event['operation_id']))
                 if attempt is None:
@@ -228,7 +270,13 @@ class RecoveryStore:
                 outcome = deepcopy(event.get('outcome') or {})
                 # A failure/partial/cancelled return can still have produced side effects.
                 certain = outcome.get('ok') is True and outcome.get('status') not in ('unknown', 'partial', 'cancellation_requested')
-                attempt.update(state='completed' if certain else 'uncertain', outcome=outcome, completed_at=now())
+                # Only typed preflight failures have proof that no process was dispatched.
+                # Never infer this from shell output, a nonzero exit, or a timeout.
+                unstarted = ((outcome.get("environment") or {}).get("dispatch") == "not_started"
+                             and outcome.get("status") in ("failed", "refused") and outcome.get("ok") is False)
+                state = ("verified_not_applied" if unstarted else "completed" if certain
+                         else "failed" if _seen_failure(outcome) else "uncertain")
+                attempt.update(state=state, outcome=outcome, completed_at=now())
             elif kind in ('segment_prepared', 'segment_delivered'):
                 key = str(event['turn_id']) + ':' + str(event['segment_index'])
                 segments = active.setdefault('segments', {})

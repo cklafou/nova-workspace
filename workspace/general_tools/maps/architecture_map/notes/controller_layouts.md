@@ -129,4 +129,6 @@ Pipeline pairs tool starts and terminal results by operation ID. Unknown outcome
 and count as finished steps; they are not displayed as successful. A revised answer whose audit
 is INCOMPLETE or ERROR retains that status instead of appearing as a successful correction.
 Witness read attempts show attempted/returned/refused/failed counts; output is not labelled successful
-verification. The October 5 follow-through passes 24 isolated Pipeline scenarios, including refusals.
+verification. The Pipeline accepts both a legacy PASS verdict and a JSON result with PASS status.
+A tool request or malformed JSON cannot count as a pass. On December 28 all 25 isolated
+Pipeline scenarios passed, including refusals and the JSON verdict checks.

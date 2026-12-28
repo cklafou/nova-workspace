@@ -1,7 +1,7 @@
+# @nova: Verify updater routing and cancellable controller metadata checks using temporary models and fake catalogs only.
 _NOVA_WORKSPACE_ROOT = next((_p for _p in __import__("pathlib").Path(__file__).resolve().parents if (_p / "nova_body" / "nova_paths.py").is_file()), __import__("pathlib").Path(__file__).resolve().parents[4])
 __import__("sys").path.append(str(_NOVA_WORKSPACE_ROOT)) if str(_NOVA_WORKSPACE_ROOT) not in __import__("sys").path else None
 # Last updated: 2026-10-06 03:19:20
-# @nova: Verify updater routing and cancellable controller metadata checks using temporary models and fake catalogs only.
 import ast
 import asyncio
 import json
@@ -42,7 +42,7 @@ def mount_server_updater(app, chat_only, restart):
           "_rt_llama": types.SimpleNamespace(restart=restart),
           "_nova_lifecycle": types.SimpleNamespace(pending=False)}
     exec(compile(ast.Module(body=[node], type_ignores=[]), str(SERVER), "exec"), ns)
-    ns.update({"Request": Request, "JSONResponse": JSONResponse,
+    ns.update({"Request": Request, "JSONResponse": JSONResponse, "atlas_trace": Mock(),
                "_CHAT_ONLY_MESSAGE": "Nova disabled in chat-only mode",
                "_LOCAL_HOSTS": {"127.0.0.1", "::1"}})
     extract({"_chat_only_blocks", "_chat_only_rejection", "_auth_gate"}, ns)

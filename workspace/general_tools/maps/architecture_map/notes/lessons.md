@@ -68,3 +68,11 @@ nothing, reported success, and Nova took the blame — her personality, her trai
    (`nova_body/memory/autonomy_state.json`, `nova_body/Tasking/tasks.json`, her journal) — she owns
    it. Move files by explicit path, never with a regex loop and never by `basename` into a shared
    folder: two of her thought logs were destroyed that way, unrecoverably.
+10. **Separate action from report.** A display marker in generated prose cannot stand in for a tool
+    receipt. Inspect the result and read back the file. A shortened auditor copy alone provides no
+    evidence about how much of the original output the main model read.
+11. **Distinguish refused focus from lost feedback.** Windows can restore a window and still
+    refuse foreground focus. When the driver verifies that denial, discard the previous view
+    and observe again before clicking. If the driver loses feedback, keep the action uncertain
+    until a later observation establishes the result. The first live test exposed this when
+    a verified focus denial held an unrelated Linux command on the following turn.

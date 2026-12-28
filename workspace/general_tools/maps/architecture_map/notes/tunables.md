@@ -75,6 +75,9 @@ unacknowledged and retired requests expire. The separate Voice widget stores onl
 and output device IDs in `_admin/voice_devices.json`; apply them while stopped. These are not body
 Variables controls and do not alter Nova's identity or model settings.
 
+Witness normally receives up to 8,000 characters per receipt within a 24,000-character output
+budget. Short results leave space for longer ones. The auditor marks shortened copies.
+
 Currently registered, read from `REGISTRY`:
 
 {{TUNABLES_TABLE}}

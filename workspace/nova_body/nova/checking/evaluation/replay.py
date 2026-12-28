@@ -436,7 +436,7 @@ def main(argv=None):
                              body_path("nova/acting/tool_results.py", workspace=ws))},
                "reads": args.reads, "case_files": sources,
                "evidence_limits": {k: w._audit_limit(k, d) for k, d in
-                   (("witness_receipt_chars", 2400), ("witness_total_receipt_chars", 24000), ("witness_max_images", 4))},
+                   (("witness_receipt_chars", 8000), ("witness_total_receipt_chars", 24000), ("witness_max_images", 4))},
                "ts": datetime.now().isoformat(timespec="seconds"), **summarize(results)}
     outdir = Path(args.report_dir) if args.report_dir else body_path("nova_witness", "reports", workspace=ws)
     outdir.mkdir(parents=True, exist_ok=True)

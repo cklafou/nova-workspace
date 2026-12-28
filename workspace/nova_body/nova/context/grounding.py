@@ -77,7 +77,9 @@ SKIP_FILES        = {"FILE_INDEX.md", "FILE_INDEX_LINK.md", ".drive_sync_cache.j
                      # crowds out her real grounding (audit_queue.json alone is 1.3MB).
                      "audit_queue.json", "autonomy_state.json", "cole_intent.json",
                      "interrupt_inbox.json", "touch_state.json", "ui_layout.json",
-                     "avatars.json", "nova_status.json"}
+                     "avatars.json", "nova_status.json",
+                     # Shown in the live text instead, so saving an entry does not re-read everything.
+                     "REMEMBERED.md"}
 
 MANIFEST_MAX       = 25000  # flat file listing — needs room for full workspace
 MEMORY_FILE_MAX    = 20000  # per memory/ file (STATUS.md can be detailed)
@@ -541,7 +543,11 @@ class WorkspaceContext:
         # Changing text is collected here and added after LIVE_SPLIT. Do not move any of it
         # above the self-model: that makes the model re-read everything for every message.
         live = [f"[NOW — {_clock_stamp()}]"]  # e.g. "Sunday, August 2, 2026, 12:26 PM"
-        total = len(live[0])
+        from nova.memory.remembered import for_prompt
+        kept = for_prompt()
+        if kept:
+            live.append(kept)
+        total = sum(map(len, live))
 
         # Read the canonical board on every build; no cached copy or state mutation.
         try:

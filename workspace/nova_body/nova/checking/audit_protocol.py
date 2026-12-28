@@ -14,7 +14,8 @@ import json
 
 STATUSES = ("PASS", "CONCERN", "INCOMPLETE")
 _READ_ARGUMENTS = {
-    "read_file": {"properties": {"path": {"type": "string", "minLength": 1}}, "required": ["path"]},
+    "read_file": {"properties": {"path": {"type": "string", "minLength": 1}, "start_line": {"type": "integer"},
+                                 "lines": {"type": "integer"}}, "required": ["path"]},
     "list_dir": {"properties": {"path": {"type": "string", "minLength": 1}}, "required": ["path"]},
     "memory_search": {"properties": {"query": {"type": "string", "minLength": 1},
                                      "max_chars": {"type": "integer", "minimum": 1}}, "required": ["query"]},
@@ -94,6 +95,8 @@ def classify_audit_response(text, *, allow_reads=True, verify_tools=None):
             if not isinstance(args[key], str) or not args[key].strip():
                 return "invalid", None
         if "max_chars" in args and (type(args["max_chars"]) is not int or args["max_chars"] < 1):
+            return "invalid", None
+        if any(type(args.get(key, 1)) is not int for key in ("start_line", "lines")):
             return "invalid", None
         return "tool", value
     return "invalid", None

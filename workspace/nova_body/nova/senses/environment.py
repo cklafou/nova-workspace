@@ -22,13 +22,25 @@ from nova_paths import body_path
 
 import os
 import json
+import threading
+import uuid
 from datetime import datetime
+from functools import wraps
 from pathlib import Path
 
 WORKSPACE_ROOT = (Path(os.environ["NOVA_WORKSPACE"]) if "NOVA_WORKSPACE" in os.environ
                   else _NOVA_WORKSPACE_ROOT)
 _COLE_INTENT = body_path('memory') / "cole_intent.json"
 _INTERRUPT = body_path('memory') / "interrupt_inbox.json"
+_ask_lock = threading.RLock()
+
+
+def _locked(fn):
+    @wraps(fn)
+    def run(*args, **kwargs):
+        with _ask_lock:
+            return fn(*args, **kwargs)
+    return run
 
 
 def fingerprint(watch_paths) -> tuple:
@@ -54,66 +66,97 @@ def changed(prev_fp, watch_paths) -> bool:
     return fingerprint(watch_paths) != prev_fp
 
 
-def directive_is_fresh(max_age_seconds=21600):
-    """Old asks remain available as context but do not repeatedly trigger new wakes."""
+MAX_ASKS = 5            # his latest few messages, oldest first
+ASK_LIFETIME_S = 21600  # older ones stay in the chat record but no longer wake her
+
+
+def _age_ok(ts, max_age_seconds=ASK_LIFETIME_S):
     try:
-        ci = json.loads(_COLE_INTENT.read_text(encoding="utf-8"))
-        return 0 <= (datetime.now()-datetime.fromisoformat(ci["ts"])).total_seconds() < max_age_seconds
-    except (OSError, ValueError, KeyError):
+        return 0 <= (datetime.now() - datetime.fromisoformat(ts)).total_seconds() < max_age_seconds
+    except (TypeError, ValueError):
         return False
 
 
-def cole_directive() -> str:
-    """Cole's current standing instruction (Priority 0), or '' if none/consumed.
+def _intent() -> dict:
+    try:
+        data = json.loads(_COLE_INTENT.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _write_intent(data) -> None:
+    _COLE_INTENT.parent.mkdir(parents=True, exist_ok=True)
+    tmp = _COLE_INTENT.with_name(f".{_COLE_INTENT.name}.{uuid.uuid4().hex}.tmp")
+    try:
+        tmp.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        os.replace(tmp, _COLE_INTENT)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def directive_is_fresh(max_age_seconds=ASK_LIFETIME_S):
+    """Old asks remain available as context but do not repeatedly trigger new wakes."""
+    return any(_age_ok(ask["ts"], max_age_seconds) for ask in cole_asks())
+
+
+def cole_asks() -> list:
+    """What Cole said lately that is not settled yet, oldest first: [{id, text, ts}].
+
+    2026-12-28: this was one slot. "I'm going to cook dinner before I decide" replaced the request he was
+    still deciding about. Nothing here judges which message is a request; she reads them and settles them.
 
     ── VERIFY THE SPEAKER, DON'T TRUST THE FILENAME (2026-07-21) ────────────────────────────
-    The night of 2026-07-21 this file held messages from two Claude models — because the
-    face's mirror stamped every inbound message "Cole" regardless of who sent it. Everything
-    downstream then honestly told her "Cole asked for this": the wake cause, the STANDING ASK
-    block, the directive re-surfacing across wakes. She spent the night answering questions
-    Cole never asked, and it looked exactly like hallucination from the outside. It was a
-    sense organ mislabeling its input.
-
-    This reader now checks the payload's speaker stamp instead of assuming the filename is
-    true. A record without a stamp is refused too — after tonight, "probably Cole" is not a
-    standard this particular file gets to run on. This is her body's own check, so a future
-    face that forgets the gate cannot reintroduce the bug.
+    The night of 2026-07-21 this file held messages from two Claude models, because the face stamped every
+    inbound message "Cole" regardless of who sent it. Everything downstream then honestly told her "Cole
+    asked for this", and she spent the night answering questions he never asked. So each record carries its
+    speaker, and a record without that stamp is refused. This is her body's own check: a future face that
+    forgets the gate cannot reintroduce the bug.
     """
-    try:
-        if _COLE_INTENT.exists():
-            ci = json.loads(_COLE_INTENT.read_text(encoding="utf-8"))
-            if ci.get("text") and not ci.get("consumed") and ci.get("speaker") == "Cole" and directive_is_fresh():
-                return ci["text"]
-    except Exception:
-        pass
-    return ""
+    data = _intent()
+    asks = data.get("asks")
+    if not isinstance(asks, list):  # a file written before 2026-12-28 holds one record
+        asks = [] if data.get("consumed") else [{**data, "id": "a0"}]
+    return [{"id": str(a["id"]), "text": a["text"], "ts": a["ts"]} for a in asks
+            if isinstance(a, dict) and isinstance(a.get("text"), str) and a["text"].strip()
+            and a.get("speaker") == "Cole" and a.get("id") and _age_ok(a.get("ts"))]
 
 
+def cole_directive() -> str:
+    """His newest unsettled message, or '' if none."""
+    asks = cole_asks()
+    return asks[-1]["text"] if asks else ""
+
+
+@_locked
 def record_cole_directive(text: str, speaker: str = "Cole") -> None:
-    """Persist Cole's latest instruction so it survives a cold wake. Called by the host
-    when Cole speaks (the trigger comes from comms; the record lives on disk). The speaker
-    stamp is what cole_directive() verifies — see its docstring for the night that made
-    verification non-optional."""
+    """Keep what Cole just said so it survives a cold wake, next to what is still unsettled. The host calls
+    this when he speaks. cole_asks() verifies the speaker stamp; its docstring says why."""
+    if speaker != "Cole" or not str(text or "").strip():
+        return  # checked before anything is read or changed: someone else repeating his words must not remove them
     try:
-        _COLE_INTENT.parent.mkdir(parents=True, exist_ok=True)
-        payload = {"text": text, "speaker": speaker,
-                   "ts": datetime.now().isoformat(), "consumed": False}
-        tmp = _COLE_INTENT.with_suffix(".tmp")
-        tmp.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-        os.replace(tmp, _COLE_INTENT)
+        text, now = str(text), datetime.now().isoformat()
+        data = _intent()
+        kept = [{**ask, "speaker": "Cole"} for ask in cole_asks() if ask["text"].strip() != text.strip()]
+        number = max([int(data.get("last_id") or 0), *(int(a["id"][1:]) for a in kept if a["id"][1:].isdecimal())]) + 1
+        kept.append({"id": f"a{number}", "text": text, "speaker": "Cole", "ts": now})
+        # text/speaker/ts/consumed stay as they were for anything that still reads the single record.
+        _write_intent({"text": text, "speaker": speaker, "ts": now, "consumed": False,
+                       "last_id": number, "asks": kept[-MAX_ASKS:]})
     except Exception as e:
         print(f"[environment] cole_intent write failed: {e}")
 
 
-def consume_cole_directive() -> None:
-    """Mark the standing directive as attended-to so it stops re-surfacing."""
+@_locked
+def consume_cole_directive(ids=None) -> None:
+    """Settle these asks, or all of them, so they stop re-surfacing."""
     try:
-        if _COLE_INTENT.exists():
-            ci = json.loads(_COLE_INTENT.read_text(encoding="utf-8"))
-            ci["consumed"] = True
-            _COLE_INTENT.write_text(json.dumps(ci, indent=2), encoding="utf-8")
-    except Exception:
-        pass
+        data, pending = _intent(), cole_asks()
+        left = [] if ids is None else [a for a in pending if a["id"] not in set(ids)]
+        if data and (pending or not data.get("consumed")):
+            _write_intent({**data, "consumed": not left, "asks": [{**a, "speaker": "Cole"} for a in left]})
+    except Exception as e:
+        print(f"[environment] cole_intent write failed: {e}")
 
 
 def cole_typing() -> bool:

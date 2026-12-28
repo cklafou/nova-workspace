@@ -281,11 +281,11 @@ class ContextBudget(unittest.TestCase):
             try:
                 value = eval(compile(ast.Expression(content), str(self.source), 'eval'),
                              {'_concern': 'fixture concern', '_rw_text': 'REACH: fixture',
-                              'proposed': True, '_reconciliation': {'status': 'fixture'},
+                              'proposed': True, '_missing_view': False, '_reconciliation': {'status': 'fixture'},
                               'tool_name': 'fixture_tool', 'result': 'fixture result',
                               '_observation': 'fixture observation', 'e': ValueError('fixture error'),
                               '_why': 'fixture hold', '_committed_segments': [], '_segment_continue': False,
-                              '_step_request': types.SimpleNamespace(render=lambda *a, **k: 'fixture request'),
+                              '_step_request': types.SimpleNamespace(tools_forbidden=False, render=lambda *a, **k: 'fixture request'),
                               '_current_request': types.SimpleNamespace(render=lambda *a, **k: 'fixture request')})
             except NameError as exc:
                 self.fail(f'Internal prompt fixture missing at line {node.lineno}: {exc}')

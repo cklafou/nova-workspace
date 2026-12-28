@@ -47,7 +47,8 @@ class SegmentTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.segments[0][0], first)
         self.assertIn(final, self.segments[1][0])
         self.assertEqual([m['segment_index'] for _, m in self.segments], [1, 2])
-        self.assertEqual([m['final'] for _, m in self.segments], [False, True])
+        # A reply after tool work stays open until she confirms it; the terminal record then closes it.
+        self.assertEqual([m['final'] for _, m in self.segments], [False, False])
         self.assertEqual({m['turn_id'] for _, m in self.segments}, {'stable-work'})
         self.assertEqual(self.done, ['\n\n'.join(t for t, _ in self.segments)])
         self.assertNotIn('speak', [t[0] for t in self.tools])

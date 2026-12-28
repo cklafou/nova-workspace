@@ -89,7 +89,9 @@ class Cancellation(unittest.IsolatedAsyncioTestCase):
         def work():
             result = run_process([sys.executable, '-u', '-c', 'import time; print("ready",flush=True); time.sleep(30)'])
             observed.update(result)
-        task = asyncio.create_task(registry.run(asyncio.to_thread(work)))
+        # Match the command dispatcher. A bare to_thread can still be collecting
+        # the receipt when the registry first sees the child process exit.
+        task = asyncio.create_task(registry.run(run_in_worker(work)))
         for _ in range(100):
             if registry.snapshot() and registry.snapshot()[0]['process_ids']: break
             await asyncio.sleep(0.01)

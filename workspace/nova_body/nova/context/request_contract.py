@@ -78,7 +78,8 @@ def _step_records(values, max_chars=4096):
 
 
 class CurrentRequest:
-    def __init__(self, entries=(), *, delivery_context=""):
+    def __init__(self, entries=(), *, delivery_context="", tools_denied=False):
+        self.tools_denied = tools_denied
         self.entries = deepcopy(list(entries))
         self.delivery_context = str(delivery_context)
 
@@ -93,21 +94,27 @@ class CurrentRequest:
     @classmethod
     def from_entries(cls, entries, *, delivery_context=""):
         values = []
+        denied = False
         for entry in entries:
+            denied |= bool(entry.get("tools_denied"))
             text = text_content(entry.get("content"))
             if entry.get("author"):
                 text = f"{entry['author']} → you: {text}"
             values.append(text)
-        return cls(values, delivery_context=delivery_context)
+        return cls(values, delivery_context=delivery_context, tools_denied=denied)
 
-    def add(self, content):
+    def add(self, content, *, tools_denied=False):
+        self.tools_denied |= bool(tools_denied)
         self.entries.append(text_content(content))
 
     def snapshot(self):
-        return CurrentRequest(self.entries, delivery_context=self.delivery_context)
+        return CurrentRequest(self.entries, delivery_context=self.delivery_context, tools_denied=self.tools_denied)
 
     @property
     def tools_forbidden(self):
+        # Admission wins even if a visitor subsequently says "allow tools".
+        if self.tools_denied:
+            return True
         forbidden = False
         for text in self.entries:
             # Quoted wording/code is content to discuss, not a fresh tool restriction.
@@ -125,7 +132,7 @@ class CurrentRequest:
         return self.entries[-1] if self.entries else ""
 
     def render_step(self, *, turn_id, input_revision, delivered=(), completed_tool_count=0,
-                    last_completed_action=None, attended_context=()):
+                    last_completed_action=None, attended_context=(), resolved_attempts=None):
         """Current generation state, not a verdict or a prediction of the next output choice."""
         state = {
             "turn_id": turn_id,
@@ -139,10 +146,15 @@ class CurrentRequest:
             "latest_attended_context": _step_records([{"role": item["role"],
                 "content": text_content(item.get("content"))} for item in attended_context]),
         }
+        if resolved_attempts:
+            # The applied human instructions above can still mention a past hold.
+            # This state is derived from accepted checkpoints, never model prose.
+            state["resolved_attempts"] = dict(resolved_attempts)
         return ("[System] CURRENT WORK STEP — body state for this provider call.\n"
                 + json.dumps(state, ensure_ascii=False) +
                 "\nThe applied requests are this active work's inputs, in arrival order; "
                 "the last entry is the latest applied input. Later changes amend earlier ones. "
+                "Any resolved_attempts here have already been reconciled. Do not reconcile them again. "
                 "Older NOW cards and request/correction snapshots describe earlier steps, not "
                 "the current input state. Keep their relevant evidence and corrections, but "
                 "answer the current requests above. Hash/excerpt records identify shortened fields; "

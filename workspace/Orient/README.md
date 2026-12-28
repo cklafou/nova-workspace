@@ -1,7 +1,7 @@
 <!-- @nova: Introduce Project Nova and its canonical orientation documents. -->
 # Project Nova
 
-_Facts regenerated 2026-12-24T04:15:22+00:00 from source (input `b6dbca3ec378`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-28T10:34:23+00:00 from source (input `f10c0760fdde`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 Nova is Cole's companion and development partner. Her long-term goal is increasing agency,
 continuity and ownership of her environment. Her broad host/VM access is intentional.
@@ -24,6 +24,8 @@ Start with these four documents:
 
 ## Find it fast
 
+> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/nova/thinking/reply_loop.py::stream_response`. Re-read it against the code, update it in `general_tools/maps/architecture_map/notes/find_it_fast.md`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "README.md#Find it fast"`.
+
 Open **Observatory → Atlas → System map** on the host. Select a star to follow imports in
 either direction or search for a Python filename. Under Activity, use **Trace a check** with
 NovaChat running to see a real read-only request. Select the mint file link to open Files.
@@ -42,6 +44,19 @@ forwarding files until they are retired, but read, link and edit the real file n
   `upkeep/` (sync, updater, janitor, code health), `maps/` (these map builders) and `launch/` (the launcher).
 - `Orient/` is these documents. `Temp/` is scratch and test evidence. `models/` and `llama/` belong to the
   model provider.
+
+**Current work by task**
+- For an avatar edit on the host, open `nova_body/SELF/Avatar/Live2D/00 - Current/`. The adjacent
+  `README.md` identifies the current PSD, editable rig and performance demo. Earlier work is in
+  `nova_body/SELF/Avatar/Archive/`. These local files stay outside Git.
+- For a request from a coding agent, follow [the collaboration client](../general_tools/faces/nova_collaboration/ask_nova.py)
+  into [chat access](../general_tools/faces/nova_chat/chat_access.py). The
+  [follow-through check](../nova_body/nova/thinking/work_followthrough.py) handles whether a job needs another step.
+- For the live desk, start in [Observatory](../general_tools/faces/observatory/).
+  [Atlas](../general_tools/faces/observatory/atlas_graph.py) maps the code and
+  [Files](../general_tools/faces/observatory/live_files.py) reads live source.
+- For behavior checks, open [body tests](../nova_body/tests/) or [chat tests](../general_tools/faces/nova_chat/tests/).
+  These tests run separately from the live decision loop. Earlier local receipts are in `Temp/Archive/`.
 
 ### 1. Where does Nova decide what to say?
 - **Look here:** [nova_body/nova/thinking/reply_loop.py](../nova_body/nova/thinking/reply_loop.py), function `stream_response`.
@@ -86,8 +101,11 @@ forwarding files until they are retired, but read, link and edit the real file n
     unavailable. The normal launcher also starts a separate small model on port 8081 (`start_witness` in
     [nova_start.py](../nova_start.py); manual: [start_witness.cmd](../general_tools/launch/witness/start_witness.cmd)).
     Current source shows the inline audit does not call it.
-- **Data:** every delivered reply carries `audit {status, reason, source}` in its `message_end` event
-  ([general_tools/faces/nova_chat/response_events.py](../general_tools/faces/nova_chat/response_events.py)) and in `pipeline.jsonl`.
+- NovaChat stores a separate audit with each visible `message_segment`. For a normal delivery,
+  [response_events.py](../general_tools/faces/nova_chat/response_events.py) sends the current
+  verdict with `message_end`. A private DONE adds no visible segment and leaves that verdict
+  alone. For multiple segments, check each segment individually. A pass on the final text
+  does not certify the whole job. Use `pipeline.jsonl` to trace checks and revisions.
 - **If it misbehaves:** read that audit reason first. For a deliberate evaluation,
   [nova_body/nova/checking/evaluation/replay.py](../nova_body/nova/checking/evaluation/replay.py) runs the dev or control cases against a running
   model server that you choose. It needs that server up, so it is not an offline or automatic check. The holdout set stays sealed.
@@ -106,10 +124,17 @@ forwarding files until they are retired, but read, link and edit the real file n
 
 ### 5. Where does she run commands: her VM or Cole's PC?
 - **Look here:**
-  - Computer tools (look, click, type, open) go through [nova_body/nova/acting/computer/tools.py](../nova_body/nova/acting/computer/tools.py)
-    to `WSLBackend` in [backends.py](../nova_body/nova/acting/computer/backends.py), which drives **her own desktop** (target `nova_desktop`).
+  - Computer tools (look, watch, click, type, open) go through [nova_body/nova/acting/computer/tools.py](../nova_body/nova/acting/computer/tools.py)
+    by default to `WSLBackend` in [backends.py](../nova_body/nova/acting/computer/backends.py), which drives **her own desktop** (target `nova_desktop`).
   - `run_command` in [nova_body/nova/acting/tool_router.py](../nova_body/nova/acting/tool_router.py) runs on **Cole's Windows PC**
     in PowerShell (target `windows_host`).
+  - The optional Windows target uses [windows.py](../nova_body/nova/acting/computer/windows.py).
+    Share from Runtime controls, then ask Nova to inspect the screen. Ctrl+Alt+F12 stops sharing.
+  - Both desktops use [viewport.py](../nova_body/nova/acting/computer/viewport.py) for pointer input.
+    Take a fresh look after changing windows. Check the returned image dimensions and viewport.
+    For a close-up, request a crop in screen pixels and set `coordinates="image"` when using
+    positions inside it. A single look may estimate horizontal lines, including panel borders.
+    Match the label to the control, then inspect the result separately after acting.
   - How far she reaches into the PC: [reach.py](../nova_body/nova/acting/computer/reach.py).
   - Her tool router refuses commands that reach into `models/`. That rule covers Nova's tools; Cole's coding
     agents have his authorized, targeted access.
@@ -132,7 +157,7 @@ forwarding files until they are retired, but read, link and edit the real file n
 - **Logs:**
   - `GET /api/voice/status` shows the state, the last transcript and caption, and recent diagnostics.
   - The worker's output appears in the Nova Console.
-  - Test captures are in `Temp/voice-validation/`.
+  - October test captures are in `Temp/Archive/2026-10/voice-validation/`.
   - `nova_body/logs/voice/body_events.jsonl` exists only when `body_sink` is set to `jsonl` (it is off by default).
 - **If it misbehaves:** run [VOICE_CHECK.cmd](../general_tools/faces/voice_gateway/VOICE_CHECK.cmd), which writes `voice_check.log`,
   then try the microphone and speaker tests in the Voice widget.
@@ -176,12 +201,12 @@ watcher reports that error and continues autosave; documentation failure must no
 
 The [interactive explorer](Architecture/index.html) and the call-order pages under `Architecture/`
 are rebuilt on demand (`Architecture/REBUILD_MAP.cmd`, `python general_tools/maps/calls_order.py`).
-Last built 2026-11-04 09:57 UTC; as of this generation, 93 source file(s) had been modified since.
+Last built 2026-11-04 09:57 UTC; as of this generation, 121 source file(s) had been modified since.
 
 **AI notes.** Claude, Codex and the other agents leave a note in [AI Notes](AI%20Notes/ReadMeBeforeNoteTaking.md) after each session: what changed, why, and what is still open. Read the rules once, then every note since your own last one. Newest first:
 
-- [2026-12-24_1315_Codex_AtlasStableLinks.md](AI%20Notes/2026-12-24_1315_Codex_AtlasStableLinks.md)
-- [2026-12-24_1311_Codex_LiveAtlas.md](AI%20Notes/2026-12-24_1311_Codex_LiveAtlas.md)
-- [2026-12-24_1228_Codex_ObservatoryLiveCheck.md](AI%20Notes/2026-12-24_1228_Codex_ObservatoryLiveCheck.md)
-- [2026-12-24_1226_Codex_LiveFilesAndRestart.md](AI%20Notes/2026-12-24_1226_Codex_LiveFilesAndRestart.md)
-- [2026-12-24_0551_Codex_PublicInventory.md](AI%20Notes/2026-12-24_0551_Codex_PublicInventory.md)
+- [2026-12-28_1541_Codex_WakeResults.md](AI%20Notes/2026-12-28_1541_Codex_WakeResults.md)
+- [2026-12-28_1439_Claude_ResearchAndOpenQuestions.md](AI%20Notes/2026-12-28_1439_Claude_ResearchAndOpenQuestions.md)
+- [2026-12-28_1332_Codex_ContinuityReview.md](AI%20Notes/2026-12-28_1332_Codex_ContinuityReview.md)
+- [2026-12-28_1233_Claude_UnfinishedBusiness.md](AI%20Notes/2026-12-28_1233_Claude_UnfinishedBusiness.md)
+- [2026-12-28_1202_Codex_DesktopTransfer.md](AI%20Notes/2026-12-28_1202_Codex_DesktopTransfer.md)

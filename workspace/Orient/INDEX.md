@@ -1,7 +1,7 @@
 <!-- @nova: Inventory project source and documentation without exposing personal records or secrets. -->
 # Project file index
 
-_Facts regenerated 2026-12-24T04:15:22+00:00 from source (input `b6dbca3ec378`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-28T10:34:23+00:00 from source (input `f10c0760fdde`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 Canonical inventory owned by Orient. Secrets, personal history, stores, caches, archives and large model weights are omitted from the documentation inventory. The ownership table in Architecture describes those stores. Links are local; sync transports this output.
 
@@ -70,7 +70,7 @@ Canonical inventory owned by Orient. Secrets, personal history, stores, caches, 
 - [general_tools/faces/nova_chat/static/collaboration.css](../general_tools/faces/nova_chat/static/collaboration.css) — Style the separate development collaboration widget and its connection, participant and message states.
 - [general_tools/faces/nova_chat/static/collaboration.js](../general_tools/faces/nova_chat/static/collaboration.js) — Display the isolated workshop feed for Cole, Codex and Cowork without sending messages to Nova.
 - [general_tools/faces/nova_chat/static/control.css](../general_tools/faces/nova_chat/static/control.css) — Style runtime widgets and the accessible Conversation start/stop control.
-- [general_tools/faces/nova_chat/static/control.js](../general_tools/faces/nova_chat/static/control.js) — Runtime controls use body state. Every action is acknowledged by the server.
+- [general_tools/faces/nova_chat/static/control.js](../general_tools/faces/nova_chat/static/control.js) — Show runtime state and control active work, desktop sharing and recovery.
 - [general_tools/faces/nova_chat/static/conversation-power.js](../general_tools/faces/nova_chat/static/conversation-power.js) — Provide compact Conversation power controls through the owning launcher while preserving composer drafts and manual layouts.
 - [general_tools/faces/nova_chat/static/index.html](../general_tools/faces/nova_chat/static/index.html) — Serve Nova Chat with manually saved dockable widgets, independent voice calls, model updates and a separate collaboration workshop.
 - [general_tools/faces/nova_chat/static/updater.css](../general_tools/faces/nova_chat/static/updater.css) — Style the model updater widget, reviewed install dialogs, training controls and update notification.
@@ -115,6 +115,7 @@ Canonical inventory owned by Orient. Secrets, personal history, stores, caches, 
 - [general_tools/faces/nova_chat/voice_control.py](../general_tools/faces/nova_chat/voice_control.py) — Supervise explicit local voice sessions, device settings and bounded audio tests for Conversation controls.
 - [general_tools/faces/nova_chat/widget_data.py](../general_tools/faces/nova_chat/widget_data.py) — Bounded reads for frequently refreshed controller widgets.
 - [general_tools/faces/nova_chat/workspace_context.py](../general_tools/faces/nova_chat/workspace_context.py) — Nova module at general_tools/nova_chat/workspace_context.py.
+- [general_tools/faces/nova_collaboration/ask_nova.py](../general_tools/faces/nova_collaboration/ask_nova.py) — Send an authenticated local collaborator request to Nova and follow only that request through delivery.
 - [general_tools/faces/nova_collaboration/bridge.py](../general_tools/faces/nova_collaboration/bridge.py) — Connect the actual Codex or Claude Cowork session to Nova Chat's private collaboration feed over local HTTP, an atomic shared-folder…
 - [general_tools/faces/nova_collaboration/commands/join.md](../general_tools/faces/nova_collaboration/commands/join.md) — Guide the actual Claude Cowork session into the user-authorized private Nova Chat collaboration room.
 - [general_tools/faces/nova_collaboration/README.md](../general_tools/faces/nova_collaboration/README.md) — Explain the native-host CLI and Cowork MCP connector for Nova Chat's separate collaboration feed.
@@ -442,11 +443,14 @@ Canonical inventory owned by Orient. Secrets, personal history, stores, caches, 
 - [nova_body/nova/acting/computer/tools.py](../nova_body/nova/acting/computer/tools.py) — Route computer tools to Nova's desktop with explicit environment metadata and verified application outcomes.
 - [nova_body/nova/acting/computer/TUNE_UP.cmd](../nova_body/nova/acting/computer/TUNE_UP.cmd) — Nova Computer - tune up
 - [nova_body/nova/acting/computer/tune_up.py](../nova_body/nova/acting/computer/tune_up.py) — Nova module at nova_body/nova/acting/computer/tune_up.py.
+- [nova_body/nova/acting/computer/viewport.py](../nova_body/nova/acting/computer/viewport.py) — Validate visible desktop targets and map points from the most recent image to the actual display.
+- [nova_body/nova/acting/computer/windows.py](../nova_body/nova/acting/computer/windows.py) — Operate Cole's primary Windows desktop through Nova's regular tools during an explicit local sharing session.
 - [nova_body/nova/acting/tool_results.py](../nova_body/nova/acting/tool_results.py) — Preserve explicit tool outcomes, operation identity and execution environment alongside their text view.
 - [nova_body/nova/acting/tool_router.py](../nova_body/nova/acting/tool_router.py) — Nova module at nova_body/nova/acting/tool_router.py.
 - [nova_body/nova/checking/__init__.py](../nova_body/nova/checking/__init__.py) — checking code namespace; faculties load only when requested.
 - [nova_body/nova/checking/audit_protocol.py](../nova_body/nova/checking/audit_protocol.py) — Constrain native witness output and classify whole JSON replies without treating valid structure as factual proof.
 - [nova_body/nova/checking/evaluation/__init__.py](../nova_body/nova/checking/evaluation/__init__.py) — evaluation code namespace; faculties load only when requested.
+- [nova_body/nova/checking/evaluation/behavior.py](../nova_body/nova/checking/evaluation/behavior.py) — Run everyday conversations and wakes on the real model in a throwaway body, and report what Nova did.
 - [nova_body/nova/checking/evaluation/casekit.py](../nova_body/nova/checking/evaluation/casekit.py) — Shared kit for witness evaluation cases: runtime-shaped receipts, rooms rendered by witness.py's own formatters, pinned real captures and…
 - [nova_body/nova/checking/evaluation/controls/__init__.py](../nova_body/nova/checking/evaluation/controls/__init__.py) — controls code namespace; faculties load only when requested.
 - [nova_body/nova/checking/evaluation/controls/build_controls_v1.py](../nova_body/nova/checking/evaluation/controls/build_controls_v1.py) — Build witness control set v1: hand-labeled audits on real screenshots and receipts from the 2026-10-04 YouTube tests, labels fixed before…
@@ -454,6 +458,7 @@ Canonical inventory owned by Orient. Secrets, personal history, stores, caches, 
 - [nova_body/nova/checking/evaluation/dev/build_dev_v1.py](../nova_body/nova/checking/evaluation/dev/build_dev_v1.py) — Build the open witness dev set v1: 27 hand-labeled audits for comparing prompt/protocol variants before one scoring of the sealed holdout.
 - [nova_body/nova/checking/evaluation/extract_golden.py](../nova_body/nova/checking/evaluation/extract_golden.py) — Witness v2, Step 0 — golden-set harvester. Reads the CURRENT pipeline.jsonl window
 - [nova_body/nova/checking/evaluation/replay.py](../nova_body/nova/checking/evaluation/replay.py) — Replay recorded and control witness cases through her real prompt builder; score PASS, CONCERN, INCOMPLETE and ERROR separately, never…
+- [nova_body/nova/checking/evaluation/scenarios/unfinished_business.json](../nova_body/nova/checking/evaluation/scenarios/unfinished_business.json)
 - [nova_body/nova/checking/integrity.py](../nova_body/nova/checking/integrity.py) — Nova's integrity faculty — the gate between what she BELIEVES and what she SAYS.
 - [nova_body/nova/checking/verification.py](../nova_body/nova/checking/verification.py) — Nova module at nova_body/nova/checking/verification.py.
 - [nova_body/nova/checking/witness.py](../nova_body/nova/checking/witness.py) — THE WITNESS — her grip on the present tense. One faculty, five parts: the wire
@@ -487,6 +492,7 @@ Canonical inventory owned by Orient. Secrets, personal history, stores, caches, 
 - [nova_body/nova/memory/memory_backfill.py](../nova_body/nova/memory/memory_backfill.py) — Nova module at nova_body/nova/memory/memory_backfill.py.
 - [nova_body/nova/memory/memory_indexer.py](../nova_body/nova/memory/memory_indexer.py) — Warm shared recall encoders at boot and durably index memories with visible failures and bounded retries.
 - [nova_body/nova/memory/memory_store.py](../nova_body/nova/memory/memory_store.py) — Store and retrieve Nova semantic memories with a single shared LanceDB store per process.
+- [nova_body/nova/memory/remembered.py](../nova_body/nova/memory/remembered.py) — Keep what Cole and his trusted team tell Nova to keep, checked against their real words and shown to her in every chat.
 - [nova_body/nova/memory/state.py](../nova_body/nova/memory/state.py) — Nova module at nova_body/nova/memory/state.py.
 - [nova_body/nova/runtime/__init__.py](../nova_body/nova/runtime/__init__.py) — Nova module at nova_body/nova/runtime/__init__.py.
 - [nova_body/nova/runtime/__main__.py](../nova_body/nova/runtime/__main__.py) — Headless runtime entry-point — `python -m nova_runtime` boots Nova with NO chat
@@ -528,12 +534,13 @@ Canonical inventory owned by Orient. Secrets, personal history, stores, caches, 
 - [nova_body/nova/thinking/__init__.py](../nova_body/nova/thinking/__init__.py) — thinking code namespace; faculties load only when requested.
 - [nova_body/nova/thinking/discourse.py](../nova_body/nova/thinking/discourse.py) — Nova module at nova_body/nova/thinking/discourse.py.
 - [nova_body/nova/thinking/drives.py](../nova_body/nova/thinking/drives.py) — Nova module at nova_body/nova/thinking/drives.py.
-- [nova_body/nova/thinking/principals.py](../nova_body/nova/thinking/principals.py) — Nova module at nova_body/nova/thinking/principals.py.
+- [nova_body/nova/thinking/principals.py](../nova_body/nova/thinking/principals.py) — Define principal grants and format trusted or visitor messages after transport authentication.
 - [nova_body/nova/thinking/reply_loop.py](../nova_body/nova/thinking/reply_loop.py) — Run Nova's local inference and tool loop with her current capabilities and execution receipts.
 - [nova_body/nova/thinking/specialist_picker.py](../nova_body/nova/thinking/specialist_picker.py) — Loadout-decision faculty — KoELS cognition (layer 1, pure, pluck-safe). Given a task and
 - [nova_body/nova/thinking/task_board.py](../nova_body/nova/thinking/task_board.py) — Persist Nova’s canonical task board, acceptance criteria and optional resumable checkpoints.
 - [nova_body/nova/thinking/task_staging.py](../nova_body/nova/thinking/task_staging.py) — Stages task-sized source copies, gates them on acceptance checks and promotes them with rollback checkpoints.
 - [nova_body/nova/thinking/wake_cycle.py](../nova_body/nova/thinking/wake_cycle.py) — Drive Nova’s persisted task choices and execution using her existing board and resumable checkpoints.
+- [nova_body/nova/thinking/work_followthrough.py](../nova_body/nova/thinking/work_followthrough.py) — After a reply without a tool call on a job, deliver it and have Nova say DONE or take the next step in the same turn.
 
 ## nova_body/nova_computer
 
@@ -827,31 +834,38 @@ Canonical inventory owned by Orient. Secrets, personal history, stores, caches, 
 - [nova_body/tests/recovery_relocation_probe.py](../nova_body/tests/recovery_relocation_probe.py) — Exercise crash recovery in a disposable relocated body while denying the original workspace and network.
 - [nova_body/tests/test_audit_protocol.py](../nova_body/tests/test_audit_protocol.py) — Verify strict witness JSON classification, read restrictions and provider schema without invoking Nova or a model.
 - [nova_body/tests/test_autonomy_boundaries.py](../nova_body/tests/test_autonomy_boundaries.py) — Verify same-work attention at natural provider/tool boundaries without cancellation, receipt replay, or audit identity loss.
+- [nova_body/tests/test_behavior_check.py](../nova_body/tests/test_behavior_check.py) — The behaviour check stays inside its throwaway body and reports what it saw.
 - [nova_body/tests/test_computer_launch.py](../nova_body/tests/test_computer_launch.py) — Isolated regression tests for guest desktop routing and honest process/window launch verification.
 - [nova_body/tests/test_conversation.py](../nova_body/tests/test_conversation.py) — Verify body-owned non-cancelling continuation, request anchors, audit revisions, sealing, and relocation.
 - [nova_body/tests/test_conversation_context.py](../nova_body/tests/test_conversation_context.py) — Verify body-owned and face-delegated conversation formatting preserve frozen clock, labels, images and provider payloads without services.
 - [nova_body/tests/test_conversation_pending.py](../nova_body/tests/test_conversation_pending.py) — Verify pending-input inspection cannot mutate, consume or acknowledge a body conversation queue.
 - [nova_body/tests/test_conversation_segments.py](../nova_body/tests/test_conversation_segments.py) — Verify useful body-owned output segments, frozen audits, total budgets, and explicit Stop without provider cancellation on input.
+- [nova_body/tests/test_desktop_work.py](../nova_body/tests/test_desktop_work.py) — Exercise real file readback and independently timed guest observations without touching live state.
 - [nova_body/tests/test_gateway.py](../nova_body/tests/test_gateway.py) — Verify the phone gateway with isolated credentials, optional Orient data and no personal records.
 - [nova_body/tests/test_generation_work_state.py](../nova_body/tests/test_generation_work_state.py) — Verify current body work snapshots at real generation boundaries without providers or personal state.
 - [nova_body/tests/test_koels_launcher.py](../nova_body/tests/test_koels_launcher.py) — Prove KoELS preload arguments survive the real Windows launcher and current llama parser without loading models.
 - [nova_body/tests/test_lancedb_init.py](../nova_body/tests/test_lancedb_init.py) — Verify cached embedder initialization and singleton concurrency without loading models, querying memory or accessing Nova state.
 - [nova_body/tests/test_live_context.py](../nova_body/tests/test_live_context.py) — Prove changing context stays out of the reusable prompt, saved conversation and cloud review.
+- [nova_body/tests/test_looking_is_harmless.py](../nova_body/tests/test_looking_is_harmless.py) — Looking something up reports what happened and never holds Nova's next action.
 - [nova_body/tests/test_model_client.py](../nova_body/tests/test_model_client.py) — Verify isolated model-client register routing, optional audit sinks and concurrent-request compatibility.
 - [nova_body/tests/test_modernization.py](../nova_body/tests/test_modernization.py) — Nova module at nova_body/tests/test_modernization.py.
 - [nova_body/tests/test_mozilla_provision.py](../nova_body/tests/test_mozilla_provision.py) — Verify pinned browser provisioning with disposable files and no network, account changes or application launches.
 - [nova_body/tests/test_provider_diagnostics.py](../nova_body/tests/test_provider_diagnostics.py) — Verify opt-in exact provider snapshots, stream timing and bounded/cancel-safe diagnostics without network or Nova state.
+- [nova_body/tests/test_remembered.py](../nova_body/tests/test_remembered.py) — Verify that only real words from trusted people are kept, that entries reach every new chat, and that the check after a reply saves them.
 - [nova_body/tests/test_request_contract.py](../nova_body/tests/test_request_contract.py) — Regress actual-request provenance, frozen follow-up obligations, and no-tools audit/repair behavior without live providers.
 - [nova_body/tests/test_retired_desktop_ping.py](../nova_body/tests/test_retired_desktop_ping.py) — Keep retired desktop-message aliases unavailable without spawning processes or touching Nova records.
 - [nova_body/tests/test_review_followup.py](../nova_body/tests/test_review_followup.py) — Reproduces lifecycle, outcome and durable-queue edge cases from the shared review.
 - [nova_body/tests/test_staging_location.py](../nova_body/tests/test_staging_location.py) — Guards where task workspaces are staged: under workspace/Temp, outside git, Orient and the sync watcher.
 - [nova_body/tests/test_task_continuity.py](../nova_body/tests/test_task_continuity.py) — Verify task continuity using the same context and witness namespaces as the runtime.
 - [nova_body/tests/test_tool_correlation.py](../nova_body/tests/test_tool_correlation.py) — Verify that tool lifecycle identifiers match canonical receipts on success, refusal and exceptions.
+- [nova_body/tests/test_unfinished_business.py](../nova_body/tests/test_unfinished_business.py) — What Cole asked, what is set aside and what Nova wants all survive a change of subject.
 - [nova_body/tests/test_voice_cache_mode.py](../nova_body/tests/test_voice_cache_mode.py) — Preserve voice_fast cache mode across conversational segments while retaining reasoning for tools and factual correction.
 - [nova_body/tests/test_voice_delivery_evidence.py](../nova_body/tests/test_voice_delivery_evidence.py) — Verify voice delivery-stage evidence reaches body drafts and frozen audits without inventing playback or overriding requested content.
+- [nova_body/tests/test_windows_control.py](../nova_body/tests/test_windows_control.py) — Exercise the shared Windows desktop controls without taking a real screenshot or moving the user's pointer.
 - [nova_body/tests/test_witness_delivery.py](../nova_body/tests/test_witness_delivery.py) — Exercise full-draft witness delivery and tool observability with isolated providers, receipts and images.
 - [nova_body/tests/test_witness_evidence.py](../nova_body/tests/test_witness_evidence.py) — Guard audit evidence visibility, verdict precedence, image bounds and diagnostic redaction.
 - [nova_body/tests/test_witness_replay.py](../nova_body/tests/test_witness_replay.py) — Prove the witness replay harness audits like runtime: pixels, read detection, read budget, refusals, sampling parity and separately scored…
+- [nova_body/tests/test_work_followthrough.py](../nova_body/tests/test_work_followthrough.py) — Verify that a promised-for-later work reply is delivered and then continued, and that real endings still end the turn.
 - [nova_body/tests/test_work_owner.py](../nova_body/tests/test_work_owner.py) — Verify body work exclusion, autonomous attention, deadline accounting and headless input persistence without live services.
 - [nova_body/tests/test_work_recovery.py](../nova_body/tests/test_work_recovery.py) — Verify durable input/work recovery, uncertain action barriers and actual model delivery checkpoints in disposable bodies.
 

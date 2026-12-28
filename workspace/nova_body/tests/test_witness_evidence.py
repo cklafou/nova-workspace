@@ -1,5 +1,5 @@
-# Last updated: 2026-10-05 21:27:11
 # @nova: Guard audit evidence visibility, verdict precedence, image bounds and diagnostic redaction.
+# Last updated: 2026-10-05 21:27:11
 import sys
 import json
 from pathlib import Path
@@ -35,12 +35,26 @@ class EvidenceTests(unittest.TestCase):
         self.assertIn('cannot open display',self.prompt(ToolResult('',status='failed',exit_code=1,stderr='cannot open display')))
 
     def test_output_budget_discloses_omissions_and_retains_tail(self):
-        text='BEGIN'+('x'*6000)+'ACTUAL END'
+        text='BEGIN'+('x'*9000)+'ACTUAL END'
         p=self.prompt(ToolResult(text))
         self.assertIn('BEGIN',p)
         self.assertIn('ACTUAL END',p)
-        self.assertIn('OUTPUT TRUNCATED',p)
-        self.assertNotIn('x'*6000,p)
+        self.assertIn('THIS AUDIT COPY IS SHORTENED',p)
+        self.assertIn(f'Original length {len(observation_text(ToolResult(text))):,} characters',p)
+        self.assertNotIn('x'*9000,p)
+
+    def test_a_file_she_read_in_full_reaches_the_audit_whole(self):
+        # 2026-12-27: a 5,852-character file was cut to 2,400 here, and she was told she had not read it.
+        text='BEGIN'+('y'*5840)+'ACTUAL END'
+        short=[('list_dir',{},'ok')]*12
+        p=witness.render_audit_receipts(short+[('read_file',{},text)])
+        self.assertIn(text,p)
+        self.assertNotIn('SHORTENED',p)
+
+    def test_long_receipts_share_the_total(self):
+        p=witness.render_audit_receipts([('read_file',{},'z'*20000)]*6+[('list_dir',{},'ok')]*6)
+        self.assertLess(len(p),24000+1000)
+        self.assertEqual(p.count('SHORTENED'),6)
 
     def test_every_verdict_tag_takes_precedence_over_quoted_tool_json(self):
         for tag in ('PASS','CONCERN','REWRITE','INCOMPLETE','ERROR'):
@@ -52,6 +66,16 @@ class EvidenceTests(unittest.TestCase):
     def test_real_fenced_request_remains_a_request(self):
         call,_=witness.find_audit_tool_call('```json\n{"tool":"read_file","args":{"path":"x"}}\n```')
         self.assertEqual(call['tool'],'read_file')
+
+    def test_auditor_is_told_when_no_picture_reached_her(self):
+        # Her real 05:47 reply on 2026-12-27, after a turn whose only tool measured two files.
+        draft='I can see my own face on screen now, the dark hair, the blue eyes.'
+        tools=[('computer_exec',{},'34 size (108, 46) alpha_bbox (2, 2, 106, 45)')]
+        text=lambda **k: str([m['content'] for m in witness.build_witness(draft,tools,**k)])
+        self.assertIn('NO PICTURE REACHED NOVA',text())
+        frame=[{'label':'Screenshot from computer_look','url':'data:image/png;base64,AA=='}]
+        for shown in (dict(visual_evidence=frame),dict(has_image=True),dict(omitted_images=2)):
+            self.assertNotIn('NO PICTURE REACHED NOVA',text(**shown),shown)
 
     def test_user_and_tool_images_share_the_same_cap(self):
         frames=[{'label':str(i),'url':'data:image/png;base64,AA=='} for i in range(9)]

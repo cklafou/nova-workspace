@@ -1,5 +1,5 @@
-_NOVA_WORKSPACE_ROOT = next((_p for _p in __import__("pathlib").Path(__file__).resolve().parents if (_p / "nova_body" / "nova_paths.py").is_file()), __import__("pathlib").Path(__file__).resolve().parents[4])
 # @nova: Verify model-off controller launch and prevent chat-only messages from reaching Nova's body.
+_NOVA_WORKSPACE_ROOT = next((_p for _p in __import__("pathlib").Path(__file__).resolve().parents if (_p / "nova_body" / "nova_paths.py").is_file()), __import__("pathlib").Path(__file__).resolve().parents[4])
 # Last updated: 2026-10-06 03:19:20
 import ast
 import asyncio
@@ -33,12 +33,13 @@ class ChatOnlyTests(unittest.TestCase):
         scheduled = []
         rt = Mock()
         fake_async = types.SimpleNamespace(ensure_future=scheduled.append)
-        ns = {"CHAT_ONLY": True, "asyncio": fake_async, "_rt": rt,
+        ns = {"CHAT_ONLY": True, "asyncio": fake_async, "_rt": rt, "atlas_trace": Mock(),
               "_start_updater_check": Mock(), "_stop_updater_check": AsyncMock(),
               "_voice_controller": types.SimpleNamespace(close=AsyncMock())}
         extract(SERVER, {"startup_event", "shutdown_event"}, ns)
         asyncio.run(ns["startup_event"]())
         asyncio.run(ns["shutdown_event"]())
+        ns["atlas_trace"].calls.close.assert_called_once_with()
         self.assertEqual(scheduled, [])
         self.assertEqual(rt.mock_calls, [])
         ns["_start_updater_check"].assert_called_once()

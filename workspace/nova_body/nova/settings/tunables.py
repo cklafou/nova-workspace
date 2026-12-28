@@ -51,7 +51,7 @@ REGISTRY: dict = {
         "label": "Time per autonomous wake",
         "desc": "Seconds available to reflect, decide and execute before retaining progress and resting."},
     "witness_receipt_chars": {
-        "default": 2400, "type": "int", "min": 400, "max": 12000, "category": "Witness",
+        "default": 8000, "type": "int", "min": 400, "max": 12000, "category": "Witness",
         "label": "Output characters per audit receipt",
         "desc": "Keep compact status plus output head/tail; omitted output is explicitly marked."},
     "witness_total_receipt_chars": {

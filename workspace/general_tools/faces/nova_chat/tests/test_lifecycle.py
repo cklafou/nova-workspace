@@ -1,7 +1,7 @@
+# @nova: Exercise real Nova lifecycle HTTP routes with a fake launcher and isolated updater job manager.
 _NOVA_WORKSPACE_ROOT = next((_p for _p in __import__("pathlib").Path(__file__).resolve().parents if (_p / "nova_body" / "nova_paths.py").is_file()), __import__("pathlib").Path(__file__).resolve().parents[4])
 __import__("sys").path.append(str(_NOVA_WORKSPACE_ROOT)) if str(_NOVA_WORKSPACE_ROOT) not in __import__("sys").path else None
 # Last updated: 2026-10-06 03:19:20
-# @nova: Exercise real Nova lifecycle HTTP routes with a fake launcher and isolated updater job manager.
 import asyncio
 import ast
 import json
@@ -165,7 +165,7 @@ class ServerTransitionTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_transition_blocks_new_body_actions_but_keeps_collaboration_and_status(self):
         ns = self.extract({'_chat_only_blocks', '_auth_gate'}, {
-            'CHAT_ONLY': False, 'Request': object, 'JSONResponse': JSONResponse,
+            'CHAT_ONLY': False, 'Request': object, 'JSONResponse': JSONResponse, 'atlas_trace': Mock(),
             '_nova_lifecycle': types.SimpleNamespace(pending=True), '_LOCAL_HOSTS': {'127.0.0.1'}})
         next_handler = AsyncMock(return_value=JSONResponse({'ok': True}))
         for path in ['/api/wake', '/api/runtime/resume', '/nova-message', '/api/llama/start', '/sessions/new']:

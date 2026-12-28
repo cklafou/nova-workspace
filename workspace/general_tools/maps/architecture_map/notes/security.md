@@ -64,6 +64,13 @@ Loopback alone does not keep web pages out: a page open in a browser on this PC 
 2. **`/ws` needs a credential** that is new for each worker. The page, Observatory's server and local
    programs fetch it from `/api/local/ws-ticket`; no history is sent without it.
 
+3. **Collaborator identity.** The local page can use the active saved Cowork Claude, GPT Astra
+   or Codex profile. Native peers on the ticketed socket supply their own collaboration credential
+   with an exact peer identity. A bare collaborator name in a native message grants no tools.
+   Codex aliases Astra. Both Astra and Claude have every trusted capability. Visitor turns queue
+   separately and the body enforces the admission flag through steering and recovery.
+   Profiles on this local PC are a convenience for Cole, not isolation between operating-system users.
+
 Local programs without an `Origin` are trusted, so the limits above stop web pages, not software running
 as Cole. Omitting the speaker name on `/ws` still means the active user, normally Cole.
 

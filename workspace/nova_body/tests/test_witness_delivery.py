@@ -1,5 +1,5 @@
-# Last updated: 2026-10-05 21:36:15
 # @nova: Exercise full-draft witness delivery and tool observability with isolated providers, receipts and images.
+# Last updated: 2026-10-05 21:36:15
 import asyncio
 import copy
 from contextlib import ExitStack
@@ -14,8 +14,10 @@ from unittest.mock import patch
 
 BODY = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BODY))
-from nova.checking import witness
+from nova.checking import integrity, witness  # load both before isolating log_writer
 from nova.runtime import operations
+from nova.thinking.work_followthrough import ASK
+from nova.memory.remembered import QUESTION
 from nova.acting.tool_results import ToolResult
 
 # Nova's log module creates session folders on import; use an inert logger while
@@ -94,6 +96,12 @@ class DeliveryTests(unittest.IsolatedAsyncioTestCase):
             if isinstance(value, BaseException):
                 raise value
             return value
+        if messages[-1].get('content') == QUESTION:
+            answer = getattr(self, 'keep_answer', 'NONE')  # test_remembered covers this private question
+            return answer
+        if not self.generations and any(m.get('content') == ASK for m in messages[-3:]):
+            await on_token('DONE')  # the scripted job is over; test_work_followthrough covers the question
+            return 'DONE'
         self.main_calls.append(copy.deepcopy(messages))
         value = self.generations.pop(0)
         await on_token(value)
@@ -116,6 +124,71 @@ class DeliveryTests(unittest.IsolatedAsyncioTestCase):
 
     def stages(self):
         return [e['stage'] for e in self.events]
+
+    async def test_simulated_receipt_cannot_dispatch_or_pass_as_evidence(self):
+        phantom = "[`computer_look` resulted in 130 bytes.]"
+        self.generations = [phantom + "\n" + call("write_file", path="must-not-run"),
+                            call("read_file", path="real"), "The actual read succeeded. Here is my report."]
+        self.verdicts = ["PASS"]
+        await self.run_turn()
+        self.assertEqual([t for t, _, _ in self.tools], ["read_file"])
+        self.assertIn("unverified_tool_output", self.stages())
+        self.assertNotIn(phantom, text_of(self.main_calls[1]))
+        self.assertNotIn("resulted in", self.done[0])
+        self.assertNotIn(phantom, text_of(self.audit_calls[0][0]))
+
+    async def test_generated_receipt_after_real_tool_is_rejected_without_replay(self):
+        self.generations = [call("read_file", path="one"),
+                            "[`run_command` resulted in 150 bytes.]\nBuild passed.",
+                            "Only the source was read. Build status remains unknown."]
+        self.verdicts = ["PASS"]
+        await self.run_turn()
+        self.assertEqual(len(self.tools), 1)
+        self.assertNotIn("Build passed", self.done[0])
+        self.assertNotIn("Build passed", text_of(self.audit_calls[0][0]))
+
+    async def test_bounds_do_not_substantiate_a_live_screen_before_edit(self):
+        self.generations = [call("computer_exec", command="measure"),
+                            "I can see the window on screen now.\n" + call("write_file", path="unverified"),
+                            "I measured the image dimensions only."]
+        self.results = [ToolResult("108x46")]
+        self.verdicts = ["PASS"]
+        await self.run_turn()
+        self.assertEqual([item[0] for item in self.tools], ["computer_exec"])
+        self.assertNotIn("on screen now", self.done[0])
+        self.assertIn("unverified_tool_output", self.stages())
+
+    async def test_returned_screen_pixels_allow_a_live_description(self):
+        view = ToolResult("Host capture", environment={"target":"windows_host"})
+        view.frames = [b"fixture pixels"]
+        self.generations = [call("computer_look", target="host"), "I can see the window on screen now."]
+        self.results = [view]
+        self.verdicts = ["PASS"]
+        await self.run_turn()
+        self.assertIn("on screen now", self.done[0])
+        self.assertNotIn("unverified_tool_output", self.stages())
+
+    def test_screen_claim_is_distinct_from_plans_and_quoted_source(self):
+        self.assertTrue(nova._LIVE_SCREEN_CLAIM.search("I can see my own face on screen now."))
+        self.assertTrue(nova._LIVE_SCREEN_CLAIM.search("My screen now shows the editor."))
+        for text in ("I can't see the screen.", "I can see if it would fit on screen.",
+                     'The string is "I can see a button on screen".', "I can see why that failed."):
+            self.assertIsNone(nova._LIVE_SCREEN_CLAIM.search(text))
+
+    def test_source_edit_keeps_unbalanced_braces_inside_strings(self):
+        args = dict(path="main.js", target_content='  } // "end"', replacement_content='} else { // "{"')
+        for sample in (call("replace_file_content", **args),
+                       '{"tool":"replace_file_content", '+json.dumps(args)+'}'):
+            proposal, _ = nova._find_tool_call(sample)
+            self.assertEqual(proposal["args"], args)
+
+    def test_display_receipts_filtered_from_history_only(self):
+        raw = "[`computer_action` resulted in 0 bytes.]"
+        records = [dict(role=r, content=raw) for r in ("user", "assistant")]
+        cleaned = nova._model_history(records)
+        self.assertEqual(cleaned[0]["content"], raw)
+        self.assertEqual(cleaned[1]["content"], "")
+        self.assertEqual(records[1]["content"], raw)
 
     async def test_whole_delivered_candidate_and_correlated_tool_evidence(self):
         prefix = 'EARLIER CLAIM: the browser was already playing a video.'

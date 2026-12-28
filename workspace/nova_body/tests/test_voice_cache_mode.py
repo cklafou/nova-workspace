@@ -10,6 +10,7 @@ BODY = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BODY))
 import test_witness_delivery as fixture
 from test_witness_delivery import nova, Transcript, call, text_of
+from nova.memory.remembered import QUESTION
 from nova.runtime.model.model_calls import ModelClient
 from nova.runtime.conversation import ActiveTurn
 
@@ -28,7 +29,7 @@ class VoiceCacheModeTests(unittest.IsolatedAsyncioTestCase):
     async def run_voice(self, *, register='voice_fast', turn=None, provider_hook=None):
         modes, segments = [], []
         async def provider(messages, on_token, **kwargs):
-            if not kwargs.get('preserve_messages'):
+            if not kwargs.get('preserve_messages') and messages[-1].get('content') != QUESTION:
                 modes.append(kwargs['enable_thinking'])
             if provider_hook is not None:
                 await provider_hook(messages, kwargs)

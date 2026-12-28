@@ -1,4 +1,4 @@
-/* Runtime controls use body state. Every action is acknowledged by the server. */
+/* @nova: Show runtime state and control active work, desktop sharing and recovery. */
 window.mountNovaControl = function(root) {
   const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
   root.classList.add('nc-control');
@@ -21,6 +21,21 @@ window.mountNovaControl = function(root) {
   button('Stop current work',async()=>{const d=await post('/stop');notice.textContent=d.stopped?'Work stopped. Progress is retained.':'Stop requested; some work is still stopping.';});
   button('Pause autonomy',()=>post('/api/runtime/pause'));
   button('Resume autonomy',()=>post('/api/runtime/resume'));
+  const sharing=el('div',null,'ncr-actions');
+  root.insertBefore(sharing,facts);
+  const share=button('Share Windows',async()=>{
+    if(window.confirm('Let Nova see and operate the primary Windows screen for this session? Use Ctrl+Alt+F12 or Stop sharing Windows to take it back.')){
+      await post('/api/computer/windows',{enabled:true});
+    }
+  },sharing);
+  const stop=button('Stop sharing Windows',async()=>{
+    await post('/api/computer/windows',{enabled:false});
+    notice.textContent='Windows sharing is off.';
+  },sharing);
+  stop.style.cssText='background:#822536;color:white;font-weight:700';
+  const shortcut=el('strong','Windows shared · Ctrl+Alt+F12 stops input and capture');
+  sharing.append(shortcut);
+  share.hidden=stop.hidden=shortcut.hidden=true;
   button('Take VM control',()=>post('/api/computer/handoff',{owner:'human'}));
   button('Return VM control',()=>post('/api/computer/handoff',{owner:'nova'}));
   button('Retry memory writes',()=>post('/api/runtime/retry-memory'));
@@ -34,6 +49,9 @@ window.mountNovaControl = function(root) {
       const active=d.operations||[];
       state.textContent=active.length?'Working · '+active.map(x=>x.label).join(', '):d.paused?'Stopped':d.autonomy_enabled?'Autonomy ready':'Autonomy paused';
       detail.textContent=(d.focus?'Focus '+d.focus:'No active focus')+' · '+d.budget_seconds+' second wake budget';
+      const windows=d.computer?.windows;
+      share.hidden=!windows?.available || windows.enabled;
+      stop.hidden=shortcut.hidden=!windows?.enabled;
       facts.replaceChildren();
       const counts=c=>{const labels={pending:'waiting',leased:'in progress',failed:'need attention',done:'completed'};return Object.entries(c||{}).filter(([,v])=>v).map(([k,v])=>v+' '+(labels[k]||k)).join(' · ')||'Nothing waiting';};
       for(const [label,value] of [

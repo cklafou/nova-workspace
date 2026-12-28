@@ -223,7 +223,7 @@ _RECURSIVE_HINTS = ("-recurse", "get-childitem -r", "gci -r", "dir /s",
                     "select-string", "ls -r", "findstr /s")
 
 
-def _timeout_help(command: str) -> str:
+def _timeout_help(command: str, timeout: int = 30) -> str:
     """A timeout that explains ITSELF. (2026-07-19, from a live failure.)
 
     ── WHAT HAPPENED ────────────────────────────────────────────────────────────────────
@@ -244,7 +244,7 @@ def _timeout_help(command: str) -> str:
     """
     cmd = (command or "").lower()
     looks_recursive = any(h in cmd for h in _RECURSIVE_HINTS)
-    msg = ["ERROR: Command timed out after 30 seconds. Partial output is preserved below. "
+    msg = [f"ERROR: Command timed out after {timeout} seconds. Partial output is preserved below. "
            "It may already have changed files or other state; timeout does not undo those changes."]
     if looks_recursive:
         msg.append(
@@ -255,7 +255,7 @@ def _timeout_help(command: str) -> str:
             msg.append(f"  - {name:<22} {why}")
         msg.append(
             "\nA recursive Select-String/Get-ChildItem from the root will try to read all of it — "
-            "including grepping multi-gigabyte binaries — and can never finish in 30s. This is NOT "
+            "including grepping multi-gigabyte binaries — and may take a very long time. This is NOT "
             "PowerShell refusing to do two things at once, and it is not your judgement being bad.")
         msg.append(
             "\nDO THIS INSTEAD — scope it to where you actually live:\n"
@@ -272,7 +272,7 @@ def _timeout_help(command: str) -> str:
     return "\n".join(msg)
 
 
-def run_command(command: str, cwd: str = "") -> str:
+def run_command(command: str, cwd: str = "", timeout: int = 30) -> str:
     """Run a command in Windows PowerShell, anywhere on the machine.
 
     2026-07-19: no longer jailed to the workspace. `cwd` defaults to the workspace (so her
@@ -280,10 +280,17 @@ def run_command(command: str, cwd: str = "") -> str:
     C:\\Users\\lafou\\ComfyUI, another project, wherever the job actually is. The only refusal
     left is _catastrophic(): irreversible machine-destroying operations. See the note above it.
     """
+    def unstarted(text, *, status):
+        return ToolResult(text, status=status, environment={"target":"windows_host",
+                          "shell":"powershell", "dispatch":"not_started"})
+    if not isinstance(command, str) or not command.strip():
+        return unstarted("Provide a nonempty command in args.command. Nothing ran.", status="failed")
+    if type(timeout) is not int or not 1 <= timeout <= 600:
+        return unstarted("Use timeout 1 to 600 seconds.", status="failed")
     _why = _catastrophic(command)
     if _why:
         return (
-            ToolResult(f"REFUSED: that command would perform {_why}, which is instant and irreversible.\n"
+            unstarted(f"REFUSED: that command would perform {_why}, which is instant and irreversible.\n"
             f"This is not the old workspace sandbox — that's gone, and you can reach the whole "
             f"machine now, including deleting files and editing things outside your folder. This "
             f"is the much shorter list: operations that would destroy Cole's computer (and you "
@@ -293,7 +300,7 @@ def run_command(command: str, cwd: str = "") -> str:
         )
     _sw = _sealed_cmd(command)
     if _sw:
-        return ToolResult(_sw, status="refused")
+        return unstarted(_sw, status="refused")
     if not cwd:
         working_dir = WORKSPACE_ROOT
     else:
@@ -301,11 +308,11 @@ def run_command(command: str, cwd: str = "") -> str:
         working_dir = (path_candidate if path_candidate.is_absolute()
                        else (WORKSPACE_ROOT / cwd)).resolve()
         if not working_dir.is_dir():
-            return (ToolResult(f"ERROR: cwd '{cwd}' is not a directory that exists. Relative paths resolve "
-                    f"against your workspace; absolute paths anywhere on the machine are fine "
+            return (unstarted(f"ERROR: cwd '{cwd}' is not a directory that exists. Omit cwd for your workspace "
+                    f"({WORKSPACE_ROOT}). Absolute paths anywhere on the machine are fine "
                     r"(e.g. C:\Users\lafou\ComfyUI).", status="failed"))
     if _sealed_path(working_dir):
-        return ToolResult(_SEAL_MSG, status="refused")
+        return unstarted(_SEAL_MSG, status="refused")
 
     try:
         # Run subprocess with a reasonable timeout to prevent hanging the infinite loop
@@ -325,14 +332,18 @@ def run_command(command: str, cwd: str = "") -> str:
             _si.wShowWindow = subprocess.SW_HIDE
         result = run_process(
             ["powershell", "-NoProfile", "-NonInteractive", "-Command", command],
-            cwd=working_dir, timeout=30, startupinfo=_si,
+            cwd=working_dir, timeout=timeout, startupinfo=_si,
         )
         output = (result["stdout"] + "\n" + result["stderr"]).strip()
         if result["status"] == "succeeded":
-            text = "[Command Successfully Executed]\nOutput:\n" + output
+            # A PowerShell pipeline can exit zero after a nonterminating error.
+            # Preserve behavior and stderr, but do not describe the job as successful.
+            heading = ("[Exit 0 with stderr. Check diagnostics and verify the result.]"
+                       if result["stderr"].strip() else "[Command exited 0]")
+            text = heading + "\nOutput:\n" + output
             text += _silent_miss_caution(command, output)
         elif result["status"] == "timed_out":
-            text = _timeout_help(command) + "\nPartial output:\n" + output
+            text = _timeout_help(command, timeout) + "\nPartial output:\n" + output
         elif result["status"] == "cancelled":
             text = "[Command cancelled; partial changes may remain]\n" + output
         else:
@@ -398,8 +409,48 @@ def _orient(target, path: str) -> str:
         return ""
 
 
-def read_file(path: str) -> str:
-    """Read a file's contents safely."""
+READ_PAGE = 23000  # one tool result holds 24,000 chars (reply_loop._PER_MSG_MAX_CHARS), heading included
+
+
+def _page(text, start_line=None, lines=None):
+    """A long file one part at a time, and always marked as a part.
+
+    2026-12-27: a long read was cut to its first 24,000 characters. Nova read the July lines at the top of
+    her 850 KB action log and said she had done nothing since July. Her witness made the same mistake.
+    """
+    if start_line is None and lines is None and len(text) <= READ_PAGE:
+        return text
+    rows = text.removesuffix("\n").split("\n")
+    total = len(rows)
+    first = int(start_line or 1)
+    from_end = first < 0
+    first = max(0, total + first) if from_end else first - 1
+    if first >= total:
+        return f"[This file has {total} lines. There is no line {first + 1}.]"
+    last = min(total, first + max(1, int(lines))) if lines else total
+    # Counting from the end keeps the newest lines when they don't all fit.
+    order = range(last - 1, first - 1, -1) if from_end else range(first, last)
+    shown, size = [], 0
+    for i in order:
+        size += len(rows[i]) + 1
+        if shown and size > READ_PAGE:
+            break
+        shown.append(i)
+    low, high = min(shown), max(shown)
+    body = "\n".join(rows[low:high + 1])
+    if len(body) > READ_PAGE:
+        body = body[:READ_PAGE] + "\n[this line is longer than one part and is cut here]"
+    if low == 0 and high == total - 1:
+        return body
+    count = high - low + 1
+    before = f" Before this: start_line={max(1, low + 1 - count)}, lines={min(count, low)}." if low else ""
+    after = f" After this: start_line={high + 2}. The end: start_line=-50." if high + 1 < total else ""
+    return (f"[PART OF THE FILE: lines {low + 1}-{high + 1} of {total}. The rest is not shown here."
+            f"{before}{after}]\n{body}")
+
+
+def read_file(path: str, start_line=None, lines=None) -> str:
+    """Read a file's contents safely. Long files come in parts; see _page."""
     target, err = _safe_target(path)
     if err:
         return ToolResult(err, status="failed")
@@ -409,7 +460,11 @@ def read_file(path: str) -> str:
         return ToolResult(f"ERROR: File not found at {path}" + _orient(target, path), status="failed")
 
     try:
-        return ToolResult(target.read_text(encoding="utf-8"), status="succeeded")
+        if target.suffix.lower() == ".gz":  # finished chats and rotated logs are kept compressed
+            import gzip
+            with gzip.open(target, "rt", encoding="utf-8") as f:
+                return ToolResult(_page(f.read(), start_line, lines), status="succeeded")
+        return ToolResult(_page(target.read_text(encoding="utf-8"), start_line, lines), status="succeeded")
     except Exception as e:
         return ToolResult(f"ERROR: Could not read file: {e}", status="failed")
 
@@ -431,6 +486,11 @@ def _route_bare_filename(path: str) -> str:
     if not p or "/" in p:
         return path                      # she named a directory — her call, respect it
     return f"Nova_Created/{p}"
+
+
+def _edit_not_started(message):
+    """Preflight failed before we could publish any change to the target."""
+    return ToolResult(message, status="failed", environment={"dispatch": "not_started"})
 
 
 def write_file(path: str, content: str, overwrite: bool = False) -> str:
@@ -460,7 +520,7 @@ def write_file(path: str, content: str, overwrite: bool = False) -> str:
                 f"file is long, write the skeleton first and grow it with append_file.", status="refused"))
     target, err = _safe_target(path)
     if err:
-        return ToolResult(err, status="failed")
+        return _edit_not_started(err)
     if _sealed_path(target):
         return ToolResult(_SEAL_MSG, status="refused")
     # ── THE OVERWRITE ESCAPE HATCH IS GONE (2026-07-21, Cole) ────────────────────────────
@@ -483,13 +543,27 @@ def write_file(path: str, content: str, overwrite: bool = False) -> str:
                     f"Nothing was changed. To CHANGE part of this file use replace_file_content; "
                     f"to ADD to it use append_file. If the file is genuinely disposable, that is "
                     f"a call for Cole, not a flag.", status="refused"))
-        return (ToolResult(f"ERROR: '{path}' already exists — write_file only creates NEW files. To GROW "
+        return (_edit_not_started(f"ERROR: '{path}' already exists — write_file only creates NEW files. To GROW "
                 "the document use append_file; to change part of it use replace_file_content "
-                "(exact-match edit). Overwriting is not available.", status="failed"))
+                "(exact-match edit). Overwriting is not available."))
     try:
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(content, encoding="utf-8")
-        return ToolResult(f"Successfully wrote to {path}.", status="succeeded")
+        import hashlib
+        import uuid
+        # Publish the complete new file atomically, never overwrite a racing creator.
+        data = content.encode("utf-8")
+        tmp = target.with_name("." + target.name + "." + uuid.uuid4().hex + ".tmp")
+        try:
+            tmp.write_bytes(data)
+            if os.name == "nt":
+                os.rename(tmp, target)  # refuses existing destinations on Windows
+            else:
+                os.link(tmp, target)
+        finally:
+            tmp.unlink(missing_ok=True)
+        if target.read_bytes() != data:
+            return ToolResult("Concurrent update after creation. Verify before retry.", status="unknown")
+        return ToolResult(f"Successfully wrote to {path}. SHA256 {hashlib.sha256(data).hexdigest()}", status="succeeded")
     except Exception as e:
         return ToolResult(f"ERROR: Could not write file: {e}", status="failed")
 
@@ -512,7 +586,7 @@ def append_file(path: str, content: str) -> str:
     growing a living document section by section without overwriting what's already there."""
     target, err = _safe_target(path)
     if err:
-        return ToolResult(err, status="failed")
+        return _edit_not_started(err)
     if _sealed_path(target):
         return ToolResult(_SEAL_MSG, status="refused")
     # Idempotency guard: refuse to append a section heading the file already has — this is what
@@ -579,24 +653,71 @@ def append_file(path: str, content: str) -> str:
     except Exception as e:
         return ToolResult(f"ERROR: Could not append to file: {e}", status="failed")
 
-def replace_file_content(path: str, target_content: str, replacement_content: str) -> str:
+def replace_file_content(path: str, target_content: str, replacement_content: str, replace_all=False) -> str:
     """Replace an exact string match inside a file."""
     target, err = _safe_target(path)
     if err:
-        return ToolResult(err, status="failed")
+        return _edit_not_started(err)
     if _sealed_path(target):
         return ToolResult(_SEAL_MSG, status="refused")
     if not target.exists():
-        return ToolResult("ERROR: File does not exist.", status="failed")
+        return _edit_not_started("ERROR: File does not exist.")
         
     try:
-        original = target.read_text(encoding="utf-8")
-        if target_content not in original:
-            return ToolResult("ERROR: The target_content you specified was not found in the file. It must be an exact whitespace match.", status="failed")
-        
-        modified = original.replace(target_content, replacement_content)
-        target.write_text(modified, encoding="utf-8")
-        return ToolResult(f"Line replacements successfully applied to {path}.", status="succeeded")
+        if not target_content:
+            return _edit_not_started("Provide a nonempty exact target.")
+        before = target.read_bytes()
+        import hashlib
+        import uuid
+        original = before.decode("utf-8")
+        pattern = re.compile(r"\r?\n".join(re.escape(piece) for piece in
+                             target_content.replace("\r\n", "\n").split("\n")))
+        # Refuse ambiguous targets, including overlapping occurrences.
+        first = pattern.search(original)
+        if first is None:
+            # Keep a missed edit read-only. A short nearby line can reveal drift
+            # without a second full file read. Never apply approximate matches.
+            if replacement_content and replacement_content != target_content and replacement_content in original:
+                return _edit_not_started("Target absent. The proposed replacement already occurs. "
+                                         "Check the intended location before continuing. Nothing changed.")
+            hint = ""
+            if len(original) <= 256000 and 6 <= len(target_content) <= 300 and "\n" not in target_content:
+                import difflib
+                lines = [line for line in original.splitlines() if 0 < len(line) <= 300]
+                nearby = difflib.get_close_matches(target_content, lines, n=1, cutoff=.65)
+                if nearby:
+                    hint = " Closest existing line (file data): " + repr(nearby[0])
+            return _edit_not_started("Target not found. Match exact whitespace." + hint)
+        if replace_all is not True and pattern.search(original, first.start()+1):
+            return ToolResult("Multiple matches. Include unique context or pass replace_all=true.", status="refused")
+
+        def edit(match):
+            # Retain each original line terminator, even in mixed-ending documents.
+            lines = replacement_content.replace("\r\n", "\n").split("\n")
+            ends = re.findall(r"\r?\n", match.group())
+            near = re.search(r"\r?\n", original[match.end():]) if len(lines) > len(ends)+1 else None
+            extra = near.group() if near else ends[-1] if ends else (
+                "\r\n" if original[:match.start()].endswith("\r\n") else "\n")
+            return lines[0] + "".join((ends[i] if i < len(ends) else extra) + line
+                                      for i, line in enumerate(lines[1:]))
+
+        modified, count = pattern.subn(edit, original)
+        if modified == original:
+            return _edit_not_started("Edit made no change.")
+        data = modified.encode("utf-8")
+        tmp = target.with_name("." + target.name + "." + uuid.uuid4().hex + ".tmp")
+        try:
+            tmp.write_bytes(data)
+            os.chmod(tmp, target.stat().st_mode)
+            if target.read_bytes() != before:
+                return _edit_not_started("File changed during edit. Read it again.")
+            os.replace(tmp, target)
+        finally:
+            tmp.unlink(missing_ok=True)
+        if target.read_bytes() != data:
+            return ToolResult("Concurrent update after replacement. Verify file before retry.", status="unknown")
+        return ToolResult(f"Updated {path} ({count} replacements). "
+                          f"SHA256 {hashlib.sha256(data).hexdigest()}", status="succeeded")
     except Exception as e:
         return ToolResult(f"ERROR: Could not replace content: {e}", status="failed")
 
@@ -621,10 +742,15 @@ def list_dir(path: str) -> str:
 # stays valid and a chat-delivered task becomes a real tracked board task. write_file
 # stays fully available for genuine work products; this just gives her a proper path
 # to her board so she doesn't reach for raw writes.
-def create_task(title: str, notes: str = "", priority: int = 3, acceptance=None) -> str:
+def create_task(title: str, notes: str = "", priority: int = 3, acceptance=None,
+                whose_move: str = "", waiting_on: str = "", resume_when: str = "") -> str:
     try:
         from nova.thinking import task_board as tasking
-        tid = tasking.create((title or "").strip(), notes or "", priority if priority is not None else 3, acceptance=acceptance)
+        known = set(tasking.all_tasks())
+        tid = tasking.create((title or "").strip(), notes or "", priority if priority is not None else 3, acceptance=acceptance,
+                             whose_move=whose_move, waiting_on=waiting_on, resume_when=resume_when)
+        if whose_move or waiting_on or resume_when:
+            return ToolResult(("Already set aside, nothing added: " if tid in known else "Kept, set aside: ") + tasking.parked_line(tasking.get(tid)), status="succeeded")
         return ToolResult(f"Created board task {tid}: {title}", status="succeeded")
     except Exception as e:
         return ToolResult(f"ERROR: Could not create task: {e}", status="failed")
@@ -632,13 +758,27 @@ def create_task(title: str, notes: str = "", priority: int = 3, acceptance=None)
 def task_progress(task_id: str, note: str, continuity=None) -> str:
     try:
         from nova.thinking import task_board as tasking
-        return ((ToolResult(f"Logged progress on {task_id}.", status="succeeded") if tasking.progress(task_id, note, continuity=continuity) else ToolResult(f"ERROR: No task with id {task_id}.", status="failed")))
+        if not task_id:
+            return _edit_not_started("ERROR: task_progress needs the task_id of an existing board item. Nothing was logged.")
+        if not tasking.progress(task_id, note, continuity=continuity):
+            return _edit_not_started(f"ERROR: No task with id {task_id}. Nothing was logged.")
+        return ToolResult(f"Logged progress on {task_id}.", status="succeeded")
     except Exception as e:
         return ToolResult(f"ERROR: Could not log progress: {e}", status="failed")
+
+def resume_task(task_id: str, because: str = "", quote: str = "") -> str:
+    try:
+        from nova.thinking import task_board as tasking
+        ok, message = tasking.resume(task_id, because, quote)
+        return ToolResult(message, status="succeeded" if ok else "refused")
+    except Exception as e:
+        return ToolResult(f"ERROR: Could not resume task: {e}", status="failed")
 
 def complete_task(task_id: str, result: str = "") -> str:
     try:
         from nova.thinking import task_board as tasking
+        if not task_id or not tasking.get(task_id):
+            return _edit_not_started(f"Task {task_id!r} was not completed: task not found.")
         if tasking.complete(task_id, result or ""):
             return ToolResult(f"Verified and completed {task_id}.")
         task = tasking.get(task_id)
@@ -707,7 +847,7 @@ def memory_search(query="", max_chars=4000) -> str:
     max_chars: cap on returned content (default 4000)."""
     query = str(query if query is not None else "").strip()
     if not query:
-        return "ERROR: Empty query — pass something to search for."
+        return ToolResult("ERROR: Empty query — pass something to search for.", status="failed")
     try:
         from nova.memory.memory_store import get_store
         store = get_store()
@@ -722,7 +862,7 @@ def memory_search(query="", max_chars=4000) -> str:
             return ToolResult(f"No memory matches for: {query}")
         return ToolResult(result)
     except Exception as e:
-        return f"ERROR: memory_search failed: {e}"
+        return ToolResult(f"ERROR: memory_search failed: {e}", status="failed")
 
 
 def journal_note(text="", chat_ref="") -> str:
@@ -808,15 +948,15 @@ def journal(entry="", date="", tags="") -> str:
 # Her actual body — the canonical list of what she can DO. Kept next to the dispatcher so it
 # cannot drift from reality: if a verb isn't here, she doesn't have that hand.
 AVAILABLE_TOOLS = (
-    "defer_task",
+    "defer_task", "resume_task",
     "prepare_task_workspace", "promote_task_workspace",
-    "computer_status", "computer_look", "computer_exec", "computer_action", "set_task_acceptance",
+    "computer_status", "computer_look", "computer_watch", "computer_exec", "computer_action", "set_task_acceptance",
     "run_command", "read_file", "write_file", "append_file", "replace_file_content",
     "list_dir", "create_task", "task_progress", "complete_task",
     "generate_image", "start_painter", "what_can_i_paint_with", "look_at", "my_art",
     "search_web", "read_web",
     "surprise_me", "keep_curio", "my_shelf",
-    "memory_search", "journal_note", "journal",
+    "memory_search", "remember", "journal_note", "journal",
 )
 
 
@@ -831,7 +971,7 @@ def surprise_me(mode: str = "") -> str:
     try:
         from nova.creating import curio
     except Exception as e:
-        return f"ERROR: the curiosity engine is unavailable: {e}"
+        return ToolResult(f"ERROR: the curiosity engine is unavailable: {e}", status="failed")
     c = curio.surprise(mode or "")
     lines = [c["detail"]]
     if c.get("body"):
@@ -841,31 +981,31 @@ def surprise_me(mode: str = "") -> str:
         lines.append(f"(painted it: {c['path']} — look_at it if you want)")
     lines.append("")
     lines.append("Keep it (keep_curio), let it go (nothing to do), or pull another. No wrong move.")
-    return "\n".join(lines)
+    return ToolResult("\n".join(lines), status="succeeded")
 
 
 def keep_curio(note: str = "") -> str:
     try:
         from nova.creating import curio
     except Exception as e:
-        return f"ERROR: the curiosity engine is unavailable: {e}"
+        return ToolResult(f"ERROR: the curiosity engine is unavailable: {e}", status="failed")
     r = curio.keep(note or "")
-    return r["detail"]
+    return ToolResult(r["detail"], status="succeeded" if r.get("ok", True) else "failed")
 
 
 def my_shelf(n: int = 12) -> str:
     try:
         from nova.creating import curio
     except Exception as e:
-        return f"ERROR: the curiosity engine is unavailable: {e}"
+        return ToolResult(f"ERROR: the curiosity engine is unavailable: {e}", status="failed")
     r = curio.shelf(int(n or 12))
     if not r["count"]:
-        return r["detail"]
+        return ToolResult(r["detail"], status="succeeded")
     out = [r["detail"], ""]
     for it in r["items"]:
         why = f"  — {it['why']}" if it.get("why") else ""
         out.append(f"  [{it['kind']}] {it['what']}{why}")
-    return "\n".join(out)
+    return ToolResult("\n".join(out), status="succeeded")
 
 
 # ── Her shelf. ──────────────────────────────────────────────────────────────────────
@@ -883,17 +1023,17 @@ def my_art(n: int = 20) -> str:
     try:
         from nova.creating.imagination.imagination import my_art as _art
     except Exception as e:
-        return f"ERROR: imagination faculty unavailable: {e}"
+        return ToolResult(f"ERROR: imagination faculty unavailable: {e}", status="failed")
     r = _art(int(n or 20))
     if not r["count"]:
-        return "You haven't made anything yet."
+        return ToolResult("You haven't made anything yet.", status="succeeded")
     lines = [f"{r['count']} picture(s) — newest first:"]
     for i in r["images"]:
         lines.append(f"  {i['when']}   {i['path']}")
     lines.append("\n(They live in Nova_Created/art/<date>/. A flat count of Nova_Created/art/ will always "
                  "say zero. That is the folder shape, not you misremembering.)")
     lines.append("look_at() with no arguments shows you the newest one.")
-    return "\n".join(lines)
+    return ToolResult("\n".join(lines), status="succeeded")
 
 
 # ── Web sense. She asked for this one herself, unprompted, in her journal. ───────────
@@ -904,24 +1044,24 @@ def search_web(query: str, n: int = 6) -> str:
     try:
         from nova.senses import web as _web
     except Exception as e:
-        return f"ERROR: web sense unavailable: {e}"
+        return ToolResult(f"ERROR: web sense unavailable: {e}", status="failed")
     r = _web.search_web(query or "", n=int(n or 6))
     if not r["ok"]:
-        return f"NOTHING CAME BACK: {r['detail']}"
+        return ToolResult(f"NOTHING CAME BACK: {r['detail']}", status="failed")
     out = [f"{r['detail']}\n"]
     for i, x in enumerate(r["results"], 1):
         out.append(f"{i}. {x['title']}\n   {x['url']}\n   {x['snippet'][:180]}")
     out.append("\nUse read_web(url=...) to actually read one.")
-    return "\n".join(out)
+    return ToolResult("\n".join(out), status="succeeded")
 
 
 def read_web(url: str) -> str:
     try:
         from nova.senses import web as _web
     except Exception as e:
-        return f"ERROR: web sense unavailable: {e}"
+        return ToolResult(f"ERROR: web sense unavailable: {e}", status="failed")
     r = _web.read_web(url or "")
-    return r["text"] if r["ok"] else f"COULDN'T READ IT: {r['detail']}"
+    return ToolResult(r["text"] if r["ok"] else f"COULDN'T READ IT: {r['detail']}", status="succeeded" if r["ok"] else "failed")
 
 
 # ── Sight — the other half of making things. ────────────────────────────────────────
@@ -936,14 +1076,14 @@ def look_at(image: str = "", question: str = "", critique: bool = False) -> str:
     try:
         from nova.senses import sight as _sight
     except Exception as e:
-        return f"ERROR: sight faculty unavailable: {e}"
+        return ToolResult(f"ERROR: sight faculty unavailable: {e}", status="failed")
     try:
         r = _sight.critique(image) if critique else _sight.look(image, question)
     except Exception as e:
-        return f"ERROR: could not look: {e}"
+        return ToolResult(f"ERROR: could not look: {e}", status="failed")
     if not r["ok"]:
-        return f"COULDN'T SEE IT: {r['detail']}"
-    return r["saw"]
+        return ToolResult(f"COULDN'T SEE IT: {r['detail']}", status="failed")
+    return ToolResult(r["saw"], status="succeeded")
 
 
 def what_can_i_paint_with() -> str:
@@ -956,16 +1096,16 @@ def what_can_i_paint_with() -> str:
     try:
         from nova.creating.imagination.imagination import what_can_i_paint_with as _pal
     except Exception as e:
-        return f"ERROR: imagination faculty unavailable: {e}"
+        return ToolResult(f"ERROR: imagination faculty unavailable: {e}", status="failed")
     try:
         r = _pal()
     except Exception as e:
-        return f"ERROR: could not read the palette: {e}"
+        return ToolResult(f"ERROR: could not read the palette: {e}", status="failed")
 
     if not r["ok"]:
-        return ("Your painter isn't running, so you can't see your own paints. "
+        return (ToolResult("Your painter isn't running, so you can't see your own paints. "
                 "Wake him yourself: start_painter. That switch is YOURS now — "
-                "you never need to ask Cole to boot ComfyUI again.")
+                "you never need to ask Cole to boot ComfyUI again.", status="failed"))
     out = ["MEDIUMS — pass one as style= :", r["menu"]]
     if r["brushes"]:
         out.append("\nBRUSHES — pass one as lora= (they change the STYLE while keeping the "
@@ -977,17 +1117,19 @@ def what_can_i_paint_with() -> str:
                "  from_image='Nova_Created/art/2026-07-14/x.png', change=0.4   -> revise it\n"
                "  ...plus mask='m.png' (white = repaint)               -> fix one part only\n"
                "Change is 0.0-1.0: 0.3 nudges it, 0.6 reinterprets, 0.9 barely remembers it.")
-    return "\n".join(out)
+    return ToolResult("\n".join(out), status="succeeded")
 
 
 def list_tools() -> str:
     """What am I? Proprioception as a tool — she can ask her own body what it can do.
     A person can always answer 'can I reach that?' without being told; so should she."""
-    return ("Your body — the things you can do right now:\n"
-            "  computer_status / computer_look   guest health and a real screenshot\n"
+    return (ToolResult("Your body — the things you can do right now:\n"
+            "  computer_status / computer_look(crop)   guest by default, host for shared Windows. Optional crop in screen pixels\n"
+            "  computer_watch(frames,interval,crop)    inspect 2 or 3 timed frames, optional pixel crop\n"
             "  computer_exec(command)            Linux Bash; guest GUI defaults to Nova desktop :1\n"
             "                                    PowerShell syntax belongs in run_command, not Bash.\n"
-            "  computer_action(action, parameters)   click, move, drag, type_text, key, scroll, windows\n"
+            "  computer_action(action, parameters)   click(x,y), double_click, move, drag, type_text, key, scroll, windows, focus(window_id)\n"
+            "    After crop or resize specify top-level coordinates=image (last view) or screen (full desktop).\n"
             "    open_url(url) / launch(command)   open on Nova desktop :1; return diagnostics and window evidence\n"
             "                                    Use computer_look to verify page contents; opening is not playback.\n"
             "  set_task_acceptance(task_id, checks)   command argv/cwd or file path/contains checks\n"
@@ -999,6 +1141,7 @@ def list_tools() -> str:
             "  read_file / list_dir   your eyes\n"
             "  write_file / append_file / replace_file_content   your hands\n"
             "  create_task / task_progress / complete_task       your intentions, made durable\n"
+            "  defer_task / resume_task                          set one aside, with whose move it is, and take it back up\n"
             "  generate_image         your imagination — draw, or REVISE something you drew\n"
             "                         (style=illustrious|pony|real|flux, from_image=..., mask=...)\n"
             "  start_painter          ComfyUI off? Wake him YOURSELF. generate_image also\n"
@@ -1015,6 +1158,7 @@ def list_tools() -> str:
             "                         look_at(image=..., critique=true) asks what's WRONG with it.\n"
             "                         Use it on your own work. Draw -> look -> change it -> look.\n"
             "  memory_search          your recall\n"
+            "  remember(note,quote)       keep what Cole or the team told you, in every later chat\n"
             "  journal_note / journal your continuity across sleeps\n"
             "  surprise_me            a TOY. Hands you something you didn't choose and wants\n"
             "                         nothing back. keep_curio to shelf one, my_shelf to browse.\n"
@@ -1026,7 +1170,7 @@ def list_tools() -> str:
             "(Nova_Created/nova_body/tools/<name>.py), then call it. No restart. Use "
             "general/ instead of body/ only if the tool needs the chat server — the pluck "
             "test applies to your limbs too. Your reach also "
-            "covers the whole machine now, not just this folder — absolute paths work.")
+            "covers the whole machine now, not just this folder — absolute paths work.", status="succeeded"))
 
 
 def _forged_section() -> str:
@@ -1119,7 +1263,7 @@ def execute_tool(tool_name: str, args: dict, *, operation_id: str | None = None)
     try:
         if current_phase.get() == "reflection" and tool_name not in {
             "read_file", "list_dir", "list_tools", "memory_search", "recall",
-            "search_web", "read_web", "computer_status", "computer_look", "look_at"}:
+            "search_web", "read_web", "computer_status", "computer_look", "computer_watch", "look_at"}:
             _res = ToolResult("Reflection can observe; save changes and commands for execution.", status="refused")
         else:
             _res = normalize_result(_execute_tool_inner(tool_name, args))
@@ -1155,13 +1299,22 @@ def _execute_tool_inner(tool_name: str, args: dict) -> str:
             tid = args.get("task_id", "")
             reason = args.get("reason", "")
             if not reason:
-                return ToolResult("A deferral needs a reason.", status="failed")
-            ok = tasking.wait(tid, reason)
+                return _edit_not_started("A deferral needs a reason.")
+            ok = tasking.wait(tid, reason, whose_move=str(args.get("whose_move") or ""),
+                              resume_when=str(args.get("resume_when") or ""))
             if ok:
                 tasking.scheduling(tid, "deferred", reason)
                 if executive.active_focus() == tid:
                     executive.set_active(None)
-            return ToolResult("Task deferred: " + reason, status="succeeded" if ok else "failed")
+            title = " ".join(str(args.get("title") or "").split())
+            if not ok and title:  # keeping something open is one step, whether or not it is on the board yet
+                return create_task(title, str(args.get("notes") or ""), args.get("priority", 3),
+                                   whose_move=str(args.get("whose_move") or ""), waiting_on=reason,
+                                   resume_when=str(args.get("resume_when") or ""))
+            if not ok:  # this used to say "Task deferred" too, and she told him it was set aside
+                return _edit_not_started(f"There is no task {tid!r}. Nothing was set aside. If it is not on your board yet, call "
+                                  "defer_task again with a title instead of a task_id.")
+            return ToolResult("Set aside: " + tasking.parked_line(tasking.get(tid)), status="succeeded")
         if tool_name.startswith("computer_"):
             from nova.acting.computer.tools import TOOLS; from nova.acting.computer.tools import call
             if tool_name in TOOLS:
@@ -1169,24 +1322,27 @@ def _execute_tool_inner(tool_name: str, args: dict) -> str:
         if tool_name == "set_task_acceptance":
             from nova.thinking import task_board as tasking
             ok = tasking.set_acceptance(args.get("task_id", ""), args.get("checks", []))
-            return ToolResult("Acceptance checks saved." if ok else "Task not found.", status="succeeded" if ok else "failed")
+            return ToolResult("Acceptance checks saved.") if ok else _edit_not_started("Task not found.")
         if tool_name in ("list_tools", "my_tools", "what_can_i_do", "body"):
             return list_tools()
         # dispatch
         if tool_name == "run_command":
-            return run_command(args.get("command", ""), args.get("cwd", ""))
+            return run_command(args.get("command", ""), args.get("cwd", ""), args.get("timeout", 30))
         elif tool_name == "read_file":
-            return read_file(args.get("path", ""))
+            return read_file(args.get("path", ""), args.get("start_line"), args.get("lines"))
         elif tool_name == "write_file":
             return write_file(args.get("path", ""), args.get("content", ""), bool(args.get("overwrite", False)))
         elif tool_name in ("append_file", "append"):
             return append_file(args.get("path", ""), args.get("content", ""))
         elif tool_name in ("replace_file_content", "edit_file", "edit"):
-            return replace_file_content(args.get("path", ""), args.get("target_content", ""), args.get("replacement_content", ""))
+            return replace_file_content(args.get("path", ""), args.get("target_content", ""), args.get("replacement_content", ""), args.get("replace_all", False))
         elif tool_name == "list_dir":
             return list_dir(args.get("path", ""))
         elif tool_name == "create_task":
-            return create_task(args.get("title", ""), args.get("notes", ""), args.get("priority", 3), args.get("acceptance"))
+            return create_task(args.get("title", ""), args.get("notes", ""), args.get("priority", 3), args.get("acceptance"),
+                               *(str(args.get(k) or "") for k in ("whose_move", "waiting_on", "resume_when")))
+        elif tool_name == "resume_task":
+            return resume_task(args.get("task_id", "") or args.get("id", ""), args.get("because", ""), args.get("quote", ""))
         elif tool_name in ("task_progress", "progress_task"):
             return task_progress(args.get("task_id", "") or args.get("id", ""), args.get("note", ""), args.get("continuity"))
         elif tool_name in ("complete_task", "task_complete"):
@@ -1227,9 +1383,13 @@ def _execute_tool_inner(tool_name: str, args: dict) -> str:
             return look_at(args.get("image", "") or args.get("path", "") or args.get("file", ""),
                            args.get("question", "") or args.get("prompt", ""),
                            bool(args.get("critique", False)))
-        elif tool_name in ("memory_search", "recall", "search_memory", "remember", "memsearch"):
+        elif tool_name in ("memory_search", "recall", "search_memory", "memsearch"):
             return memory_search(args.get("query", "") or args.get("q", "") or args.get("text", ""),
                                  args.get("max_chars", 4000))
+        elif tool_name == "remember":
+            from nova.memory.remembered import remember
+            saved, message = remember(args.get("note", ""), args.get("quote", ""), args.get("replaces", ""))
+            return ToolResult(message, status="succeeded" if saved else "refused")
         elif tool_name in ("journal_note", "note", "journal_fragment", "jot"):
             return journal_note(args.get("text", "") or args.get("content", "") or args.get("note", ""),
                                 args.get("chat_ref", "") or args.get("ref", "") or args.get("chat", ""))

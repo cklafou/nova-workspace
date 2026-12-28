@@ -28,6 +28,9 @@ let cases=0;
 assert.equal(api.pass('PASS'),true);assert.equal(api.pass('2. PASS.'),true);assert.equal(api.pass('1. PASS'),true);assert.equal(api.pass('4) PASS!'),true);assert.equal(api.pass('```text\nPASS\n```'),true);
 for(const invalid of ['','```plain\nPASS\n```','PASS because it seems fine','{"tool":"read_file"}','PASS\nCONCERN: actually no','```json\n"PASS"\n```'])assert.equal(api.pass(invalid),false,invalid);cases++;
 
+// The witness answers in JSON; every passed audit was shown as incomplete until 2026-12-27.
+assert.equal(api.pass('{"status": "PASS", "reason": "fine"}'),true);
+for(const no of ['{"status":"CONCERN","reason":"x"}','{"status":"PASS"','{"status":"PASS","tool":"read_file"}'])assert.equal(api.pass(no),false,no);cases++;
 const legacy=event('witness_pass',{verdict:'```json\n{"tool":"read_file"}\n```'});
 assert.equal(api.normalize(legacy).stage,'witness_incomplete');assert.equal(legacy.stage,'witness_pass','Historical record is not mutated');
 let rendered=api.render({turn:'turn1',events:[legacy]});assert.match(rendered,/AUDIT INCOMPLETE/);assert.ok(!rendered.includes('pl-badge ok'));assert.match(rendered,/without an explicit PASS/);cases++;

@@ -78,7 +78,9 @@ def _load() -> dict:
             if isinstance(d, dict):
                 d.setdefault("boredom", 0)
                 d.setdefault("recent", [])
-                d.setdefault("wants", [])
+                # One unreadable entry must not hide the rest from her.
+                d["wants"] = [w for w in (d.get("wants") or []) if isinstance(w, dict)
+                              and isinstance(w.get("text"), str) and w["text"].strip()]
                 return d
     except Exception:
         pass
@@ -173,6 +175,8 @@ def note_wake(reflection: str) -> dict:
             s = line.strip().lstrip("-*# ").strip()
             if s[:5].upper() == "WANT:":
                 add_want(s[5:].strip())
+            elif s[:7].upper() == "LET GO:":  # she was told she could let one go; nothing ever listened
+                drop_want(s[7:].strip())
         return {"novel": novel, "boredom": d["boredom"]}
     except Exception:
         return {"novel": False, "boredom": 0}
@@ -198,8 +202,7 @@ def add_want(text: str) -> bool:
         d["wants"].append({"fp": fp, "text": text[:400],
                            "since": datetime.now().isoformat(),
                            "last_seen": datetime.now().isoformat(), "restated": 0})
-        d["wants"] = d["wants"][-12:]
-        _save(d)
+        _save(d)  # no cap: a 13th want used to delete the oldest without a word
         return True
     except Exception:
         return False
@@ -208,12 +211,21 @@ def add_want(text: str) -> bool:
 def drop_want(fp_or_text: str) -> bool:
     """She got it, or she stopped wanting it. Both are legitimate; neither is a failure."""
     try:
-        d = _load()
-        fp = fp_or_text if len(fp_or_text or "") == 12 else _fingerprint(fp_or_text)
-        n = len(d["wants"])
-        d["wants"] = [w for w in d["wants"] if w.get("fp") != fp]
+        d, said = _load(), (fp_or_text or "").strip()
+        if not said:
+            return False
+        ids = {said, _fingerprint(said)}
+        gone = next((w for w in d["wants"] if w.get("fp") in ids), None)
+        if gone is None:  # she names it in other words; drop only the one closest match
+            close = [(_similar(_tokens(said), _tokens(w["text"])), i) for i, w in enumerate(d["wants"])]
+            score, index = max(close, default=(0, 0))
+            shared = set(_tokens(said)) & set(_tokens(d["wants"][index]["text"])) if close else set()
+            if score < .6 or len(shared) < 2:
+                return False
+            gone = d["wants"][index]
+        d["wants"].remove(gone)
         _save(d)
-        return len(d["wants"]) < n
+        return True
     except Exception:
         return False
 
@@ -223,6 +235,19 @@ def wants() -> list:
         return list(_load().get("wants", []))
     except Exception:
         return []
+
+
+def on_the_board(tasks) -> list:
+    """(want, task) pairs that share most of their words. A hint for her to judge, not a claim."""
+    tasks, pairs = list(tasks), []
+    for want in wants():
+        words = set(_tokens(want["text"]))
+        for task in tasks:
+            title = set(_tokens(task.get("title", "")))
+            if len(words & title) >= 2 and _similar(sorted(words), sorted(title)) >= .6:
+                pairs.append((want["text"], task))
+                break
+    return pairs
 
 
 def describe() -> str:
@@ -252,11 +277,15 @@ def describe() -> str:
                 except Exception:
                     age = ""
                 lines.append(f"  - {w.get('text','')} ({age})")
+            older = [w["text"][:90] for w in ws[:-4]]
+            if older:
+                lines.append(f"  - and {len(older)} from before: " + "; ".join(older[-8:])
+                             + ("; the rest are in memory/drives.json" if len(older) > 8 else ""))
             out.append("THINGS YOU SAID YOU WANT — these are yours, nobody assigned them, and "
                        "they are still here:\n" + "\n".join(lines) +
                        "\nIf one of them still pulls at you, this is a perfectly good wake to "
-                       "move it. If one has gone dead, let it go on purpose rather than by "
-                       "forgetting.")
+                       "move it. If one has gone dead, let it go on purpose (`LET GO: <the thing>`) "
+                       "rather than by forgetting.")
         return "\n\n".join(out)
     except Exception:
         return ""

@@ -44,6 +44,30 @@ def _valid_context(scope, headers):
     return True
 
 
+PEERS = {"codex": "Codex", "claude": "Claude"}
+
+
+def authenticate_peer(headers):
+    """The regular local ticket is mandatory too. Never derive a peer from chat text."""
+    claims = headers.getlist("x-nova-peer")
+    if not claims:
+        return None
+    auth = headers.getlist("authorization")
+    if (len(claims) != 1 or claims[0] not in PEERS or len(auth) != 1
+            or "origin" in headers or "sec-fetch-site" in headers):
+        raise ValueError("Invalid local peer")
+    from general_tools.faces.nova_chat.collaboration import default_directory
+    try:
+        path = default_directory() / "credentials.json"
+        token = json.loads(path.read_text(encoding="utf-8-sig"))["tokens"][claims[0]]
+        if (isinstance(token, str) and len(token) >= 32 and token.isascii()
+                and secrets.compare_digest(auth[0].encode(), ("Bearer " + token).encode())):
+            return PEERS[claims[0]]
+    except (OSError, LookupError, ValueError, TypeError):
+        pass
+    raise ValueError("Invalid local peer")
+
+
 class ChatAccess:
     """Gate both ASGI transports before the controller can read a body or publish any history."""
 
@@ -70,6 +94,15 @@ class ChatAccess:
                     and protocols[0] == "nova-chat" and protocols[1].isascii()
                     and secrets.compare_digest(protocols[1], PROTOCOL + self._ticket)):
                 return await send({"type": "websocket.close", "code": 1008})
+            try:
+                peer = authenticate_peer(headers)
+            except ValueError:
+                return await send({"type": "websocket.close", "code": 1008})
+            if "origin" in headers:
+                scope = dict(scope, nova_local_page=True)
+            if peer:
+                scope = dict(scope, nova_peer=peer, headers=[
+                    (k, v) for k, v in scope["headers"] if k.lower() != b"authorization"])
             # Never reflect the credential as a selected subprotocol.
             async def negotiate(message):
                 if message["type"] == "websocket.accept":

@@ -1,6 +1,6 @@
 # Logger_Index.md -- Nova Logging Registry
 _Auto-updated by nova_body/nova/runtime/logbook/log_writer.py_
-_Last updated: 2026-12-19 12:38:26_
+_Last updated: 2026-12-28 19:34:19_
 
 ## Log Types and Locations
 
@@ -17,12 +17,11 @@ _Last updated: 2026-12-19 12:38:26_
 
 ## Recent Session Logs
 
+**2026-12-28:** `nova_thoughts.jsonl`, `web.jsonl`
+**2026-12-27:** `nova_thoughts.jsonl`
+**2026-12-20:** `nova_thoughts.jsonl`
 **2026-10-06:** `nova_thoughts.jsonl`
-**2026-10-05:** `nova_thoughts.jsonl`
-**2026-10-04:** `nova_thoughts.jsonl`
-**2026-10-03:** `nova_thoughts.jsonl`
-**2026-10-02:** `nova_thoughts.jsonl`
 
 ## Recent Chat Sessions
 
-- `logs/chat_sessions/2026-10-04_15-04-03_chat.jsonl`
+- `logs/chat_sessions/2026-12-28_14-29-04_chat.jsonl`

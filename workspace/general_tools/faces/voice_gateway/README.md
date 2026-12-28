@@ -1,5 +1,5 @@
 <!-- @nova: Describe the voice gateway: first-stage delivered-text speech, its event contract, verified tests and the remaining audio work. -->
-_Last updated: 2026-10-06 03:16:39_
+_Last updated: 2026-12-27 11:35:58_
 # voice_gateway — Cole's microphone to Nova
 
 This is the pipe that lets Cole **talk** to Nova and **hear** her back. It starts on the desktop; a watch → phone → tunnel path comes later and reuses this gateway. It is a **comms tool, not a faculty**. Delete this folder and Nova is unchanged; she just has no mic. It speaks nova_chat's WebSocket protocol from the outside, exactly like the browser UI.
@@ -114,7 +114,7 @@ answered an older topic instead of the greeting and had audit INCOMPLETE. It use
 no audio. The old microphone sweeper would discard correlation at 300 seconds; the silent smoke did not
 exercise that sweeper. The repair now retains an acknowledged slow reply and runs both smoke modes
 with sweeping. This is a demonstrated source hazard, not proof of every earlier silent-turn cause.
-See `Temp/voice-validation/live-link-result.json` and the dated
+See `Temp/Archive/2026-10/voice-validation/live-link-result.json` and the dated
 `Orient/Architecture/evidence/2026-10-05-voice-continuity-validation.md`.
 
 The local **Whisper large-v3-turbo, CPU int8, English** recognizer is installed and selected by default.
