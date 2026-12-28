@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-28T15:06:52+00:00",
-  "input_sha256": "7fb9863ef31dbebf7cb31d6567846a27f0a33f1aca3805f50a5efc37c87478a4",
+  "generated_at": "2026-12-28T15:11:01+00:00",
+  "input_sha256": "320582236f168af185b5df916495d604fd04a4e71bf6f6b20994923043bd60b0",
   "files": [
     {
       "path": "NovaChatOnly.cmd",
@@ -4119,8 +4119,8 @@
     "general_tools/maps/architecture_map/build.py": "c2f14e3fa9e4f429e85a995d19f4578f5e4039ebc020f195d3a87050e27d516e",
     "general_tools/maps/architecture_map/experience.js": "c14627f09fdc1b7449bd0447741649c66eec0393084e9a8fd35a146b2141d3a6",
     "general_tools/maps/architecture_map/migration_inventory.py": "3ffffa34bbe5fc5f71044dcc9b4da5064533719adf4c436c6846dce699590289",
-    "general_tools/maps/architecture_map/organization.py": "a7028f490ed1f707bc40f749084bff223d33d93bc65dbaf2ac680ac2487ee8c4",
-    "general_tools/maps/architecture_map/orient.py": "080688637feb2cd8eeeae03d3090284939fca7c4159db8c4e1d56e87914f3f27",
+    "general_tools/maps/architecture_map/organization.py": "891028c9e0832d6ad579ba63d95d3fd284600a132b2d8c6391d68f680a21d6f2",
+    "general_tools/maps/architecture_map/orient.py": "38ce96623380753e481fa871fe737fdbc988072cf3b8be99c90a4c064df1a4b5",
     "general_tools/maps/architecture_map/serve.py": "3738aa257d4d3ced528051d963165dc493b2d8a217b4a8734ec7019ed6b90c44",
     "general_tools/maps/architecture_map/test_architecture.py": "94a210d3b6b9034acd3d8ff3540ece9d5e78fd8b38a58fbc172fdb0a1c8b280c",
     "general_tools/maps/architecture_map/test_history.py": "5f4d2b45e2dd4519dee4b35aed386b24c8b4b3b9987b1262ad1aafc241fa9249",
@@ -4498,10 +4498,10 @@
     "start_llama_qwen36.cmd": "3297f9b8977d45d037c3043c9bafccd4c8f6a737a5dae5eb7f88dc171c6a2fb0"
   },
   "document_hashes": {
-    "README.md": "3bd40b752c917245a45ca808b4efd4f31ae0596d7e2984c0b31cf3f5a5a6e686",
-    "ARCHITECTURE.md": "1f7574b5f0edf26d7434049daf9a3ab4d28e8919f698f46be5d06f3f0eec1abb",
-    "OPERATIONS.md": "00e9205951be3cf514855e9d888ce01dbc5515fc8ac864039d80ff1fdb86634d",
-    "INDEX.md": "8f6c8ecf128c0ab62a9105db68709ca1f0a9b456c8cc6546b0ea5cf006cde174"
+    "README.md": "47fcca1caec677d72f63efb46e665efbf2ff3b68813a3cd7e1ce4780f86119ba",
+    "ARCHITECTURE.md": "d4b4688f6c5b611d070575224f30c9244c5b29e717a8237c8fdb394b47081531",
+    "OPERATIONS.md": "2a15c51c185e4e52c4736dd6426f0befd837c0236cb0c0b1f471db611903d07c",
+    "INDEX.md": "41b0c74f74b29971cfbb1b8821859ec162185692b545008477b04be0f6664067"
   },
   "review_needed": [
     "ARCHITECTURE.md#Memory and learning",
