@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 07:12:31
+# Last updated: 2026-12-29 08:12:49
 # @nova: Shared documentation-only names for Nova's canonical body areas and retained compatibility entries.
 BODY_GROUPS = {
     'nova/runtime': {'label': 'Runtime', 'summary': 'Lifecycle, work ownership, conversation storage, model connections and logbook code. Historical receipts are evidence, not proof of current behavior.'},
