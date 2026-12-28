@@ -1,5 +1,5 @@
 # @nova: Nova Console — the single window that replaces every popup cmd window.
-# Last updated: 2026-12-29 07:36:47
+# Last updated: 2026-12-29 08:37:03
 #
 # One dark, Nova-themed terminal with a tab per stream (Launcher / llama-server / Nova / Watcher).
 # Reads everything from the hub's HTTP API on :8799 — the SAME API behind the Nova Chat widget, so

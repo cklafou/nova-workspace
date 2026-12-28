@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # @nova: Combine host accessibility and local visual models for optional desktop perception.
-# Last updated: 2026-12-29 07:37:18
+# Last updated: 2026-12-29 08:37:34
 """
 nova_eyes.py — Nova's Unified Vision System
 ==============================================

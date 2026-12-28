@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 07:37:17
+# Last updated: 2026-12-29 08:37:33
 # @nova: Verify private collaboration connector identity, cursor handling, bounds, failures and MCP framing without contacting Nova.
 import importlib.util
 import io

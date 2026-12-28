@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 07:37:17
+# Last updated: 2026-12-29 08:37:33
 """Build the controller executable without bundling Nova's body, state or models."""
 _NOVA_WORKSPACE_ROOT = next((_p for _p in __import__("pathlib").Path(__file__).resolve().parents if (_p / "nova_body" / "nova_paths.py").is_file()), __import__("pathlib").Path(__file__).resolve().parents[3])
 from pathlib import Path

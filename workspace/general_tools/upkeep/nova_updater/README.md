@@ -1,4 +1,4 @@
-_Last updated: 2026-12-29 07:37:57_
+_Last updated: 2026-12-29 08:38:13_
 <!-- @nova: How Nova's model updater works: startup check, manual search, install with rollback and quarantine, LoRA training, and the Nova Chat contract. -->
 # Nova model updater (`general_tools/nova_updater`)
 

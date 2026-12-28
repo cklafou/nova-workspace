@@ -1,5 +1,5 @@
 # @nova: Keep retired desktop-message aliases unavailable without spawning processes or touching Nova records.
-# Last updated: 2026-12-29 07:32:23
+# Last updated: 2026-12-29 08:32:40
 import sys
 from pathlib import Path
 import subprocess

@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 07:37:57
+# Last updated: 2026-12-29 08:38:14
 """Tests for quiet_part_watcher. A tool that only ever says 'fine' is a liar, not a sensor."""
 import sys, os, json, tempfile
 from datetime import datetime, timedelta

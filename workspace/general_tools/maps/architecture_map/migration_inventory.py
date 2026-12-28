@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 07:37:17
+# Last updated: 2026-12-29 08:37:33
 # @nova: Build and validate the documentation-only Nova migration inventory without importing Nova.
 from pathlib import Path
 import argparse, ast, csv, hashlib, io, json, os, re, sys

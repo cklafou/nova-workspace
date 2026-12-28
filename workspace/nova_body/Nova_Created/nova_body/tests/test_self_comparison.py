@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 07:37:57
+# Last updated: 2026-12-29 08:38:14
 CASES = [
     {"name": "first run says so", "args": {}, "expect_contains": "First comparison"},
     {"name": "new tool reads as growth, not a number", "args": {}, "expect_absent": "1 new tool(s)"},

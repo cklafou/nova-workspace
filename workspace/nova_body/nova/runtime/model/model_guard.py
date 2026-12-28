@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 07:37:18
+# Last updated: 2026-12-29 08:37:34
 # @nova: ModelGuard — runtime guard on her model-calling. Two failsafes, both body-owned
 #        because they protect HER regardless of which face is attached:
 #          1) rate-limit  — caps Nova-initiated messages per window (protects API budget

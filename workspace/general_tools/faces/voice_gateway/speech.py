@@ -1,5 +1,5 @@
 # @nova: Sanitize delivered text and serialize interruptible speech with explicit playback outcomes.
-# Last updated: 2026-12-29 07:35:36
+# Last updated: 2026-12-29 08:35:53
 """voice_gateway/speech.py — speakable text and ordered, interruptible playback.
 
 speech_text() removes what must never be read aloud: tool markers ("[`computer_look` resulted in

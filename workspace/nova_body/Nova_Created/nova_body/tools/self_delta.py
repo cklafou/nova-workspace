@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 07:37:18
+# Last updated: 2026-12-29 08:37:34
 TOOL = {"name": "self_delta", "description": "Compare two snapshots of my self-model and return what changed as a first-person feeling, not a file diff.", "params": {"old_snapshot": "path to last-night's self-model file", "new_snapshot": "path to tonight's self-model file"}}
 
 import json, os

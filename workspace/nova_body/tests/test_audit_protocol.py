@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 07:37:57
+# Last updated: 2026-12-29 08:38:14
 # @nova: Verify strict witness JSON classification, read restrictions and provider schema without invoking Nova or a model.
 import json
 from pathlib import Path

@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 07:37:18
+# Last updated: 2026-12-29 08:37:34
 # Stretch reacher: the watcher's hands.
 import json, os, sys
 TOOL = {"name": "stretch_reacher", "description": "Check posture and nudge Cole.", "params": {}}

@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 07:35:36
+# Last updated: 2026-12-29 08:35:53
 # @nova: Runs long updater work (downloads, installs, training) on background threads with progress, logs, cancellation and a one-at-a-time lock.
 """Background jobs for the updater.
 

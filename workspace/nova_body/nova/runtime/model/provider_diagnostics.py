@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 07:35:36
+# Last updated: 2026-12-29 08:35:53
 # @nova: Capture bounded opt-in provider payloads and phase timings in disposable Temp diagnostics without changing generation.
 """Local debugging only. No capture without a short-lived explicit marker; never image pixels."""
 # Support direct script execution from any working directory.
