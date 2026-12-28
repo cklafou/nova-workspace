@@ -31,6 +31,7 @@ class Operation:
     cleanup: dict = field(default_factory=dict)
     cleanup_errors: list = field(default_factory=list)
     workers: dict = field(default_factory=dict)
+    at_end: list = field(default_factory=list)  # quick calls that drop what was kept only for this work
 
 
 class Operations:
@@ -51,6 +52,12 @@ class Operations:
             # A cancelled await does not stop a worker thread. It observes this flag
             # and terminates its process before removing it from the operation.
             op.cancel.set()
+            for drop in op.at_end:
+                try:
+                    drop()
+                except Exception as exc:
+                    op.cleanup_errors.append(type(exc).__name__)
+            op.at_end.clear()
             current_operation.reset(token)
             if not op.processes and not op.cleanup and not op.workers:
                 self.active.pop(op.id, None)

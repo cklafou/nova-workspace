@@ -1,5 +1,5 @@
 # @nova: Route computer tools to Nova's desktop with explicit environment metadata and verified application outcomes.
-# Last updated: 2026-12-29 00:32:51
+# Last updated: 2026-12-29 02:22:00
 """Normal tool-route adapters for Nova's computer and explicit human handoff."""
 # Support direct script execution from any working directory.
 if __package__ in (None, ''):
@@ -11,7 +11,7 @@ import os
 import re
 import threading
 import uuid
-from nova.acting.computer import viewport
+from nova.acting.computer import change, viewport
 from nova.runtime.operations import current_operation
 from nova_paths import body_path
 from nova.acting.tool_results import ToolResult
@@ -29,6 +29,7 @@ def handoff(owner=None):
             from nova.acting.computer import windows
             windows.revoke()
             _forget_guest_view()
+            _guest_frame.forget()
         if owner not in {'human','nova'}: raise ValueError('owner must be human or nova')
         p.parent.mkdir(parents=True,exist_ok=True)
         tmp=p.with_suffix('.tmp'); tmp.write_text(json.dumps({'owner':owner}),encoding='utf-8'); os.replace(tmp,p)
@@ -52,6 +53,8 @@ def call(tool,args):
         data={**pc.status(),'hands':available,'control':handoff(),'session':session,
               'viewer':{'url':'http://127.0.0.1:6080/vnc.html','password_file':'nova_body/nova_computer/desktop_secret.json'}}
         return ToolResult(json.dumps(data), status='succeeded' if data['hands']['ready'] else 'failed')
+    if tool == "computer_watch" and "until_change" in args:
+        return _guest_wait(hands, pc.backend, args)
     if tool in ("computer_look", "computer_watch", "computer_action"):
         with _guest_driver:
             return _guest_desktop(hands, pc.backend, tool, args)
@@ -85,6 +88,7 @@ def call(tool,args):
 
 _guest_driver = threading.Lock()
 _guest_view = None
+_guest_frame = change.LastFrame()
 
 
 def _forget_guest_view():
@@ -92,7 +96,52 @@ def _forget_guest_view():
     _guest_view = None
 
 
-def _guest_desktop(hands, backend, tool, args):
+def _guest_wait(hands, backend, args):
+    """Wait for a change. The desktop stays free between the samples, so Stop and other work are not held up."""
+    import io
+    from PIL import Image
+    env = {"backend": backend.name, "target": "nova_desktop", "display": hands.display}
+    seconds, crop, problem = change.request(args)
+    if problem:
+        return ToolResult(problem, status="failed", environment=env)
+    owner = current_operation.get()
+    stop = owner.cancel if owner else threading.Event()
+
+    def check():
+        if stop.is_set():
+            raise InterruptedError("Watch cancelled.")
+        if handoff()["owner"] != "nova":
+            raise PermissionError("Cole has control of the VM. The wait stopped. You can still look.")
+
+    def sample():
+        with _guest_driver:
+            check()
+            raw = hands.look()
+            check()
+        if not raw:
+            raise OSError("Guest capture failed.")
+        return Image.open(io.BytesIO(raw))
+
+    try:
+        seen = _guest_frame.last(owner, crop)
+        before, moved, waited = change.wait(seen, seconds, crop, sample, stop.wait)
+        check()
+        if not moved:
+            return ToolResult(change.unchanged(seconds, crop, seen is not None),
+                              environment={**env, "watch": "unchanged"})
+        with _guest_driver:
+            check()
+            return _guest_desktop(hands, backend, "computer_look", {"crop": crop} if crop else {},
+                                  note=change.report(before, crop, waited, seen is not None))
+    except InterruptedError as exc:
+        return ToolResult(str(exc), status="cancelled", environment=env)
+    except PermissionError as exc:
+        return ToolResult(str(exc), status="refused", environment=env)
+    except (OSError, ValueError) as exc:
+        return ToolResult(f"Could not watch the guest desktop. {exc}", status="failed", environment=env)
+
+
+def _guest_desktop(hands, backend, tool, args, note=None):
     """One foreground and coordinate frame per supervised operation on this desktop."""
     global _guest_view
     owner = current_operation.get()
@@ -108,7 +157,9 @@ def _guest_desktop(hands, backend, tool, args):
     if tool in ("computer_look", "computer_watch"):
         _forget_guest_view()
         before = hands.view_state()
-        result = capture(hands.look, env, args, single=tool == "computer_look")
+        shown = []
+        result = capture(hands.look, env, args, single=tool == "computer_look", note=note, shown=shown,
+                         again=_guest_frame.same_part(owner, args.get("crop")))
         if not result.ok:
             return result
         after = hands.view_state()
@@ -116,6 +167,11 @@ def _guest_desktop(hands, backend, tool, args):
             return refusal("Guest focus or size changed during capture. Look again.")
         if owner and after and after[0] and not owner.cancel.is_set() and handoff()["owner"] == "nova":
             _guest_view = key, after, result.environment
+            _guest_frame.keep(owner, shown[-1], args.get("crop"))
+            if owner.cancel.is_set() or handoff()["owner"] != "nova":
+                _guest_frame.forget(owner.id)
+                _forget_guest_view()
+                return refusal("Control changed during capture. Look again.")
         return result
 
     if handoff()["owner"] != "nova":
@@ -185,7 +241,16 @@ def watch(hands, backend, args):
     return capture(hands.look, env, args)
 
 
-def _horizontal_tracks(image):
+def _enlarge(size):
+    """How many times a close-up is enlarged. The model reads a picture in blocks of 32x32 pixels.
+
+    On 2026-12-29 a 13 pixel checkbox stood in a close-up of 320x150: less than half a block. She read its
+    place seven pixels off and clicked just beside it, three times."""
+    width, height = size
+    return max(1, min(4, 1152 // width, 720 // height)) if width >= 32 and height >= 32 else 1
+
+
+def _horizontal_tracks(image, enlarged=1):
     """Measure repeated thin horizontal strokes in view pixels, without changing the image.
 
     These are visual landmarks only. Lines can also be borders or decoration.
@@ -233,8 +298,8 @@ def _horizontal_tracks(image):
     for group in sorted(groups.values(), key=len, reverse=True):
         if len(group) < 3:
             break
-        left, right = (int(np.median([r[k] for r in group])) for k in (1, 2))
-        ys = ",".join(str(r[0]) for r in group[:28])
+        left, right = (int(np.median([r[k] for r in group])) * enlarged + enlarged // 2 for k in (1, 2))
+        ys = ",".join(str(r[0] * enlarged + enlarged // 2) for r in group[:28])
         hints.append(f"x={left}..{right} at y={ys}")
         if len(hints) == 4:
             break
@@ -244,8 +309,10 @@ def _horizontal_tracks(image):
             + '. Match labels visually in a close crop. Do not assume a line is a control.')
 
 
-def capture(look, env, args, *, single=False, private=False):
-    """Sample in order. Host frames travel only in memory to the model and auditor."""
+def capture(look, env, args, *, single=False, private=False, note=None, again="", shown=None):
+    """Sample in order. Host frames travel only in memory to the model and auditor.
+
+    `note` is asked for a sentence about the last whole screen, `shown` receives that screen."""
     import io
     import time
     from PIL import Image
@@ -284,16 +351,34 @@ def capture(look, env, args, *, single=False, private=False):
                     return ToolResult("Display size changed. Look again.", status="failed", environment=env)
                 display_size = im.size
                 frame = im.crop(crop) if crop else im.copy()
+                plain, enlarged = frame, 1
                 if not single:
                     frame.thumbnail((1152, 720))
+                elif crop and frame.size != im.size:
+                    enlarged = _enlarge(frame.size)
+                    if enlarged > 1:
+                        frame = frame.convert("RGB").resize((frame.width * enlarged, frame.height * enlarged),
+                                                            Image.Resampling.BICUBIC)
                 images.append(frame)
         if operation and operation.cancel.is_set():
             return ToolResult("Watch cancelled.", status="cancelled", environment=env)
+        about = ""
+        with Image.open(io.BytesIO(raw)) as whole:
+            whole.load()
+            if shown is not None:
+                shown.append(whole.copy())
+            if note:
+                about = note(whole)
+        if crop and single and crop != [0, 0, im.width, im.height]:
+            share = round(100 * (crop[2]-crop[0]) * (crop[3]-crop[1]) / (im.width * im.height))
+            about += (f"Only this part of the screen, about {max(1, share)}% of it. "
+                      "What lies outside is not in this picture. ") + (
+                          f"Enlarged {enlarged} times. " if enlarged > 1 else "") + again
         env = {**env, "screen_size": [im.width, im.height],
                "image_size": list(images[-1].size),
                "viewport": crop or [0, 0, im.width, im.height]}
         hint = 'Use screen pixels. Look again to verify the focused control before typing.'
-        if env["image_size"] != env["screen_size"]:
+        if env["image_size"] != env["screen_size"] or env["viewport"] != [0, 0, *env["screen_size"]]:
             width, height = env["image_size"]
             hint = (f'For pointer input set top-level coordinates="image" with x=0..{width-1}, '
                     f'y=0..{height-1} from this image. No manual offsets. '
@@ -301,13 +386,13 @@ def capture(look, env, args, *, single=False, private=False):
                     'Look again to verify the focused control before typing.')
         if single:
             try:
-                hint += _horizontal_tracks(images[-1])
+                hint += _horizontal_tracks(plain, enlarged)
             except Exception as exc:
                 # Measurement is optional. A valid capture must still reach the
                 # model and the auditor, even when the local array library fails.
                 hint += f" Track estimates unavailable ({type(exc).__name__})."
         desktop = "Windows primary screen" if private else f"Guest DISPLAY={env['display']}"
-        description = (f"{desktop} {im.width}x{im.height} physical pixels. "
+        description = (f"{about}{desktop} {im.width}x{im.height} physical pixels. "
                        f"Image {images[-1].size}, viewport {env['viewport']}. Elapsed seconds {elapsed}. "
                        + hint)
         if private:

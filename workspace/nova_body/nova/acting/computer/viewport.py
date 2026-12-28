@@ -78,7 +78,8 @@ def parameters(args, view):
 
     if not view:
         raise PermissionError("Look at this desktop again with computer_look before input.")
-    if view["image_size"] != view["screen_size"] and "coordinates" not in args:
+    cropped = list(view["viewport"]) != [0, 0, *view["screen_size"]]
+    if (cropped or view["image_size"] != view["screen_size"]) and "coordinates" not in args:
         raise PermissionError(
             'No input sent. After a cropped or scaled view set top-level coordinates="image" '
             'for pixels in the last image, or coordinates="screen" for physical pixels.')

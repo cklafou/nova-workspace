@@ -98,7 +98,8 @@ class FollowThrough:
         """The question to send after delivering `text`, or None when the turn should end."""
         if tools_done > self._tools_seen:
             self._idle, self._tools_seen = 0, tools_done
-        waiting = bool(_WAITING.search(_ending(text, 1)))
+        # "Do you want me to tick it, or leave it? Mine's the second." is a question too (2026-12-29).
+        waiting = bool(_WAITING.search(_ending(text, 1)) or re.search(r"\byou\b[^.!?]*\?", _ending(text, 2), re.I))
         promised = leaves_work_for_later(text)
         if (tools_forbidden or loops_left < 2 or self._idle >= MAX_IDLE or not (text or "").strip()
                 or not (tools_done or (asked_to_act and promised)) or (waiting and not promised)):

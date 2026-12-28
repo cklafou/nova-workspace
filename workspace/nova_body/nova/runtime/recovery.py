@@ -1,5 +1,5 @@
 # @nova: Persist restartable body work and fail closed before uncertain side effects can be repeated.
-# Last updated: 2026-12-29 00:45:05
+# Last updated: 2026-12-29 02:22:00
 """Atomic body-relative checkpoints; never claim exactly-once external execution.
 
 A start receipt without a durable terminal result is uncertain. Only explicit
@@ -104,6 +104,13 @@ def _observed_after(attempts, turn, tool, args, since):
             return False
         if a.get('state') != 'completed' or not a.get('completed_at') or a.get('started_at', '') <= since:
             continue
+        if a['tool'] == 'computer_watch':
+            environment = (a.get('outcome') or {}).get('environment') or {}
+            # A quiet interval returns no picture. Never let that release a replay hold.
+            if environment.get('watch') == 'unchanged':
+                continue
+            if 'until_change' in (a.get('args') or {}) and not environment.get('image_size'):
+                continue
         if visual:
             if a['tool'] in ('computer_look', 'computer_watch') and (
                     (a.get('args') or {}).get('target', 'guest') == args.get('target', 'guest')):

@@ -1,6 +1,6 @@
 # Logger_Index.md -- Nova Logging Registry
 _Auto-updated by nova_body/nova/runtime/logbook/log_writer.py_
-_Last updated: 2026-12-29 02:19:24_
+_Last updated: 2026-12-29 02:27:08_
 
 ## Log Types and Locations
 

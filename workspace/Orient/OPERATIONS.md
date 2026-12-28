@@ -1,7 +1,7 @@
 <!-- @nova: Explain how to run, inspect, verify and recover Project Nova. -->
 # Operations and verification
 
-_Facts regenerated 2026-12-28T17:16:21+00:00 from source (input `4b155c3ff7a4`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-28T17:27:22+00:00 from source (input `6e441d8991f2`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 ## Run and stop
 
@@ -80,7 +80,7 @@ Check the real outcome and authorization before acting again.
 
 ## Configuration and evidence
 
-> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/nova/context/budget.py`, `nova_body/nova/settings/tunables.py`. Re-read it against the code, update it in `general_tools/maps/architecture_map/orient.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "OPERATIONS.md#Configuration and evidence"`.
+> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/nova/context/budget.py`, `nova_body/nova/runtime/operations.py`, `nova_body/nova/settings/tunables.py`. Re-read it against the code, update it in `general_tools/maps/architecture_map/orient.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "OPERATIONS.md#Configuration and evidence"`.
 
 The raw tool ledger remains append-only. When a controlled test contaminates the ledger,
 `logs/receipt_exclusions.json` can identify exact test lines by SHA-256. Integrity and Witness
@@ -235,7 +235,7 @@ disk rather than a slow network mount.
 
 ## Test meaningful behavior
 
-> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/tests/test_task_continuity.py`, `nova_body/tests/test_windows_control.py`, `nova_body/tests/test_witness_delivery.py`. Re-read it against the code, update it in `general_tools/maps/architecture_map/orient.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "OPERATIONS.md#Test meaningful behavior"`.
+> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/nova/runtime/recovery.py`, `nova_body/tests/test_desktop_work.py`, `nova_body/tests/test_task_continuity.py`, `nova_body/tests/test_windows_control.py` and 2 more. Re-read it against the code, update it in `general_tools/maps/architecture_map/orient.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "OPERATIONS.md#Test meaningful behavior"`.
 
 Run the body tests in isolated directories with test credentials, logs and memory. In particular
 exercise `test_windows_control`, `test_desktop_work`, `test_work_recovery` and `test_work_followthrough`.

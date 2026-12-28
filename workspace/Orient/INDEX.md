@@ -1,7 +1,7 @@
 <!-- @nova: Inventory project source and documentation without exposing personal records or secrets. -->
 # Project file index
 
-_Facts regenerated 2026-12-28T17:16:21+00:00 from source (input `4b155c3ff7a4`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-28T17:27:22+00:00 from source (input `6e441d8991f2`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 Canonical inventory owned by Orient. Secrets, personal history, stores, caches, archives and large model weights are omitted from the documentation inventory. The ownership table in Architecture describes those stores. Links are local; sync transports this output.
 
@@ -422,6 +422,7 @@ Canonical inventory owned by Orient. Secrets, personal history, stores, caches, 
 - [nova_body/nova/acting/__init__.py](../nova_body/nova/acting/__init__.py) — acting code namespace; faculties load only when requested.
 - [nova_body/nova/acting/computer/__init__.py](../nova_body/nova/acting/computer/__init__.py) — My computer -- somewhere that is MINE to act in, that never reaches across and grabs
 - [nova_body/nova/acting/computer/backends.py](../nova_body/nova/acting/computer/backends.py) — Body-owned computer backends with an explicit Nova desktop default and deliberate host interoperability.
+- [nova_body/nova/acting/computer/change.py](../nova_body/nova/acting/computer/change.py) — Let Nova wait until something on a desktop really changes, instead of looking again and again.
 - [nova_body/nova/acting/computer/computer.py](../nova_body/nova/acting/computer/computer.py) — Body-owned computer facade for guest commands, intentional host reach and observable desktop actions.
 - [nova_body/nova/acting/computer/first_boot.py](../nova_body/nova/acting/computer/first_boot.py) — Nova module at nova_body/nova/acting/computer/first_boot.py.
 - [nova_body/nova/acting/computer/HANDS.cmd](../nova_body/nova/acting/computer/HANDS.cmd) — Nova Computer - her hands
@@ -881,6 +882,7 @@ Canonical inventory owned by Orient. Secrets, personal history, stores, caches, 
 - [nova_body/tests/test_unfinished_business.py](../nova_body/tests/test_unfinished_business.py) — What Cole asked, what is set aside and what Nova wants all survive a change of subject.
 - [nova_body/tests/test_voice_cache_mode.py](../nova_body/tests/test_voice_cache_mode.py) — Preserve voice_fast cache mode across conversational segments while retaining reasoning for tools and factual correction.
 - [nova_body/tests/test_voice_delivery_evidence.py](../nova_body/tests/test_voice_delivery_evidence.py) — Verify voice delivery-stage evidence reaches body drafts and frozen audits without inventing playback or overriding requested content.
+- [nova_body/tests/test_wait_for_change.py](../nova_body/tests/test_wait_for_change.py) — Verify waiting for a change on both desktops with simulated screens: news, no news, small noise, Stop and handoff.
 - [nova_body/tests/test_windows_control.py](../nova_body/tests/test_windows_control.py) — Exercise the shared Windows desktop controls without taking a real screenshot or moving the user's pointer.
 - [nova_body/tests/test_witness_delivery.py](../nova_body/tests/test_witness_delivery.py) — Exercise full-draft witness delivery and tool observability with isolated providers, receipts and images.
 - [nova_body/tests/test_witness_evidence.py](../nova_body/tests/test_witness_evidence.py) — Guard audit evidence visibility, verdict precedence, image bounds and diagnostic redaction.

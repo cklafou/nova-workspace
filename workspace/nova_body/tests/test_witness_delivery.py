@@ -547,6 +547,13 @@ class DeliveryTests(unittest.IsolatedAsyncioTestCase):
         await self.run_turn()
         self.assertEqual(len(self.tools), 4)
 
+    async def test_quiet_intervals_do_not_extend_the_job_even_with_different_waits(self):
+        self.config.update(max_tool_loops=2, max_job_steps=7)
+        self.generations = [call("computer_watch", until_change=i+1) for i in range(8)]
+        self.results = [ToolResult("No change", environment={"watch": "unchanged"}) for _ in range(8)]
+        await self.run_turn()
+        self.assertEqual(len(self.tools), 2)
+
     async def test_identical_result_renews_only_once(self):
         self.config.update(max_tool_loops=2, max_job_steps=7)
         self.generations = [call(path="same")] * 8

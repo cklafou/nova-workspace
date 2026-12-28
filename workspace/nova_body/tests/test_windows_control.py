@@ -119,10 +119,14 @@ class WindowsControl(unittest.TestCase):
         # No guesses about labels, values or which control to use.
         self.assertEqual(Image.open(io.BytesIO(view.frames[0])).tobytes(), canvas.tobytes())
         crop = self.call("look", crop=rect)
-        self.assertIn("x=78..354", crop)
-        self.assertIn("25,56,87,118", crop)
-        self.assertEqual(Image.open(io.BytesIO(crop.frames[0])).tobytes(), canvas.crop(rect).tobytes())
-        self.assertTrue(self.call("action", action="click", coordinates="image", x=78, y=56).ok)
+        # The close-up is enlarged twice, and the measured places with it.
+        self.assertIn("x=157..709", crop)
+        self.assertIn("51,113,175,237", crop)
+        actual = Image.open(io.BytesIO(crop.frames[0]))
+        self.assertEqual(actual.size, (860, 280))
+        expected = canvas.crop(rect).resize(actual.size, Image.Resampling.BICUBIC)
+        self.assertEqual(actual.tobytes(), expected.tobytes())
+        self.assertTrue(self.call("action", action="click", coordinates="image", x=157, y=113).ok)
         self.driver.api.click.assert_called_once_with(308, 336, clicks=1, button="left")
 
     def test_observation_when_numpy_matrix_is_not_exposed(self):
@@ -257,13 +261,26 @@ class WindowsControl(unittest.TestCase):
         self.assertNotIn("dispatch", failed.environment)
         self.driver.api.click.assert_called_once()
 
-    def test_points_in_a_narrow_panel_keep_their_original_pixels(self):
+    def test_screen_sized_enlargement_still_requires_explicit_coordinates(self):
+        self.driver.size.return_value = (800, 480)
+        self.driver.grab.return_value = Image.new("RGB", (800, 480), "navy")
+        view = self.call("look", crop=[100, 100, 300, 220])
+        self.assertEqual(view.environment["image_size"], [800, 480])
+        self.assertIn('coordinates="image"', view)
+        self.assertFalse(self.call("action", action="click", x=40, y=40).ok)
+        self.driver.api.click.assert_not_called()
+        self.assertTrue(self.call("action", action="click", coordinates="image", x=40, y=40).ok)
+        self.driver.api.click.assert_called_once_with(110, 110, clicks=1, button="left")
+        full = self.call("look", crop=[0, 0, 800, 480])
+        self.assertNotIn("Only this part", full)
+
+    def test_points_in_a_narrow_panel_find_their_original_pixels(self):
         self.driver.size.return_value = (2560, 1440)
         self.driver.grab.return_value = Image.new("RGB", (2560, 1440), "navy")
         self.assertTrue(self.call("look", crop=[490, 1070, 1030, 1160]).ok)
         for x in (490, 470):
             with self.subTest(x=x):
-                result = self.call("action", action="click", coordinates="image", x=str(x), y="68")
+                result = self.call("action", action="click", coordinates="image", x=str(2 * x + 1), y="137")
                 self.assertTrue(result.ok)
                 self.driver.api.click.assert_called_with(490 + x, 1138, clicks=1, button="left")
 

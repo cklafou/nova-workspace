@@ -8,7 +8,7 @@ import threading
 import time
 
 from nova.acting.tool_results import ToolResult
-from nova.acting.computer import viewport
+from nova.acting.computer import change, viewport
 from nova.runtime.operations import current_operation, current_phase
 
 ENV = {"backend": "windows", "target": "windows_host", "display": "primary"}
@@ -16,6 +16,7 @@ _lock = threading.Lock()
 _driver = threading.Lock()
 _session = None
 _last_view = None
+_last_frame = change.LastFrame()  # kept and dropped under _lock, together with the sharing session
 
 
 def status():
@@ -37,6 +38,7 @@ def revoke(only=None):
         if _session is not None and (only is None or only is _session):
             _session.set()
             _session = _last_view = None
+            _last_frame.forget()
 
 
 def share(enabled):
@@ -186,13 +188,62 @@ def _act(desk, action, params, check, seen):
     return f"Windows input dispatched ({done}). Use computer_look to verify the effect."
 
 
-def call(tool, args, handoff):
+def _wait(args, handoff):
+    """Wait for a change on Windows. Sharing, handoff and Stop are checked at every sample, always for one session."""
+    seconds, crop, problem = change.request(args)
+    if problem:
+        return ToolResult(problem, status="failed", environment=ENV)
+    operation = current_operation.get()
+    with _lock:
+        session, seen = _session, _last_frame.last(operation, crop)
+
+    def check():
+        _check(session, operation)
+        if handoff()["owner"] != "nova":
+            raise PermissionError("Cole has taken control.")
+
+    def sample():
+        with _driver:
+            check()
+            desk = Desktop()
+            focus, size = desk.focus(), desk.size()
+            if not focus:
+                raise PermissionError("No foreground window. Check if the Windows session is locked or asleep.")
+            image = desk.grab()
+            check()
+            if desk.focus() != focus or desk.size() != size:
+                raise PermissionError("Windows focus or size changed during sample. Look again.")
+            if image.size != size:
+                raise PermissionError(f"Windows capture size {image.size} differs from desktop {size}.")
+            return image
+
+    try:
+        check()
+        before, moved, waited = change.wait(seen, seconds, crop, sample,
+                                            lambda pause: operation.cancel.wait(pause) or session.is_set())
+        check()
+    except PermissionError as exc:
+        stopped = (session is not None and session.is_set()) or bool(operation and operation.cancel.is_set())
+        return ToolResult(str(exc), environment=ENV, status="cancelled" if stopped else "refused")
+    except (OSError, ValueError) as exc:
+        return ToolResult(f"Could not watch the Windows desktop. {exc}", status="failed", environment=ENV)
+    if not moved:
+        return ToolResult(change.unchanged(seconds, crop, seen is not None), environment={**ENV, "watch": "unchanged"})
+    return call("computer_look", {"crop": crop} if crop else {}, handoff, session=session,
+                note=change.report(before, crop, waited, seen is not None))
+
+
+def call(tool, args, handoff, *, session=None, note=None):
+    """`session` pins work that began under one sharing session to that session."""
     global _last_view
     from nova.acting.computer.tools import capture
     if tool == "computer_status":
         return ToolResult(json.dumps({**status(), "control":handoff()}), environment=ENV)
-    with _lock:
-        session = _session
+    if tool == "computer_watch" and "until_change" in args:
+        return _wait(args, handoff)
+    if session is None:
+        with _lock:
+            session = _session
     operation = current_operation.get()
 
     def check():
@@ -221,11 +272,16 @@ def call(tool, args, handoff):
                     buf = io.BytesIO()
                     image.save(buf, "PNG")
                     return buf.getvalue()
-                result = capture(look, ENV, args, single=tool == "computer_look", private=True)
+                shown = []
+                result = capture(look, ENV, args, single=tool == "computer_look", private=True, note=note,
+                                 shown=shown, again=_last_frame.same_part(operation, args.get("crop")))
                 check()
                 with _lock:
-                    if _session is session and result.ok:
+                    if _session is not session or session.is_set() or operation.cancel.is_set():
+                        return ToolResult("Windows observation stopped.", status="cancelled", environment=ENV)
+                    if result.ok:
                         _last_view = (focus, result.environment, operation.id)
+                        _last_frame.keep(operation, shown[-1], args.get("crop"))
                 return result
             if tool != "computer_action":
                 return ToolResult("Host shell uses run_command. computer_exec is guest only.",

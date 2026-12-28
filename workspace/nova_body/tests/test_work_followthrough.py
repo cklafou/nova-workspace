@@ -59,6 +59,10 @@ class Detection(unittest.TestCase):
         self.assertEqual(FollowThrough().next_message(listing, **base), ASK)
         self.assertEqual(FollowThrough().next_message(REAL, **base), CONTINUE)
         self.assertIsNone(FollowThrough().next_message('Both are built. Which one do you want?', **base))
+        self.assertIsNone(FollowThrough().next_message(  # her real ending on 2026-12-29, 02:14
+            "That one's doing its job. So: do you want me to tick-and-go, or leave it and count this a wall I hit honestly? "
+            "Mine's the second.", **base))
+        self.assertEqual(FollowThrough().next_message('Why did it fail? The path was wrong. It is fixed now.', **base), ASK)
         self.assertIsNone(FollowThrough().next_message('Good night, Cole.', **{**base, 'tools_done': 0}))
         f = FollowThrough()
         self.assertEqual([f.next_message(REAL, **base) for _ in range(3)], [CONTINUE, CONTINUE, None])

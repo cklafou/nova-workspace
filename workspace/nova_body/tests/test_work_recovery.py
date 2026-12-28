@@ -1,5 +1,5 @@
 # @nova: Verify durable input/work recovery, uncertain action barriers and actual model delivery checkpoints in disposable bodies.
-# Last updated: 2026-12-29 00:45:37
+# Last updated: 2026-12-29 02:22:21
 import asyncio
 import json
 import os
@@ -256,6 +256,17 @@ class RecoveryTests(unittest.IsolatedAsyncioTestCase):
                     next(iter(active["generations"].values()))["state"] = "continued"
                 self.path.write_text(json.dumps(data), encoding="utf-8")
                 self.assertTrue(WorkCoordinator(self.path).recovery_pending)
+
+    def test_wait_without_a_frame_cannot_clear_a_replay_hold(self):
+        from nova.runtime.recovery import _observed_after
+        wait = dict(tool="computer_watch", state="completed", args={"until_change": 10},
+                    turn_id="current", started_at="02", completed_at="03")
+        for action in ("computer_action", "write_file"):
+            for env in ({"watch": "unchanged"}, {}, {"watch": "unchanged", "image_size": [8, 8]}):
+                wait["outcome"] = {"environment": env}
+                self.assertFalse(_observed_after({"w": wait}, "current", action, {}, "01"))
+        wait["outcome"] = {"environment": {"image_size": [8, 8]}}
+        self.assertTrue(_observed_after({"w": wait}, "current", "computer_action", {}, "01"))
 
     def test_desktop_repeat_requires_matching_current_observation(self):
         from nova.runtime.recovery import _observed_after

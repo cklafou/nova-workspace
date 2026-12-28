@@ -1131,6 +1131,7 @@ def list_tools() -> str:
     return (ToolResult("Your body — the things you can do right now:\n"
             "  computer_status / computer_look(crop)   guest by default, host for shared Windows. Optional crop in screen pixels\n"
             "  computer_watch(frames,interval,crop)    inspect 2 or 3 timed frames, optional pixel crop\n"
+            "  computer_watch(until_change,crop)       wait up to 120 seconds until the screen or that part changes\n"
             "  computer_exec(command)            Linux Bash; guest GUI defaults to Nova desktop :1\n"
             "                                    PowerShell syntax belongs in run_command, not Bash.\n"
             "  computer_action(action, parameters)   click(x,y), double_click, triple_click, move, drag, type_text, key, scroll(clicks,up), windows, focus(window_id)\n"

@@ -190,19 +190,32 @@ class GuestControls(unittest.TestCase):
         from PIL import Image
         view = tools.call("computer_look", {"crop": [150, 190, 250, 240]})
         with Image.open(view.artifacts[0]["path"]) as image:
-            self.assertEqual(image.size, (100, 50))
-            self.assertEqual(image.getpixel((0, 0)), (255, 0, 0))
+            self.assertEqual(image.size, (400, 200))  # a close-up is enlarged, the red dot with it
+            self.assertGreater(image.getpixel((0, 0))[0], 200)
+            self.assertLess(image.getpixel((9, 9))[0], 60)
         self.assertEqual(view.environment["screen_size"], [1600, 900])
         self.assertIn("[150, 190, 250, 240]", view)
-        self.assertIn("(100, 50)", view)
-        self.assertEqual(self.action("click", x=20, y=10).status, "refused")
+        self.assertIn("(400, 200)", view)
+        self.assertIn("Enlarged 4 times", view)
+        self.assertEqual(self.action("click", x=80, y=40).status, "refused")
         self.h.click.assert_not_called()
-        result = self.action("click", coordinates="image", x="20", y=10, button=3)
+        result = self.action("click", coordinates="image", x="80", y=40, button=3)
         self.assertTrue(result.ok)
         self.h.click.assert_called_once_with(x=170, y=200, button=3)
         self.assertIn("verify", result.lower())
         self.assertTrue(self.action("double_click", coordinates="screen", parameters={"x":3, "y":6}).ok)
         self.h.double_click.assert_called_once_with(x=3, y=6)
+
+    def test_a_close_up_makes_a_small_box_bigger_and_still_hits_it(self):
+        """Her real checkbox: 13 pixels wide at x=249..261, y=707..719, seen in the crop [240,660,560,810]."""
+        view = tools.call("computer_look", {"crop": [240, 660, 560, 810]})
+        self.assertEqual(view.environment["image_size"], [960, 450])
+        for x, y in ((28, 142), (45, 159), (64, 176)):  # anywhere on the enlarged box
+            self.assertTrue(self.action("click", coordinates="image", x=x, y=y).ok)
+            point = self.h.click.call_args.kwargs
+            self.assertTrue(249 <= point["x"] <= 261 and 707 <= point["y"] <= 719, point)
+        for crop, size in (([0, 0, 1600, 900], [1600, 900]), ([0, 0, 700, 400], [700, 400]), ([5, 5, 25, 19], [20, 14])):
+            self.assertEqual(tools.call("computer_look", {"crop": crop}).environment["image_size"], size)
 
     def test_scaled_watch_transforms_both_drag_endpoints(self):
         result = tools.call("computer_watch", {"frames": 2, "interval": .1})

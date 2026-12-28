@@ -1,11 +1,11 @@
 <!-- @nova: Describe Nova faculties, ownership boundaries and execution paths. -->
 # Architecture and ownership
 
-_Facts regenerated 2026-12-28T17:16:21+00:00 from source (input `4b155c3ff7a4`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-28T17:27:22+00:00 from source (input `6e441d8991f2`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 ## Execution path
 
-> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/nova/acting/computer/viewport.py`, `nova_body/nova/checking/witness.py`, `nova_body/nova/context/budget.py`, `nova_body/nova/thinking/reply_loop.py` and 1 more. Re-read it against the code, update it in `general_tools/maps/architecture_map/orient.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "ARCHITECTURE.md#Execution path"`.
+> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/nova/acting/computer/tools.py`, `nova_body/nova/acting/computer/viewport.py`, `nova_body/nova/acting/computer/windows.py`, `nova_body/nova/checking/witness.py` and 5 more. Re-read it against the code, update it in `general_tools/maps/architecture_map/orient.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "ARCHITECTURE.md#Execution path"`.
 
 In Observatory, Atlas shows the current Python import graph and a small set of identified HTTP
 and path loads. A link shows what code references. The Activity view records actual entries in
@@ -217,7 +217,7 @@ nor reliable autonomous judgment.
 
 ## Body faculties
 
-> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/nova/acting/computer/viewport.py`, `nova_body/nova/gateway/companion.py`, `nova_body/tests/test_windows_control.py`. Re-read it against the code, update it in `general_tools/maps/architecture_map/organization.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "ARCHITECTURE.md#Body faculties"`.
+> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/nova/acting/computer/tools.py`, `nova_body/nova/acting/computer/viewport.py`, `nova_body/nova/acting/computer/windows.py`, `nova_body/nova/acting/tool_router.py` and 2 more. Re-read it against the code, update it in `general_tools/maps/architecture_map/organization.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "ARCHITECTURE.md#Body faculties"`.
 
 | Part | Responsibility | Python sources |
 |---|---|---:|
@@ -230,7 +230,7 @@ nor reliable autonomous judgment.
 | `nova/checking` | Witness, integrity, verification, audit protocol and evaluation; dev/control cases are open and the holdout remains sealed. Model launchers are external infrastructure. | 14 |
 | `nova/memory` | Journal, goals, memory storage, embeddings and indexing code; personal records remain separate. Some overlap with router-owned journaling remains. | 10 |
 | `nova/senses` | Time, environment, presence, touch, sight, web access and proprioception. | 14 |
-| `nova/acting` | Tool execution, verified text edits and on-demand desktop observation. Guest input obeys human handoff. Windows desktop sharing is session-scoped. Both desktops check the active window, screen size and current operation. A look can measure repeated horizontal lines. Cropped and resized views share one coordinate mapping. Host commands run separately. | 19 |
+| `nova/acting` | Tool execution, verified text edits and on-demand desktop observation. Guest input obeys human handoff. Windows desktop sharing is session-scoped. Both desktops check the active window, screen size and current operation. A look can measure repeated horizontal lines. Cropped and resized views share one coordinate mapping. Host commands run separately. | 20 |
 | `nova/creating` | Forge, imagination and curiosity; authored artifacts remain in Nova_Created. Imagination uses optional external ComfyUI services. | 6 |
 
 Legacy compatibility entries: 87 Python files. These forward old names to the canonical areas above; they are not additional faculties. Edit canonical code.
@@ -299,7 +299,7 @@ Drives/wants and the hormone design are not evidence of online weight learning. 
 
 ## Runtime evidence and open modernization work
 
-> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/nova/acting/computer/viewport.py`, `nova_body/nova/context/budget.py`, `nova_body/tests/test_task_continuity.py`, `nova_body/tests/test_windows_control.py`. Re-read it against the code, update it in `general_tools/maps/architecture_map/orient.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "ARCHITECTURE.md#Runtime evidence and open modernization work"`.
+> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/nova/acting/computer/tools.py`, `nova_body/nova/acting/computer/viewport.py`, `nova_body/nova/acting/computer/windows.py`, `nova_body/nova/acting/tool_router.py` and 5 more. Re-read it against the code, update it in `general_tools/maps/architecture_map/orient.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "ARCHITECTURE.md#Runtime evidence and open modernization work"`.
 
 **December 29 recovery check.** The next practice reply after 003116-177 was incorrectly
 approved. Both turns shared one recovery record despite two completed generations,
