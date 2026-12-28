@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 02:36:01
+# Last updated: 2026-12-29 03:36:17
 # @nova: Compatibility entry for nova.checking.verification; implementation lives at nova_body/nova/checking/verification.py.
 import sys as _sys
 from pathlib import Path as _Path

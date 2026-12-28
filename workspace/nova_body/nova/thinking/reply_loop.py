@@ -2080,7 +2080,8 @@ async def stream_response(
             # fail-open), NOT through execute_tool — an automatic pass must never write
             # receipts about her hands. If she unforges the tool, this goes silent; her
             # body does not depend on her shelf to stand.
-            if _INTEGRITY_OK and not _reach_nudged and len(chat_text.strip()) > 40:
+            # A long interactive job may outlast the presence timer. Its reply still goes to a person.
+            if _INTEGRITY_OK and autonomous and not _reach_nudged and len(chat_text.strip()) > 40:
                 try:
                     if not _witness.human_in_room():
                         from nova.creating.forge import call as _forge_call_rw
@@ -2112,7 +2113,8 @@ async def stream_response(
                                 "draft unchanged. If any of it is reach — a motive you "
                                 "invented, a choice you narrated onto a thing that just "
                                 "happened — say the true version in your own words. Reply "
-                                "with the message you want sent, nothing else.]")})
+                                "with the message you want sent, nothing else. Whoever reads it "
+                                "never saw this check, so do not mention it.]")})
                             _prior_draft = chat_text   # an unchanged resend is her answer,
                                                        # not an echo (same rule as the
                                                        # witness overrule)
@@ -2138,6 +2140,9 @@ async def stream_response(
                     _gate_why = "revision after missing evidence"
                 elif _fresh_human and len(chat_text.strip()) > 40:
                     _gate_why = "human in room"
+                elif not autonomous and _turn_tools and len(chat_text.strip()) > 40:
+                    # Check substantial work reports even after the presence timer expires.
+                    _gate_why = "interactive tool report"
                 elif _witness.needs_witness(chat_text, _asked, thinking=_think_for_check):
                     _gate_why = "checkable claim in draft/thinking"
             _mins_wire = None

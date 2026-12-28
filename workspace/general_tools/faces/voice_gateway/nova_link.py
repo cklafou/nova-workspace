@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 02:34:56
+# Last updated: 2026-12-29 03:35:04
 # @nova: Exchange correlated voice requests and response events with the Nova Chat WebSocket server.
 #   send Cole's transcribed speech in with a fresh request_id, receive her reply events out.
 #   Speaks the same protocol the browser UI speaks; the server needs no voice-specific code path.

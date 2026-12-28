@@ -1,5 +1,5 @@
 # @nova: Rebuild searchable memory from eligible archived chat and journal records.
-# Last updated: 2026-12-29 01:28:07
+# Last updated: 2026-12-29 03:28:14
 """Recover searchable coverage from intact local records; never rewrite originals."""
 # Support direct script execution from any working directory.
 if __package__ in (None, ''):

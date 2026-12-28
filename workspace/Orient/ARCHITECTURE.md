@@ -1,11 +1,11 @@
 <!-- @nova: Describe Nova faculties, ownership boundaries and execution paths. -->
 # Architecture and ownership
 
-_Facts regenerated 2026-12-28T18:23:32+00:00 from source (input `2057fa6845c3`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-28T18:40:37+00:00 from source (input `badc53ed4bac`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 ## Execution path
 
-> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/nova/acting/computer/tools.py`, `nova_body/nova/acting/computer/viewport.py`, `nova_body/nova/acting/computer/windows.py`, `nova_body/nova/checking/witness.py` and 6 more. Re-read it against the code, update it in `general_tools/maps/architecture_map/orient.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "ARCHITECTURE.md#Execution path"`.
+> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `general_tools/faces/nova_chat/server.py::_run_ai_response_owned`, `nova_body/nova/acting/computer/tools.py`, `nova_body/nova/acting/computer/viewport.py`, `nova_body/nova/acting/computer/windows.py` and 7 more. Re-read it against the code, update it in `general_tools/maps/architecture_map/orient.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "ARCHITECTURE.md#Execution path"`.
 
 In Observatory, Atlas shows the current Python import graph and a small set of identified HTTP
 and path loads. A link shows what code references. The Activity view records actual entries in

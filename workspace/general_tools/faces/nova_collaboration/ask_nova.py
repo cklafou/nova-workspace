@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 02:36:00
+# Last updated: 2026-12-29 03:36:16
 # @nova: Send an authenticated local collaborator request to Nova and follow only that request through delivery.
 """Direct NovaChat client. Collaboration room messages are never forwarded automatically."""
 import argparse

@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 02:33:18
+# Last updated: 2026-12-29 03:33:31
 # @nova: Constrain native witness output and classify whole JSON replies without treating valid structure as factual proof.
 """Pure audit wire format. Legacy prose handling belongs to the witness wrapper.
 

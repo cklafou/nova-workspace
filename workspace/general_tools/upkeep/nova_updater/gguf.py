@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 02:34:56
+# Last updated: 2026-12-29 03:35:04
 # @nova: Reads GGUF file headers (architecture, name, adapter and base-model keys) without loading tensors, so installed files can be identified fast.
 """Minimal GGUF metadata reader (spec v2/v3).
 

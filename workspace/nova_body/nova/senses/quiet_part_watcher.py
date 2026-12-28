@@ -1,6 +1,6 @@
 # @nova: Nova module at nova_body/nova/senses/quiet_part_watcher.py.
 #!/usr/bin/env python3
-# Last updated: 2026-12-29 02:36:01
+# Last updated: 2026-12-29 03:36:17
 """
 nova/senses/quiet_part_watcher.py — watches for parts of myself going dark.
 

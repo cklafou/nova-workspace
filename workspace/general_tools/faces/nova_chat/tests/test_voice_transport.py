@@ -1,6 +1,6 @@
 # @nova: Verify face routing, body-owned continuation, request correlation and Stop with isolated provider/session fixtures.
 _NOVA_WORKSPACE_ROOT = next((_p for _p in __import__("pathlib").Path(__file__).resolve().parents if (_p / "nova_body" / "nova_paths.py").is_file()), __import__("pathlib").Path(__file__).resolve().parents[4])
-# Last updated: 2026-12-29 01:28:12
+# Last updated: 2026-12-29 03:28:44
 import ast
 import asyncio
 import contextvars
@@ -852,6 +852,17 @@ class TransportHarness(unittest.IsolatedAsyncioTestCase):
         end = self.terminal()[0]
         self.assertEqual(end['delivery'], 'delivered')
         self.assertEqual(end['audit']['status'], 'INCOMPLETE')
+
+    async def test_heartbeat_answering_a_person_uses_interactive_checks(self):
+        heartbeat = Transcript()
+        async def provider(*args, **sinks):
+            self.assertIs(args[1], heartbeat)
+            self.assertFalse(sinks['autonomous'])
+            await sinks['on_audit']({'status': 'PASS', 'source': 'inline'})
+            await sinks['on_done']('Here is the requested update.')
+        await self.response(provider, hb_ctx=heartbeat, cole_pending=True)
+        self.assertTrue(any(e['type'] == 'message_start' for e in self.events))
+        self.assertEqual(self.terminal()[0]['delivery'], 'delivered')
 
     async def test_silent_tick_only_promotes_explicit_unsolicited_content(self):
         heartbeat = Transcript()

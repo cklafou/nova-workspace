@@ -237,6 +237,32 @@ class DeliveryTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn('Nothing ran', text_of(self.main_calls[1]))
         self.assertNotIn('"mode"', self.done[0])
 
+    async def test_the_check_for_her_own_time_stays_out_of_a_job_for_someone(self):
+        """Dec 29, 03:33: a job had run for twenty minutes, so the room counted as empty."""
+        draft = 'The fixture was read and its actual receipt is available here.'
+        with patch.object(witness, 'human_in_room', return_value=False), \
+                patch.object(witness, 'needs_witness', return_value=False), \
+                patch('nova.creating.forge.call', return_value=(True, 'REACH: "available here"')) as lint:
+            self.generations, self.verdicts = [call('read_file', path='one'), draft], ['PASS']
+            await self.run_turn(on_audit=self.collect_audit)
+        lint.assert_not_called()
+        self.assertEqual(self.done, [draft])
+        self.assertEqual(self.delivery_audits[0]['status'], 'PASS')
+        self.assertEqual(len(self.audit_calls), 1)
+
+    async def test_quiet_autonomous_tick_retains_the_private_draft_check(self):
+        draft = 'A long enough draft to reach the private check on a quiet tick.'
+        revised = 'A shorter private note.'
+        with patch.object(witness, 'human_in_room', return_value=False), \
+                patch.object(witness, 'needs_witness', return_value=False), \
+                patch('nova.creating.forge.call', return_value=(True, 'REACH: fixture')) as lint:
+            self.generations = [draft, revised]
+            await self.run_turn(autonomous=True)
+        lint.assert_called_once()
+        self.assertEqual(lint.call_args.args[0], 'reach_watcher')
+        self.assertIn('never saw this check', text_of(self.main_calls[1]))
+        self.assertEqual(self.done, [revised])
+
     def test_display_receipts_filtered_from_history_only(self):
         raw = "[`computer_action` resulted in 0 bytes.]"
         records = [dict(role=r, content=raw) for r in ("user", "assistant")]

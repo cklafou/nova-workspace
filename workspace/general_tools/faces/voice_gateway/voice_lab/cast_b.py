@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 02:36:00
+# Last updated: 2026-12-29 03:36:17
 # @nova: Render the B auditions from Cole's six synthetic recordings with varied delivery, keeping all raw trials separate.
 """Run in the Qwen lab interpreter. Each batch uses a real reference, its transcript and deterministic seeds."""
 import argparse, json, os, sys, time

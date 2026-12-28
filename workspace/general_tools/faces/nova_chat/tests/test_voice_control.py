@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 02:36:00
+# Last updated: 2026-12-29 03:36:16
 # @nova: Test voice HTTP supervision and worker cancellation with temporary settings and fake processes/audio only.
 """Run: python -B workspace/general_tools/faces/nova_chat/tests/test_voice_control.py
 No production settings, child services, audio devices, models or GPU are used.

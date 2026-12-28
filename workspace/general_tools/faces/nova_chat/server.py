@@ -2517,8 +2517,9 @@ async def _run_ai_response_owned(ai_name: str, client_mod, msg_id: str,
             on_progress=on_progress,
             on_tool_executed=on_tool_executed_cb,
             workspace_context=ws_context, images=images,
-            # A global autonomy toggle does not turn a human voice/chat request into a silent tick.
-            autonomous=_is_hb_tick,
+            # A heartbeat answering a waiting person still delivers to chat.
+            # Match the headless route and reserve solo checks for silent work.
+            autonomous=_silent_tick,
             register=register, on_audit=_events.on_audit, **_turn_kwargs,
             temperature=_nova_temperature,
             top_p=_nova_top_p,

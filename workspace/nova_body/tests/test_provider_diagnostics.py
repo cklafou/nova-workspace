@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 02:36:38
+# Last updated: 2026-12-29 03:36:54
 # @nova: Verify opt-in exact provider snapshots, stream timing and bounded/cancel-safe diagnostics without network or Nova state.
 import ast
 import asyncio

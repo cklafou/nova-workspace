@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 02:36:00
+# Last updated: 2026-12-29 03:36:17
 # @nova: Compatibility entry for general_tools.faces.voice_gateway.check_voice_ready; implementation lives at general_tools/faces/voice_gateway/check_voice_ready.py.
 import sys as _sys
 from pathlib import Path as _Path
