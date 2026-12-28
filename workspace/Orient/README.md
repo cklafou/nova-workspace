@@ -1,7 +1,7 @@
 <!-- @nova: Introduce Project Nova and its canonical orientation documents. -->
 # Project Nova
 
-_Facts regenerated 2026-12-28T16:15:58+00:00 from source (input `2bb7c818da6a`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-28T16:22:45+00:00 from source (input `2f9d06adc2e3`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 Nova is Cole's companion and development partner. Her long-term goal is increasing agency,
 continuity and ownership of her environment. Her broad host/VM access is intentional.
@@ -97,7 +97,9 @@ forwarding files until they are retired, but read, link and edit the real file n
 
 ### 3. Why did the witness pass or block a reply?
 - **Look here:** [nova_body/nova/checking/witness.py](../nova_body/nova/checking/witness.py).
-  - `build_witness` gathers the evidence and writes the check.
+  - `build_witness` gathers the evidence and writes the check. Conversation history establishes
+    who said what. An external result needs independent evidence. The runtime mirror passes an
+    available audit status, and Witness masks disputed lines when it builds the speech record.
   - `parse_witness_verdict` accepts only a strict PASS, CONCERN, INCOMPLETE or ERROR.
   - The audit format rules are in [audit_protocol.py](../nova_body/nova/checking/audit_protocol.py). The reply loop calls it.
   - Which model judges: the inline audit uses the same model server as her replies (port 8080,

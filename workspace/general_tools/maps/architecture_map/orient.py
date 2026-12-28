@@ -873,6 +873,14 @@ cards and earlier correction prompts are not the current request.
 is in `nova_body/logs/runtime/active_work.json`; task continuity remains in the existing
 `nova_body/Tasking/tasks.json`. An interrupted mutation with a recorded start but no confirmed
 result is uncertain and must be reconciled using actual observation receipts before replay.
+A conversation with delivered final answers, completed generations and covered inputs may
+end when an uncertain action has a recorded result. Its exact repeat fingerprint survives
+history rotation and requires a fresh observation. Desktop input requires a matching
+desktop view. An observation never grants permission or guarantees a repeat is safe.
+Active, interrupted and unpublished work retain their recovery barriers. A stale completed
+conversation is recognized on load and archived at the next claim. Disputed saved replies
+are withheld from recovery context. Earlier speech establishes what was said. It cannot
+verify an external effect.
 This is not exactly-once execution. Explicit Stop records cancellation and waits for supervised
 cleanup; a pending cleanup report does not mean the child process has stopped. The scheduler's
 lifetime and cancellation of one owned run are separate.
@@ -1070,6 +1078,13 @@ prove argument compatibility, not adapter loading, VRAM use or application of sc
 Drives/wants and the hormone design are not evidence of online weight learning. Keep implemented controls distinct from biological analogies.
 
 ## Runtime evidence and open modernization work
+
+**December 29 recovery check.** The next practice reply after 003116-177 was incorrectly
+approved. Both turns shared one recovery record despite two completed generations,
+two delivered final replies and covered inputs. Their earlier runtime transcript rows
+lacked audit metadata. The revised path forwards the status to the runtime transcript,
+masks failed checks in the Witness record, and distinguishes reports from external proof.
+The old practice checkpoint was recognized as finished in a read-only check.
 
 **December 29 local checks.** In practice turn 003116-177, a disputed completion reached
 chat. The semantic queue and index for that session held only the incoming prompt.
@@ -1275,8 +1290,10 @@ Both modes start the updater catalog check after a cancellable delay; this does 
 or enumerate installed weights. The controller status bar distinguishes Chat only from Nova running.
 Starting Nova can recover body-admitted unfinished work even when autonomous scheduling is paused.
 It waits for model readiness, restores original sessions where available and otherwise resumes via
-the body transcript. Explicitly stopped inputs stay cancelled. An uncertain prior action is held for
-observation/reconciliation before further mutations; inspect the runtime recovery status if it waits.
+the body transcript. Explicitly stopped inputs stay cancelled. Check recovery status for a
+held action and inspect its actual effect before reconciliation. After an answered conversation
+with a returned but uncertain result, an identical request requires a fresh observation.
+Check the real outcome and authorization before acting again.
 
 ## Configuration and evidence
 

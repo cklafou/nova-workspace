@@ -1,7 +1,7 @@
 <!-- @nova: Explain how to run, inspect, verify and recover Project Nova. -->
 # Operations and verification
 
-_Facts regenerated 2026-12-28T16:15:58+00:00 from source (input `2bb7c818da6a`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-28T16:22:45+00:00 from source (input `2f9d06adc2e3`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 ## Run and stop
 
@@ -73,8 +73,10 @@ Both modes start the updater catalog check after a cancellable delay; this does 
 or enumerate installed weights. The controller status bar distinguishes Chat only from Nova running.
 Starting Nova can recover body-admitted unfinished work even when autonomous scheduling is paused.
 It waits for model readiness, restores original sessions where available and otherwise resumes via
-the body transcript. Explicitly stopped inputs stay cancelled. An uncertain prior action is held for
-observation/reconciliation before further mutations; inspect the runtime recovery status if it waits.
+the body transcript. Explicitly stopped inputs stay cancelled. Check recovery status for a
+held action and inspect its actual effect before reconciliation. After an answered conversation
+with a returned but uncertain result, an identical request requires a fresh observation.
+Check the real outcome and authorization before acting again.
 
 ## Configuration and evidence
 

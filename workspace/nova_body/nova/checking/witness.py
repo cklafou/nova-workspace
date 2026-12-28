@@ -132,6 +132,10 @@ def wire_record(n: int = 8) -> str:
                 pass
             author = r.get("author", "?")
             text = " ".join(str(r.get("content") or r.get("text") or "").split())[:220]
+            response = r.get("response")
+            audit = response.get("audit") if isinstance(response, dict) else None
+            if isinstance(audit, dict) and audit.get("status") in ("CONCERN", "INCOMPLETE", "ERROR"):
+                text = "(previous reply withheld because its check failed)"
             out.append(f"[{ts[11:16]}]{age} {author}: {text}")
         return "\n".join(out)
     except Exception:
@@ -610,7 +614,8 @@ def build_witness(draft: str, turn_tools: list, thinking: str = "",
     if spoken:
         spoken_block = (
             f"\nTHE ROOM RIGHT NOW (the last few wire rows, newest last — a WINDOW, not the "
-            f"whole record):\n{spoken}\n")
+            f"whole record). Nova's own lines show what she SAID. They never prove that it happened or that it is "
+            f"so now: for that you need a receipt, a picture or someone else's words:\n{spoken}\n")
     humans = human_record() if evidence_snapshot is None else evidence_snapshot["humans"]
     if humans:
         spoken_block += (

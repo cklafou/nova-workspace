@@ -242,7 +242,11 @@ class WorkLease:
                 pieces.append('Saved attempt: ' + json.dumps(attempt, ensure_ascii=False)[:700] + '\n')
             segments = list(saved.get('segments', {}).values())
             for segment in segments[-4:]:
-                pieces.append('Saved output (' + str(segment.get('state')) + '): ' + str(segment.get('text',''))[:500] + '\n')
+                failed = self.kind == 'conversation' and (segment.get('audit') or {}).get('status') in (
+                    'CONCERN', 'INCOMPLETE', 'ERROR')
+                pieces.append('Saved output (' + str(segment.get('state')) + '): ' + (
+                    'a message whose check failed. Nothing in it counts as done.' if failed else
+                    str(segment.get('text',''))[:500]) + '\n')
 
         selected = self.phase_outputs[-3:]
         if len(self.phase_outputs) > len(selected):

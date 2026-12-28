@@ -1,5 +1,5 @@
-# Last updated: 2026-12-29 00:45:37
 # @nova: Verify durable input/work recovery, uncertain action barriers and actual model delivery checkpoints in disposable bodies.
+# Last updated: 2026-12-29 00:45:37
 import asyncio
 import json
 import os
@@ -171,18 +171,22 @@ class RecoveryTests(unittest.IsolatedAsyncioTestCase):
             pass
         return owner_id
 
-    async def one_command(self, coordinator, number, outcome, command='node build.cjs'):
+    async def one_command(self, coordinator, number, outcome, command='node build.cjs', *, cut=False, look=False, audit=None):
         async with coordinator.lease('conversation') as owner:
             owner.bind_inputs([entry(f'part {number}', str(number))])
             turn = f'turn-{number}'
             await owner.checkpoint({'type':'generation_started','turn_id':turn})
+            if look:
+                await owner.checkpoint({'type':'tool_started','turn_id':turn,'tool':'list_dir','args':{},'operation_id':f'look-{number}'})
+                await owner.checkpoint({'type':'tool_completed','turn_id':turn,'operation_id':f'look-{number}',
+                    'outcome':{'ok':True,'status':'succeeded'}})
             started = await owner.checkpoint({'type':'tool_started','turn_id':turn,'tool':'run_command',
                 'args':{'command':command},'operation_id':f'op-{number}'})
             if started['allow']:
                 await owner.checkpoint({'type':'tool_completed','turn_id':turn,'operation_id':f'op-{number}','outcome':outcome})
             await owner.checkpoint({'type':'segment_delivered','turn_id':turn,'segment_index':1,'input_revision':0,
-                'final':True,'text':'report','audit':{}})
-            await owner.checkpoint({'type':'generation_finished','turn_id':turn})
+                'final':True,'text':'report','audit':audit or {}})
+            await owner.checkpoint({'type':'generation_error' if cut else 'generation_finished','turn_id':turn})
         return started['allow']
 
     async def test_a_failure_she_saw_does_not_freeze_the_next_turn(self):
@@ -198,9 +202,96 @@ class RecoveryTests(unittest.IsolatedAsyncioTestCase):
         for status in ('unknown', 'partial', 'cancelled', 'timed_out'):
             with self.subTest(status):
                 coordinator = WorkCoordinator(self.path.with_name(status + '.json'))
-                await self.one_command(coordinator, 1, {'ok':None if status == 'unknown' else False,'status':status})
+                unclear = {'ok':None if status == 'unknown' else False,'status':status}
+                await self.one_command(coordinator, 1, unclear, cut=True)
                 self.assertTrue(coordinator.recovery_pending)
                 self.assertFalse(await self.one_command(coordinator, 2, {}, 'dir'))
+
+    async def test_a_finished_chat_is_not_carried_into_the_next_one(self):
+        """Dec 28: one refused link in a finished chat, and three later chats were told to continue it."""
+        for status in ('unknown', 'partial', 'timed_out', 'failed'):
+            with self.subTest(status):
+                coordinator = WorkCoordinator(self.path.with_name('finished-' + status + '.json'))
+                await self.one_command(coordinator, 1, {'ok':None if status == 'unknown' else False,'status':status})
+                self.assertFalse(coordinator.recovery_pending)
+                self.assertTrue(await self.one_command(coordinator, 2, {'ok':True,'status':'succeeded'}, 'dir'))
+                self.assertFalse(await self.one_command(coordinator, 3, {}), 'the same unclear action needs a look first')
+                self.assertTrue(await self.one_command(coordinator, 4, {'ok':True,'status':'succeeded'}, look=True))
+
+    async def test_uncertain_repeat_survives_history_rollover_and_clock_reads(self):
+        coordinator = WorkCoordinator(self.path)
+        self.assertTrue(await self.one_command(coordinator, 1, {"ok": None, "status": "unknown"}))
+        for i in range(2, 12):
+            self.assertTrue(await self.one_command(coordinator, i, {"ok": True, "status": "succeeded"}, f"echo {i}"))
+        fresh = WorkCoordinator(self.path)
+        async with fresh.lease("conversation") as owner:
+            await owner.checkpoint({"type": "generation_started", "turn_id": "new"})
+            await owner.checkpoint({"type": "tool_started", "turn_id": "new", "operation_id": "clock",
+                                    "tool": "get_time", "args": {}})
+            await owner.checkpoint({"type": "tool_completed", "turn_id": "new", "operation_id": "clock",
+                                    "outcome": {"ok": True, "status": "succeeded"}})
+            result = await owner.checkpoint({"type": "tool_started", "turn_id": "new", "operation_id": "repeat",
+                                             "tool": "run_command", "args": {"command": "node build.cjs"}})
+            self.assertFalse(result["allow"])
+
+    async def test_interrupted_or_unpublished_generations_cannot_be_auto_closed(self):
+        coordinator = WorkCoordinator(self.path)
+        await self.one_command(coordinator, 1, {"ok": False, "status": "timed_out"})
+        saved = json.loads(self.path.read_text(encoding="utf-8"))
+        old = dict(saved["history"].pop(), state="interrupted", needs_reconciliation=True)
+        saved["active"] = old
+        for field in ("interrupted", "unpublished", "unreturned", "missing-input", "continued"):
+            with self.subTest(field=field):
+                data = json.loads(json.dumps(saved))
+                active = data["active"]
+                if field == "interrupted":
+                    active["interrupted"] = True
+                elif field == "unpublished":
+                    next(iter(active["segments"].values()))["state"] = "prepared"
+                elif field == "unreturned":
+                    next(iter(active["attempts"].values())).pop("completed_at")
+                elif field == "missing-input":
+                    data["inputs"] = []
+                else:
+                    next(iter(active["generations"].values()))["state"] = "continued"
+                self.path.write_text(json.dumps(data), encoding="utf-8")
+                self.assertTrue(WorkCoordinator(self.path).recovery_pending)
+
+    def test_desktop_repeat_requires_matching_current_observation(self):
+        from nova.runtime.recovery import _observed_after
+        read = dict(tool="computer_look", state="completed", args={"target": "host"},
+                    turn_id="current", started_at="02", completed_at="03")
+        attempts = {"look": read}
+        args = {"target": "host"}
+        self.assertFalse(_observed_after(attempts, "current", "computer_action", {}, "01"))
+        self.assertFalse(_observed_after(attempts, "other", "computer_action", args, "01"))
+        self.assertFalse(_observed_after(attempts, "current", "computer_action", args, "04"))
+        self.assertTrue(_observed_after(attempts, "current", "computer_action", args, "01"))
+        attempts["changed"] = dict(read, tool="computer_action")
+        self.assertFalse(_observed_after(attempts, "current", "computer_action", args, "01"))
+
+    async def test_a_chat_an_older_version_left_open_is_closed(self):
+        coordinator = WorkCoordinator(self.path)
+        await self.one_command(coordinator, 1, {'ok':False,'status':'failed'})
+        saved = json.loads(self.path.read_text(encoding='utf-8'))
+        old = dict(saved['history'].pop(), state='interrupted', needs_reconciliation=True, recovered=True)
+        saved['active'] = old
+        self.path.write_text(json.dumps(saved), encoding='utf-8')
+        fresh = WorkCoordinator(self.path)
+        self.assertFalse(fresh.recovery_pending)
+        async with fresh.lease('conversation') as owner:
+            self.assertNotEqual(owner.id, old['id'])
+            self.assertFalse(owner.recovered)
+            self.assertNotIn('RESTART RECOVERY', owner.prompt_context())
+        self.assertIn(old['id'], [work['id'] for work in fresh.store.data['history']])
+
+    async def test_a_failed_reply_is_not_repeated_to_her_as_saved_output(self):
+        coordinator = WorkCoordinator(self.path)
+        await self.one_command(coordinator, 1, {'ok':None,'status':'unknown'}, cut=True, audit={'status':'CONCERN'})
+        async with coordinator.lease('conversation') as owner:
+            context = owner.prompt_context(12000)
+        self.assertNotIn('): report', context)
+        self.assertIn('Nothing in it counts as done', context)
 
     async def test_a_lock_saved_by_the_old_rule_is_released(self):
         await self.interrupted()

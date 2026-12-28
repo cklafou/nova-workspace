@@ -79,7 +79,9 @@ forwarding files until they are retired, but read, link and edit the real file n
 
 ### 3. Why did the witness pass or block a reply?
 - **Look here:** [nova_body/nova/checking/witness.py](../nova_body/nova/checking/witness.py).
-  - `build_witness` gathers the evidence and writes the check.
+  - `build_witness` gathers the evidence and writes the check. Conversation history establishes
+    who said what. An external result needs independent evidence. The runtime mirror passes an
+    available audit status, and Witness masks disputed lines when it builds the speech record.
   - `parse_witness_verdict` accepts only a strict PASS, CONCERN, INCOMPLETE or ERROR.
   - The audit format rules are in [audit_protocol.py](../nova_body/nova/checking/audit_protocol.py). The reply loop calls it.
   - Which model judges: the inline audit uses the same model server as her replies (port 8080,

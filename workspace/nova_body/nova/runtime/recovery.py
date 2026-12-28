@@ -42,6 +42,78 @@ def _seen_failure(outcome):
          and outcome["exit_code"] != 0))
 
 
+def _ran_to_its_end(snapshot):
+    """A conversation in which every generation finished. Nothing was cut off."""
+    generations = snapshot.get('generations') or {}
+    segments = list((snapshot.get('segments') or {}).values())
+    delivered = {s.get('turn_id') for s in segments if s.get('state') == 'delivered' and s.get('final') is True}
+    return (snapshot.get('kind') == 'conversation' and not snapshot.get('interrupted')
+            and not snapshot.get('stop_requested') and bool(generations)
+            and all(s.get('state') == 'delivered' for s in segments)
+            and all(g.get('state') == 'completed' and turn in delivered for turn, g in generations.items()))
+
+
+def _held(snapshot):
+    """Is there a side effect that must be cleared up before this work may act again?
+
+    In a conversation that ran to its end she saw every result that came back, also the unclear ones, and answered.
+    Only an action without any result is still open there. On 2026-12-28 one refused link kept a finished chat open:
+    every later chat was told to continue it, not to repeat its actions, and what it had claimed. An identical
+    repeat of an unclear action is still stopped until she has looked (see tool_started)."""
+    unclear = [a for a in snapshot.get('attempts', {}).values()
+               if a.get('state') in ('started', 'uncertain') and a.get('tool') not in READ_ONLY_TOOLS]
+    return bool(unclear) and (not _ran_to_its_end(snapshot) or any(
+        a.get('state') == 'started' or not a.get('completed_at') or not a.get('outcome')
+        or a.get('reconciliation') or a.get('outcome', {}).get('status') == 'cancellation_requested'
+        for a in unclear))
+
+
+def _over(snapshot, inputs):
+    """Saved as interrupted by an older version, although it had ended and every message was answered."""
+    keys = set(snapshot.get('input_keys') or ())
+    answers = {row.get('input_key') for row in inputs if row.get('state') == 'covered'}
+    return (snapshot.get('state') == 'interrupted' and snapshot.get('needs_reconciliation')
+            and snapshot.get('ended_at') and _ran_to_its_end(snapshot) and not _held(snapshot)
+            and keys <= answers and not any(row.get('work_id') == snapshot.get('id')
+                and row.get('state') in ('received', 'attending') for row in inputs))
+
+
+def _remember_uncertainty(data, work):
+    # The rolling history is for inspection. Its eviction must never silently
+    # remove a repeat guard. Keep only the fingerprint and timing, never payloads.
+    if work.get('kind') != 'conversation':
+        return
+    guards = data.setdefault('repeat_guards', {})
+    for a in work.get('attempts', {}).values():
+        key = a.get('fingerprint')
+        if not key or a.get('tool') in READ_ONLY_TOOLS:
+            continue
+        if a.get('state') in ('started', 'uncertain'):
+            guards[key] = a.get('completed_at') or a.get('started_at') or ''
+        elif a.get('state') in ('verified_not_applied', 'verified_completed', 'completed'):
+            guards.pop(key, None)
+
+
+def _observed_after(attempts, turn, tool, args, since):
+    # A clock, a tool list or an unrelated desktop cannot establish the result.
+    visual = tool == 'computer_action'
+    for a in reversed(list(attempts.values())):
+        if a.get('turn_id') != turn:
+            continue
+        if a.get('tool') not in READ_ONLY_TOOLS:
+            return False
+        if a.get('state') != 'completed' or not a.get('completed_at') or a.get('started_at', '') <= since:
+            continue
+        if visual:
+            if a['tool'] in ('computer_look', 'computer_watch') and (
+                    (a.get('args') or {}).get('target', 'guest') == args.get('target', 'guest')):
+                return True
+        elif a['tool'] in ('list_files','list_dir','list_directory','search_files','read_file',
+                           'computer_look','computer_watch','get_task','list_tasks','read_web','read_url','fetch_url'):
+            return True
+    return False
+
+
 class RecoveryWriteError(RuntimeError):
     pass
 
@@ -123,6 +195,8 @@ class RecoveryStore:
         active = self.data.get('active')
         if not active or active.get('state') not in ('active', 'interrupted', 'recovery_pending', 'paused'):
             return None
+        if _over(active, self.data['inputs']):
+            return None  # Saved open by an older version. start() moves it to the history.
         saved = deepcopy(active)
         saved['state'] = 'recovery_pending'
         for attempt in saved.get('attempts', {}).values():
@@ -132,9 +206,7 @@ class RecoveryStore:
             elif (attempt.get("state") == "uncertain" and not attempt.get("reconciliation")
                   and _seen_failure(attempt.get("outcome") or {})):
                 attempt["state"] = "failed"  # earlier workers held observed nonzero exits
-        saved["needs_reconciliation"] = any(
-            item.get("state") == "uncertain" and item.get("tool") not in READ_ONLY_TOOLS
-            for item in saved.get("attempts", {}).values())
+        saved["needs_reconciliation"] = _held(saved)
         for generation in saved.get('generations', {}).values():
             if generation.get('state') == 'active':
                 generation['state'] = 'interrupted'
@@ -147,12 +219,22 @@ class RecoveryStore:
     def start(self, snapshot):
         def edit(data):
             old = data.get('active')
+            if 'repeat_guards' not in data:
+                data['repeat_guards'] = {}
+                for previous in data['history']:
+                    _remember_uncertainty(data, previous)
             if old and old.get('state') == 'stopping' and old.get('id') != snapshot['id']:
                 old['state'] = 'stopped'
+                _remember_uncertainty(data, old)
                 data['history'] = (data['history'] + [old])[-8:]
                 for row in data['inputs']:
                     if row.get('work_id') == old['id'] and row['state'] in ('received', 'attending'):
                         row['state'] = 'cancelled'
+            elif old and old.get('id') != snapshot['id'] and _over(old, data['inputs']):
+                old.update(state='completed', needs_reconciliation=False,
+                           completion_basis='final replies delivered and inputs covered')
+                _remember_uncertainty(data, old)
+                data['history'] = (data['history'] + [old])[-8:]
             data['active'] = deepcopy(snapshot)
         self.update(edit)
 
@@ -235,6 +317,16 @@ class RecoveryStore:
                                 and all(a.get('state') == 'completed' for a in duplicate)):
                             return {'allow': False, 'reason': reason, 'already_saved': True}
                         return {"allow":False, "reason":reason}
+                if tool not in READ_ONLY_TOOLS:
+                    since = data.get('repeat_guards', {}).get(fingerprint)
+                    latest = next((a for a in reversed(list(attempts.values()))
+                                   if a.get('fingerprint') == fingerprint), None)
+                    if active.get('kind') == 'conversation' and latest and latest.get('state') in ('started', 'uncertain'):
+                        since = latest.get('completed_at') or latest.get('started_at') or ''
+                    if since is not None and not _observed_after(attempts, turn, tool, args, since):
+                        return {'allow': False, 'reason': f"The same {tool} ended without a clear result at "
+                                f"{since[:16]} UTC. Inspect the relevant state first. Do not repeat an "
+                                "action unless you have confirmed that it is still needed and authorized."}
                 operation = str(event['operation_id'])
                 if operation in attempts:
                     return {'allow':False, 'reason':'Operation identity already exists; not executed twice'}
@@ -262,8 +354,7 @@ class RecoveryStore:
                 attempt.update(state=outcome, reconciliation={'evidence':evidence,
                     'verification_operation_ids':list(verification_ids), 'at':now(),
                     'basis':'Explicit model conclusion tied to actual observations; not an external exactly-once guarantee'})
-                active['needs_reconciliation'] = any(a['state'] in ('started','uncertain') and a['tool'] not in READ_ONLY_TOOLS
-                                                    for a in active['attempts'].values())
+                active['needs_reconciliation'] = _held(active)
                 return {'allow':True, 'reason':'Reconciliation recorded. Do not repeat it. Continue with the next pending step.', 'outcome':outcome}
             elif kind == 'tool_completed':
                 attempt = active.setdefault('attempts', {}).get(str(event['operation_id']))
@@ -307,7 +398,11 @@ class RecoveryStore:
 
     def finish(self, snapshot, state):
         def edit(data):
-            unresolved = any(a['state'] in ('started', 'uncertain') and a['tool'] not in READ_ONLY_TOOLS for a in snapshot.get('attempts', {}).values())
+            unresolved = _held(snapshot) if state == 'completed' else any(
+                a.get('state') in ('started','uncertain') and a.get('tool') not in READ_ONLY_TOOLS
+                for a in snapshot.get('attempts', {}).values())
+            if state == 'interrupted':
+                snapshot['interrupted'] = True
             unfinished = any(g.get('state') not in ('completed', 'continued') for g in snapshot.get('generations', {}).values())
             uncovered = any(row.get('input_key') in snapshot.get('input_keys', []) and row['state'] in ('received','attending') for row in data['inputs'])
             if state == 'completed' and (unresolved or unfinished or uncovered):
@@ -324,6 +419,7 @@ class RecoveryStore:
                 for row in data['inputs']:
                     if row.get('work_id') == snapshot['id'] and row['state'] in ('received', 'attending'):
                         row.update(state='cancelled', cancelled_at=now())
+            _remember_uncertainty(data, snapshot)
             data['history'] = (data['history'] + [deepcopy(snapshot)])[-8:]
             data['active'] = None
         self.update(edit)
@@ -350,6 +446,7 @@ class RecoveryStore:
                                 for row in data['inputs'])
                 if finalize and saved.get('kind') == 'conversation' and not (unresolved or unfinished or uncovered):
                     saved.update(state='completed', ended_at=now(), completion_basis='durable final transcript publication')
+                    _remember_uncertainty(data, saved)
                     data['history'] = (data['history'] + [deepcopy(saved)])[-8:]
                     data['active'] = None
             self.update(complete_generation)

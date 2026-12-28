@@ -85,4 +85,18 @@ class EvidenceTests(unittest.TestCase):
         p=self.prompt(ToolResult(''),visual_evidence=frames,has_image=True)
         self.assertIn('5 earlier image(s) were omitted',p)
 
+class HerOwnWords(unittest.TestCase):
+    def test_her_own_earlier_words_are_statements_and_failed_ones_are_left_out(self):
+        """Dec 29: "delivered in her own wire line at 00:46" was accepted as proof of an invented record."""
+        rows = [{'timestamp': '2026-12-29T00:46:19', 'author': 'Nova', 'content': 'The record says joined 17:54.',
+                 'response': {'audit': {'status': 'CONCERN'}}},
+                {'timestamp': '2026-12-29T00:50:00', 'author': 'Nova', 'content': 'I had a look at the page.'}]
+        with patch.object(witness, '_rows', return_value=rows):
+            record = witness.wire_record()
+            prompt = str(witness.build_witness('The record says joined 17:54.', []))
+        self.assertNotIn('17:54', record)
+        self.assertIn('I had a look at the page.', record)
+        self.assertIn('They never prove that it happened', prompt)
+
+
 if __name__=='__main__':unittest.main()

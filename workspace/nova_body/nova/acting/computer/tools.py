@@ -161,7 +161,8 @@ def _guest_desktop(hands, backend, tool, args):
     if action in ("launch", "open_url"):
         return ToolResult(json.dumps(result), status=result["status"], exit_code=result.get("exit_code"),
                           stdout=result.get("stdout", ""), stderr=result.get("stderr", ""),
-                          environment={**env, "shell":"bash"})
+                          environment={**env, "shell":"bash", **({"dispatch": "not_started"}
+                                       if result.get("dispatch") == "not_started" else {})})
     rc, out = result
     status = {0:"succeeded", 124:"timed_out", 130:"cancelled"}.get(rc, "failed")
     if not rc and action == "focus":

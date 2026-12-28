@@ -2209,7 +2209,7 @@ async def _run_ai_response_owned(ai_name: str, client_mod, msg_id: str,
         except Exception as error:
             print(f"[segments] session metadata update failed: {type(error).__name__}")
         try:
-            _mirror_to_runtime(ai_name, text)
+            _mirror_to_runtime(ai_name, text, event["audit"])
         except Exception as error:
             print(f"[segments] runtime mirror failed: {type(error).__name__}")
         if memory_indexer and may_become_memory(event["audit"]):
@@ -2298,7 +2298,7 @@ async def _run_ai_response_owned(ai_name: str, client_mod, msg_id: str,
                     _cmsg = session_mgr.active.add(ai_name, _cole_part, response_metadata={
                         "delivery": "unsolicited", "audit": {"status": _status}})
                     session_mgr.update_meta_from_message(_cmsg)
-                    _mirror_to_runtime(ai_name, _cole_part)   # STEP 6a
+                    _mirror_to_runtime(ai_name, _cole_part, {"status": _status})   # STEP 6a
                     if memory_indexer and _eligible:
                         memory_indexer.add_message(_cole_part, ai_name, session_mgr.active_id)
                     # THIS PATH WAS DARK TO THE FLIGHT RECORDER. Every other way a message
@@ -2356,7 +2356,7 @@ async def _run_ai_response_owned(ai_name: str, client_mod, msg_id: str,
                 _trace_gen("commit", ai_name, msg_id, source,
                            extra=f"chars={len(full)} session_id={msg['id']}")
                 session_mgr.update_meta_from_message(msg, session_id=_conversation_id, transcript=_live_transcript)
-                _mirror_to_runtime(ai_name, full)   # STEP 6a: mirror her spoken reply into runtime perception
+                _mirror_to_runtime(ai_name, full, _events.audit)   # STEP 6a: mirror her spoken reply into runtime perception
 
                 # --- Index for semantic memory ---
                 if memory_indexer and may_become_memory(_events.audit):
@@ -3223,14 +3223,15 @@ def _may_speak_to_cole_unprompted() -> tuple:
         return True, f"gate failed open: {e}"
 
 
-def _mirror_to_runtime(author: str, content: str) -> None:
+def _mirror_to_runtime(author: str, content: str, audit: dict = None) -> None:
     """STEP 6a — mirror a conversational turn into Nova's runtime transcript (seam #4 write
     side), so her body can perceive the conversation with NO chat server attached. Text only:
     perception is textual, so images/telemetry are deliberately not carried. Fail-safe — a
     mirror error never disturbs the live chat path. The runtime-owned `attended_through`
     marker is advanced by the daemon (Step 6b), not here; this step only feeds the log."""
     try:
-        _rt.transcript.append(author, content)
+        checked = {"response_metadata": {"audit": {"status": str(audit["status"])}}} if (audit or {}).get("status") else {}
+        _rt.transcript.append(author, content, **checked)
     except Exception as _me:
         print(f"[nova_runtime] transcript mirror failed: {_me}")
 

@@ -254,10 +254,10 @@ class Hands:
         parsed = urlparse(str(url))
         if parsed.scheme not in {"http", "https"} or not parsed.netloc:
             return {"status": "failed", "exit_code": None, "stdout": "", "stderr": "Use a complete http:// or https:// URL.",
-                    "display": self.display, "message": "Browser launch was not attempted."}
+                    "display": self.display, "message": "Browser launch was not attempted.", "dispatch": "not_started"}
         if browser not in {"firefox", "chromium", "chromium-browser", "google-chrome"}:
             return {"status": "failed", "exit_code": None, "stdout": "", "stderr": "Choose firefox, chromium, chromium-browser or google-chrome.",
-                    "display": self.display, "message": "Browser launch was not attempted."}
+                    "display": self.display, "message": "Browser launch was not attempted.", "dispatch": "not_started"}
         result = self.launch(shlex.join([browser, "--new-window", str(url)]), wait=wait)
         result.update(url=str(url), page_verified=False, playback_verified=False)
         return result
