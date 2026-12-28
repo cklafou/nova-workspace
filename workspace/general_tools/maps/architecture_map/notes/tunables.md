@@ -1,5 +1,5 @@
 <!-- @nova: Explain live tunable variables and distinguish source-defined context limits. -->
-_Last updated: 2026-12-29 01:33:34_
+_Last updated: 2026-12-29 02:33:48_
 ---
 doc: OPERATIONS.md
 order: 20

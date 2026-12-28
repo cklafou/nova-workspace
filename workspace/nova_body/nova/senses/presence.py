@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 01:35:46
+# Last updated: 2026-12-29 02:36:01
 # @nova: Presence sense — am I alone in this room? I read it myself.
 """
 nova/senses/presence.py — Nova's awareness of who is here

@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 01:35:45
+# Last updated: 2026-12-29 02:36:00
 # @nova: Verify local Whisper decoding, explicit English, strict backend selection and asset readiness without audio hardware.
 import sys
 import tempfile

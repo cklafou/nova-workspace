@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 01:36:23
+# Last updated: 2026-12-29 02:36:38
 CASES = [
     {"name": "finds recent images", "args": {"week": 2}, "expect_contains": "image"},
     {"name": "returns newest first", "args": {"week": 4}, "expect_contains": ".png"},

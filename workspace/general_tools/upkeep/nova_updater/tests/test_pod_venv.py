@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 01:35:45
+# Last updated: 2026-12-29 02:36:00
 # @nova: Prove the pod bootstrap installs dependencies in a venv while retaining the image Python packages.
 import json
 import os

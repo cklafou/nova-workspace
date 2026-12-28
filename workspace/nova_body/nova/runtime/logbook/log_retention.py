@@ -1,5 +1,5 @@
 # @nova: Nova module at nova_body/nova/runtime/logbook/log_retention.py.
-# Last updated: 2026-12-29 01:35:46
+# Last updated: 2026-12-29 02:36:01
 """RETENTION — the thing that stops logs/ growing forever.
 
 WHY (2026-07-20, Cole: "take logs")

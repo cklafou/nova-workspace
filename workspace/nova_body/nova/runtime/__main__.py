@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 01:35:46
+# Last updated: 2026-12-29 02:36:01
 # @nova: Headless runtime entry-point — `python -m nova_runtime` boots Nova with NO chat
 #        server: model (later step) up, autonomy ticking (later step), senses + memory live,
 #        zero WebSocket, zero browser. This command IS the pluck test the extraction must pass.

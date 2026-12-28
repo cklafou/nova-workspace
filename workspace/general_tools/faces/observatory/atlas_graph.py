@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 01:35:45
+# Last updated: 2026-12-29 02:36:00
 # @nova: Resolve the current Python import map from the read-only Files boundary and relay filtered worker events.
 """Atlas uses static source for possible connections and a separate feed for calls actually seen."""
 import ast

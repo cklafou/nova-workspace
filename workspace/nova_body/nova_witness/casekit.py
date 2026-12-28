@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 01:35:46
+# Last updated: 2026-12-29 02:36:01
 # @nova: Compatibility entry for nova.checking.evaluation.casekit; implementation lives at nova_body/nova/checking/evaluation/casekit.py.
 import sys as _sys
 from pathlib import Path as _Path

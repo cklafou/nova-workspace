@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 01:35:45
+# Last updated: 2026-12-29 02:36:00
 # @nova: Compatibility entry for general_tools.maps.architecture_map.atlas_history; implementation lives at general_tools/maps/architecture_map/atlas_history.py.
 import sys as _sys
 from pathlib import Path as _Path

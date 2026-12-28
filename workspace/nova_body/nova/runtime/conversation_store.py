@@ -1,5 +1,5 @@
 # @nova: Persist body conversation messages and exact answered-input coverage across restart.
-# Last updated: 2026-12-29 01:34:41
+# Last updated: 2026-12-29 02:34:56
 # @nova: Runtime transcript store — her runtime's own view of the conversation.
 #        A face WRITES messages in (append); her runtime READS them (has_unread_cole,
 #        recent) to perceive whether Cole has spoken, WITHOUT depending on the chat

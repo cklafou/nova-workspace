@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 01:35:46
+# Last updated: 2026-12-29 02:36:01
 # @nova: Compatibility entry for nova.runtime.model.model_calls; implementation lives at nova_body/nova/runtime/model/model_calls.py.
 import sys as _sys
 from pathlib import Path as _Path

@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 01:35:46
+# Last updated: 2026-12-29 02:36:01
 # @nova: Compatibility entry for nova.thinking.principals; implementation lives at nova_body/nova/thinking/principals.py.
 import sys as _sys
 from pathlib import Path as _Path

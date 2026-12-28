@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 01:36:23
+# Last updated: 2026-12-29 02:36:38
 # @nova: Guards where task workspaces are staged: under workspace/Temp, outside git, Orient and the sync watcher.
 """Staged task copies must live where git, Orient and the watcher never look (2026-10-03)."""
 from pathlib import Path

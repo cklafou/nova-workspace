@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 01:35:45
+# Last updated: 2026-12-29 02:36:00
 # @nova: Legacy package nova_chat; code lives in general_tools.faces.nova_chat.
 import sys as _sys, importlib as _importlib
 from pathlib import Path as _Path

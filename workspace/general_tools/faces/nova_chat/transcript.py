@@ -1,5 +1,5 @@
 # @nova: Persist shared chat transcripts and assemble current requests with stable cacheable instructions.
-# Last updated: 2026-12-29 01:34:41
+# Last updated: 2026-12-29 02:34:56
 """
 Shared conversation transcript for Nova Group Chat.
 Persists to logs/chat_sessions/ on every message.
