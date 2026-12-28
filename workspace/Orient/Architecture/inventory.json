@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-28T21:40:45+00:00",
-  "input_sha256": "5392affe5a5ae1e7ff25e04f69e7f2deaf2aaff57a10ae939d3bca0005c3ec78",
+  "generated_at": "2026-12-28T21:46:52+00:00",
+  "input_sha256": "d4d12058e86fffe0bb01011eec559482cd85c6550c3fcac9e319e15df941f162",
   "files": [
     {
       "path": "NovaChatOnly.cmd",
@@ -4407,7 +4407,7 @@
     "nova_body/nova/thinking/principals.py": "a5adfba8daaca8e798ad1f8cb9b736252736fb919aba82bcc98f1b25be4c4fb2",
     "nova_body/nova/thinking/reply_loop.py": "0c24735ba0067d1e2b5b261c58725320eff2028a276b772c730552e3c1be9cd3",
     "nova_body/nova/thinking/specialist_picker.py": "0efa75ebe2a3e873c6753f8b5b3d6f43da34bf9dd63d6655f021891cf2d9857a",
-    "nova_body/nova/thinking/task_board.py": "d8e6dcd50b0bee7dddfad8695b41a93756fd404f9374c33363649e6fccbb3448",
+    "nova_body/nova/thinking/task_board.py": "819075c3d03d190293c9f91d1292f422abf795689f8a8845c70a9381fc85eca1",
     "nova_body/nova/thinking/task_staging.py": "c4f25153e554b8a78a6e973cfdcb20e4399f743ab787ac62d8b7fcd1dde9baaa",
     "nova_body/nova/thinking/wake_cycle.py": "97a490868f06bbbe605ee78d4f83e1205cac1f4bfc6b456f2d9a24711b0f5906",
     "nova_body/nova/thinking/work_followthrough.py": "d17d473d736a7af439bb98e4978096f00127bf1436ad634052e7752a70b6086b",
@@ -4514,10 +4514,10 @@
     "start_llama_qwen36.cmd": "3297f9b8977d45d037c3043c9bafccd4c8f6a737a5dae5eb7f88dc171c6a2fb0"
   },
   "document_hashes": {
-    "README.md": "4bb97a7ff3ff6ad806d931fc522598f9a2d05c08cc80d5c2b6123b7175db4989",
-    "ARCHITECTURE.md": "baa495224c934f9b7312f59d7b055d44e4120521b4384a64f76fdb70ca913332",
-    "OPERATIONS.md": "382517320dbf8430a3b501ef560ffdc5d672ab210361f2cfc1de66aa9e50968a",
-    "INDEX.md": "7ddc71772c27d3646096c0f143ce8d2d5873c4019bc2e022dd8eb3dd1bb64701"
+    "README.md": "f0ac75cf802f3ea7c491b5f4c5ce98d696900d68748f1cc550c1e7c337c461db",
+    "ARCHITECTURE.md": "74eb6bd7d72163a7e60f01c57280a7fd753cfb100974213f227eb6412f9b1b4c",
+    "OPERATIONS.md": "d0e7e731fdb68d14aeffb07b383a71df35ff4b1cb1d7bf9dcc9108349fe2c480",
+    "INDEX.md": "7e9d27bb77e0b72b582a66f7e30ee933e2fbf306766052c49461be1c8db9f864"
   },
   "review_needed": [
     "ARCHITECTURE.md#Body faculties",
