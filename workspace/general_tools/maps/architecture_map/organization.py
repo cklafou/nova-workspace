@@ -3,7 +3,7 @@ BODY_GROUPS = {
     'nova/runtime': {'label': 'Runtime', 'summary': 'Lifecycle, work ownership, conversation storage, model connections and logbook code. Historical receipts are evidence, not proof of current behavior.'},
     'nova/gateway': {'label': 'Gateway', 'summary': 'Observatory Phone pairs a private owner device with NovaChat, Workshop, activity and eligible source. Includes a separate loopback preview.'},
     'nova/settings': {'label': 'Settings', 'summary': 'Configuration loading and tunables; personal configuration stays in its existing data home. Some paths still keep independent constants.'},
-    'nova/thinking': {'label': 'Thinking', 'summary': 'Reply loop, wake cycle, task board, task staging and speaker roles.'},
+    'nova/thinking': {'label': 'Thinking', 'summary': 'Reply loop, evidence rechecks, wake cycle, task board, task staging and speaker roles.'},
     'nova/context': {'label': 'Context', 'summary': 'Conversation messages, grounding, context budget and request contracts.'},
     'nova/checking': {'label': 'Checking', 'summary': 'Witness, integrity, verification, audit protocol and evaluation; dev/control cases are open and the holdout remains sealed. Model launchers are external infrastructure.'},
     'nova/memory': {'label': 'Memory', 'summary': 'Journal, goals, memory storage, embeddings and indexing code; personal records remain separate. Some overlap with router-owned journaling remains.'},

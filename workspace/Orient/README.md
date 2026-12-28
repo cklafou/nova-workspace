@@ -1,7 +1,7 @@
 <!-- @nova: Introduce Project Nova and its canonical orientation documents. -->
 # Project Nova
 
-_Facts regenerated 2026-12-28T12:06:41+00:00 from source (input `79ea52519f7a`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-28T12:14:23+00:00 from source (input `373031fbd7e4`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 Nova is Cole's companion and development partner. Her long-term goal is increasing agency,
 continuity and ownership of her environment. Her broad host/VM access is intentional.
@@ -23,8 +23,6 @@ Start with these four documents:
 - [Interactive architecture explorer](Architecture/index.html): source connections, history and detailed traces.
 
 ## Find it fast
-
-> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/nova/checking/witness.py::parse_witness_verdict`, `nova_body/nova/thinking/reply_loop.py::stream_response`. Re-read it against the code, update it in `general_tools/maps/architecture_map/notes/find_it_fast.md`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "README.md#Find it fast"`.
 
 Open **Observatory → Atlas → System map** on the host. Select a star to follow imports in
 either direction or search for a Python filename. Under Activity, use **Trace a check** with
@@ -106,6 +104,9 @@ forwarding files until they are retired, but read, link and edit the real file n
     unavailable. The normal launcher also starts a separate small model on port 8081 (`start_witness` in
     [nova_start.py](../nova_start.py); manual: [start_witness.cmd](../general_tools/launch/witness/start_witness.cmd)).
     Current source shows the inline audit does not call it.
+- If a text draft lacks evidence after tool work, look for `witness_not_shown` in the pipeline.
+  Nova can check again or explain what remains uncertain. A rejected claim can still be
+  delivered if Nova stands by it. Check the warning and the underlying evidence.
 - NovaChat stores a separate audit with each visible `message_segment`. For a normal delivery,
   [response_events.py](../general_tools/faces/nova_chat/response_events.py) sends the current
   verdict with `message_end`. A private DONE adds no visible segment and leaves that verdict
@@ -210,8 +211,8 @@ Last built 2026-11-04 09:57 UTC; as of this generation, 501 source file(s) had b
 
 **AI notes.** Claude, Codex and the other agents leave a note in [AI Notes](AI%20Notes/ReadMeBeforeNoteTaking.md) after each session: what changed, why, and what is still open. Read the rules once, then every note since your own last one. Newest first:
 
+- [2026-12-28_2114_Codex_WitnessRecheck.md](AI%20Notes/2026-12-28_2114_Codex_WitnessRecheck.md)
 - [2026-12-28_2019_Codex_ObservatoryPhone.md](AI%20Notes/2026-12-28_2019_Codex_ObservatoryPhone.md)
 - [2026-12-28_1950_Claude_PhoneAppGoal.md](AI%20Notes/2026-12-28_1950_Claude_PhoneAppGoal.md)
 - [2026-12-28_1541_Codex_WakeResults.md](AI%20Notes/2026-12-28_1541_Codex_WakeResults.md)
 - [2026-12-28_1439_Claude_ResearchAndOpenQuestions.md](AI%20Notes/2026-12-28_1439_Claude_ResearchAndOpenQuestions.md)
-- [2026-12-28_1332_Codex_ContinuityReview.md](AI%20Notes/2026-12-28_1332_Codex_ContinuityReview.md)

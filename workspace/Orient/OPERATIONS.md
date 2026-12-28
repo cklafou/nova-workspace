@@ -1,7 +1,7 @@
 <!-- @nova: Explain how to run, inspect, verify and recover Project Nova. -->
 # Operations and verification
 
-_Facts regenerated 2026-12-28T12:06:41+00:00 from source (input `79ea52519f7a`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-28T12:14:23+00:00 from source (input `373031fbd7e4`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 ## Run and stop
 
@@ -78,8 +78,6 @@ observation/reconciliation before further mutations; inspect the runtime recover
 
 ## Configuration and evidence
 
-> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/nova/runtime/operations.py`. Re-read it against the code, update it in `general_tools/maps/architecture_map/orient.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "OPERATIONS.md#Configuration and evidence"`.
-
 The raw tool ledger remains append-only. When a controlled test contaminates the ledger,
 `logs/receipt_exclusions.json` can identify exact test lines by SHA-256. Integrity and Witness
 exclude those records when reporting what Nova did. Review the raw file for auditing.
@@ -144,7 +142,9 @@ receipt itself. Check the real tool outcomes and files before repeating any acti
 Unknown terminal tool outcomes use neutral `tool_finished`, not a successful
 completion label. Witness reads show attempted/returned/refused/failed counts, not a blanket
 verified label; returned output is not proof that the claim was checked. Witness incomplete/error
-statuses are unverified, never approval. A historical
+statuses are unverified, never approval. The `witness_not_shown` event records a draft
+returned to Nova for more evidence before delivery. A final `witness_incomplete` means the
+check could not establish the answer. A historical
 `witness_answered` with an incomplete/error status remains visibly unverified. Historical
 Pipeline rows whose recorded approval contains a tool request are shown as incomplete by the
 controller without rewriting the original log. Historical receipts retain their original values; older
@@ -231,8 +231,6 @@ disk rather than a slow network mount.
 
 ## Test meaningful behavior
 
-> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `general_tools/faces/nova_chat/tests/test_conversation_segments.cjs`, `general_tools/faces/nova_chat/tests/test_voice_transport.py`, `nova_body/nova/runtime/recovery.py`, `nova_body/tests/test_task_continuity.py` and 2 more. Re-read it against the code, update it in `general_tools/maps/architecture_map/orient.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "OPERATIONS.md#Test meaningful behavior"`.
-
 Run the body tests in isolated directories with test credentials, logs and memory. In particular
 exercise `test_windows_control`, `test_desktop_work`, `test_work_recovery` and `test_work_followthrough`.
 Use the NovaChat admission and transport suites to verify both authenticated peers and visitors.
@@ -244,6 +242,10 @@ review inputs, checkpoints and frozen audits. A matching prefix alone does not m
 For desktop and file changes, run `test_desktop_work`, `test_computer_launch`,
 `test_witness_delivery` and `test_tool_correlation`. The last test binds the receipt
 writer at execution and isolates its fallback path too. Verify both import orders.
+Check an unsupported tool result followed by a correction, repeated or shortened claim,
+another observation and an exhausted budget. Run `test_companion`, `test_mobile_ui` and
+`test_conversation_segments.cjs` for display. A passing final segment must never hide a
+previous unverified part. No raw audit reason should reach the phone.
 
 For the task continuity tests, patch the actual nova.thinking.wake_cycle and nova.checking.witness
 bindings. The old nova_cortex names can leave real package attributes unpatched. Run tests against
@@ -461,8 +463,6 @@ A generated file gets its purpose line from the code that writes it.
 
 ## Security model
 
-> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/nova/gateway/companion.py`, `nova_body/nova/gateway/orbit.js`. Re-read it against the code, update it in `general_tools/maps/architecture_map/notes/security.md`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "OPERATIONS.md#Security model"`.
-
 Nova's reach is intentional — Cole: *"My machine is her body. If she can't use it fully, she is
 crippled."* Every control here is about **who can reach her from outside**, not what she may do
 once awake. The principle is **guards and reversibility, never amputation.**
@@ -491,7 +491,8 @@ Local dependencies and state stay under `%LOCALAPPDATA%/Nova/ObservatoryPhone` o
 
 The gateway checks origin, capability and revision before writes. Stop remains available to a
 paired owner during a discovery failure and targets only a matching mobile request. NovaChat
-checks the active conversation at admission. Only correlated replies are returned. Phone
+checks the active conversation at admission. Only correlated replies are returned. The phone
+shows an aggregate verification warning and receives no audit reasons or rejected drafts. Phone
 attachments become ordinary conversation inputs. The Workshop uses Cole's local identity.
 Activity shows a limited projection of recent host receipts. Files uses the desktop reader's
 source and privacy checks. These routes never forward a socket, raw desktop history or a shell.
@@ -890,8 +891,6 @@ need manual resolution. Local deletion and renaming leave old remote files alone
 
 ## Controller menus and layouts
 
-> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `general_tools/faces/nova_chat/static/index.html`. Re-read it against the code, update it in `general_tools/maps/architecture_map/notes/controller_layouts.md`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "OPERATIONS.md#Controller menus and layouts"`.
-
 The Console widget reads streams and log lines through NovaChat. Its Window button uses the
 same route group to raise the native console. Only the server reads the launcher credential.
 
@@ -930,7 +929,8 @@ Conversation frames tagged for another session do not create bubbles in the sele
 late echoes, thinking tokens and final replies. The separate Thoughts feed remains global; untagged
 legacy/global frames retain their previous behavior. The current server session-switch path still cancels its active task; filtering also guards late frames already in flight.
 Audited committed segments grow one response bubble, labelled Reply in progress with delivered-part
-count and the actual audit disposition. The terminal aggregate reconciles that same bubble without a
+count and the actual audit disposition. The first unverified part remains flagged in the live
+bubble, even after a later pass or turn completion. The terminal aggregate reconciles that same bubble without a
 second reply; Turn complete/ended distinguishes final closure from continuing work. Reloaded history
 retains separate delivered parts with their saved part number and actual audit disposition. Voice likewise
 reports a delivered part while work continues and never speaks the final aggregate again. New input
@@ -1234,4 +1234,4 @@ Derived on every regeneration. `python general_tools/maps/architecture_map/orien
 
 **Files without a purpose line:** 82, listed at the end of [INDEX.md](INDEX.md#files-without-a-purpose-line).
 
-**Sections awaiting review:** `ARCHITECTURE.md#Body faculties`, `ARCHITECTURE.md#Execution path`, `ARCHITECTURE.md#Memory and learning`, `ARCHITECTURE.md#Runtime evidence and open modernization work`, `OPERATIONS.md#Access and practical debugging`, `OPERATIONS.md#Configuration and evidence`, `OPERATIONS.md#Controller menus and layouts`, `OPERATIONS.md#Security model`, `OPERATIONS.md#Test meaningful behavior`, `OPERATIONS.md#Tunable variables`, `README.md#Find it fast`.
+**Sections awaiting review:** `ARCHITECTURE.md#Memory and learning`, `OPERATIONS.md#Access and practical debugging`, `OPERATIONS.md#Tunable variables`.

@@ -85,6 +85,9 @@ forwarding files until they are retired, but read, link and edit the real file n
     unavailable. The normal launcher also starts a separate small model on port 8081 (`start_witness` in
     [nova_start.py](../nova_start.py); manual: [start_witness.cmd](../general_tools/launch/witness/start_witness.cmd)).
     Current source shows the inline audit does not call it.
+- If a text draft lacks evidence after tool work, look for `witness_not_shown` in the pipeline.
+  Nova can check again or explain what remains uncertain. A rejected claim can still be
+  delivered if Nova stands by it. Check the warning and the underlying evidence.
 - NovaChat stores a separate audit with each visible `message_segment`. For a normal delivery,
   [response_events.py](../general_tools/faces/nova_chat/response_events.py) sends the current
   verdict with `message_end`. A private DONE adds no visible segment and leaves that verdict

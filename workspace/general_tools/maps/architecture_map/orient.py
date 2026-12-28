@@ -836,6 +836,11 @@ The usual path is:
    Structured output constrains verdict/tool syntax; it cannot make a model's judgment correct.
    Missing, malformed, incomplete or failed audits remain unapproved. Delivery and approval are
    separate fields, so delivered text is not automatically PASS.
+   After tool work, a completed INCOMPLETE verdict with a reason sends an eligible text draft
+   back to Nova to inspect the result or state uncertainty. The retry requires tools to be
+   allowed and at least three remaining steps. Two retries without further tool work, or a
+   repeated draft, end the exchange. A short revision is checked again. The final wording
+   remains Nova's. A visible warning stays on an unresolved reply.
 6. **Retain the result.** The face durably stores committed segments before publishing them,
    then reconciles the final aggregate without replaying each part. The body retains input
    coverage and work checkpoints; memory indexing runs asynchronously. A useful segment can be
@@ -1053,6 +1058,13 @@ prove argument compatibility, not adapter loading, VRAM use or application of sc
 Drives/wants and the hormone design are not evidence of online weight learning. Keep implemented controls distinct from biological analogies.
 
 ## Runtime evidence and open modernization work
+
+**December 28 evidence check.** In a local practice run, Nova reported an external result
+that the supplied screenshots did not establish. The previous loop delivered the incomplete
+draft immediately. Replaying that captured draft and audit through the revised loop requested
+another check before delivery. The correction and repeated-answer branches used simulated
+continuations. This establishes the retry behavior only. A fresh task still requires checking
+the actual outcome independently.
 
 **December 28 guest desktop.** On the old build Nova launched a Linux calculator, clicked
 the correct constant and reported the displayed value. Two requested close-ups were actually
@@ -1314,7 +1326,9 @@ receipt itself. Check the real tool outcomes and files before repeating any acti
 Unknown terminal tool outcomes use neutral `tool_finished`, not a successful
 completion label. Witness reads show attempted/returned/refused/failed counts, not a blanket
 verified label; returned output is not proof that the claim was checked. Witness incomplete/error
-statuses are unverified, never approval. A historical
+statuses are unverified, never approval. The `witness_not_shown` event records a draft
+returned to Nova for more evidence before delivery. A final `witness_incomplete` means the
+check could not establish the answer. A historical
 `witness_answered` with an incomplete/error status remains visibly unverified. Historical
 Pipeline rows whose recorded approval contains a tool request are shown as incomplete by the
 controller without rewriting the original log. Historical receipts retain their original values; older
@@ -1410,6 +1424,10 @@ review inputs, checkpoints and frozen audits. A matching prefix alone does not m
 For desktop and file changes, run `test_desktop_work`, `test_computer_launch`,
 `test_witness_delivery` and `test_tool_correlation`. The last test binds the receipt
 writer at execution and isolates its fallback path too. Verify both import orders.
+Check an unsupported tool result followed by a correction, repeated or shortened claim,
+another observation and an exhausted budget. Run `test_companion`, `test_mobile_ui` and
+`test_conversation_segments.cjs` for display. A passing final segment must never hide a
+previous unverified part. No raw audit reason should reach the phone.
 
 For the task continuity tests, patch the actual nova.thinking.wake_cycle and nova.checking.witness
 bindings. The old nova_cortex names can leave real package attributes unpatched. Run tests against

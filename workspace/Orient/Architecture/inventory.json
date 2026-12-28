@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-28T12:06:41+00:00",
-  "input_sha256": "79ea52519f7aed08a990026ee22509b02be7640c8d31bc6536c5500ae9b4165d",
+  "generated_at": "2026-12-28T12:14:23+00:00",
+  "input_sha256": "373031fbd7e464c0fe6ad62a18e0917245730ee4188d092c91ac15d5fbc85566",
   "files": [
     {
       "path": "NovaChatOnly.cmd",
@@ -996,7 +996,7 @@
     {
       "path": "general_tools/maps/architecture_map/notes/controller_layouts.md",
       "owner": "detachable tool",
-      "bytes": 11342
+      "bytes": 11449
     },
     {
       "path": "general_tools/maps/architecture_map/notes/conventions.md",
@@ -1006,7 +1006,7 @@
     {
       "path": "general_tools/maps/architecture_map/notes/find_it_fast.md",
       "owner": "detachable tool",
-      "bytes": 12612
+      "bytes": 12877
     },
     {
       "path": "general_tools/maps/architecture_map/notes/lessons.md",
@@ -1021,7 +1021,7 @@
     {
       "path": "general_tools/maps/architecture_map/notes/security.md",
       "owner": "detachable tool",
-      "bytes": 14060
+      "bytes": 14160
     },
     {
       "path": "general_tools/maps/architecture_map/notes/shelf.md",
@@ -1036,12 +1036,12 @@
     {
       "path": "general_tools/maps/architecture_map/organization.py",
       "owner": "detachable tool",
-      "bytes": 2676
+      "bytes": 2695
     },
     {
       "path": "general_tools/maps/architecture_map/orient.py",
       "owner": "detachable tool",
-      "bytes": 121875
+      "bytes": 123330
     },
     {
       "path": "general_tools/maps/architecture_map/serve.py",
@@ -2836,7 +2836,7 @@
     {
       "path": "nova_body/nova/gateway/README.md",
       "owner": "body",
-      "bytes": 11066
+      "bytes": 11367
     },
     {
       "path": "nova_body/nova/gateway/__init__.py",
@@ -4119,8 +4119,8 @@
     "general_tools/maps/architecture_map/build.py": "90196750168c2987cc6e197aef99451188c89c4a46d28585e9b6855516116feb",
     "general_tools/maps/architecture_map/experience.js": "c14627f09fdc1b7449bd0447741649c66eec0393084e9a8fd35a146b2141d3a6",
     "general_tools/maps/architecture_map/migration_inventory.py": "34d6c7012bb88031e5c4e4647f65f56df53bc180ba37d396c063d6cdeee4f921",
-    "general_tools/maps/architecture_map/organization.py": "0d828049b40a3864655c24a13f94a9743607d3b9fd2ccbf8578349fa16210a9a",
-    "general_tools/maps/architecture_map/orient.py": "7779f0b02a8a0a64bcc3ee29f29734df23e88ec26b2e66f77e51f1ab3e0600e3",
+    "general_tools/maps/architecture_map/organization.py": "7ecf4830a8d72c85b4b4963a425fc10d907a7e5aa2196d3729e3fac2bc3470a8",
+    "general_tools/maps/architecture_map/orient.py": "3b19020c67c825ce293af707c4626f7c02ca34efa2b6a8201c3d5cb301e68909",
     "general_tools/maps/architecture_map/serve.py": "3ce089d394c21853b3e32fe6fd6d07d2d87ed7674711e6d73cf50df63802e4e0",
     "general_tools/maps/architecture_map/test_architecture.py": "74672fffab735d9fb6e0e0f94aa74538fd0c9347f0f29e389e6bb9bc65dcbc29",
     "general_tools/maps/architecture_map/test_history.py": "5a95719eaa82cf4225c399a705c3c3a44339eef77bd5912b07ea8e4f5a5072e2",
@@ -4498,23 +4498,15 @@
     "start_llama_qwen36.cmd": "3297f9b8977d45d037c3043c9bafccd4c8f6a737a5dae5eb7f88dc171c6a2fb0"
   },
   "document_hashes": {
-    "README.md": "7c5538ea843e62e684a643004e0450860067c83c34c85d61acbd2de1fc9e844e",
-    "ARCHITECTURE.md": "f1a0b529bcc174cf0ae917f324d48a736a6defaa5c1fb7c8c0e1884496dee231",
-    "OPERATIONS.md": "4443fafce74b90fcebe5f274e5f968875db2854b71e03e6a99e4ebd82a222dac",
-    "INDEX.md": "5a25954c97ea4dbbb8a6200ff2dec75f958f679d603c167412a10a3f0c6e9fb1"
+    "README.md": "80dfbeaddfef9fcc34aac79b22857f9f78e79cd1b7c320614058e82d0015b990",
+    "ARCHITECTURE.md": "35471a337ac89a6cf1189cef5b109ab3fb7ee9b18941920850dab6786b60577b",
+    "OPERATIONS.md": "02a92de9dad2d84772ec3ef152c39819dfc96d069b2edbae02a424a4795e9280",
+    "INDEX.md": "77fd55b0c4401e399dc415dda7203cfc203d65bd9c5a8a4ff0c17ab0c52aff78"
   },
   "review_needed": [
-    "ARCHITECTURE.md#Body faculties",
-    "ARCHITECTURE.md#Execution path",
     "ARCHITECTURE.md#Memory and learning",
-    "ARCHITECTURE.md#Runtime evidence and open modernization work",
     "OPERATIONS.md#Access and practical debugging",
-    "OPERATIONS.md#Configuration and evidence",
-    "OPERATIONS.md#Controller menus and layouts",
-    "OPERATIONS.md#Security model",
-    "OPERATIONS.md#Test meaningful behavior",
-    "OPERATIONS.md#Tunable variables",
-    "README.md#Find it fast"
+    "OPERATIONS.md#Tunable variables"
   ],
   "unknown_review_sections": [],
   "dangling": []

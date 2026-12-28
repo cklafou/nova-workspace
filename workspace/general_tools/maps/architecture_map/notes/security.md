@@ -35,7 +35,8 @@ Local dependencies and state stay under `%LOCALAPPDATA%/Nova/ObservatoryPhone` o
 
 The gateway checks origin, capability and revision before writes. Stop remains available to a
 paired owner during a discovery failure and targets only a matching mobile request. NovaChat
-checks the active conversation at admission. Only correlated replies are returned. Phone
+checks the active conversation at admission. Only correlated replies are returned. The phone
+shows an aggregate verification warning and receives no audit reasons or rejected drafts. Phone
 attachments become ordinary conversation inputs. The Workshop uses Cole's local identity.
 Activity shows a limited projection of recent host receipts. Files uses the desktop reader's
 source and privacy checks. These routes never forward a socket, raw desktop history or a shell.

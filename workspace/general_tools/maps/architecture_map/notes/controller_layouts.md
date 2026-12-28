@@ -44,7 +44,8 @@ Conversation frames tagged for another session do not create bubbles in the sele
 late echoes, thinking tokens and final replies. The separate Thoughts feed remains global; untagged
 legacy/global frames retain their previous behavior. The current server session-switch path still cancels its active task; filtering also guards late frames already in flight.
 Audited committed segments grow one response bubble, labelled Reply in progress with delivered-part
-count and the actual audit disposition. The terminal aggregate reconciles that same bubble without a
+count and the actual audit disposition. The first unverified part remains flagged in the live
+bubble, even after a later pass or turn completion. The terminal aggregate reconciles that same bubble without a
 second reply; Turn complete/ended distinguishes final closure from continuing work. Reloaded history
 retains separate delivered parts with their saved part number and actual audit disposition. Voice likewise
 reports a delivered part while work continues and never speaks the final aggregate again. New input

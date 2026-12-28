@@ -1,11 +1,9 @@
 <!-- @nova: Describe Nova faculties, ownership boundaries and execution paths. -->
 # Architecture and ownership
 
-_Facts regenerated 2026-12-28T12:06:41+00:00 from source (input `79ea52519f7a`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-28T12:14:23+00:00 from source (input `373031fbd7e4`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 ## Execution path
-
-> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `general_tools/faces/nova_chat/server.py::websocket_endpoint`, `nova_body/nova/acting/tool_router.py::task_progress`, `nova_body/nova/checking/witness.py`, `nova_body/nova/memory/remembered.py` and 6 more. Re-read it against the code, update it in `general_tools/maps/architecture_map/orient.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "ARCHITECTURE.md#Execution path"`.
 
 In Observatory, Atlas shows the current Python import graph and a small set of identified HTTP
 and path loads. A link shows what code references. The Activity view records actual entries in
@@ -56,6 +54,11 @@ The usual path is:
    Structured output constrains verdict/tool syntax; it cannot make a model's judgment correct.
    Missing, malformed, incomplete or failed audits remain unapproved. Delivery and approval are
    separate fields, so delivered text is not automatically PASS.
+   After tool work, a completed INCOMPLETE verdict with a reason sends an eligible text draft
+   back to Nova to inspect the result or state uncertainty. The retry requires tools to be
+   allowed and at least three remaining steps. Two retries without further tool work, or a
+   repeated draft, end the exchange. A short revision is checked again. The final wording
+   remains Nova's. A visible warning stays on an unresolved reply.
 6. **Retain the result.** The face durably stores committed segments before publishing them,
    then reconciles the final aggregate without replaying each part. The body retains input
    coverage and work checkpoints; memory indexing runs asynchronously. A useful segment can be
@@ -198,15 +201,13 @@ nor reliable autonomous judgment.
 
 ## Body faculties
 
-> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/nova/acting/tool_router.py`, `nova_body/nova/gateway/companion.py`. Re-read it against the code, update it in `general_tools/maps/architecture_map/organization.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "ARCHITECTURE.md#Body faculties"`.
-
 | Part | Responsibility | Python sources |
 |---|---|---:|
 | `nova_paths` | Canonical body/workspace paths; relocated state never falls back to a second copy. | 1 |
 | `nova/runtime` | Lifecycle, work ownership, conversation storage, model connections and logbook code. Historical receipts are evidence, not proof of current behavior. | 20 |
 | `nova/gateway` | Observatory Phone pairs a private owner device with NovaChat, Workshop, activity and eligible source. Includes a separate loopback preview. | 10 |
 | `nova/settings` | Configuration loading and tunables; personal configuration stays in its existing data home. Some paths still keep independent constants. | 3 |
-| `nova/thinking` | Reply loop, wake cycle, task board, task staging and speaker roles. | 10 |
+| `nova/thinking` | Reply loop, evidence rechecks, wake cycle, task board, task staging and speaker roles. | 10 |
 | `nova/context` | Conversation messages, grounding, context budget and request contracts. | 5 |
 | `nova/checking` | Witness, integrity, verification, audit protocol and evaluation; dev/control cases are open and the holdout remains sealed. Model launchers are external infrastructure. | 14 |
 | `nova/memory` | Journal, goals, memory storage, embeddings and indexing code; personal records remain separate. Some overlap with router-owned journaling remains. | 10 |
@@ -276,7 +277,12 @@ Drives/wants and the hormone design are not evidence of online weight learning. 
 
 ## Runtime evidence and open modernization work
 
-> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `general_tools/faces/nova_chat/tests/test_conversation_segments.cjs`, `nova_body/nova/acting/tool_router.py`, `nova_body/nova/runtime/operations.py`, `nova_body/nova/runtime/recovery.py` and 4 more. Re-read it against the code, update it in `general_tools/maps/architecture_map/orient.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "ARCHITECTURE.md#Runtime evidence and open modernization work"`.
+**December 28 evidence check.** In a local practice run, Nova reported an external result
+that the supplied screenshots did not establish. The previous loop delivered the incomplete
+draft immediately. Replaying that captured draft and audit through the revised loop requested
+another check before delivery. The correction and repeated-answer branches used simulated
+continuations. This establishes the retry behavior only. A fresh task still requires checking
+the actual outcome independently.
 
 **December 28 guest desktop.** On the old build Nova launched a Linux calculator, clicked
 the correct constant and reported the displayed value. Two requested close-ups were actually
