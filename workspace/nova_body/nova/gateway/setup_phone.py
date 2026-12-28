@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 06:16:17
+# Last updated: 2026-12-29 07:16:37
 # @nova: Install the private Windows transport and launch Observatory Phone for the current Windows user.
 """From nova_body, run python -B -m nova.gateway.setup_phone. Use --prepare for setup without launching."""
 
