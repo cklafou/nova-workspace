@@ -1,3 +1,4 @@
+# Last updated: 2026-12-29 04:05:43
 # @nova: Let Nova wait until something on a desktop really changes, instead of looking again and again.
 """Compare the screen with the picture she saw last, so a move made while she was thinking is not missed.
 
