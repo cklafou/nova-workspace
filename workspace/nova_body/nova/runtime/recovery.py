@@ -225,6 +225,8 @@ class RecoveryStore:
                             reason += ("Inspect the relevant result with read_file, list_dir or computer_look. "
                                        "Use reconcile_attempt once per uncertain operation with the later "
                                        "read-only operation ID and evidence. Do not infer failure from missing logs.")
+                        elif any(a.get("state") == "awaiting_review" for a in duplicate):
+                            reason += "Proposal saved for human review. The task is not complete. Do not resubmit it."
                         else:
                             reason += "This action already completed. Inspect the result instead of replaying it."
                         # A confirmed, identical saved reflection needs no additional
@@ -274,7 +276,12 @@ class RecoveryStore:
                 # Never infer this from shell output, a nonzero exit, or a timeout.
                 unstarted = ((outcome.get("environment") or {}).get("dispatch") == "not_started"
                              and outcome.get("status") in ("failed", "refused") and outcome.get("ok") is False)
-                state = ("verified_not_applied" if unstarted else "completed" if certain
+                # A saved proposal is a real write but not a verified completion.
+                review = (attempt.get("tool") in ("complete_task", "task_complete")
+                          and outcome.get("ok") is False and outcome.get("status") == "failed"
+                          and (outcome.get("environment") or {}).get("board_effect") == "awaiting_review")
+                state = ("verified_not_applied" if unstarted else "awaiting_review" if review
+                         else "completed" if certain
                          else "failed" if _seen_failure(outcome) else "uncertain")
                 attempt.update(state=state, outcome=outcome, completed_at=now())
             elif kind in ('segment_prepared', 'segment_delivered'):

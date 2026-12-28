@@ -889,6 +889,51 @@ class TransportHarness(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(ws.sent[-1]['type'], 'request_end')
         self.assertEqual(ws.sent[-1]['delivery'], 'error')
 
+    async def test_message_for_another_conversation_is_refused_before_anything_is_touched(self):
+        """A phone shows chat A while the desk has moved to chat B. The text must not land in B."""
+        self.ns['is_processing'] = True
+        guard = self.ns['_rt_guard'] = types.SimpleNamespace(throttled=True, reset=Mock())
+        indexer = self.ns['memory_indexer'] = Mock()
+        coordinator = Mock()
+        self.ns['_rt'] = types.SimpleNamespace(work_owner=coordinator)
+        for other in ('chat-on-the-phone', None, '', 7, ['session-fixture'], 'SESSION-FIXTURE'):
+            with self.subTest(other=other):
+                ws = Socket([dict(type='message', content='yes, do it', request_id='phone-1', conversation_id=other)])
+                await self.ns['websocket_endpoint'](ws)
+                self.assertEqual((ws.sent[-1]['type'], ws.sent[-1]['code'], ws.sent[-1]['request_id']),
+                                 ('error', 'conversation_changed', 'phone-1'))
+        self.assertEqual(self.transcript.messages, [])
+        self.assertEqual((self.ns['_cole_message_queue'], self.ns['_request_work'], self.events), ([], {}, []))
+        for untouched in (guard.reset, indexer.add_message, coordinator.receive_input, self.ns['_mirror_cole_intent'],
+                          self.ns['_mirror_to_runtime'], self.session.update_meta_from_message):
+            untouched.assert_not_called()
+
+    async def test_message_for_the_open_conversation_and_older_clients_are_admitted(self):
+        self.ns['is_processing'] = True
+        ws = Socket([dict(type='message', content='from the phone', request_id='p1', conversation_id='session-fixture'),
+                     dict(type='message', content='from the desk', request_id='d1')])
+        await self.ns['websocket_endpoint'](ws)
+        self.assertEqual([m['content'].splitlines()[-1] for m in self.transcript.messages], ['from the phone', 'from the desk'])
+        self.assertEqual([e['conversation_id'] for e in self.events if e['type'] == 'user_message'], ['session-fixture'] * 2)
+        self.assertFalse([m for m in ws.sent if m['type'] == 'error'])
+        self.assertEqual(next(m for m in ws.sent if m['type'] == 'sessions_init')['conversation_guard'], 1)
+
+    async def test_refused_request_can_be_sent_again_once_its_conversation_is_open(self):
+        self.ns['is_processing'] = True
+        session = self.session
+
+        class Switching(Socket):
+            async def receive_text(self):
+                value = await super().receive_text()
+                session.active_id = json.loads(value).pop('desk')
+                return value
+        send = dict(type='message', content='same words', request_id='again', conversation_id='chat-a')
+        ws = Switching([dict(send, desk='chat-b'), dict(send, desk='chat-a')])
+        await self.ns['websocket_endpoint'](ws)
+        self.assertEqual([m['code'] for m in ws.sent if m['type'] == 'error'], ['conversation_changed'])
+        self.assertEqual(len(self.transcript.messages), 1)
+        self.assertEqual(self.ns['_cole_message_queue'][0]['conversation_id'], 'chat-a')
+
     async def test_scoped_stop_cancels_persisted_queued_input(self):
         coordinator = work_module.WorkCoordinator(self.root / 'checkpoint.json')
         self.ns['_rt'] = types.SimpleNamespace(work_owner=coordinator)

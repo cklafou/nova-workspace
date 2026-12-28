@@ -4453,6 +4453,7 @@ async def websocket_endpoint(ws: WebSocket):
         "sessions": [] if CHAT_ONLY else session_mgr.get_all_meta(),
         "active_id": None if CHAT_ONLY else session_mgr.active_id,
         "chat_only": CHAT_ONLY,
+        "conversation_guard": 1,  # "message" honours an optional conversation_id (see conversation_changed)
     }))
 
     for msg in ([] if CHAT_ONLY else session_mgr.active.get_recent(100)):
@@ -4644,6 +4645,14 @@ async def websocket_endpoint(ws: WebSocket):
                     continue
                 
                 if not content and not images:
+                    continue
+
+                # A remote face names the conversation its user is looking at. The desk may have moved on
+                # since, and the text must not land in another chat. Nothing on the accepted path awaits
+                # between here and the transcript write, so the active session cannot change in between.
+                if "conversation_id" in data and data["conversation_id"] != session_mgr.active_id:
+                    await ws.send_text(json.dumps({"type": "error", "code": "conversation_changed", "request_id": _request_id,
+                                                   "message": "Another conversation is open now. This message was not sent."}))
                     continue
 
                 full_context_content = content

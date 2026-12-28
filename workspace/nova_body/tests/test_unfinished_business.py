@@ -121,6 +121,58 @@ class SetAside(Isolated):
         self.assertEqual(result.status, 'succeeded')
         return next(iter(task_board.all_tasks()))
 
+    def test_repeated_wait_does_not_erase_who_decides(self):
+        tid = self.park()
+        original = task_board.get(tid)
+        for who in ('', 'me', 'Cole'):
+            result = self.tool('defer_task', task_id=tid, reason='he wants to think', whose_move=who)
+            self.assertEqual(result.status, 'succeeded')
+            self.assertIn("Cole's move", result)
+            self.assertEqual(original, task_board.get(tid))
+            self.assertEqual(self.tool('resume_task', task_id=tid, because='I feel ready').status, 'refused')
+
+    def test_repeated_wait_keeps_a_new_condition_and_the_answer_marker(self):
+        tid = self.park()
+        before = task_board.get(tid)
+        result = self.tool('defer_task', task_id=tid, reason='he said so', whose_move='Cole', resume_when='Friday')
+        self.assertEqual(result.status, 'succeeded')
+        self.assertIn('Comes back when: Friday', result)
+        after = task_board.get(tid)
+        changed = {key for key in after if after[key] != before.get(key)} - {'updated', 'updated_at'}
+        self.assertEqual(changed, {'resume_when'})
+
+    def test_handing_a_waiting_item_to_someone_else_is_refused_out_loud(self):
+        tid = self.park()
+        before = task_board.get(tid)
+        result = self.tool('defer_task', task_id=tid, reason='ask Codex instead', whose_move='Codex')
+        self.assertEqual(result.status, 'failed')
+        self.assertIn('Nothing changed', result)
+        log, _ = task_board.apply_actions({'wait': [{'id': tid, 'waiting_on': 'review', 'whose_move': 'Codex'}]})
+        self.assertIn('not handed on', str(log))
+        self.assertEqual(task_board.get(tid), before)
+
+    def test_repeated_wait_keeps_an_answer_that_already_arrived(self):
+        self.hear('Cole', "I'll decide later.", seconds=-20)
+        tid = self.park()
+        self.hear('Cole', 'Go with the second heat pump.', seconds=-2)
+        before = task_board.get(tid)
+        log, _ = task_board.apply_actions({'wait':[{'id':tid, 'waiting_on':'ask again', 'whose_move':'Cole'}]})
+        self.assertNotIn('ask again', str(log))
+        self.assertEqual(task_board.get(tid), before)
+        self.assertEqual(self.resume(tid, 'Go with the second heat pump').status, 'succeeded')
+        self.assertTrue(task_board.wait(tid, 'Code review', whose_move='Codex'))
+        self.assertEqual(task_board.waits_for(task_board.get(tid)), 'Astra')
+
+    def test_repeated_wait_preserves_legacy_named_reason_but_allows_outside_updates(self):
+        tid = task_board.create('Review the drawing')
+        task_board.wait(tid, "Waiting for Cole's answer")
+        task_board.wait(tid, 'later')
+        self.assertEqual(task_board.waits_for(task_board.get(tid)), 'Cole')
+        parcel = task_board.create('Track a delivery')
+        task_board.wait(parcel, 'not here yet')
+        task_board.wait(parcel, 'delayed until Friday')
+        self.assertEqual(task_board.get(parcel)['waiting_on'], 'delayed until Friday')
+
     def test_an_open_question_is_kept_but_is_not_work(self):
         tid = self.park()
         self.assertEqual(task_board.get(tid)['status'], 'waiting')
@@ -337,7 +389,7 @@ class WhatSheIsTold(unittest.TestCase):
 
 class WhatSheWants(Isolated):
     WISHES = ('learn to whistle in tune', 'paint the harbour at night', 'read every tide table once', 'build a tiny clockwork bird',
-              'map the stars above Pyeongtaek', 'write one honest poem', 'grow basil from seed', 'understand sourdough starters',
+              'map the stars above the harbour', 'write one honest poem', 'grow basil from seed', 'understand sourdough starters',
               'fold a thousand paper cranes', 'draw comics about weather', 'compose a lullaby', 'restore an old radio',
               'visit a lighthouse', 'learn knots from sailors', 'photograph frost crystals')
 

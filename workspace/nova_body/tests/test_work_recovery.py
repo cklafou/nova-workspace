@@ -246,6 +246,71 @@ class RecoveryTests(unittest.IsolatedAsyncioTestCase):
                 save.assert_not_called()
         self.assertFalse(WorkCoordinator(self.path).recovery_blocked)
 
+    async def test_review_receipt_survives_interrupt_without_claiming_success_or_repeating(self):
+        from nova.acting.tool_router import _execute_tool_inner
+        from nova.thinking import task_board as board
+        with patch.object(board, "_STORE", self.path.with_name("tasks.json")):
+            tid = board.create("Compare two drafts")
+            args = {"task_id": tid, "result": "Draft two reads better."}
+            coord = WorkCoordinator(self.path)
+            async with coord.lease("autonomy") as owner:
+                start = dict(type="tool_started", tool="complete_task", args=args)
+                await owner.checkpoint(dict(start, operation_id="first"))
+                result = _execute_tool_inner("complete_task", args)
+                self.assertIs(result.ok, False)
+                self.assertIn("human review", result)
+                await owner.checkpoint(dict(type="tool_completed", operation_id="first", outcome=result.to_dict()))
+                owner.mark_interrupted("stop after receipt")
+            task = board.get(tid)
+            self.assertEqual(task["status"], board.WAITING)
+            self.assertEqual(task["proposed_result"], args["result"])
+            self.assertNotIn("result", task)
+            restored = WorkCoordinator(self.path)
+            self.assertFalse(restored.recovery_blocked)
+            async with restored.lease("autonomy") as owner:
+                self.assertTrue(owner.recovered)
+                self.assertEqual(restored.store.data["active"]["attempts"]["first"]["state"], "awaiting_review")
+                replay = await owner.checkpoint(dict(start, operation_id="second"))
+                self.assertFalse(replay["allow"])
+                self.assertIn("review", replay["reason"])
+                self.assertNotIn("already completed", replay["reason"])
+                other = await owner.checkpoint(dict(type="tool_started", tool="task_progress", operation_id="other"))
+                self.assertTrue(other["allow"])
+                await owner.checkpoint(dict(type="tool_completed", operation_id="other",
+                                            outcome={"status":"succeeded", "ok":True}))
+            self.assertTrue(board.complete(tid, "Reviewed", manual=True))
+            self.assertEqual(board.get(tid)["status"], board.DONE)
+
+    async def test_review_receipt_cannot_hide_failed_save_changed_checks_or_unrelated_action(self):
+        from nova.acting.tool_router import _execute_tool_inner
+        from nova.checking import verification
+        from nova.thinking import task_board as board
+        with patch.object(board, "_STORE", self.path.with_name("tasks.json")):
+            args = {"id":board.create("Fixture")}
+            coord = WorkCoordinator(self.path)
+            checks = [{"kind":"file","path":"missing.txt"}]
+            def changed(original):
+                board.set_acceptance(args["id"], checks)
+                return {"state":"needs_review","checks":[],"ok":False}
+            async with coord.lease("autonomy") as owner:
+                async def record(op, expect, tool="task_complete", result=None):
+                    await owner.checkpoint(dict(type="tool_started", tool=tool, operation_id=op, args=args))
+                    if result is None:
+                        result = _execute_tool_inner(tool, args)
+                    self.assertIs(result.ok, False)
+                    await owner.checkpoint(dict(type="tool_completed", operation_id=op, outcome=result.to_dict()))
+                    self.assertEqual(coord.store.data["active"]["attempts"][op]["state"], expect)
+                    return result
+                receipt = await record("alias", "awaiting_review")
+                await record("other", "uncertain", "run_command", receipt)
+                with patch.object(board, "_save", side_effect=OSError("disk full")):
+                    await record("save", "uncertain")
+                with patch.object(verification, "verify", side_effect=changed):
+                    await record("race", "uncertain")
+                with patch.object(verification, "verify", return_value={"state":"failed","checks":[{"ok":False}],"ok":False}):
+                    await record("failed", "uncertain")
+            self.assertTrue(WorkCoordinator(self.path).recovery_blocked)
+
     async def test_board_write_failure_remains_uncertain(self):
         from nova.acting.tool_router import task_progress
         from nova.thinking import task_board

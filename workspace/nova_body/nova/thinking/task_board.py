@@ -1,5 +1,5 @@
-# Last updated: 2026-10-06 03:17:11
 # @nova: Persist Nova’s canonical task board, acceptance criteria and optional resumable checkpoints.
+# Last updated: 2026-10-06 03:17:11
 # Executive task board — my prefrontal work board. Every task I choose to track,
 #        by stable id (t1, t2…), with status/progress/result. My free-agency substrate:
 #        create, switch, wait, abandon, complete, reprioritize — no enforced order.
@@ -204,25 +204,36 @@ def progress(tid: str, note: str, *, continuity=None) -> bool:
 
 
 def complete(tid: str, result: str = "", *, manual: bool = False) -> bool:
+    return complete_with_receipt(tid, result, manual=manual) == DONE
+
+
+def complete_with_receipt(tid: str, result: str = "", *, manual: bool = False) -> str | None:
+    """Report a confirmed board transition. Only DONE means the task is complete."""
     from nova.checking.verification import verify
     task = get(tid)
     if not task:
-        return False
+        return None
     evidence = ({"ok": True, "state": "human_confirmed"} if manual
                 else verify(task.get("acceptance", [])))
     with _lock:
         current=get(tid)
-        if not current: return False
+        if not current: return None
         if not manual and current.get('acceptance',[]) != task.get('acceptance',[]):
             evidence={'ok':False,'state':'needs_review','checks':[],
                       'reason':'Acceptance checks changed during verification; run them again.'}
         if evidence["ok"]:
-            return _update(tid, status=DONE, result=result or "", verification=evidence,
-                           waiting_on='', scheduling={'state':'completed','reason':evidence['state'],'at':_now()})
+            saved = _update(tid, status=DONE, result=result or "", verification=evidence,
+                            waiting_on='', scheduling={'state':'completed','reason':evidence['state'],'at':_now()})
+            return DONE if saved else None
         reason=evidence.get("reason", "Acceptance checks failed; inspect verification details before resuming.")
-        _update(tid, status=WAITING, proposed_result=result or "", verification=evidence,
-                waiting_on=reason, scheduling={'state':'waiting','reason':reason,'at':_now()})
-        return False
+        saved = _update(tid, status=WAITING, proposed_result=result or "", verification=evidence,
+                        waiting_on=reason, scheduling={'state':'waiting','reason':reason,'at':_now()})
+        # Only a saved proposal with no checks to run has this known effect.
+        # A failed check may itself have side effects. A changed check set is a race.
+        if (saved and task.get("acceptance", []) == current.get("acceptance", []) == []
+                and evidence.get("state") == "needs_review" and evidence.get("checks") == []):
+            return "awaiting_review"
+        return None
 
 
 def scheduling(tid, state, reason):
@@ -234,13 +245,29 @@ def set_acceptance(tid, checks):
     return _update(tid, acceptance=validate_checks(checks))
 
 
+@_locked
 def wait(tid: str, waiting_on: str = "", *, whose_move: str = "", resume_when: str = "") -> bool:
     """Set a task aside. It keeps whose move it is and what would make it relevant again."""
+    # Another deferral is not an answer. Keep a person's original turn and
+    # marker intact even if their answer arrived before this duplicate call.
+    # After an explicit resume, a new wait may have a different respondent.
+    # What would bring it back may still change ("ask me again on Friday"), so that is kept.
+    if waits_for(get(tid) or {}):
+        if handed_on(tid, whose_move):
+            return False
+        return _update(tid, resume_when=resume_when.strip()[:300]) if (resume_when or "").strip() else True
     reason=waiting_on or "(unspecified)"
     return _update(tid, status=WAITING, waiting_on=reason, whose_move=(whose_move or "").strip()[:80],
                    resume_when=(resume_when or "").strip()[:300], parked_at=datetime.now().isoformat(),
                    parked_after=_last_said(),
                    scheduling={'state':'deferred','reason':reason,'at':_now()})
+
+
+def handed_on(tid: str, whose_move: str = "") -> bool:
+    """True when this call would give a task that waits for one person to another one."""
+    from nova.thinking.principals import person
+    waiting_for = waits_for(get(tid) or {})
+    return bool(waiting_for) and person(whose_move) not in ("", "Nova", waiting_for)
 
 
 def _last_said() -> dict:
@@ -434,7 +461,10 @@ def apply_actions(actions: dict):
     for w in (actions.get("wait") or []):
         if wait(w.get("id", ""), w.get("waiting_on", ""), whose_move=w.get("whose_move", ""),
                 resume_when=w.get("resume_when", "")):
-            log.append(f"waiting {w.get('id')}: {w.get('waiting_on','')}")
+            logged = get(w.get("id", "")) or {}
+            log.append(f"waiting {w.get('id')}: {logged.get('waiting_on','')}")
+        elif handed_on(w.get("id", ""), w.get("whose_move", "")):
+            log.append(f"not handed on {parked_line(get(w['id']))}. Resume it with their words first.")
     for r in (actions.get("resume") or []):
         ok, message = resume(r.get("id", ""), r.get("because", ""), r.get("quote", ""))
         log.append(message if ok else f"not resumed {r.get('id')}: {message}")

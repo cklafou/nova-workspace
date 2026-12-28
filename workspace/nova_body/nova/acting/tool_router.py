@@ -779,8 +779,13 @@ def complete_task(task_id: str, result: str = "") -> str:
         from nova.thinking import task_board as tasking
         if not task_id or not tasking.get(task_id):
             return _edit_not_started(f"Task {task_id!r} was not completed: task not found.")
-        if tasking.complete(task_id, result or ""):
+        receipt = tasking.complete_with_receipt(task_id, result or "")
+        if receipt == tasking.DONE:
             return ToolResult(f"Verified and completed {task_id}.")
+        if receipt == "awaiting_review":
+            return ToolResult(f"Task {task_id} was not completed. No acceptance checks were specified. "
+                              "Proposal saved for human review. Do not resubmit it.",
+                              status="failed", environment={"board_effect": receipt})
         task = tasking.get(task_id)
         return ToolResult(f"Task {task_id} was not completed: {task.get('waiting_on') if task else 'task not found'}", status="failed")
     except Exception as e:
@@ -1300,10 +1305,13 @@ def _execute_tool_inner(tool_name: str, args: dict) -> str:
             reason = args.get("reason", "")
             if not reason:
                 return _edit_not_started("A deferral needs a reason.")
+            if tasking.handed_on(tid, str(args.get("whose_move") or "")):
+                return _edit_not_started(f"Nothing changed: {tasking.parked_line(tasking.get(tid))}. It stays theirs until they answer. If "
+                                         "they handed it on, call resume_task with their words first, then set it aside again.")
             ok = tasking.wait(tid, reason, whose_move=str(args.get("whose_move") or ""),
                               resume_when=str(args.get("resume_when") or ""))
             if ok:
-                tasking.scheduling(tid, "deferred", reason)
+                # wait() records the actual schedule, including an existing named wait.
                 if executive.active_focus() == tid:
                     executive.set_active(None)
             title = " ".join(str(args.get("title") or "").split())
