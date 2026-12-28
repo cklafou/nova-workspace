@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 22:34:42
+# Last updated: 2026-12-28 23:34:52
 # @nova: Verify real transcript segment metadata filtering and disk persistence using only a temporary log directory.
 import ast
 from datetime import datetime

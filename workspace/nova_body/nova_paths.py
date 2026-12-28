@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 22:34:43
+# Last updated: 2026-12-28 23:34:52
 """Nova's persistent-state ownership, independent of the face or current directory.
 
 NOVA_BODY may name a relocated body directory. NOVA_WORKSPACE identifies the optional

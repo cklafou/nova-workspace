@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 22:34:12
+# Last updated: 2026-12-28 23:34:21
 # @nova: Give the Nova Chat page its console logs without handing the launcher's credential to a browser.
 """The page asks Nova Chat; Nova Chat asks the launcher on 8799 with the token from local_session.
 

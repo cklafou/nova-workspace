@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 22:34:43
+# Last updated: 2026-12-28 23:34:52
 # @nova: Compatibility entry for nova.acting.computer.set_vnc_password; implementation lives at nova_body/nova/acting/computer/set_vnc_password.py.
 import sys as _sys
 from pathlib import Path as _Path

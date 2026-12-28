@@ -1,5 +1,5 @@
 # @nova: Nova module at general_tools/nova_chat/nova_bridge.py.
-# Last updated: 2026-12-28 22:34:42
+# Last updated: 2026-12-28 23:34:52
 """
 nova_chat/nova_bridge.py -- Bridge: Nova's chat words → real disk actions
 =========================================================================

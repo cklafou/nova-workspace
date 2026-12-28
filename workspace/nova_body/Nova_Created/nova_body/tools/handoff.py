@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 22:34:43
+# Last updated: 2026-12-28 23:34:52
 """Deliver a finished conclusion with reasoning tucked behind it.
 
 Build-mode narrates the whole walk-through. Handoff-mode gives Cole the

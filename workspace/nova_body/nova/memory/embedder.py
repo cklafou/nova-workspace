@@ -1,5 +1,5 @@
 # @nova: Load cached semantic-memory embedders once per process and encode text/images without fabricating failed vectors.
-# Last updated: 2026-12-28 22:34:12
+# Last updated: 2026-12-28 23:34:22
 """
 nova/memory/embedder.py
 ========================

@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 22:34:12
+# Last updated: 2026-12-28 23:34:22
 # @nova: Turns a chosen model, files and replacements into a checked install plan: sizes, disk space, compatibility, invalidated LoRAs and training.
 """Install plans (a dry run the user confirms).
 

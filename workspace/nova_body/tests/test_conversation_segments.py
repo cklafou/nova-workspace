@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 22:33:10
+# Last updated: 2026-12-28 23:33:19
 # @nova: Verify useful body-owned output segments, frozen audits, total budgets, and explicit Stop without provider cancellation on input.
 import asyncio
 import copy

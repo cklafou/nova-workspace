@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 22:34:42
+# Last updated: 2026-12-28 23:34:52
 """
 nova_chat/context_export.py -- Chat Context Exporter
 Generates shareable context summaries for browser Claude/Gemini sessions.

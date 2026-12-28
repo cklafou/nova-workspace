@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 22:34:42
+# Last updated: 2026-12-28 23:34:52
 # @nova-adjacent: voice_gateway — committer unit tests. Pure python, no deps. Run:
 #   python general_tools/faces/voice_gateway/test_committer.py
 """Tests for the sentence-committer — the one piece with real logic, so the one with tests."""

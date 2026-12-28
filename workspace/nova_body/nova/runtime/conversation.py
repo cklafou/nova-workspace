@@ -1,5 +1,5 @@
 # @nova: Own ordered active-turn continuation and final-delivery admission independently of any chat face.
-# Last updated: 2026-12-28 22:34:12
+# Last updated: 2026-12-28 23:34:22
 """One event-loop-owned turn; input appends at natural model/tool boundaries.
 
 This is transient execution state, not a second task board or personal memory store.

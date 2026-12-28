@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 22:27:21
+# Last updated: 2026-12-28 23:27:31
 # @nova: Project approved body capabilities into a small versioned manifest and dispatch exact read-only actions.
 from __future__ import annotations
 

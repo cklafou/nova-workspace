@@ -1,5 +1,5 @@
 # @nova: Nova module at nova_body/nova/memory/memory_backfill.py.
-# Last updated: 2026-12-28 22:34:12
+# Last updated: 2026-12-28 23:34:22
 """Recover searchable coverage from intact local records; never rewrite originals."""
 # Support direct script execution from any working directory.
 if __package__ in (None, ''):

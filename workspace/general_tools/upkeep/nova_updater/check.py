@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 22:34:12
+# Last updated: 2026-12-28 23:34:22
 # @nova: Lightweight update check run at each Nova Chat start: one catalog query, cached, never blocking the app or raising.
 """Is there a newer dense model in Nova's size class?
 

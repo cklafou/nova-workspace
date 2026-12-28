@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 22:34:12
+# Last updated: 2026-12-28 23:34:22
 # @nova: Lists installed models, projectors and LoRAs with what each was built for, read from GGUF headers when the user opens the update dialog.
 """Installed files, for the replace/train choices in the dialog.
 

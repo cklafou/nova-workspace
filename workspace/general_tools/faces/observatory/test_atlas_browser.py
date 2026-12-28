@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 22:34:42
+# Last updated: 2026-12-28 23:34:52
 # @nova: Follow an observed action into a live source line and back using an isolated desk and mock worker.
 from pathlib import Path
 import subprocess

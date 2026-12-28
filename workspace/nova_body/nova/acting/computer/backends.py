@@ -1,5 +1,5 @@
 # @nova: Body-owned computer backends with an explicit Nova desktop default and deliberate host interoperability.
-# Last updated: 2026-12-28 22:34:12
+# Last updated: 2026-12-28 23:34:22
 # @claude 2026-09-03: PLUCK FIX. computer.py used to BE the WSL implementation -- module-level
 # wsl.exe path, Windows-only creationflags passed unconditionally. Dropped body-only onto a
 # Linux host it did not degrade, it EXPLODED: subprocess raises ValueError for creationflags

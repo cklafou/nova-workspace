@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 22:34:42
+# Last updated: 2026-12-28 23:34:52
 """Isolation, evidence and change-detection tests; never write to Nova's real state."""
 import json
 import sys

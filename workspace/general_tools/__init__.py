@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 22:34:42
+# Last updated: 2026-12-28 23:34:52
 # @nova: general_tools code namespace (faces, upkeep, maps, launch); installs legacy tool-name aliases only.
 from ._legacy import ALIASES as _ALIASES, install as _install
 _install(_ALIASES)

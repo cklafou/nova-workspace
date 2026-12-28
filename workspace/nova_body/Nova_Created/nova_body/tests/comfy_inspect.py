@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 22:35:19
+# Last updated: 2026-12-28 23:35:28
 # Tests for comfy_inspect — written by Nova, 2026-07-19
 # Because a tool that says yes to everything passes a test that only ever checks yes.
 import json, tempfile, os

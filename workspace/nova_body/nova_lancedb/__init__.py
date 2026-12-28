@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 22:34:43
+# Last updated: 2026-12-28 23:34:52
 # @nova: Legacy semantic-memory exports, resolved lazily to preserve reload identity.
 import importlib as _importlib
 import nova as _nova

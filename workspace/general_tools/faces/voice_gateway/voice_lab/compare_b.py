@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 22:34:42
+# Last updated: 2026-12-28 23:34:52
 # @nova: Compare each B render to its original recording in Qwen's speaker space and flag unusually large departures.
 """This diagnostic is relative to this cast. It cannot predict acting quality or human preference."""
 import argparse, json, time

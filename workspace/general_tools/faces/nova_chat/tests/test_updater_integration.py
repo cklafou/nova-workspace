@@ -1,7 +1,7 @@
 # @nova: Verify updater routing and cancellable controller metadata checks using temporary models and fake catalogs only.
 _NOVA_WORKSPACE_ROOT = next((_p for _p in __import__("pathlib").Path(__file__).resolve().parents if (_p / "nova_body" / "nova_paths.py").is_file()), __import__("pathlib").Path(__file__).resolve().parents[4])
 __import__("sys").path.append(str(_NOVA_WORKSPACE_ROOT)) if str(_NOVA_WORKSPACE_ROOT) not in __import__("sys").path else None
-# Last updated: 2026-12-28 22:32:38
+# Last updated: 2026-12-28 23:32:48
 import ast
 import asyncio
 import json

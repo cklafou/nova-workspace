@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 22:35:18
+# Last updated: 2026-12-28 23:35:27
 # @nova: Test helpers for the updater: a throwaway workspace (launcher, boot files, fake models) and fake catalogs, so tests never touch real models or the network.
 """Shared fixtures. Every test runs inside a temporary workspace set through environment variables."""
 from __future__ import annotations

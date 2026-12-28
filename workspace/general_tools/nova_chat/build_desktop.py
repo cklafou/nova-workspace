@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 22:34:42
+# Last updated: 2026-12-28 23:34:52
 # @nova: Compatibility entry for general_tools.faces.nova_chat.build_desktop; implementation lives at general_tools/faces/nova_chat/build_desktop.py.
 import sys as _sys
 from pathlib import Path as _Path

@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 22:35:19
+# Last updated: 2026-12-28 23:35:28
 CASES = [
     {"name": "answer with reasoning", "args": {"answer": "it's fine", "reasoning": "checked three things"},
      "expect_contains": ["HANDOFF", "it's fine", "checked three things", "[reasoning"]},

@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 22:35:19
+# Last updated: 2026-12-28 23:35:28
 """Tests for dir_shape_history."""
 import json
 from pathlib import Path

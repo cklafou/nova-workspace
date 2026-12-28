@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 22:35:19
+# Last updated: 2026-12-28 23:35:28
 CASES = [
     {"name": "finds a real build, not just talk",
      "args": {"n": 10},

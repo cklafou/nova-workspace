@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 22:34:42
+# Last updated: 2026-12-28 23:34:52
 # @nova: Verify production voice-worker output waits for an already-started human turn without audio, models or network.
 import asyncio
 import sys

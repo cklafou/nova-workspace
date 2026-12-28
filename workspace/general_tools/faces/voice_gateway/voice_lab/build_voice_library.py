@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 22:34:42
+# Last updated: 2026-12-28 23:34:52
 # @nova: Gather historical audition WAVs and rebuild the offline Avatar listening library.
 """Run from any directory with Python 3.12 or later. Only copies playable audition takes."""
 from __future__ import annotations

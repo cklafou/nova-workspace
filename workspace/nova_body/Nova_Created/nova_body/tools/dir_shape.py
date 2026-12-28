@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 22:34:43
+# Last updated: 2026-12-28 23:34:52
 """dir_shape(path) -> one-paragraph read of what's in a directory."""
 
 import os, json, pathlib

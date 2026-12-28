@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 22:34:42
+# Last updated: 2026-12-28 23:34:52
 # @nova: Verify navigation, example branches, source anchors and Atlas layout offline.
 from pathlib import Path
 import sys

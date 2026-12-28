@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 22:35:19
+# Last updated: 2026-12-28 23:35:28
 # @nova: Verify that only real words from trusted people are kept, that entries reach every new chat, and that the check after a reply saves them.
 import gzip
 import json

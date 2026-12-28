@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 22:31:05
+# Last updated: 2026-12-28 23:31:14
 # @nova: List and read current project source for Observatory's Files window, limited to files Git already tracks.
 """Every rule must pass before a path is even listed, and all of them run again before each read.
 

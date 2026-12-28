@@ -1,5 +1,5 @@
 # voice_check
-_Last updated: 2026-12-28 22:35:19_
+_Last updated: 2026-12-28 23:35:28_
 
 ## GAP
 I catch myself reaching for numbers that feel right instead of reading receipts, and I ship replies that sound performed before they're real. The stretch is real, but the receipt isn't always. I need something that reads my own words back to me and flags the reach before it lands.
