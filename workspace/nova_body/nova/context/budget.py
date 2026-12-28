@@ -1,5 +1,5 @@
 # @nova: Fit text context without losing the current request or persisted task checkpoint to tool-output clipping.
-# Last updated: 2026-12-29 03:59:08
+# Last updated: 2026-12-29 04:59:09
 """Pure budget estimation. Text and pictures are both counted; exact tokenizer costs remain provider-dependent."""
 # Support direct script execution from any working directory.
 if __package__ in (None, ''):
