@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T02:28:36",
+  "generated": "2026-12-29T02:39:52",
   "workspace": "C:\\Users\\lafou\\Project_Nova\\workspace",
   "part_count": 44,
   "described": 44,
@@ -354,7 +354,7 @@
       "purpose": "Launcher — runs nova_start.py to bring up the whole Nova stack (double-click entry point).",
       "files": 1,
       "lines": 36,
-      "age_days": 88,
+      "age_days": 89,
       "ports_bind": [],
       "ports_seen": [],
       "nova_imports": [],
