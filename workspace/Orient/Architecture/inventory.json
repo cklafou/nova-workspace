@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-28T13:07:00+00:00",
-  "input_sha256": "6eb0c0e0a25deb386eac654504414f635b572522451aca311f45cc145b516ea3",
+  "generated_at": "2026-12-28T13:10:38+00:00",
+  "input_sha256": "0b7b7da1330847c717a0f95cd8bd74e1e406bbbebe6e39dee26e85b17204f7d6",
   "files": [
     {
       "path": "NovaChatOnly.cmd",
@@ -1006,7 +1006,7 @@
     {
       "path": "general_tools/maps/architecture_map/notes/find_it_fast.md",
       "owner": "detachable tool",
-      "bytes": 12877
+      "bytes": 13065
     },
     {
       "path": "general_tools/maps/architecture_map/notes/lessons.md",
@@ -1021,7 +1021,7 @@
     {
       "path": "general_tools/maps/architecture_map/notes/security.md",
       "owner": "detachable tool",
-      "bytes": 14160
+      "bytes": 14362
     },
     {
       "path": "general_tools/maps/architecture_map/notes/shelf.md",
@@ -1036,7 +1036,7 @@
     {
       "path": "general_tools/maps/architecture_map/organization.py",
       "owner": "detachable tool",
-      "bytes": 2695
+      "bytes": 2750
     },
     {
       "path": "general_tools/maps/architecture_map/orient.py",
@@ -2836,7 +2836,7 @@
     {
       "path": "nova_body/nova/gateway/README.md",
       "owner": "body",
-      "bytes": 11367
+      "bytes": 11506
     },
     {
       "path": "nova_body/nova/gateway/__init__.py",
@@ -4119,8 +4119,8 @@
     "general_tools/maps/architecture_map/build.py": "821d4a777e4d5529fdbe421dddeb604abb61c49e66f821a689ae618c8d280680",
     "general_tools/maps/architecture_map/experience.js": "c14627f09fdc1b7449bd0447741649c66eec0393084e9a8fd35a146b2141d3a6",
     "general_tools/maps/architecture_map/migration_inventory.py": "4a089822b881c4755b533ad3fe3252859f74919357ca5c7fab81cb663a703957",
-    "general_tools/maps/architecture_map/organization.py": "7ecf4830a8d72c85b4b4963a425fc10d907a7e5aa2196d3729e3fac2bc3470a8",
-    "general_tools/maps/architecture_map/orient.py": "3b19020c67c825ce293af707c4626f7c02ca34efa2b6a8201c3d5cb301e68909",
+    "general_tools/maps/architecture_map/organization.py": "48c1d671169f5c61007b3bfebc61a515354a42a64de9c6dcc50ae8a5253fe4f8",
+    "general_tools/maps/architecture_map/orient.py": "ed277741828af01efd096213fc3cc513f2219ce12601a05d5fabf16f52a869c0",
     "general_tools/maps/architecture_map/serve.py": "be4c171c7807af4e83a36c9664a5b17522f1196e01b45d885a5f8fb4b1da8033",
     "general_tools/maps/architecture_map/test_architecture.py": "1897fc225b2227fc78eaac279b228c4bf649158a99ceabae0e61edef62db35c7",
     "general_tools/maps/architecture_map/test_history.py": "907a9d18c2bf86c18af7205a47ca77004f7c6ea8c1c2d117c3ca29719d888593",
@@ -4498,10 +4498,10 @@
     "start_llama_qwen36.cmd": "3297f9b8977d45d037c3043c9bafccd4c8f6a737a5dae5eb7f88dc171c6a2fb0"
   },
   "document_hashes": {
-    "README.md": "6324db5e22f4a9868a31f3f8a75a1e488ede1b02b103fee6d379e10dd722e77b",
-    "ARCHITECTURE.md": "c396ff86489d595964a44ace5ef199d88260c68e64444060b26a029493093a6b",
-    "OPERATIONS.md": "482c12bb50c705e59bd0200d913d3e63059ccb8b282085fa39c9743403925d7e",
-    "INDEX.md": "a31bb5973dd98ec1cf8ee79c206dc4093667545928b3735e2cd4c476e491109e"
+    "README.md": "46de4fbb00293e69d8715f2de1ca3c9c5cd4ec8e6bbbc6202bb3d70a6fe72c9a",
+    "ARCHITECTURE.md": "6d2324070c7f38cf100dda13d0a4e417af53e1c4cdadf9d022adacb183c8b5bc",
+    "OPERATIONS.md": "249ed8fe4f51ed9fd687b0ee3fcece73812bdbeaa0ac40286e611f6fb2dd3613",
+    "INDEX.md": "c69a78ac9f0ae2bb8346f2412431e5b504401bc3c50e26ad0011de2f4a3e2379"
   },
   "review_needed": [
     "ARCHITECTURE.md#Memory and learning",
