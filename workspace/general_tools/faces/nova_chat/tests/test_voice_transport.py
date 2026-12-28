@@ -1,6 +1,6 @@
 # @nova: Verify face routing, body-owned continuation, request correlation and Stop with isolated provider/session fixtures.
 _NOVA_WORKSPACE_ROOT = next((_p for _p in __import__("pathlib").Path(__file__).resolve().parents if (_p / "nova_body" / "nova_paths.py").is_file()), __import__("pathlib").Path(__file__).resolve().parents[4])
-# Last updated: 2026-10-06 03:43:42
+# Last updated: 2026-12-28 20:44:06
 import ast
 import asyncio
 import contextvars

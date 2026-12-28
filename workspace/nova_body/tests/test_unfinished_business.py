@@ -1,3 +1,4 @@
+# Last updated: 2026-12-28 20:44:37
 # @nova: What Cole asked, what is set aside and what Nova wants all survive a change of subject.
 """Unfinished business. Subjects here are deliberately unrelated to each other; nothing may depend on one."""
 from datetime import datetime, timedelta
