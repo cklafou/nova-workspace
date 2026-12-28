@@ -1,7 +1,7 @@
 <!-- @nova: Describe Nova faculties, ownership boundaries and execution paths. -->
 # Architecture and ownership
 
-_Facts regenerated 2026-12-28T16:05:34+00:00 from source (input `9b846b55185a`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-28T16:13:56+00:00 from source (input `00b2d805ff51`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 ## Execution path
 
@@ -206,8 +206,6 @@ tested cases from untested end-to-end behavior; source organization alone proves
 nor reliable autonomous judgment.
 
 ## Body faculties
-
-> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/nova/acting/computer/hands.py`, `nova_body/nova/acting/computer/tools.py`, `nova_body/nova/acting/computer/viewport.py`, `nova_body/nova/acting/computer/windows.py` and 2 more. Re-read it against the code, update it in `general_tools/maps/architecture_map/organization.py`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "ARCHITECTURE.md#Body faculties"`.
 
 | Part | Responsibility | Python sources |
 |---|---|---:|

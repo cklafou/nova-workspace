@@ -207,17 +207,17 @@
         "nova_body/nova/acting/computer/backends.py": "fcabdbf0bb7f3f9420126779314eba4087fec03e6760eac8636ae76d33b3e0a8",
         "nova_body/nova/acting/computer/computer.py": "984730dc52fdebb11e7ff0c79e4e26a4a1705df9e43cc18f31fc4fb22c233ea9",
         "nova_body/nova/acting/computer/first_boot.py": "c6bde7286b7b5393d15c35ba3b6d89787802b0b7e8d66252fbcca69915f29d93",
-        "nova_body/nova/acting/computer/hands.py": "727cd33f2e975656df7210a684dc78cc9f2bb5bbaa17407f3ae1ea42c1266067",
+        "nova_body/nova/acting/computer/hands.py": "8e7c6e80e8a48ff3faca184f8d09824bad6178fd540604673ab796dbeca632aa",
         "nova_body/nova/acting/computer/pluck_check.py": "000d51a0178188a68400a007744a38c360b1457a2c7abe0c69019903ded5be11",
         "nova_body/nova/acting/computer/reach.py": "20b1cfde12255eec25854ba84034d863e57ce70185837fe77b04093b194a141f",
         "nova_body/nova/acting/computer/session.py": "b6d1d46759a0ae24792fe0ed7a93f2a64b47dba43fb2aa72dabc2c128f527e82",
         "nova_body/nova/acting/computer/set_vnc_password.py": "1ea70023bfd311bcef12764ec2a094e8443bd1f8fe45303d7320416436063796",
         "nova_body/nova/acting/computer/toolkit.py": "10dbd2a15f3b6081a5e22aa0b5a87af8356be4980e5508d4b8649704979de705",
-        "nova_body/nova/acting/computer/tools.py": "3be49e3202aa9dded0c2905a226393923ee8409bdb11fea591adc6a1430ff774",
+        "nova_body/nova/acting/computer/tools.py": "29fc82abc269e0b7501fe699aef128e1184dd13c0edd6ca3da3e68e1ba2ae588",
         "nova_body/nova/acting/computer/tune_up.py": "7514fd470bf47f2ab9fc6bce8af1a6121b9ffa2d764e73b912007d26103e93d3",
-        "nova_body/nova/acting/computer/viewport.py": "002664ac7f155c205648a7aaf421940d4ad8de8e3f4b7ebc11a95a1d682dcb79",
-        "nova_body/nova/acting/computer/windows.py": "f6888b76e7e23b7f743e43327010929c97ffb1e1b5a1f498744b1601a688c4f9",
-        "nova_body/nova/acting/tool_router.py": "2104f52e46c5dc0a2efda855ce316bc91d9e1e80ecfacb5ddab35c211133a4be",
+        "nova_body/nova/acting/computer/viewport.py": "9bc87d9a9b78b094136bb34c705b453a9c675814e6501b0c5f35eac31502bd3b",
+        "nova_body/nova/acting/computer/windows.py": "a47c40bd585bdc30e9618515b8536ae29b3a33e1fb3deecd0331607ea4444c49",
+        "nova_body/nova/acting/tool_router.py": "78f8a4cb47497cb71c7549dcf49ebfa28489b4bde0adaae90cce7e506d9036bd",
         "nova_body/nova/checking/evaluation/casekit.py": "dd380659c39b3fee581cb25a10408fd5d7fc77e5a95408159df8df6d79babaf3",
         "nova_body/nova/checking/evaluation/extract_golden.py": "24ded89e67ce7aee00c4607e378cea10025b4c1ba9b6f5236227adffdb6c10b4",
         "nova_body/nova/checking/evaluation/replay.py": "a3a2cb5d2d55cb4d4b2f5676bd4642982fb9b43736774ad13d3c4457a88e515f",
@@ -231,7 +231,7 @@
         "nova_body/nova/memory/state.py": "42a0b98db1c6a3ddf62f92f46b8cea8b5a31a73cff892fa7420bd35654337260",
         "nova_body/nova/settings/config/__init__.py": "48348c1ff3d7b3375628df3f2fa77794e8ea48f15b79bc4774d96d17d275f5ac",
         "nova_body/nova_memory/__init__.py": "a12058889affac9552a88cd200b8ad9bb6fec733b34cc25bd3af32aa12c8bce6",
-        "nova_body/tests/test_windows_control.py": "339f2794d809104698dd29ad16571fa1915de0da44a93eb3b8e9eb9592d74990"
+        "nova_body/tests/test_windows_control.py": "c1bc2b287a6340391febf5ca6df3c6c1625e42fbf5a4a5c99aaa28be875beb1f"
       }
     },
     "ARCHITECTURE.md#Persistent ownership": {
@@ -898,7 +898,7 @@
       }
     },
     "OPERATIONS.md#Lessons from incidents": {
-      "reviewed": "2026-12-26",
+      "reviewed": "2026-12-28",
       "edit": "general_tools/maps/architecture_map/notes/lessons.md",
       "watch": [
         "nova_body/nova/checking/integrity.py::log_receipt",
@@ -909,7 +909,7 @@
       ],
       "baseline": {
         "general_tools/faces/nova_chat/server.py::api_version": "3aa9f862c5db3cbddce6ce94373a2836557e8a3d19f7230af368378a079312e3",
-        "nova_body/nova/checking/integrity.py::find_tool_call": "580f35799d51f5a7de8cace0b4795a814841ad42d5dd89181d6a50b78c024508",
+        "nova_body/nova/checking/integrity.py::find_tool_call": "dd33d617bf91ccae584d34bcd515009f9e5327dca1ce14e716397b19c66137f8",
         "nova_body/nova/checking/integrity.py::log_receipt": "2bb8e00cb5012cf702d3156a8e570ca75619a7f5045adcfa086a04d37a846e8d",
         "nova_body/nova/checking/integrity.py::receipts_block": "f00ed91963cc92c1067bf10d132682a99068b252afa85ad1f52907a0b3079787"
       }
@@ -1080,7 +1080,7 @@
         "general_tools/faces/voice_gateway/config.py::GatewayConfig": "e17fbee270284502a06918275cdd6b2477fae7aba2f6817cc620abf70cc25159",
         "general_tools/faces/voice_gateway/control_worker.py::voice": "31497d735b2df1a0e9f60a722fd851e19c46f76dc0869390207fc9475442a2c6",
         "nova_body/nova/acting/computer/backends.py::WSLBackend": "42852d929ce2a7419b90e80bf1b5b089baac5a3bfec4f13b8cda02032a908521",
-        "nova_body/nova/acting/computer/viewport.py": "002664ac7f155c205648a7aaf421940d4ad8de8e3f4b7ebc11a95a1d682dcb79",
+        "nova_body/nova/acting/computer/viewport.py": "9bc87d9a9b78b094136bb34c705b453a9c675814e6501b0c5f35eac31502bd3b",
         "nova_body/nova/acting/tool_router.py::run_command": "6b2a0425aa6adcd2176811b2ae7a48cb37784204d8846a3b56aea7e7e19231d4",
         "nova_body/nova/checking/witness.py::build_witness": "52dd7790d33919fcee58f35880d6973f7fb351f32b60621b5f1634ad5cf7e864",
         "nova_body/nova/checking/witness.py::parse_witness_verdict": "9645e3d7ddf35490362f68cf2331cbfcc6aa346748014d213ec03d461e6ef746",
@@ -1088,7 +1088,7 @@
         "nova_body/nova/runtime/conversation.py": "805e367c88455c73608576c6e21bc65a6c3ecf92a60d810804125778dc9268c6",
         "nova_body/nova/runtime/model/model_calls.py::ModelClient": "32fd644a0bdf76473a3932f7e60812e4b7296acde2f1dff0d2b4db2bdb751600",
         "nova_body/nova/thinking/reply_loop.py::LLAMA_CPP_URL": "57d4f827bc546324641614dee04f67686c6299363435ed3b2fdd8089c8012fee",
-        "nova_body/nova/thinking/reply_loop.py::stream_response": "04613e3bbe316a2f8967fd4e4d98162256f27a8b3626cb32710b6e343c99269c",
+        "nova_body/nova/thinking/reply_loop.py::stream_response": "62fb393bd2872e810c7c9e5460cd13720e2e95a394e5373a776c5e1013b602dc",
         "nova_body/nova_paths.py::OWNED_ROOTS": "013e7c9e0fd288f20ba8961e3f27807f2f002e8c3431ab06d6463fb4be239ab1"
       }
     }

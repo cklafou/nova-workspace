@@ -1,7 +1,7 @@
 <!-- @nova: Explain how to run, inspect, verify and recover Project Nova. -->
 # Operations and verification
 
-_Facts regenerated 2026-12-28T16:05:34+00:00 from source (input `9b846b55185a`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-28T16:13:56+00:00 from source (input `00b2d805ff51`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 ## Run and stop
 
@@ -756,8 +756,6 @@ Currently registered, read from `REGISTRY`:
 
 ## Lessons from incidents
 
-> ⚠ **Review needed.** Since this section was reviewed (2026-12-26): changed `nova_body/nova/checking/integrity.py::find_tool_call`. Re-read it against the code, update it in `general_tools/maps/architecture_map/notes/lessons.md`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "OPERATIONS.md#Lessons from incidents"`.
-
 **Several serious incidents involved silent drops or false success reports.** Something quietly did
 nothing, reported success, and Nova took the blame — her personality, her training, her honesty.
 *Check the body before you blame the soul.*
@@ -795,7 +793,9 @@ nothing, reported success, and Nova took the blame — her personality, her trai
 5. **She reasons in a separate channel.** The model streams thinking on `reasoning_content`, and she
    often reaches for a tool mid-thought. For months only `content` was parsed, so those reaches fell on
    the floor and she narrated results she never received. `integrity.find_tool_call` reads both
-   channels.
+   channels. Native function markup and name/arguments JSON need a complete single call.
+   Confirm the tool receipt and the observed effect separately. A rejected draft should never
+   stand in for a missing observation.
 6. **Don't feed her her own voice.** Autonomous ticks are promoted into the transcript (the
    `FOR COLE:` path), and the transcript comes back as her "recent context" on the next wake. Once, the
    only evidence she had of her own recent past was her own narration: two hours, twelve rephrasings
@@ -1240,4 +1240,4 @@ Derived on every regeneration. `python general_tools/maps/architecture_map/orien
 
 **Files without a purpose line:** 82, listed at the end of [INDEX.md](INDEX.md#files-without-a-purpose-line).
 
-**Sections awaiting review:** `ARCHITECTURE.md#Body faculties`, `OPERATIONS.md#Access and practical debugging`, `OPERATIONS.md#Lessons from incidents`, `OPERATIONS.md#Tunable variables`, `README.md#Find it fast`.
+**Sections awaiting review:** `OPERATIONS.md#Access and practical debugging`, `OPERATIONS.md#Tunable variables`.

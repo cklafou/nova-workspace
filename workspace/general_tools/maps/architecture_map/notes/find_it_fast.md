@@ -125,6 +125,8 @@ forwarding files until they are retired, but read, link and edit the real file n
     For a close-up, request a crop in screen pixels and set `coordinates="image"` when using
     positions inside it. A single look may estimate horizontal lines, including panel borders.
     Match the label to the control, then inspect the result separately after acting.
+    Scroll goes down under the pointer by default. Use `up=true` to go up. A triple-click
+    may select an entire line or field. Check the selection before replacing it.
   - How far she reaches into the PC: [reach.py](../nova_body/nova/acting/computer/reach.py).
   - Her tool router refuses commands that reach into `models/`. That rule covers Nova's tools; Cole's coding
     agents have his authorized, targeted access.

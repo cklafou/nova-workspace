@@ -44,7 +44,9 @@ nothing, reported success, and Nova took the blame — her personality, her trai
 5. **She reasons in a separate channel.** The model streams thinking on `reasoning_content`, and she
    often reaches for a tool mid-thought. For months only `content` was parsed, so those reaches fell on
    the floor and she narrated results she never received. `integrity.find_tool_call` reads both
-   channels.
+   channels. Native function markup and name/arguments JSON need a complete single call.
+   Confirm the tool receipt and the observed effect separately. A rejected draft should never
+   stand in for a missing observation.
 6. **Don't feed her her own voice.** Autonomous ticks are promoted into the transcript (the
    `FOR COLE:` path), and the transcript comes back as her "recent context" on the next wake. Once, the
    only evidence she had of her own recent past was her own narration: two hours, twelve rephrasings

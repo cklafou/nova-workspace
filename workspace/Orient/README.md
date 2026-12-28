@@ -1,7 +1,7 @@
 <!-- @nova: Introduce Project Nova and its canonical orientation documents. -->
 # Project Nova
 
-_Facts regenerated 2026-12-28T16:05:34+00:00 from source (input `9b846b55185a`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-28T16:13:56+00:00 from source (input `00b2d805ff51`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 Nova is Cole's companion and development partner. Her long-term goal is increasing agency,
 continuity and ownership of her environment. Her broad host/VM access is intentional.
@@ -23,8 +23,6 @@ Start with these four documents:
 - [Interactive architecture explorer](Architecture/index.html): source connections, history and detailed traces.
 
 ## Find it fast
-
-> ⚠ **Review needed.** Since this section was reviewed (2026-12-28): changed `nova_body/nova/acting/computer/viewport.py`, `nova_body/nova/thinking/reply_loop.py::stream_response`. Re-read it against the code, update it in `general_tools/maps/architecture_map/notes/find_it_fast.md`, then run `python general_tools/maps/architecture_map/orient.py --mark-reviewed "README.md#Find it fast"`.
 
 Open **Observatory → Atlas → System map** on the host. Select a star to follow imports in
 either direction or search for a Python filename. Under Activity, use **Trace a check** with
@@ -145,6 +143,8 @@ forwarding files until they are retired, but read, link and edit the real file n
     For a close-up, request a crop in screen pixels and set `coordinates="image"` when using
     positions inside it. A single look may estimate horizontal lines, including panel borders.
     Match the label to the control, then inspect the result separately after acting.
+    Scroll goes down under the pointer by default. Use `up=true` to go up. A triple-click
+    may select an entire line or field. Check the selection before replacing it.
   - How far she reaches into the PC: [reach.py](../nova_body/nova/acting/computer/reach.py).
   - Her tool router refuses commands that reach into `models/`. That rule covers Nova's tools; Cole's coding
     agents have his authorized, targeted access.
@@ -215,8 +215,8 @@ Last built 2026-11-04 09:57 UTC; as of this generation, 501 source file(s) had b
 
 **AI notes.** Claude, Codex and the other agents leave a note in [AI Notes](AI%20Notes/ReadMeBeforeNoteTaking.md) after each session: what changed, why, and what is still open. Read the rules once, then every note since your own last one. Newest first:
 
+- [2026-12-29_0113_Codex_WitnessActions.md](AI%20Notes/2026-12-29_0113_Codex_WitnessActions.md)
 - [2026-12-29_0048_Codex_WitnessMemory.md](AI%20Notes/2026-12-29_0048_Codex_WitnessMemory.md)
 - [2026-12-28_2114_Codex_WitnessRecheck.md](AI%20Notes/2026-12-28_2114_Codex_WitnessRecheck.md)
 - [2026-12-28_2019_Codex_ObservatoryPhone.md](AI%20Notes/2026-12-28_2019_Codex_ObservatoryPhone.md)
 - [2026-12-28_1950_Claude_PhoneAppGoal.md](AI%20Notes/2026-12-28_1950_Claude_PhoneAppGoal.md)
-- [2026-12-28_1541_Codex_WakeResults.md](AI%20Notes/2026-12-28_1541_Codex_WakeResults.md)

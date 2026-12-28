@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-28T16:05:34+00:00",
-  "input_sha256": "9b846b55185ac3fd88b60f34da21c65960ada6985a71d88fc1e5525d7ab48710",
+  "generated_at": "2026-12-28T16:13:56+00:00",
+  "input_sha256": "00b2d805ff519fbd53ab311c9416e403767c326f98ecc86a691e75179169370e",
   "files": [
     {
       "path": "NovaChatOnly.cmd",
@@ -1006,12 +1006,12 @@
     {
       "path": "general_tools/maps/architecture_map/notes/find_it_fast.md",
       "owner": "detachable tool",
-      "bytes": 13313
+      "bytes": 13486
     },
     {
       "path": "general_tools/maps/architecture_map/notes/lessons.md",
       "owner": "detachable tool",
-      "bytes": 6267
+      "bytes": 6478
     },
     {
       "path": "general_tools/maps/architecture_map/notes/model_updates.md",
@@ -4119,7 +4119,7 @@
     "general_tools/maps/architecture_map/build.py": "3ccad1d6bbe81667d6152b01c8dab890b45e2222f9083af37455f2682e9b248e",
     "general_tools/maps/architecture_map/experience.js": "c14627f09fdc1b7449bd0447741649c66eec0393084e9a8fd35a146b2141d3a6",
     "general_tools/maps/architecture_map/migration_inventory.py": "673af83d9a51928cff014076b1c1ffbf35343fd0b6f20128a848c93faa118b1a",
-    "general_tools/maps/architecture_map/organization.py": "891028c9e0832d6ad579ba63d95d3fd284600a132b2d8c6391d68f680a21d6f2",
+    "general_tools/maps/architecture_map/organization.py": "ce25b81eb4c7e51c9373a275c3c182fcc21772a4ce8886cd1aeeff89008c5a1f",
     "general_tools/maps/architecture_map/orient.py": "f27acfe48d5bc9c9c263a16c27efaa0134d27cfd1883dd0fe4ed76e1f79a9999",
     "general_tools/maps/architecture_map/serve.py": "7b705bf7f1492f3e2df64ac3a296731fba8e56d5cf2c56f7b44793191fde9dc0",
     "general_tools/maps/architecture_map/test_architecture.py": "15e9db49a746931fe5ead96f22b56ddba7e88d523ae128ae1002c0618279824f",
@@ -4498,17 +4498,14 @@
     "start_llama_qwen36.cmd": "3297f9b8977d45d037c3043c9bafccd4c8f6a737a5dae5eb7f88dc171c6a2fb0"
   },
   "document_hashes": {
-    "README.md": "22b5a213645a357f3562b06154d7bb9e70fd99851166b09a8e38fa40fcaa5f11",
-    "ARCHITECTURE.md": "21f97af1b4db9fe0a5644121f13670b9aad35dda204ea53fd2553efb8e2c64c6",
-    "OPERATIONS.md": "dabc362b1122e5b8b69c8994afb7c9b56fb24cd40f993af96f7ca54ea8ce5e02",
-    "INDEX.md": "f0a90dfba3ca9ad3102be66c67377cc369e1512903664c1dfe7a25456794b0bf"
+    "README.md": "a87008c719552c45cd02c8de6c9cbb8b6edde6a95ac8b6b414de130d999f9014",
+    "ARCHITECTURE.md": "82972177d53ce9772e5dfd9aa78259b1b1aa3fe3507501529b132640dbc721ea",
+    "OPERATIONS.md": "a19253bdaf09f1a74b96ce4ccaf11f66a49cf3327f473170fcb8b63b0cbbc980",
+    "INDEX.md": "9a601639d84efa36a51d2fff7a25e5efba39864479f3105e6069403efd53ac64"
   },
   "review_needed": [
-    "ARCHITECTURE.md#Body faculties",
     "OPERATIONS.md#Access and practical debugging",
-    "OPERATIONS.md#Lessons from incidents",
-    "OPERATIONS.md#Tunable variables",
-    "README.md#Find it fast"
+    "OPERATIONS.md#Tunable variables"
   ],
   "unknown_review_sections": [],
   "dangling": []
