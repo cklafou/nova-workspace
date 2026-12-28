@@ -1,7 +1,7 @@
 <!-- @nova: Introduce Project Nova and its canonical orientation documents. -->
 # Project Nova
 
-_Facts regenerated 2026-12-28T10:44:45+00:00 from source (input `a9b771a2da04`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
+_Facts regenerated 2026-12-28T10:50:25+00:00 from source (input `5b55e0379aa6`). Explanations carry their own review dates, and ⚠ marks a section whose sources changed since its review. Source-derived facts are not runtime certification._
 
 Nova is Cole's companion and development partner. Her long-term goal is increasing agency,
 continuity and ownership of her environment. Her broad host/VM access is intentional.
@@ -205,8 +205,8 @@ Last built 2026-11-04 09:57 UTC; as of this generation, 121 source file(s) had b
 
 **AI notes.** Claude, Codex and the other agents leave a note in [AI Notes](AI%20Notes/ReadMeBeforeNoteTaking.md) after each session: what changed, why, and what is still open. Read the rules once, then every note since your own last one. Newest first:
 
+- [2026-12-28_1950_Claude_PhoneAppGoal.md](AI%20Notes/2026-12-28_1950_Claude_PhoneAppGoal.md)
 - [2026-12-28_1541_Codex_WakeResults.md](AI%20Notes/2026-12-28_1541_Codex_WakeResults.md)
 - [2026-12-28_1439_Claude_ResearchAndOpenQuestions.md](AI%20Notes/2026-12-28_1439_Claude_ResearchAndOpenQuestions.md)
 - [2026-12-28_1332_Codex_ContinuityReview.md](AI%20Notes/2026-12-28_1332_Codex_ContinuityReview.md)
 - [2026-12-28_1233_Claude_UnfinishedBusiness.md](AI%20Notes/2026-12-28_1233_Claude_UnfinishedBusiness.md)
-- [2026-12-28_1202_Codex_DesktopTransfer.md](AI%20Notes/2026-12-28_1202_Codex_DesktopTransfer.md)
