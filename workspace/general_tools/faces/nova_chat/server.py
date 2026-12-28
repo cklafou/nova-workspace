@@ -1,5 +1,5 @@
 # @nova: Nova Chat controller and runtime host, with an isolated model-off collaboration launch mode.
-# Last updated: 2026-12-29 04:39:54
+# Last updated: 2026-12-29 05:40:06
 """
 Nova Group Chat - FastAPI WebSocket Server
 Handles Nova response streaming and the separate controller collaboration feed.
