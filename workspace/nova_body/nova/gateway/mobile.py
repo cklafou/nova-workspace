@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 00:15:05
+# Last updated: 2026-12-29 01:15:28
 # @nova: Pair a single owner device and expose fixed Observatory capabilities through an authenticated private transport.
 from __future__ import annotations
 
