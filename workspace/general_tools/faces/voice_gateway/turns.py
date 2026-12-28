@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 20:33:50
+# Last updated: 2026-12-28 21:33:57
 # @nova: Match voice turns to delivered replies and control speech eligibility, timeouts and interruption.
 #   Nova Chat says it DELIVERED in reply to one of this gateway's own requests (by request_id),
 #   with its audit disposition attached. Never diagnostics, never empty/suppressed/cancelled ends.

@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 20:34:24
+# Last updated: 2026-12-28 21:34:27
 # @nova: Restructure checker — detects stale path references after a directory move and offers interactive fixes.
 """
 general_tools/upkeep/code_health/restructure.py  --  Nova Restructure Checker

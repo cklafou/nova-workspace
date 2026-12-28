@@ -1,5 +1,5 @@
 <!-- @nova: Explain the remote reading copy and its exclusions. -->
-_Last updated: 2026-12-28 20:34:24_
+_Last updated: 2026-12-28 21:34:28_
 ---
 doc: OPERATIONS.md
 order: 40

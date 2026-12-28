@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 20:34:57
+# Last updated: 2026-12-28 21:35:04
 # @nova: Verify that a promised-for-later work reply is delivered and then continued, and that real endings still end the turn.
 from pathlib import Path
 import sys

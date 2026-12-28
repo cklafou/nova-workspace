@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 20:34:24
+# Last updated: 2026-12-28 21:34:28
 """self_memory — ask my own memory and get back an answer I can trust.
 
 A body tool: reaches the LanceDB store directly, no chat server needed.

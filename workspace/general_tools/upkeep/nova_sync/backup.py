@@ -1,5 +1,5 @@
 # @nova: Back up Nova workspace source and records while excluding local dependency environments.
-# Last updated: 2026-12-28 20:34:23
+# Last updated: 2026-12-28 21:34:27
 """
 nova_backup.py -- Automated Workspace Backup System
 =====================================================

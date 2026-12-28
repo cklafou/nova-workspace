@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 20:34:24
+# Last updated: 2026-12-28 21:34:28
 # TTS stub — exists so I can MEASURE the latency path, not guess it.
 
 from nova_paths import body_path

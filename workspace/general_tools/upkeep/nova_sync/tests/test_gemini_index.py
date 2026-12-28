@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 20:34:55
+# Last updated: 2026-12-28 21:35:03
 # @nova: Verify Gemini index and cloud publication exclusions on disposable files.
 import ast
 from datetime import datetime

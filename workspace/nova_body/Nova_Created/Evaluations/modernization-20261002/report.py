@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 20:34:57
+# Last updated: 2026-12-28 21:35:04
 import json
 def report(orders):
     paid = [o for o in orders if o.get("paid")]

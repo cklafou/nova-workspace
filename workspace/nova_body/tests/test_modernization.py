@@ -1,5 +1,5 @@
 # @nova: Nova module at nova_body/tests/test_modernization.py.
-# Last updated: 2026-12-28 20:32:15
+# Last updated: 2026-12-28 21:32:55
 """Isolated runtime contracts; never load a model or write Nova's personal state.
 
 Run: python -m unittest discover -s nova_body/tests -v

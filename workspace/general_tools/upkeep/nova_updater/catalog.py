@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 20:33:50
+# Last updated: 2026-12-28 21:33:57
 # @nova: Searches public model repositories (Hugging Face, ModelScope, Ollama) and lists a model's downloadable files with sizes and hashes.
 """Model repositories the updater can search.
 

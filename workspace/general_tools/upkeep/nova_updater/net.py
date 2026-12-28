@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 20:33:50
+# Last updated: 2026-12-28 21:33:57
 # @nova: Minimal HTTPS client for public model catalogs: JSON and text GETs with timeouts, and resumable download streams.
 """Standard-library HTTP for the updater. No third-party dependencies.
 

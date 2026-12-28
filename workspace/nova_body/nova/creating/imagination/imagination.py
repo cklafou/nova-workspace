@@ -1,5 +1,5 @@
 # @nova: Nova module at nova_body/nova/creating/imagination/imagination.py.
-# Last updated: 2026-12-28 20:34:24
+# Last updated: 2026-12-28 21:34:28
 """
 nova/creating/imagination/imagination.py — Nova's visual-creation faculty
 ================================================================

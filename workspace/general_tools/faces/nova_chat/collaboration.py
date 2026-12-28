@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 20:26:57
+# Last updated: 2026-12-28 21:27:06
 # @nova: Local collaboration broker isolated from Nova conversation, memory and autonomy ingestion.
 """A detachable room for Cole, Codex and the actual Claude Cowork client.
 

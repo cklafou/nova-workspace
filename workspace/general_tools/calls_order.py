@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 20:34:22
+# Last updated: 2026-12-28 21:34:27
 # @nova: Compatibility entry for general_tools.maps.calls_order; implementation lives at general_tools/maps/calls_order.py.
 import sys as _sys
 from pathlib import Path as _Path

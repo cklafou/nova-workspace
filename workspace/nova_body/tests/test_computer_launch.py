@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 20:34:57
+# Last updated: 2026-12-28 21:35:04
 # @nova: Isolated regression tests for guest desktop routing and honest process/window launch verification.
 import json
 import os

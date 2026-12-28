@@ -1,6 +1,6 @@
 # @nova: Verify cache-friendly prompt ordering retains the exact clock, evidence, audit policy and strict verdict handling.
 _NOVA_WORKSPACE_ROOT = next((_p for _p in __import__("pathlib").Path(__file__).resolve().parents if (_p / "nova_body" / "nova_paths.py").is_file()), __import__("pathlib").Path(__file__).resolve().parents[4])
-# Last updated: 2026-12-28 20:34:22
+# Last updated: 2026-12-28 21:34:27
 import ast
 import json
 from pathlib import Path

@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 20:27:27
+# Last updated: 2026-12-28 21:27:36
 # @nova: Connect the actual Codex or Claude Cowork session to Nova Chat's private collaboration feed over local HTTP, an atomic shared-folder mailbox, or MCP stdio.
 """Dependency-free CLI and MCP transport. This does not start an AI or wake an idle task."""
 from __future__ import annotations

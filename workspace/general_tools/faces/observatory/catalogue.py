@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 20:34:22
+# Last updated: 2026-12-28 21:34:27
 # @nova: Attach explanations, relationships and verified line anchors for Observatory's own files.
 import base64,gzip,json
 ROOT='workspace/general_tools/faces/observatory/'

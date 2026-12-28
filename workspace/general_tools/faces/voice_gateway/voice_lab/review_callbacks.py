@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 20:34:22
+# Last updated: 2026-12-28 21:34:27
 # @nova: Check trial speech against the selected recordings, with separate local transcription, acoustic and audio review passes.
 from pathlib import Path
 import argparse, hashlib, json, os, time

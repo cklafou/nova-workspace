@@ -1,4 +1,4 @@
-# Last updated: 2026-12-28 20:34:24
+# Last updated: 2026-12-28 21:34:27
 # @nova: Compatibility entry for general_tools.upkeep.nova_updater.pod.train_lora; implementation lives at general_tools/upkeep/nova_updater/pod/train_lora.py.
 import sys as _sys
 from pathlib import Path as _Path

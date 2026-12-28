@@ -4,7 +4,7 @@ if __package__ in (None, ''):
     import sys as _bootstrap_sys
     from pathlib import Path as _BootstrapPath
     _bootstrap_sys.path.insert(0, str(_BootstrapPath(__file__).resolve().parents[2]))
-# Last updated: 2026-12-28 20:34:24
+# Last updated: 2026-12-28 21:34:28
 # @nova: nova_runtime — Nova's life-support engine (runtime / layer 2 of the three-layer
 #        model). Brings up and holds what keeps her alive and thinking, independent of any
 #        interaction surface: the event bus (publish-to-faces), the transcript store
