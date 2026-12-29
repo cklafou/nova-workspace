@@ -1,5 +1,5 @@
 # @nova: THE WITNESS — her grip on the present tense. One faculty, five parts: the wire
-# Last updated: 2026-12-29 10:00:13
+# Last updated: 2026-12-29 11:00:35
 #        (who actually spoke, when), the now-card (the present, placed where attention is
 #        strongest), the claim detectors (is this draft asserting something about the room?),
 #        the trigger (does this turn need auditing?), and the audit itself (a context-POOR
