@@ -1,5 +1,5 @@
 <!-- @nova: Explain Nova access boundaries, identity and known exposure gaps. -->
-_Last updated: 2026-12-29 10:13:33_
+_Last updated: 2026-12-29 11:13:55_
 ---
 doc: OPERATIONS.md
 order: 10

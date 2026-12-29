@@ -1,5 +1,5 @@
 <!-- @nova: Explain the desktop controller menus, widgets and saved layouts published in Operations. -->
-_Last updated: 2026-12-29 10:13:33_
+_Last updated: 2026-12-29 11:13:55_
 ---
 doc: OPERATIONS.md
 order: 40

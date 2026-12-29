@@ -1,4 +1,4 @@
-_Last updated: 2026-12-29 10:14:05_
+_Last updated: 2026-12-29 11:14:27_
 <!-- @nova: Connect a personal Android phone to Nova, verify the private link, and run the separate local preview. -->
 # Observatory on your phone
 
