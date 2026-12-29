@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 09:07:27
+# Last updated: 2026-12-29 10:07:53
 # @nova: Verify that a long job with many pictures fits the model window, keeps what matters and stays cheap to re-read.
 import base64
 import io
