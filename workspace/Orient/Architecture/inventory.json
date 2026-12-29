@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-29T00:09:31+00:00",
-  "input_sha256": "276a3c8a2814f306091af36f5f358e084ef95424487ec71fd45c1b197acfa9b3",
+  "generated_at": "2026-12-29T00:13:38+00:00",
+  "input_sha256": "2df6984828470bfd32e8bb4ba98a8f1027196a605dda9eb7159daa43608f1d50",
   "files": [
     {
       "path": "NovaChatOnly.cmd",
@@ -4134,7 +4134,7 @@
     "general_tools/maps/architecture_map/build.py": "c1fe94d1032e3e0973141d35516c369af28e054e3bf5a7445d3bf8ed29cf7de5",
     "general_tools/maps/architecture_map/experience.js": "c14627f09fdc1b7449bd0447741649c66eec0393084e9a8fd35a146b2141d3a6",
     "general_tools/maps/architecture_map/migration_inventory.py": "db1925c44efb13d035373bfbaa5a0be3aa414f406c238f5ee7404689643b58d3",
-    "general_tools/maps/architecture_map/organization.py": "1390a2f90e97118acaca458edca2868a6c66fc9aedaa232ed611af6f58e4b8ac",
+    "general_tools/maps/architecture_map/organization.py": "25e00d08822dd69f4c52e3802e8d3ed07923c50e2bafe192f223e26f3765fa69",
     "general_tools/maps/architecture_map/orient.py": "d875ff71cac52b82cf3d17a5c9f92ee024baddb041ac2be0fbbe5a12c94cb7b8",
     "general_tools/maps/architecture_map/serve.py": "3621e9999d48b0b500fdbda0e1e5ab23ea09c198d0466f996f360fe23b0f73a7",
     "general_tools/maps/architecture_map/test_architecture.py": "ad2c27bd004cb6cb3acec88e24c221b8f504808603b340c13fef453cf22e94a2",
@@ -4514,10 +4514,10 @@
     "start_llama_qwen36.cmd": "3297f9b8977d45d037c3043c9bafccd4c8f6a737a5dae5eb7f88dc171c6a2fb0"
   },
   "document_hashes": {
-    "README.md": "c9cd1f60c9f7999f312d32bd17994fe565bf7edc2effc56de140d905745548a7",
-    "ARCHITECTURE.md": "b3050df1131749b7c75cb60d5f3042be9e224f29f45f6a4145e69926d57e4af9",
-    "OPERATIONS.md": "39fb5ea3f968900b489605e91c360875240baab1ce7f592d1678bbbf8be95f5c",
-    "INDEX.md": "51fd2f0781d003fb92d317b047b6ae46d4ec423a85a134d0afe83c56f381ab9e"
+    "README.md": "288f147bf089d83c77936703f928b144e16b5b71a98dc3a18dea7557e7424bd6",
+    "ARCHITECTURE.md": "6a4ba3d5cbc3d4572512643662c61cfca6e5633250ec6bdad520fe97dc968dc5",
+    "OPERATIONS.md": "8f7a428623a23f5aaa47ca9845451cce249d4fd46e423bc6fde9da94f9e58b48",
+    "INDEX.md": "e6fcb63a081fdd0df01763f06d3d278a558c8b7ded52f51c22d7da648d2a39e4"
   },
   "review_needed": [
     "ARCHITECTURE.md#Body faculties",
