@@ -1,6 +1,6 @@
 # @nova: Workspace code-health audit — scans Python for syntax errors, stale/dead/unreferenced files, and pending audit-queue items.
 #!/usr/bin/env python3
-# Last updated: 2026-12-29 08:37:34
+# Last updated: 2026-12-29 09:37:56
 """
 audit_scripts.py — Workspace code health audit
 ================================================

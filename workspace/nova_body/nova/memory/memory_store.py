@@ -1,5 +1,5 @@
 # @nova: Store and retrieve Nova semantic memories with a single shared LanceDB store per process.
-# Last updated: 2026-12-29 08:28:54
+# Last updated: 2026-12-29 09:29:14
 """
 nova/memory/memory_store.py — Semantic + Episodic Memory Store
 ==============================================================

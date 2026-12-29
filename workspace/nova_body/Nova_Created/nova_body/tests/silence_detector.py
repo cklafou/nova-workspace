@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 08:38:14
+# Last updated: 2026-12-29 09:38:36
 CASES = [
     {"name": "nova_chat is recent", "args": {"path": "nova_chat"}, "expect_absent": "days"},
     {"name": "Cole_journal is older than nova_chat", "args": {"path": "Cole_journal"}, "expect_contains": "touched"},

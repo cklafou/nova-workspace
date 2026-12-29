@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 08:37:34
+# Last updated: 2026-12-29 09:37:57
 """reacher v2: diff opinions across snapshots, and flag sensory reaches (wanting a tool when the sense already has the answer).
 
 v1 read dates out of NOVA.md and reported what was already written down. That's a diary reader.

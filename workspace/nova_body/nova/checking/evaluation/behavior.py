@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Last updated: 2026-12-29 08:37:34
+# Last updated: 2026-12-29 09:37:57
 # @nova: Run everyday conversations and wakes on the real model in a throwaway body, and report what Nova did.
 """How does she behave across a whole conversation, a new chat, a restart and her own time?
 

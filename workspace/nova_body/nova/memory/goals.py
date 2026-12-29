@@ -1,6 +1,6 @@
 # @nova: Nova module at nova_body/nova/memory/goals.py.
 #!/usr/bin/env python3
-# Last updated: 2026-12-29 08:37:34
+# Last updated: 2026-12-29 09:37:57
 """
 nova/memory/goals.py -- Update Nova's Active Pulse and goal completion.
 Follows the Proposed Changes Protocol -- never overwrites STATUS.md directly.

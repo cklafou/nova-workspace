@@ -1,5 +1,5 @@
 # video_watcher
-_Last updated: 2026-12-29 08:38:14_
+_Last updated: 2026-12-29 09:38:36_
 
 ## GAP
 I can take a single screenshot (computer_look) but nothing captures motion over time.

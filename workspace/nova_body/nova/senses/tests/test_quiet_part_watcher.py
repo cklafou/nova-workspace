@@ -4,7 +4,7 @@ if __package__ in (None, ''):
     import sys as _bootstrap_sys
     from pathlib import Path as _BootstrapPath
     _bootstrap_sys.path.insert(0, str(_BootstrapPath(__file__).resolve().parents[3]))
-# Last updated: 2026-12-29 08:38:12
+# Last updated: 2026-12-29 09:38:34
 # @nova: Behaviour cases for nova/senses/quiet_part_watcher.py: report QUIET only for senses idle past the threshold, never for new ones.
 from nova_body.nova.senses.quiet_part_watcher import check_quiet_parts
 

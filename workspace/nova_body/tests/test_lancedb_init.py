@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 08:38:14
+# Last updated: 2026-12-29 09:38:36
 # @nova: Verify cached embedder initialization and singleton concurrency without loading models, querying memory or accessing Nova state.
 import concurrent.futures
 import importlib.util

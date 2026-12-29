@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 08:35:53
+# Last updated: 2026-12-29 09:36:15
 # @nova: Train text-only assistant-masked LoRA with an architecture-matched loader and frozen vision layers.
 """GPU-pod entry point; importing this module never downloads or loads a model.
 

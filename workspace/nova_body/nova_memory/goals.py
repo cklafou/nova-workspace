@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 08:37:34
+# Last updated: 2026-12-29 09:37:57
 # @nova: Compatibility entry for nova.memory.goals; implementation lives at nova_body/nova/memory/goals.py.
 import sys as _sys
 from pathlib import Path as _Path

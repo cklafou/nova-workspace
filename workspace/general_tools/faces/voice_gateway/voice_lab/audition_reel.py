@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 08:37:33
+# Last updated: 2026-12-29 09:37:56
 # @nova: Render the numbered December auditions into a chaptered video for continuous listening in Drive.
 """Run on Windows with Pillow and imageio-ffmpeg. No local player or microphone is opened."""
 from pathlib import Path

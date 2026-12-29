@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 08:35:53
+# Last updated: 2026-12-29 09:36:15
 # @nova: LoRA training for new or installed models: job specs with Nova's proven defaults, verified training bundles, and RunPod or export runners.
 """Train a LoRA for a model Nova has (or is about to have).
 

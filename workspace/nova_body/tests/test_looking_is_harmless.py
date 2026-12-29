@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 08:38:14
+# Last updated: 2026-12-29 09:38:36
 # @nova: Looking something up reports what happened and never holds Nova's next action.
 """The first web lookup she ever made (2026-12-28) came back "unknown" and would have frozen her next turn."""
 import ast

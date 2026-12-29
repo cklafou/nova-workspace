@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 08:37:34
+# Last updated: 2026-12-29 09:37:56
 # @nova: Compatibility entry for general_tools.faces.nova_collaboration.bridge; implementation lives at general_tools/faces/nova_collaboration/bridge.py.
 import sys as _sys
 from pathlib import Path as _Path

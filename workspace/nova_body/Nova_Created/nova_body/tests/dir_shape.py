@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 08:38:14
+# Last updated: 2026-12-29 09:38:36
 # dir_shape tests: does the report actually tell me anything true?
 CASES = [
     {"name": "nova_body gives a real count", "args": {"path": "Nova_Created/nova_body"},

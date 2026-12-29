@@ -1,5 +1,5 @@
 # @nova: Define principal grants and format trusted or visitor messages after transport authentication.
-# Last updated: 2026-12-29 08:34:48
+# Last updated: 2026-12-29 09:35:10
 """PRINCIPALS — who is allowed to talk to Nova, and how much of her they get.
 
 WHY THIS LIVES IN HER BODY (not in nova_chat/)

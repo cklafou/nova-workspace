@@ -1,7 +1,7 @@
 # @nova: Watch project changes for autosave and Drive publication, or run only the Drive publisher.
 _NOVA_WORKSPACE_ROOT = next((_p for _p in __import__("pathlib").Path(__file__).resolve().parents if (_p / "nova_body" / "nova_paths.py").is_file()), __import__("pathlib").Path(__file__).resolve().parents[3])
 __import__("sys").path.append(str(_NOVA_WORKSPACE_ROOT)) if str(_NOVA_WORKSPACE_ROOT) not in __import__("sys").path else None
-# Last updated: 2026-12-29 08:32:08
+# Last updated: 2026-12-29 09:32:29
 
 # Body-owned paths also work when this tool is launched directly.
 import sys as _nova_path_sys

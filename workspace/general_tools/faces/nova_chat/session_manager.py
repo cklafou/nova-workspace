@@ -1,5 +1,5 @@
 # @nova: Manage body-stored chat sessions and metadata without confusing concurrent conversation owners.
-# Last updated: 2026-12-29 08:35:53
+# Last updated: 2026-12-29 09:36:15
 """
 nova_chat/session_manager.py -- Persistent Session Management
 =============================================================
