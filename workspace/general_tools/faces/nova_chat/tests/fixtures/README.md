@@ -1,5 +1,5 @@
 # Witness prompt policy fixture
-_Last updated: 2026-12-29 09:36:17_
+_Last updated: 2026-12-29 10:36:38_
 
 This is the reviewed 2026-11-04 witness policy, rendered with synthetic records,
 receipts, reasoning and image bytes. It contains no personal history.

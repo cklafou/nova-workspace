@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 09:38:34
+# Last updated: 2026-12-29 10:38:55
 # @nova: Tests model-name parsing and the startup update check: candidates, remembered decisions, caching and offline behaviour.
 """Run: python -m unittest discover -s general_tools/nova_updater/tests -v"""
 _NOVA_WORKSPACE_ROOT = next((_p for _p in __import__("pathlib").Path(__file__).resolve().parents if (_p / "nova_body" / "nova_paths.py").is_file()), __import__("pathlib").Path(__file__).resolve().parents[4])

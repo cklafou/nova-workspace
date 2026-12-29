@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 09:37:57
+# Last updated: 2026-12-29 10:38:18
 # @nova: Compatibility entry for nova.senses.quiet_part_watcher; implementation lives at nova_body/nova/senses/quiet_part_watcher.py.
 import sys as _sys
 from pathlib import Path as _Path

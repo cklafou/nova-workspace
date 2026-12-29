@@ -1,4 +1,4 @@
-_Last updated: 2026-12-29 09:38:35_
+_Last updated: 2026-12-29 10:38:56_
 <!-- @nova: Explain the native-host CLI and Cowork MCP connector for Nova Chat's separate collaboration feed. -->
 # Nova collaboration connector
 

@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 09:37:56
+# Last updated: 2026-12-29 10:38:17
 # @nova: Publish versioned voice state, captions and speech events for avatar and console subscribers.
 #   what the voice is doing (state, captions, audio-clocked speech start/end, interruptions,
 #   diagnostics). The gateway never drives a body itself; a body subscribes to this stream.

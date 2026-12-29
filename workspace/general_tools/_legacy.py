@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 09:37:56
+# Last updated: 2026-12-29 10:38:17
 # @nova: Legacy general_tools module names resolved to their canonical general_tools.faces/upkeep/maps/launch homes.
 import importlib, importlib.abc, importlib.util, sys
 

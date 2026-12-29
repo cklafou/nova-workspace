@@ -1,5 +1,5 @@
 # @nova: Preserve explicit tool outcomes, operation identity and execution environment alongside their text view.
-# Last updated: 2026-12-29 09:36:15
+# Last updated: 2026-12-29 10:36:37
 """Explicit tool outcomes, with a string-compatible view for older faculties."""
 from __future__ import annotations
 # Support direct script execution from any working directory.

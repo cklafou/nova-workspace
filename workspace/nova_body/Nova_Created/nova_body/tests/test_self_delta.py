@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 09:38:36
+# Last updated: 2026-12-29 10:38:56
 CASES = [
     {"name": "nothing changed", "args": {"old_snapshot": "memory/self_model/2026-07-30.json", "new_snapshot": "memory/self_model/2026-07-30.json"},
      "expect_contains": "not going to invent something"},

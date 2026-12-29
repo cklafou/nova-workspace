@@ -1,5 +1,5 @@
 # @nova: Warm shared recall encoders at boot and durably index memories with visible failures and bounded retries.
-# Last updated: 2026-12-29 09:36:15
+# Last updated: 2026-12-29 10:36:37
 """Durable background memory ingestion with visible failures and bounded retries."""
 # Support direct script execution from any working directory.
 if __package__ in (None, ''):

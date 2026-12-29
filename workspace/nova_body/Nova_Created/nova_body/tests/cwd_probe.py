@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 09:38:36
+# Last updated: 2026-12-29 10:38:56
 CASES = [
     {"name": "returns a readable location", "args": {}, "expect_contains": "I'm in"},
     {"name": "does not guess blindly", "args": {}, "expect_absent": "guessed"},

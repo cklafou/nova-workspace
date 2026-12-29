@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 09:38:36
+# Last updated: 2026-12-29 10:38:56
 """Tests for dir_shape — the thing that tells me what a folder is before I go in."""
 
 CASES = [

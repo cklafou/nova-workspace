@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 09:37:56
+# Last updated: 2026-12-29 10:38:17
 # @nova: Exercise the real ResponseEvents contract over a disposable loopback socket with invented messages only.
 from pathlib import Path
 import asyncio,importlib.util,json,sys

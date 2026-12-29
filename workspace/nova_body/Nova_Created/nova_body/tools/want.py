@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 09:37:57
+# Last updated: 2026-12-29 10:38:18
 """Write a want that outlives your sleep."""
 
 import json, pathlib, datetime as _dt

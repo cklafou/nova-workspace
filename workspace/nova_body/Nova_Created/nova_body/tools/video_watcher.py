@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 09:37:57
+# Last updated: 2026-12-29 10:38:18
 # video_watcher - grab several frames across a few seconds so I see motion, not stills
 TOOL = {
     "name": "video_watcher",

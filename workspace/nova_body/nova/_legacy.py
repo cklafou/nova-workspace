@@ -1,4 +1,4 @@
-# Last updated: 2026-12-29 09:37:57
+# Last updated: 2026-12-29 10:38:17
 # @nova: Prototype explicit legacy-module aliases that preserve canonical module identity and metadata.
 import importlib
 import importlib.abc

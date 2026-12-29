@@ -1,6 +1,6 @@
 <!-- @nova: Run the local console and connect its log, control and window clients. -->
 # Nova Console — one window instead of cmd-window confetti
-_Last updated: 2026-12-29 09:38:35_
+_Last updated: 2026-12-29 10:38:56_
 
 _2026-07-13. Replaces the 4–5 popup consoles NovaStart used to spawn with a single dark, tabbed,
 Nova-themed window that tucks into the system tray once Nova Chat is up._

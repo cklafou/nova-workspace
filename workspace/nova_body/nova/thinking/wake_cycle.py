@@ -1,5 +1,5 @@
 # @nova: Drive Nova’s persisted task choices and execution using her existing board and resumable checkpoints.
-# Last updated: 2026-12-29 09:35:10
+# Last updated: 2026-12-29 10:35:32
 # @nova: Executive will — my self-direction. When my time-sense stirs me (or my
 #        environment changes, or Cole speaks) I see my board + my senses + Cole's word,
 #        and FREELY decide: work, switch, create, abandon, wait, or rest. I hold my own

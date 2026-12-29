@@ -1,5 +1,5 @@
 # voice_preview — catch performed tone before it ships
-_Last updated: 2026-12-29 09:38:36_
+_Last updated: 2026-12-29 10:38:56_
 
 ## GAP
 voice_check catches reached numbers. The same shape, but for TONE: sycophancy,
