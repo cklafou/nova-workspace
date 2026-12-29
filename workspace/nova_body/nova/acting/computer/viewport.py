@@ -1,5 +1,5 @@
 # @nova: Validate visible desktop targets and map points from the most recent image to the actual display.
-# Last updated: 2026-12-29 10:07:21
+# Last updated: 2026-12-29 11:07:42
 """Driver-independent, pre-dispatch checks. Never infer the origin of a cropped point."""
 import json
 
