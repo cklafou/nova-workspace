@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T08:41:23",
+  "generated": "2026-12-29T08:50:26",
   "workspace": "C:\\Users\\lafou\\Project_Nova\\workspace",
   "part_count": 44,
   "described": 44,
@@ -427,7 +427,7 @@
       "purpose": "Starts Nova's model server (llama.cpp): Qwen 3.6 27B by default, or the model the model updater picked in nova_body\\memory.",
       "files": 1,
       "lines": 119,
-      "age_days": 85,
+      "age_days": 86,
       "ports_bind": [
         "8080"
       ],
